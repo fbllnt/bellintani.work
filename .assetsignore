@@ -11,3 +11,4 @@ tools
 worker
 .audit-preview
 .openai
+.dev.vars

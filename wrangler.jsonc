@@ -2,7 +2,7 @@
 {
   "name": "bellintani-work",
   "compatibility_date": "2026-10-01",
-  // Only job: tell the page which country the visitor is in (language choice). See worker/index.js.
+  // Password gate for the whole site (secret SITE_PASSWORD) + the visitor's country cookie. See worker/index.js.
   "main": "worker/index.js",
   // Writes p/<slug>/index.html for every project and the sitemap before each deploy (tools/build-pages.mjs)
   "build": { "command": "node tools/build-pages.mjs" },
@@ -17,7 +17,7 @@
     "directory": ".",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    // The worker runs for the pages only, not for images, scripts or styles
-    "run_worker_first": ["/", "/p/*", "!/p/*/*.*"]
+    // The worker runs before every file (pages, images, films, scripts) so the password gate covers everything
+    "run_worker_first": true
   }
 }

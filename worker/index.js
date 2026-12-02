@@ -1,19 +1,111 @@
-// Runs before the page HTML only (run_worker_first in wrangler.jsonc); every other file is served straight from the assets.
-// Tags the visitor's country in a cookie so main.js can open in Portuguese for Brazil and English everywhere else.
+// Runs before every request (run_worker_first: true in wrangler.jsonc).
+// 1. Password gate (Felipe, Dec 2 2026): when the Worker secret SITE_PASSWORD is set, nothing on the site (pages,
+//    images, films, /p/ links, sitemap) is served until the visitor enters it once; a cookie keeps them in for 30 days.
+//    The password is never in the repo: set it with `npx wrangler secret put SITE_PASSWORD` (or the Cloudflare
+//    dashboard, Workers > bellintani-work > Settings > Variables and Secrets). Delete the secret to open the site again.
+//    Changing the password signs everyone out (the cookie is a hash of it).
+// 2. Tags the visitor's country in a cookie on HTML pages (kept for main.js; language no longer depends on it).
+import { gatePage } from "./gate.js";
+
+const COOKIE = "bw_pass";
+const LOGIN = "/__entrar";
+// Only what the password screen itself needs; everything else stays behind the password.
+const OPEN = new Set(["/favicon.svg", "/apple-touch-icon.png", "/robots.txt"]);
+
+async function token(password) {
+  const data = new TextEncoder().encode("bellintani.work|" + password);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function cookie(request, name) {
+  const m = (request.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+  return m ? m[1] : "";
+}
+
+// Only same-site paths after login, never another host.
+function safeNext(value) {
+  const v = String(value || "/");
+  return v.startsWith("/") && !v.startsWith("//") && !v.startsWith("/\\") ? v : "/";
+}
+
+const PRIVATE = {
+  "Cache-Control": "no-store",
+  "X-Robots-Tag": "noindex, nofollow",
+  "Referrer-Policy": "same-origin"
+};
+
+function gate(next, wrong) {
+  return new Response(gatePage({ next, wrong }), {
+    status: 401,
+    headers: { "Content-Type": "text/html; charset=utf-8", ...PRIVATE }
+  });
+}
+
+async function serve(request, env) {
+  let res = await env.ASSETS.fetch(request);
+  // Draft cases have no public HTML page yet. Reloading their in-app URL on
+  // a preview host must still load the client router and its draft content.
+  const url = new URL(request.url);
+  if (res.status === 404 && /\.workers\.dev$/.test(url.hostname) &&
+      /^\/p\/[^/.]+\/?$/.test(url.pathname) && ["GET", "HEAD"].includes(request.method)) {
+    res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+  }
+  const country = request.cf && request.cf.country;
+  if (!country || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const out = new Response(res.body, res);
+  out.headers.append("Set-Cookie", `geo=${country}; Path=/; Max-Age=86400; SameSite=Lax; Secure`);
+  return out;
+}
+
 export default {
   async fetch(request, env) {
-    let res = await env.ASSETS.fetch(request);
-    // Draft cases have no public HTML page yet. Reloading their in-app URL on
-    // a preview host must still load the client router and its draft content.
+    const password = env.SITE_PASSWORD;
+    if (!password) return serve(request, env); // no secret set: the site is open, as before
     const url = new URL(request.url);
-    if (res.status === 404 && /\.workers\.dev$/.test(url.hostname) &&
-        /^\/p\/[^/.]+\/?$/.test(url.pathname) && ["GET", "HEAD"].includes(request.method)) {
-      res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+
+    if (url.pathname === "/robots.txt") {
+      return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain", ...PRIVATE } });
     }
-    const country = request.cf && request.cf.country;
-    if (!country || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+    if (OPEN.has(url.pathname)) return env.ASSETS.fetch(request);
+
+    const expected = await token(password);
+
+    if (url.pathname === LOGIN && request.method === "POST") {
+      const form = await request.formData().catch(() => null);
+      const next = safeNext(form && form.get("next"));
+      const given = String((form && form.get("password")) || "");
+      if (!same(await token(given), expected)) {
+        await new Promise(r => setTimeout(r, 800)); // slows down guessing
+        return gate(next, true);
+      }
+      return new Response(null, {
+        status: 303,
+        headers: {
+          Location: next,
+          "Set-Cookie": `${COOKIE}=${expected}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
+          ...PRIVATE
+        }
+      });
+    }
+
+    if (!same(cookie(request, COOKIE), expected)) {
+      return gate(safeNext(url.pathname + url.search), false);
+    }
+
+    const res = await serve(request, env);
+    // Signed-in copies stay in the visitor's own browser, never in a shared cache.
     const out = new Response(res.body, res);
-    out.headers.append("Set-Cookie", `geo=${country}; Path=/; Max-Age=86400; SameSite=Lax; Secure`);
+    const cc = out.headers.get("Cache-Control");
+    out.headers.set("Cache-Control", cc ? cc.replace(/\bpublic\b/, "private") : "private, no-cache");
+    out.headers.set("X-Robots-Tag", "noindex, nofollow");
     return out;
   }
 };

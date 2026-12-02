@@ -4,3 +4,5 @@ Thumbs.db
 /p/
 /.audit-preview/
 /.openai/
+.dev.vars
+.wrangler/

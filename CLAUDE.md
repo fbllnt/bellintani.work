@@ -2,6 +2,14 @@
 
 Felipe pediu remover as disciplinas dos cases. Foram removidas também do Sobre para evitar repetição. Manter serviços na homepage, filtros de trabalhos, hashtags, ficha técnica, introdução, números e materiais. Não restaurar `.case-disc` nem os antigos arrays `disciplines`; esta decisão substitui as referências anteriores abaixo. A navegação agora usa `/p/<slug>/` com History API e aceita os antigos links `#p-`. Executar `node tools/check-site.mjs` antes de publicar.
 
+## Password (Felipe, Dec 2 2026: "add password to my website and make all content private")
+
+The whole site sits behind a password checked in the Worker (worker/index.js + worker/gate.js, `run_worker_first: true`):
+pages, images, films, /p/ links, sitemap all answer with the password screen until the visitor enters it once (cookie
+`bw_pass`, 30 days). Only favicon.svg, apple-touch-icon.png and robots.txt (Disallow all) stay open. The password is the
+Worker secret `SITE_PASSWORD` (Cloudflare dashboard > Workers > bellintani-work > Settings > Variables and Secrets);
+never write it in the repo, memory or chat. Changing it signs everyone out; deleting it opens the site again.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by
