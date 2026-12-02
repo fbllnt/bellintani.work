@@ -502,6 +502,12 @@
   $("replay").onclick = () => { scrollTo({ top: 0 }); reduced ? finish() : play(); };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Draft (Dec 2 2026, rascunho/casos-nav): two ways to move through a brand's cases, compared with ?sub=camada|espaco|atual
+  // camada = the case opens over the brand page as its own full screen; espaco = today's system with more air.
+  const SUBNAV = (() => { const ok = ["camada", "espaco", "atual"]; let m = new URLSearchParams(location.search).get("sub");
+    try { if (ok.includes(m)) sessionStorage.setItem("subnav", m); else m = sessionStorage.getItem("subnav"); } catch (e) {}
+    return ok.includes(m) ? m : "camada"; })();
+  document.documentElement.classList.add("subnav-" + SUBNAV);
 
   // ---------- v2 motion (Nov 16 2026; references: buck.co, santalarch.com, dennypratama.com) ----------
   // Each piece is its own file in js/v2/ and only runs if it loaded; with reduced motion they stay still.
@@ -1480,14 +1486,49 @@
               : `<button type="button" class="sub-seg${j === k ? " on" : ""}" data-go="${esc(caseSlug(o))}"${j === k ? ` aria-current="true"` : ""}><span class="sub-seg-t">${pad(j + 1)} ${esc(L(o.title))}</span></button>`).join("")}</span>` : ""}
           </div>
           <div class="sub-body" id="sub-${esc(slug)}" hidden>
+            ${layerTop(p, c, k)}
             ${sheetHTML(sp)}
             ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
             <div class="case-gallery">${gallery(i, sp)}</div>
             <p class="sub-end"><button type="button" class="sub-close mono">${esc(T("closeCase"))} · ${esc(L(c.title))} <span aria-hidden="true">✕</span></button></p>
+            ${layerEnd(p, c)}
           </div>
         </li>`; }).join("")}
       </ol>
     </section>`;
+  }
+  // Layer mode (camada): the open case gets one bar (← brand · every case by name · ✕), its own big title, and at its
+  // end the previous / next case in the site's usual end-of-project pair, then the way back to the brand.
+  function layerTop(p, c, k) {
+    const n = p.cases.length;
+    return `<div class="sl-bar mono">
+        <button type="button" class="sl-back" data-go="">${arwSvg("prev")}<span>${esc(L(p.title))}</span></button>
+        <span class="sl-tabs">${p.cases.map((o, j) => o.soon
+          ? `<span class="sl-tab soon">${pad(j + 1)} ${esc(L(o.soon))}</span>`
+          : `<button type="button" class="sl-tab${o === c ? " on" : ""}" data-go="${esc(caseSlug(o))}"${o === c ? ` aria-current="true"` : ""}>${pad(j + 1)} ${esc(L(o.title))}</button>`).join("")}</span>
+        <span class="sl-count">${pad(k + 1)} / ${pad(n)}</span>
+        <button type="button" class="sl-x" data-go="" aria-label="${esc(T("closeCase"))}"><span class="sub-x" aria-hidden="true"></span></button>
+      </div>
+      <header class="sl-head">
+        <p class="sl-k mono"><span>${esc(L(p.title))}</span><span class="muted">·</span><span>${esc(T("caseOf").replace("{n}", pad(k + 1)).replace("{t}", pad(n)))}</span></p>
+        <h2 class="sl-title">${esc(L(c.title))}</h2>
+      </header>`;
+  }
+  function layerEnd(p, c) {
+    const real = p.cases.filter(o => !o.soon); if (real.length < 2) return "";
+    const k = real.indexOf(c), prev = real[(k - 1 + real.length) % real.length], next = real[(k + 1) % real.length];
+    const num = o => pad(p.cases.indexOf(o) + 1);
+    return `<nav class="case-neighbors sl-end" aria-label="${esc(L(p.title))}">
+        <button type="button" class="case-neighbor previous" data-go="${esc(caseSlug(prev))}">
+          <span class="cn-k mono muted">${arwSvg("prev")}${esc(T("prev"))} · ${num(prev)}</span>
+          <span class="case-neighbor-title">${esc(L(prev.title))}</span>
+        </button>
+        <button type="button" class="case-neighbor next" data-go="${esc(caseSlug(next))}">
+          <span class="cn-k mono muted">${esc(T("nextItem"))} · ${num(next)}${arwSvg("next")}</span>
+          <span class="case-neighbor-title">${esc(L(next.title))}</span>
+        </button>
+      </nav>
+      <p class="sl-home"><button type="button" class="sl-back mono" data-go="">${arwSvg("prev")}<span>${esc(T("backToBrand").replace("{b}", L(p.title)))}</span></button></p>`;
   }
   let syncSub = () => {}, stuckCheck = () => {};
   function setupSubs(p) {
@@ -1504,6 +1545,8 @@
       const slug = decodeURIComponent(location.hash.slice(1));
       const li = items.find(x => x.dataset.slug === slug) || null, was = items.find(x => x.classList.contains("open")) || null;
       if (li === was) return;
+      const layer = SUBNAV === "camada";
+      document.body.classList.toggle("sub-layer", layer && !!li);
       items.forEach(x => show(x, x === li));
       // Galleries laid out while hidden measure again now they have a size
       dispatchEvent(new Event("resize"));
@@ -1513,9 +1556,11 @@
       // A case with its own colours (Globo On's cream) takes the page over while it is open
       applyTheme((c && c.theme) || p.theme);
       if (li) { // (after the re-layout settles: rows above can change height on the resize)
-        const land = () => { if (move) { scrollTo({ top: li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); };
+        const land = () => { if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); };
         requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); }); li.querySelector(".sub-open").focus({ preventScroll: true }); }
-      else if (was && move) { top(was); was.querySelector(".sub-open").focus({ preventScroll: true }); }
+      else if (was && move) { requestAnimationFrame(() => { top(was); if (layer) { scrollBy(0, -Math.round(innerHeight * .3)); lenisSync(); } }); was.querySelector(".sub-open").focus({ preventScroll: true });
+        // back on the brand page, the case just left flashes in its colour, as projects do on the work list
+        if (layer) { const t = was.querySelector(".sub-t .ti"); t.classList.remove("sl-here"); void t.offsetWidth; t.classList.add("sl-here"); } }
       if (!li) stuckCheck();
     };
     // The open row sticks just under the top corner links while they show (scrolling up), at the very top otherwise
@@ -1529,7 +1574,19 @@
     caseListen(window, "scroll", stuck, { passive: true }); caseListen(window, "resize", stuck); stuckCheck = stuck;
     // Esc closes the open case (unless a full-screen view or dialog has it)
     caseListen(document, "keydown", e => { if (e.key !== "Escape" || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; go(""); });
-    const go = slug => { history.pushState(null, "", href(p) + (slug ? "#" + slug : "")); syncSub(); };
+    let wiping = false;
+    const go = slug => {
+      const swap = () => { history.pushState(null, "", href(p) + (slug ? "#" + slug : "")); syncSub(); };
+      if (SUBNAV !== "camada" || reduced || wiping) return swap();
+      // camada: a sheet in the colour of where you are going rises over the page, the page changes under it, the sheet leaves upward
+      const c = slug && p.cases.find(x => !x.soon && caseSlug(x) === slug), th = (c && c.theme) || p.theme;
+      const w = document.createElement("div"); w.className = "sl-wipe"; w.style.background = (th && th.bg) || "#fff";
+      document.body.appendChild(w); wiping = true;
+      w.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => {
+        swap();
+        setTimeout(() => w.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 520, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => { w.remove(); wiping = false; }, 140);
+      };
+    };
     items.forEach((li, k) => {
       li.querySelector(".sub-open").addEventListener("click", () => go(li.classList.contains("open") ? "" : li.dataset.slug));
       li.querySelector(".sub-close").addEventListener("click", () => go(""));
@@ -1539,7 +1596,12 @@
       li.querySelector(".sub-next")?.addEventListener("click", () => step(1));
       // The segment track under the open bar: one segment per case of the brand, the open one filled
       li.querySelectorAll(".sub-seg[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+      li.querySelectorAll(".sub-body [data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
     });
+    // Draft only: a small switch to compare the two navigations on the same page
+    const sw = document.createElement("div"); sw.className = "sl-switch mono";
+    sw.innerHTML = [["camada", "A · Camada"], ["espaco", "B · Mais espaço"], ["atual", "Atual"]].map(([m, t]) => `<a href="?sub=${m}${location.hash}"${m === SUBNAV ? ` aria-current="true"` : ""}>${t}</a>`).join("");
+    caseEl.appendChild(sw);
     syncSub();
   }
 

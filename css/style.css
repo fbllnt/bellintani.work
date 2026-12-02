@@ -1364,3 +1364,74 @@ body.in-case:has(#case.ramon-case) .ball-tag{background:#fff!important;color:#00
   :is(.jrow, .pair-fig, .side-row) .device{margin-inline:0}
 }
 
+
+/* ---------- Draft Dec 2 2026 (rascunho/casos-nav): brand-case navigation, A = camada, B = mais espaço ---------- */
+.sl-bar,.sl-head,.sl-end,.sl-home{display:none}
+.sl-wipe{position:fixed;inset:0;z-index:90;transform:translateY(100%);pointer-events:none}
+.sl-switch{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:80;display:flex;gap:2px;padding:3px;border-radius:99px;background:#111;font-size:11px;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.sl-switch a{padding:7px 12px;border-radius:99px;color:#fff;text-decoration:none;opacity:.65;white-space:nowrap}
+.sl-switch a[aria-current]{background:#fff;color:#111;opacity:1}
+.sl-switch a:hover{opacity:1}
+
+/* A · Camada: the open case takes the whole page; the brand page waits underneath */
+.subnav-camada body.sub-layer #case > :not(.subs):not(.sl-switch){display:none}
+.subnav-camada body.sub-layer .subs{margin-top:0}
+.subnav-camada body.sub-layer .subs-k,
+.subnav-camada body.sub-layer .sub:not(.open),
+.subnav-camada body.sub-layer .sub.open > .sub-row,
+.subnav-camada body.sub-layer .sub-end{display:none}
+.subnav-camada body.sub-layer .sub-list{border-top:0}
+.subnav-camada body.sub-layer .sub.open > .sub-body{animation:none}
+.subnav-camada .sub.open .sl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(16px,2.4vw,40px);position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:top .35s var(--ease)}
+body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
+.sl-bar button{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.sl-back{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sl-back .arw-i{width:14px;height:14px;transition:translate .25s var(--ease)}
+.sl-back:is(:hover,:focus-visible){color:var(--ai-t,var(--blue))}
+.sl-back:is(:hover,:focus-visible) .arw-i{translate:-4px 0;stroke:currentColor}
+.sl-tabs{display:flex;gap:clamp(14px,2vw,32px);min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.sl-tab{white-space:nowrap;color:var(--mute)!important;padding:4px 0!important;border-bottom:2px solid transparent!important;transition:color .2s,border-color .3s}
+.sl-tab.soon{opacity:.6}
+.sl-tab:not(.on):not(.soon):is(:hover,:focus-visible){color:var(--fg)!important}
+.sl-tab.on{color:var(--fg)!important;border-bottom-color:var(--ai-t,var(--blue))!important;cursor:default}
+.sl-count{display:none;color:var(--mute)}
+.sl-x{display:flex;align-items:center;justify-content:center;width:28px;height:28px;font-size:20px;color:var(--ai-t,var(--blue))!important}
+.sl-x .sub-x{transform:rotate(45deg)}
+.sl-x .sub-x::before,.sl-x .sub-x::after{height:2px;margin-top:-.5px}
+.sl-x:hover .sub-x{transform:rotate(135deg)}
+.subnav-camada .sub.open .sl-head{display:block;padding:clamp(56px,8vw,140px) 0 clamp(8px,1vw,16px)}
+.sl-k{display:flex;gap:.7em;margin:0 0 clamp(14px,1.6vw,24px);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ai-t,var(--blue))}
+.sl-k .muted{color:var(--mute)}
+.sl-title{margin:0;font:900 clamp(48px,10vw,176px)/.86 var(--sans);letter-spacing:-.055em;text-transform:uppercase;overflow-wrap:anywhere}
+.subnav-camada .sub.open .sl-end{display:grid}
+.sl-end .case-neighbor{background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;cursor:pointer;text-align:left}
+.sl-end .case-neighbor.next{text-align:right}
+.subnav-camada .sub.open .sl-end{padding-bottom:0}
+.subnav-camada .sub.open .sl-home{display:flex;justify-content:center;margin:clamp(56px,7vw,110px) 0 0;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.sl-home .sl-back{background:none;border:var(--rule-w) solid var(--fg);color:inherit;padding:12px 18px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.sl-home .sl-back:is(:hover,:focus-visible){background:var(--fg);color:var(--bg)}
+.sl-home .sl-back:is(:hover,:focus-visible) .arw-i{stroke:var(--bg)}
+.sub-t .ti.sl-here{animation:slHere 1.8s ease-in forwards}
+@keyframes slHere{0%,40%{color:var(--ai-t,var(--blue))}100%{color:inherit}}
+/* the brand's list: no "open" bar look in camada, a row is a door */
+.subnav-camada .sub-open .sub-x{transform:none}
+@media (max-width:760px){
+  .subnav-camada .sub.open .sl-bar{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+  .sl-tabs{display:none}
+  .sl-count{display:block;text-align:right}
+  .sl-switch{font-size:10px}
+  .sl-switch a{padding:6px 9px}
+}
+
+/* B · Mais espaço: the same system as today, with room to breathe */
+.subnav-espaco .subs{margin-top:clamp(96px,12vw,200px)}
+.subnav-espaco .subs-k{margin-bottom:clamp(20px,2vw,32px)}
+.subnav-espaco .sub-open,.subnav-espaco .sub.soon .sub-row{padding:clamp(28px,3vw,52px) 0 clamp(24px,2.6vw,44px)}
+.subnav-espaco .sub.open .sub-open{padding:clamp(20px,2vw,32px) 0 clamp(16px,1.6vw,24px)}
+.subnav-espaco .sub-crumb{margin-bottom:.9em}
+.subnav-espaco .sub.open .sub-t{font-size:clamp(26px,3vw,52px)}
+.subnav-espaco .sub-track{gap:clamp(8px,1vw,14px);padding:clamp(8px,1vw,14px) 0 clamp(18px,1.8vw,28px)}
+.subnav-espaco .sub-seg{padding-top:12px}
+.subnav-espaco .sub-body > .case-sheet{margin-top:clamp(64px,7vw,120px)}
+.subnav-espaco .sub-body{padding-bottom:clamp(64px,7vw,120px)}
+.subnav-espaco .sub.open + .sub{margin-top:clamp(24px,3vw,48px);border-top:var(--rule-w) solid var(--fg)}
