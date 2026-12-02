@@ -502,11 +502,8 @@
   $("replay").onclick = () => { scrollTo({ top: 0 }); reduced ? finish() : play(); };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Draft (Dec 2 2026, rascunho/casos-nav): two ways to move through a brand's cases, compared with ?sub=camada|espaco|atual
-  // camada = the case opens over the brand page as its own full screen; espaco = today's system with more air.
-  const SUBNAV = (() => { const ok = ["camada", "espaco", "atual"]; let m = new URLSearchParams(location.search).get("sub");
-    try { if (ok.includes(m)) sessionStorage.setItem("subnav", m); else m = sessionStorage.getItem("subnav"); } catch (e) {}
-    return ok.includes(m) ? m : "camada"; })();
+  // Brand cases open over the brand page as their own full screen (Felipe, Dec 2 2026: "MUCH BETTER"); was: open in place
+  const SUBNAV = "camada";
   document.documentElement.classList.add("subnav-" + SUBNAV);
 
   // ---------- v2 motion (Nov 16 2026; references: buck.co, santalarch.com, dennypratama.com) ----------
@@ -1598,10 +1595,6 @@
       li.querySelectorAll(".sub-seg[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
       li.querySelectorAll(".sub-body [data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
     });
-    // Draft only: a small switch to compare the two navigations on the same page
-    const sw = document.createElement("div"); sw.className = "sl-switch mono";
-    sw.innerHTML = [["camada", "A · Camada"], ["espaco", "B · Mais espaço"], ["atual", "Atual"]].map(([m, t]) => `<a href="?sub=${m}${location.hash}"${m === SUBNAV ? ` aria-current="true"` : ""}>${t}</a>`).join("");
-    caseEl.appendChild(sw);
     syncSub();
   }
 

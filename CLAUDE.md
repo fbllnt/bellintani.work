@@ -102,11 +102,14 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
 ## Brand pages with cases inside (sub-cases; Felipe, Nov 13-15 2026)
 
 - A project with `cases: [...]` (Housecall Pro; Globo = Rebranding, Globo On, Cinema Especial, PopStar, Globoplay, Tela Quente) opens on the brand
-  (cover, intro `summary`, fact sheet), then the list "BRAND / CASES (0N)". A row opens its case in place.
-- The open case's bar (sticky, edge to edge once it reaches the top) shows the crumb "BRAND / CASE 02 DE 03" above the
-  title, then ← n / N →, then the ✕ alone at the far right, a little apart, in the case colour. Under it, a track with one
-  clickable segment per case (the open one filled in the case accent). Scope and year are NOT in the bar (they are in
-  the case's fact sheet). On phones the bar keeps only the arrows and the ✕. This is the rule for every job with sub-cases.
+  (cover, intro `summary`, fact sheet), then the list "BRAND / CASES (0N)".
+- Dec 2 2026 (Felipe: the old in-place bar was confusing; "MUCH BETTER" for this): a row opens its case OVER the brand page
+  (`body.sub-layer`): a sheet in the case colour rises, the case takes the whole page, the brand page waits underneath.
+  One sticky bar only: "← BRAND", every case by name (open one underlined in the case accent), ✕ at the right; phones
+  "← BRAND · 03 / 06 · ✕". Then the crumb "BRAND · CASE 03 OF 06", the big case title, sheet, cover, gallery; at the end
+  previous / next case in the `case-neighbors` style and "Back to BRAND". Closing lands on that row, which flashes in the
+  accent. Esc closes. (`layerTop` / `layerEnd` in main.js, `.sl-*` in style.css.) The old in-place bar, crumb, ← n/N →
+  and segment track (Nov 14-15 2026) are no longer used. This is the rule for every job with sub-cases.
 - Top menu (Nov 15 2026): Início/Home, Trabalhos/Work, Sobre/About, Trilha/Soundtrack, EN/PT. Home goes to the top of the home.
 
 ## Content

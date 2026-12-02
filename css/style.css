@@ -1365,16 +1365,12 @@ body.in-case:has(#case.ramon-case) .ball-tag{background:#fff!important;color:#00
 }
 
 
-/* ---------- Draft Dec 2 2026 (rascunho/casos-nav): brand-case navigation, A = camada, B = mais espaço ---------- */
+/* ---------- Brand cases open over the brand page (Felipe, Dec 2 2026) ---------- */
 .sl-bar,.sl-head,.sl-end,.sl-home{display:none}
 .sl-wipe{position:fixed;inset:0;z-index:90;transform:translateY(100%);pointer-events:none}
-.sl-switch{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:80;display:flex;gap:2px;padding:3px;border-radius:99px;background:#111;font-size:11px;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 18px rgba(0,0,0,.18)}
-.sl-switch a{padding:7px 12px;border-radius:99px;color:#fff;text-decoration:none;opacity:.65;white-space:nowrap}
-.sl-switch a[aria-current]{background:#fff;color:#111;opacity:1}
-.sl-switch a:hover{opacity:1}
 
 /* A · Camada: the open case takes the whole page; the brand page waits underneath */
-.subnav-camada body.sub-layer #case > :not(.subs):not(.sl-switch){display:none}
+.subnav-camada body.sub-layer #case > :not(.subs){display:none}
 .subnav-camada body.sub-layer .subs{margin-top:0}
 .subnav-camada body.sub-layer .subs-k,
 .subnav-camada body.sub-layer .sub:not(.open),
@@ -1419,19 +1415,4 @@ body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
   .subnav-camada .sub.open .sl-bar{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
   .sl-tabs{display:none}
   .sl-count{display:block;text-align:right}
-  .sl-switch{font-size:10px}
-  .sl-switch a{padding:6px 9px}
-}
-
-/* B · Mais espaço: the same system as today, with room to breathe */
-.subnav-espaco .subs{margin-top:clamp(96px,12vw,200px)}
-.subnav-espaco .subs-k{margin-bottom:clamp(20px,2vw,32px)}
-.subnav-espaco .sub-open,.subnav-espaco .sub.soon .sub-row{padding:clamp(28px,3vw,52px) 0 clamp(24px,2.6vw,44px)}
-.subnav-espaco .sub.open .sub-open{padding:clamp(20px,2vw,32px) 0 clamp(16px,1.6vw,24px)}
-.subnav-espaco .sub-crumb{margin-bottom:.9em}
-.subnav-espaco .sub.open .sub-t{font-size:clamp(26px,3vw,52px)}
-.subnav-espaco .sub-track{gap:clamp(8px,1vw,14px);padding:clamp(8px,1vw,14px) 0 clamp(18px,1.8vw,28px)}
-.subnav-espaco .sub-seg{padding-top:12px}
-.subnav-espaco .sub-body > .case-sheet{margin-top:clamp(64px,7vw,120px)}
-.subnav-espaco .sub-body{padding-bottom:clamp(64px,7vw,120px)}
-.subnav-espaco .sub.open + .sub{margin-top:clamp(24px,3vw,48px);border-top:var(--rule-w) solid var(--fg)}
+    }
