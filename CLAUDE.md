@@ -8,6 +8,7 @@ The whole site sits behind a password checked in the Worker (worker/index.js + w
 pages, images, films, /p/ links, sitemap all answer with the password screen until the visitor enters it once (cookie
 `bw_pass`, 30 days). Only favicon.svg, apple-touch-icon.png and robots.txt (Disallow all) stay open. The password is the
 Worker secret `SITE_PASSWORD` (Cloudflare dashboard > Workers > bellintani-work > Settings > Variables and Secrets);
+To set or change it: Actions > "Set site password" > Run workflow (.github/workflows/set-password.yml), or the dashboard.
 never write it in the repo, memory or chat. Changing it signs everyone out; deleting it opens the site again.
 
 # Bellintani portfolio — working rules
