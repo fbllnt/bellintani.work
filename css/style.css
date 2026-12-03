@@ -1378,10 +1378,10 @@ body.in-case:has(#case.ramon-case) .ball-tag{background:#fff!important;color:#00
 .subnav-camada body.sub-layer .sub-end{display:none}
 .subnav-camada body.sub-layer .sub-list{border-top:0}
 .subnav-camada body.sub-layer .sub.open > .sub-body{animation:none}
-.subnav-camada .sub.open .sl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(16px,2.4vw,40px);position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.subnav-camada .sub.open .sl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(16px,2.4vw,40px);position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:top .5s cubic-bezier(.22,1,.36,1)}
 body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
 /* everything above the bar keeps the layer colour, so the case never shows behind the site header, and the bar moves with
-   the header at once (no slide), so there is no frame where the two part (Felipe, Dec 3 2026: "continua vazado") */
+   the header in one soft glide (Felipe: "ficou seco"); the fill travels with it, so no frame leaks (Felipe, Dec 3 2026: "continua vazado") */
 .subnav-camada .sub.open .sl-bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--bg);pointer-events:none}
 .sl-bar button{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .sl-back{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -1414,6 +1414,7 @@ body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
 @keyframes slHere{0%,40%{color:var(--ai-t,var(--blue))}100%{color:inherit}}
 /* the brand's list: no "open" bar look in camada, a row is a door */
 .subnav-camada .sub-open .sub-x{transform:none}
+@media (prefers-reduced-motion:reduce){.subnav-camada .sub.open .sl-bar{transition:none}}
 @media (max-width:760px){
   .subnav-camada .sub.open .sl-bar{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
   .sl-tabs{display:none}
