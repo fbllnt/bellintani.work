@@ -134,11 +134,11 @@ window.SITE = {
     en: {
       homeNav: "Home", work: "Work", backHome: "← Home", services: "Services", letsTalk: "Let's talk",
       skip: "Skip intro →", replay: "↻ Replay intro", index: "Index", grid: "Grid", view: "View",
-      gotProject: "( Got a project? )", allWork: "← All work", next: "( Next project )", about: "( About )",
+      gotProject: "( Got a project? )", next: "( Next project )", about: "( About )",
       client: "Client", year: "Year", scope: "Scope", role: "Role", type: "Type", before: "Before", after: "After", sector: "Sector", deliverables: "Deliverables", tools: "Tools & AI", openSite: "Open the site", aiMark: "AI", live: "Live",
-      dragToRotate: "⟷ Drag to rotate", play: "Play", pause: "Pause", soundOn: "Sound on", soundOff: "Sound off", fullscreen: "Full screen", all: "All", filter: "Filter by sector", close: "Close", prev: "Previous", nextItem: "Next", brandCases: "Cases", caseOf: "Case {n} of {t}", backToBrand: "Back to {b}", closeCase: "Close", soon: "Under construction", scrollToPlay: "Scroll to play ↓", aboutNav: "About", scrollDown: "Scroll down to see the work", overview: "Overview", camera: "Camera", film: "Film", drag: "Drag", aboutTitle: "About",
+      dragToRotate: "⟷ Drag to rotate", play: "Play", pause: "Pause", soundOn: "Sound on", soundOff: "Sound off", fullscreen: "Full screen", all: "All", filter: "Filter by sector", close: "Close", prev: "Previous", nextItem: "Next", brandCases: "Cases", caseOf: "Case {n} of {t}", backToBrand: "Back to {b}", closeCase: "Close", soon: "Under construction", scrollToPlay: "Scroll to play ↓", aboutNav: "About", scrollDown: "Scroll down to see the work", camera: "Camera", film: "Film", drag: "Drag", aboutTitle: "About",
       logoHint: "Click the logo to close · ← → to browse", logoHintTouch: "Tap the logo to close · Swipe to browse",
-      placeholder: "Placeholder", missing: "Missing", selectedWork: "Selected work",
+      placeholder: "Placeholder", missing: "Missing",
       placeholderText: "Placeholder text. Replace with the project story: the brief, the idea, and what was made.",
       music: "Soundtrack", musicLabel: "Suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
@@ -147,11 +147,11 @@ window.SITE = {
     pt: {
       homeNav: "Início", work: "Trabalhos", backHome: "← Início", services: "Serviços", letsTalk: "Vamos conversar",
       skip: "Pular intro →", replay: "↻ Rever intro", index: "Lista", grid: "Grade", view: "Ver",
-      gotProject: "( Tem um projeto? )", allWork: "← Todos os trabalhos", next: "( Próximo projeto )", about: "( Sobre )",
+      gotProject: "( Tem um projeto? )", next: "( Próximo projeto )", about: "( Sobre )",
       client: "Cliente", year: "Ano", scope: "Escopo", role: "Função", type: "Tipo", before: "Antes", after: "Depois", sector: "Setor", deliverables: "Entregas", tools: "Ferramentas & IA", openSite: "Abrir o site", aiMark: "IA", live: "No ar",
-      dragToRotate: "⟷ Arrasta pra girar", play: "Play", pause: "Pausar", soundOn: "Com som", soundOff: "Sem som", fullscreen: "Tela cheia", all: "Todos", filter: "Filtrar por setor", close: "Fechar", prev: "Anterior", nextItem: "Próximo", brandCases: "Cases", caseOf: "Case {n} de {t}", backToBrand: "Voltar para {b}", closeCase: "Fechar", soon: "Em construção", scrollToPlay: "Desce pra assistir ↓", aboutNav: "Sobre", scrollDown: "Desce pra ver os trabalhos", overview: "Visão geral", camera: "Câmera", film: "Filme", drag: "Arrasta", aboutTitle: "Sobre",
+      dragToRotate: "⟷ Arrasta pra girar", play: "Play", pause: "Pausar", soundOn: "Com som", soundOff: "Sem som", fullscreen: "Tela cheia", all: "Todos", filter: "Filtrar por setor", close: "Fechar", prev: "Anterior", nextItem: "Próximo", brandCases: "Cases", caseOf: "Case {n} de {t}", backToBrand: "Voltar para {b}", closeCase: "Fechar", soon: "Em construção", scrollToPlay: "Desce pra assistir ↓", aboutNav: "Sobre", scrollDown: "Desce pra ver os trabalhos", camera: "Câmera", film: "Filme", drag: "Arrasta", aboutTitle: "Sobre",
       logoHint: "Clica no logo pra fechar · ← → pra navegar", logoHintTouch: "Toca no logo pra fechar · Arrasta pro lado pra navegar",
-      placeholder: "Provisório", missing: "Falta", selectedWork: "Trabalhos selecionados",
+      placeholder: "Provisório", missing: "Falta",
       placeholderText: "Texto provisório. Aqui entra a história do projeto: o briefing, a ideia e o que saiu dele.",
       music: "Trilha", musicLabel: "Música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
@@ -160,11 +160,11 @@ window.SITE = {
     es: {
       homeNav: "Inicio", work: "Trabajos", backHome: "← Inicio", services: "Servicios", letsTalk: "Hablemos",
       skip: "Saltar intro →", replay: "↻ Ver intro de nuevo", index: "Lista", grid: "Cuadrícula", view: "Vista",
-      gotProject: "( ¿Tienes un proyecto? )", allWork: "← Todos los trabajos", next: "( Siguiente proyecto )", about: "( Sobre mí )",
+      gotProject: "( ¿Tienes un proyecto? )", next: "( Siguiente proyecto )", about: "( Sobre mí )",
       client: "Cliente", year: "Año", scope: "Alcance", role: "Rol", type: "Tipo", before: "Antes", after: "Después", sector: "Sector", deliverables: "Entregables", tools: "Herramientas & IA", openSite: "Abrir el sitio", aiMark: "IA", live: "En línea",
-      dragToRotate: "⟷ Arrastra para girar", play: "Play", pause: "Pausa", soundOn: "Con sonido", soundOff: "Sin sonido", fullscreen: "Pantalla completa", all: "Todos", filter: "Filtrar por sector", close: "Cerrar", prev: "Anterior", nextItem: "Siguiente", brandCases: "Casos", caseOf: "Caso {n} de {t}", backToBrand: "Volver a {b}", closeCase: "Cerrar", soon: "En construcción", scrollToPlay: "Desliza para ver ↓", aboutNav: "Sobre mí", scrollDown: "Desliza para ver los trabajos", overview: "Visión general", camera: "Cámara", film: "Película", drag: "Arrastra", aboutTitle: "Sobre mí",
+      dragToRotate: "⟷ Arrastra para girar", play: "Play", pause: "Pausa", soundOn: "Con sonido", soundOff: "Sin sonido", fullscreen: "Pantalla completa", all: "Todos", filter: "Filtrar por sector", close: "Cerrar", prev: "Anterior", nextItem: "Siguiente", brandCases: "Casos", caseOf: "Caso {n} de {t}", backToBrand: "Volver a {b}", closeCase: "Cerrar", soon: "En construcción", scrollToPlay: "Desliza para ver ↓", aboutNav: "Sobre mí", scrollDown: "Desliza para ver los trabajos", camera: "Cámara", film: "Película", drag: "Arrastra", aboutTitle: "Sobre mí",
       logoHint: "Haz clic en el logo para cerrar · ← → para navegar", logoHintTouch: "Toca el logo para cerrar · Desliza para navegar",
-      placeholder: "Provisional", missing: "Falta", selectedWork: "Trabajos seleccionados",
+      placeholder: "Provisional", missing: "Falta",
       placeholderText: "Texto provisional. Reemplázalo con la historia del proyecto: el brief, la idea y lo que se hizo.",
       music: "Banda sonora", musicLabel: "Música sugerida", nowSuggested: "Banda sonora sugerida", musicSwap: "Reproducir la canción de este proyecto",
       fullCase: "Ver el caso completo", viewLabel: "Vista", viewList: "Lista", viewGrid: "Cuadrícula", moreChapters: "{n} capítulos más", turning: "Girando la B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Saltar al contenido", projectNav: "Navegación entre proyectos", filterArea: "Filtrar proyectos por disciplina", filterGroup: "Categorías de proyecto", soundtrack: "Banda sonora del portafolio",
@@ -304,7 +304,7 @@ window.SITE = {
         ]
       },
       "tools": [
-        "*FLORA"
+        "*Flora.AI"
       ],
       "image": "images/ramon/identity-01_black.jpg",
       "layout": "ramon",
@@ -828,7 +828,7 @@ window.SITE = {
               head: { en: "From Globoface to *Globotipo.*", pt: "Da Globoface à *Globotipo.*", es: "De la Globoface a la *Globotipo.*" },
               text: { en: "Globotipo was born on Globoplay, replacing a mix of Swiss, Avant Garde and Futura. The idea was mine: a more modern Futura with rounded corners. It was drawn with the Globo team, especially Mariana Sá, Sérgio Valente and Cristiano Calvé. The June 2016 manual sets three classes, Text, Condensed and Rounded, each in five weights.", pt: "A Globotipo nasceu no Globoplay, no lugar de uma mistura de Swiss, Avant Garde e Futura. A ideia foi minha: uma Futura mais moderna, com cantos arredondados. O desenho saiu junto com o time da Globo, principalmente Mariana Sá, Sérgio Valente e Cristiano Calvé. O manual de junho de 2016 define três classes, Texto, Condensada e Arredondada, cada uma com cinco pesos.", es: "La Globotipo nació en Globoplay, en lugar de una mezcla de Swiss, Avant Garde y Futura. La idea fue mía: una Futura más moderna, con esquinas redondeadas. El diseño salió junto con el equipo de Globo, sobre todo Mariana Sá, Sérgio Valente y Cristiano Calvé. El manual de junio de 2016 define tres clases, Texto, Condensada y Redondeada, cada una con cinco pesos." },
               pills: [{ en: "Text", pt: "Texto", es: "Texto" }, { en: "Condensed", pt: "Condensada", es: "Condensada" }, { en: "*Rounded", pt: "*Arredondada", es: "*Redondeada" }, { en: "5 weights + italics", pt: "5 pesos + itálicos", es: "5 pesos + itálicas" }, { en: "Concept: Felipe Bellintani", pt: "Conceito: Felipe Bellintani", es: "Concepto: Felipe Bellintani" }] },
-            { video: "images/globo/globotipo.mp4", poster: "images/globo/globotipo-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Globotipo — the making-of", pt: "Globotipo — o making of", es: "Globotipo — el making of" } },
+            { video: "images/globo/globotipo.mp4", webm: "images/globo/globotipo.webm", poster: "images/globo/globotipo-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Globotipo — the making-of", pt: "Globotipo — o making of", es: "Globotipo — el making of" } },
             { src: "images/globo/globotipo-familia.jpg", ar: "1901/1028", col: 1, span: 12, caption: { en: "Three classes, five weights, roman and italic: 30 fonts", pt: "Três classes, cinco pesos, romanos e itálicos: 30 fontes", es: "Tres clases, cinco pesos, redondas e itálicas: 30 fuentes" } },
             { src: "images/globo/globotipo-caracteres.jpg", ar: "1573/1031", col: 1, span: 6, caption: { en: "Globotipo Rounded, for titles", pt: "Globotipo Arredondada, para títulos", es: "Globotipo Redondeada, para títulos" } },
             { src: "images/globo/globotipo-uso.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "Rounded and Condensed over the brand gradient", pt: "Arredondada e Condensada sobre o degradê da marca", es: "Redondeada y Condensada sobre el degradado de la marca" } },
@@ -1362,7 +1362,7 @@ window.SITE = {
         { src: "images/dma/letter-cyan-2.jpg", ar: "1968/1052", col: 7, span: 6 },
         { src: "images/dma/badge-detail-pink-20261115.jpg", ar: "1152/1536", col: 1, span: 6, caption: { en: "Badge detail", pt: "Detalhe do crachá", es: "Detalle de la credencial" } },
         { src: "images/dma/cracha-pessoa.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "Badge in use", pt: "Crachá em uso", es: "Credencial en uso" } },
-        { src: "images/dma/tote-flora-20261115.jpg", ar: "2000/2000", col: 1, span: 12, caption: { en: "Tote bag", pt: "Sacola", es: "Bolsa" } },
+        { src: "images/dma/mockup-tote-final.jpg", ar: "2000/2000", col: 1, span: 12, caption: { en: "Tote bag", pt: "Sacola", es: "Bolsa" } },
         { src: "images/dma/totes-4.jpg", ar: "1996/691", col: 1, span: 12, caption: { en: "Bags", pt: "Sacolas", es: "Bolsas" } },
         { src: "images/dma/stickers-pins.jpg", ar: "1944/1014", col: 1, span: 12, caption: { en: "Stickers and pins", pt: "Adesivos e bottons", es: "Stickers y pines" } },
         { src: "images/dma/mockup-deskpad.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Desk mat, 90 × 40 cm", pt: "Mousepad, 90 × 40 cm", es: "Mousepad, 90 × 40 cm" } },
@@ -1646,12 +1646,14 @@ window.SITE = {
         { yt: "JTAPlO8-QeQ", ar: "16/9", caption: { en: "“Organ Donor”, from the crowd · video: MarcosB79 / YouTube", pt: "“Organ Donor”, da pista · vídeo: MarcosB79 / YouTube", es: "“Organ Donor”, desde la pista · video: MarcosB79 / YouTube" } },
         { episodeLink: { url: "https://www.flickr.com/photos/serjaocarvalho/albums/72157631839299293", title: { en: "More photos by Serjão Carvalho", pt: "Mais fotos de Serjão Carvalho", es: "Más fotos de Serjão Carvalho" }, detail: { en: "Photos: Serjão Carvalho · Flickr", pt: "Fotos: Serjão Carvalho · Flickr", es: "Fotos: Serjão Carvalho · Flickr" } } },
         { episodeLink: { url: "https://www.popload.com.br/dj-shadow-tem-show-confirmado-no-cine-joia-em-sp", title: { en: "Read the announcement", pt: "Ler o anúncio", es: "Leer el anuncio" }, detail: { en: "Popload · August 2012", pt: "Popload · agosto de 2012", es: "Popload · agosto de 2012" } } },
-        // Dubstrong's own recording of his set that night (SoundCloud), which Felipe loves
-        { chapter: { en: "07 · Dubstrong live", pt: "07 · Dubstrong ao vivo", es: "07 · Dubstrong en vivo" }, kicker: { en: "Same night · SoundCloud", pt: "Na mesma noite · SoundCloud", es: "Esa misma noche · SoundCloud" }, grid: "trilho",
-          head: { en: "Before *the Shadow.*", pt: "Antes *do Shadow.*", es: "Antes *de Shadow.*" },
-          text: { en: "DJ Dubstrong recorded his set that night at Cine Joia, and put it online.", pt: "O DJ Dubstrong gravou o set daquela noite no Cine Joia e soltou na internet.", es: "DJ Dubstrong grabó su set de esa noche en el Cine Joia y lo subió a internet." } },
-        { soundcloud: "https://soundcloud.com/dubstrong/djdubstrong-live-chocolate10anos", h: 166, caption: { en: "DJ Dubstrong live @ Cine Joia, Chocolate 10 anos · SoundCloud", pt: "DJ Dubstrong ao vivo no Cine Joia, Chocolate 10 anos · SoundCloud", es: "DJ Dubstrong en vivo en el Cine Joia, Chocolate 10 anos · SoundCloud" } },
-        { chapter: { en: "08 · Listen", pt: "08 · Pra ouvir", es: "08 · Para escuchar" }, kicker: { en: "Sample-based", pt: "Tudo sampleado", es: "Todo sampleado" }, grid: "trilho",
+        // Dec 3 2026: chapter 07 "Dubstrong live" hidden: the SoundCloud set was deleted (404), so the player came up empty.
+        // To bring it back with a new link from Felipe, uncomment it and renumber "Listen" to 08.
+        // // Dubstrong's own recording of his set that night (SoundCloud), which Felipe loves
+        // { chapter: { en: "07 · Dubstrong live", pt: "07 · Dubstrong ao vivo", es: "07 · Dubstrong en vivo" }, kicker: { en: "Same night · SoundCloud", pt: "Na mesma noite · SoundCloud", es: "Esa misma noche · SoundCloud" }, grid: "trilho",
+        //   head: { en: "Before *the Shadow.*", pt: "Antes *do Shadow.*", es: "Antes *de Shadow.*" },
+        //   text: { en: "DJ Dubstrong recorded his set that night at Cine Joia, and put it online.", pt: "O DJ Dubstrong gravou o set daquela noite no Cine Joia e soltou na internet.", es: "DJ Dubstrong grabó su set de esa noche en el Cine Joia y lo subió a internet." } },
+        // { soundcloud: "https://soundcloud.com/dubstrong/djdubstrong-live-chocolate10anos", h: 166, caption: { en: "DJ Dubstrong live @ Cine Joia, Chocolate 10 anos · SoundCloud", pt: "DJ Dubstrong ao vivo no Cine Joia, Chocolate 10 anos · SoundCloud", es: "DJ Dubstrong en vivo en el Cine Joia, Chocolate 10 anos · SoundCloud" } },
+        { chapter: { en: "07 · Listen", pt: "07 · Pra ouvir", es: "07 · Para escuchar" }, kicker: { en: "Sample-based", pt: "Tudo sampleado", es: "Todo sampleado" }, grid: "trilho",
           head: { en: "Built from *other records.*", pt: "Feito de *outros discos.*", es: "Hecho de *otros discos.*" },
           text: { en: "DJ Shadow builds his music from samples. Start with Endtroducing..... (1996) and “Midnight in a Perfect World”.", pt: "O DJ Shadow monta as músicas dele com samples. Pra começar: Endtroducing..... (1996) e “Midnight in a Perfect World”.", es: "DJ Shadow arma sus canciones con samples. Para empezar: Endtroducing..... (1996) y “Midnight in a Perfect World”." } },
         { spotify: "artist/5CE2IfdYZEQGIDsfiRm8SI", h: 452, caption: { en: "DJ Shadow on Spotify", pt: "DJ Shadow no Spotify", es: "DJ Shadow en Spotify" } },
@@ -2077,7 +2079,7 @@ window.SITE = {
         { name: "O Mundo dos Esquecidos", src: "images/logos/mundo-dos-esquecidos.png" },
         { name: "Today by Philips", src: "images/logos/today-philips.png" },
         { name: "Everything", src: "images/logos/everything-script.png" },
-        { name: "Everything to run and grow your business", src: "images/logos/everything-stamp.png" },
+        { name: "Everything to run and grow your business", src: "images/logos/everything-stamp-lite.png" },
       // Leo Mafra and the flat House Party Orloff removed, and the empty "Logo 38–50" placeholders dropped (Felipe, Oct 27 2026)
       ],
     },
