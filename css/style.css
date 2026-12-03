@@ -1378,10 +1378,11 @@ body.in-case:has(#case.ramon-case) .ball-tag{background:#fff!important;color:#00
 .subnav-camada body.sub-layer .sub-end{display:none}
 .subnav-camada body.sub-layer .sub-list{border-top:0}
 .subnav-camada body.sub-layer .sub.open > .sub-body{animation:none}
-.subnav-camada .sub.open .sl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(16px,2.4vw,40px);position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:top .35s var(--ease)}
+.subnav-camada .sub.open .sl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(16px,2.4vw,40px);position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
-/* the strip above the bar, behind the site header, keeps the layer colour so the case never shows through (Felipe, Dec 3 2026) */
-.subnav-camada .sub.open .sl-bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(var(--cnr-h,0px) + 2px);background:var(--bg);pointer-events:none}
+/* everything above the bar keeps the layer colour, so the case never shows behind the site header, and the bar moves with
+   the header at once (no slide), so there is no frame where the two part (Felipe, Dec 3 2026: "continua vazado") */
+.subnav-camada .sub.open .sl-bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--bg);pointer-events:none}
 .sl-bar button{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .sl-back{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .sl-back .arw-i{width:14px;height:14px;transition:translate .25s var(--ease)}
