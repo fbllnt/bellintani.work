@@ -22,6 +22,8 @@ pages, images, films, /p/ links, sitemap all answer with the password screen unt
 Worker secret `SITE_PASSWORD` (Cloudflare dashboard > Workers > bellintani-work > Settings > Variables and Secrets);
 To set or change it: Actions > "Set site password" > Run workflow (.github/workflows/set-password.yml), or the dashboard.
 never write it in the repo, memory or chat. Changing it signs everyone out; deleting it opens the site again.
+Felipe's own browser (Dec 5 2026): opening bellintani.work/__lembrar once (signing in if asked) sets `bw_pass` +
+`bw_keep` for 400 days, renewed on every page, so that browser is never asked again. Others keep the 30 days.
 
 # Bellintani portfolio — working rules
 

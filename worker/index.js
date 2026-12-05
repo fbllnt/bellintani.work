@@ -9,6 +9,16 @@ import { gatePage } from "./gate.js";
 
 const COOKIE = "bw_pass";
 const LOGIN = "/__entrar";
+// Felipe's own browser (Dec 5 2026: "only for me, in this Chrome, it doesn't ask"): opening /__lembrar once, signed in,
+// keeps that one browser in for good. Its cookies last 400 days (Chrome's longest) and renew on every page it opens,
+// so it never sees the password screen again. Other browsers and other visitors keep the normal 30 days.
+const REMEMBER = "/__lembrar";
+const KEEP = "bw_keep";
+const FOREVER = 34560000; // 400 days, in seconds
+const keepCookies = expected => [
+  `${COOKIE}=${expected}; Path=/; Max-Age=${FOREVER}; HttpOnly; Secure; SameSite=Lax`,
+  `${KEEP}=1; Path=/; Max-Age=${FOREVER}; HttpOnly; Secure; SameSite=Lax`
+];
 // Only what the password screen itself needs; everything else stays behind the password.
 const OPEN = new Set(["/favicon.svg", "/apple-touch-icon.png", "/robots.txt"]);
 
@@ -100,12 +110,23 @@ export default {
       return gate(safeNext(url.pathname + url.search), false);
     }
 
+    // Signed in and asking to be remembered: this browser stays in for good
+    if (url.pathname === REMEMBER) {
+      const out = new Response(null, { status: 303, headers: { Location: "/", ...PRIVATE } });
+      keepCookies(expected).forEach(c => out.headers.append("Set-Cookie", c));
+      return out;
+    }
+
     const res = await serve(request, env);
     // Signed-in copies stay in the visitor's own browser, never in a shared cache.
     const out = new Response(res.body, res);
     const cc = out.headers.get("Cache-Control");
     out.headers.set("Cache-Control", cc ? cc.replace(/\bpublic\b/, "private") : "private, no-cache");
     out.headers.set("X-Robots-Tag", "noindex, nofollow");
+    // A remembered browser renews its 400 days on every page it opens
+    if (cookie(request, KEEP) === "1" && (out.headers.get("content-type") || "").includes("text/html")) {
+      keepCookies(expected).forEach(c => out.headers.append("Set-Cookie", c));
+    }
     return out;
   }
 };
