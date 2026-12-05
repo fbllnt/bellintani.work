@@ -2105,8 +2105,8 @@ window.SITE = {
       ],
     },
     // Concepts & KVs (Felipe, Dec 5 2026): loose visual pieces (concepts, key visuals) made for projects of several brands.
-    // DRAFT: shows only on the hidden preview until Felipe approves it and sends the images. The "Marca A–D" boxes are
-    // placeholders showing the layout; replace each with { brand, year, src, ar, title?, note? } (see conceptWall in main.js).
+    // DRAFT: shows only on the hidden preview until Felipe approves it. Each piece: { brand, year, src, ar, title?, note? }
+    // (see conceptWall in main.js).
     {
       title: "Concepts & KVs",
       slug: "concepts-kvs",
@@ -2120,14 +2120,10 @@ window.SITE = {
       hue: [230, 90, 55],
       layout: "concepts",
       pieces: [
-        { brand: "Marca A", ar: "16/9", todo: { en: "KV 16:9", pt: "KV 16:9", es: "KV 16:9" } },
-        { brand: "Marca A", ar: "4/5", todo: { en: "post 4:5", pt: "post 4:5", es: "post 4:5" } },
-        { brand: "Marca B", ar: "2/3", todo: { en: "poster", pt: "pôster", es: "póster" } },
-        { brand: "Marca B", ar: "1/1", todo: { en: "concept", pt: "conceito", es: "concepto" } },
-        { brand: "Marca C", ar: "9/16", todo: { en: "story 9:16", pt: "story 9:16", es: "story 9:16" } },
-        { brand: "Marca C", ar: "16/9", todo: { en: "KV 16:9", pt: "KV 16:9", es: "KV 16:9" } },
-        { brand: "Marca D", ar: "3/4", todo: { en: "concept", pt: "conceito", es: "concepto" } },
-        { brand: "Marca D", ar: "4/5", todo: { en: "post 4:5", pt: "post 4:5", es: "post 4:5" } },
+        // Lux Botanicals (Felipe, Dec 5 2026): liquid hand soap launch, three KVs; year still to confirm
+        { brand: "Lux Botanicals", src: "images/concepts/lux-botanicals-kv-final.jpg", ar: "16/9" },
+        { brand: "Lux Botanicals", src: "images/concepts/lux-botanicals-kv-cherry-b.jpg", ar: "16/9" },
+        { brand: "Lux Botanicals", src: "images/concepts/lux-botanicals-kv-cherry-c.jpg", ar: "16/9" },
       ],
     },
   ],
