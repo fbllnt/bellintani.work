@@ -141,6 +141,17 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 /* Keyboard: a corner holding focus always shows, even mid-intro or stepped aside; skip link appears on its first Tab */
 .corners:focus-within{opacity:1}
 .corners.calm > :focus-within{opacity:1;translate:none;pointer-events:auto}
+/* ✕ on every project page (Felipe, Dec 5 2026: "always have the X up there to close"): top right, on the menu line, a bit in
+   from the edge; it never steps aside while reading. Esc does the same. The menu moves left to make room for it. A brand
+   case open over its page has its own ✕ in the case bar, so this one waits underneath. */
+.c-x{display:none;font-size:clamp(14px,1.05vw,16px)!important;right:calc(var(--side-r) - 12px);top:calc(20px - 12px + env(safe-area-inset-top,0px));padding:12px;line-height:0;color:inherit}
+.c-x .arw-i{width:1.15em;height:1.15em;stroke:currentColor;stroke-width:2;fill:none;transition:rotate .35s var(--spring)}
+.c-x:hover .arw-i{rotate:90deg}
+.c-x:focus-visible{outline:1px solid currentColor;outline-offset:-4px}
+.in-case .c-x{display:block}
+.in-case .corners .c-tr{right:calc(var(--side-r) + 1.15em + clamp(12px,1.6vw,25px))}
+.sub-layer .c-x{display:none}
+.sub-layer .corners .c-tr{right:var(--side-r)}
 .skip-link{position:fixed;z-index:70;left:var(--side-l);top:calc(20px + env(safe-area-inset-top,0px));padding:10px 12px;background:var(--fg);color:var(--bg);font:400 12px/1 var(--mono);text-transform:uppercase;text-decoration:none;translate:0 calc(-100% - 40px)}
 .skip-link:focus{translate:none}
 .case-title:focus,.sl-title:focus,.works:focus{outline:none}
@@ -1465,3 +1476,11 @@ body.in-case:has(#corners.on:not(.calm)) .case-band.show{transform:none}
 .in-case .case-band.on-bar{border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.rv-jump,.in-case .case-band{transition:none}}
 @media (max-width:760px){.rv-tabs{justify-content:flex-start}}
+
+/* Phones: the ✕ sits on the first line, across from the name; the menu keeps its own full line below */
+@media(max-width:560px){
+  .c-x{font-size:16px!important;top:calc(20px - 14px + env(safe-area-inset-top,0px));padding:14px}
+  .in-case .corners .c-tr{right:var(--side-r)}
+}
+/* Ramón's chapter index pinned at the top leaves room at its right end for the ✕ */
+.in-case .rv-jump{padding-right:calc(var(--side-r) + 44px)}

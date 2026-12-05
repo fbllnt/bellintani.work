@@ -968,6 +968,7 @@
       dlg.querySelector(".lv-count").textContent = `${pad(list.indexOf(k) + 1)} / ${pad(list.length)}`;
       dlg.querySelector(".lv-meta").textContent = (isPieces ? [l.brand, l.year] : [l.year, L(l.tag)]).filter(Boolean).join(" — ");
       dlg.querySelector(".lv-note").textContent = isPieces ? [L(l.title), L(l.note)].filter(Boolean).join(". ") : L(l.note) || "";
+      if (dlg.open) cursorTo(dlg);
     };
     // The view grows out of the clicked tile and the logo flies from its tile to the middle; closing reverses it
     const tileOf = k => wall.querySelector(`${TILE}[data-k="${k}"]`);
@@ -1630,7 +1631,7 @@
       if (!li) return; li.classList.toggle("stuck", li.getBoundingClientRect().top < li.querySelector(".sub-row").getBoundingClientRect().top - 1); };
     caseListen(window, "scroll", stuck, { passive: true }); caseListen(window, "resize", stuck); stuckCheck = stuck;
     // Esc closes the open case (unless a full-screen view or dialog has it)
-    caseListen(document, "keydown", e => { if (e.key !== "Escape" || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; go(""); });
+    caseListen(document, "keydown", e => { if (e.key !== "Escape" || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; e.preventDefault(); go(""); });
     let wiping = false;
     const go = slug => {
       const swap = () => { history.pushState(null, "", href(p) + (slug ? "#" + slug : "")); syncSub(); syncMusic(); };
@@ -2201,6 +2202,16 @@
     capQueue(); syncMusic();
   };
   const navigate = url => { history.pushState(null, "", url); route(); };
+  // Everything that opens over the site closes with a ✕ at the top right and with Esc (Felipe, Dec 5 2026). On a project
+  // page the ✕ (.c-x) and Esc go back to the work list, landing on the project's row; a dialog, the full-screen film,
+  // the music panel or an open brand case close first, one per key press.
+  const closeX = $("case-x");
+  if (closeX) closeX.addEventListener("click", e => { e.preventDefault(); navigate("/#work"); });
+  addEventListener("keydown", e => {
+    if (e.key !== "Escape" || e.defaultPrevented || !document.body.classList.contains("in-case")) return;
+    if (fsEl() || document.querySelector("dialog[open]") || !music.hidden || document.body.classList.contains("sub-layer")) return;
+    e.preventDefault(); navigate("/#work");
+  });
   addEventListener("popstate", route);
   addEventListener("hashchange", route);
   // Real project URLs work without JavaScript and share the project's own preview.
@@ -2349,7 +2360,11 @@
   // The dot and its trail live in one layer, so any blend (Ramón's inverted cursor) treats them as one shape: they are
   // ALWAYS the same colour (Felipe, Nov 16 2026), never a hollow dot where the two overlap
   const cursorLayer = document.createElement("span"); cursorLayer.className = "cursor-layer"; cursorLayer.setAttribute("aria-hidden", "true");
-  const cursorTo = (host, light = host !== document.body) => { if (cursorOn) { cursorLayer.append(trail, ball); host.append(cursorLayer, tag); onBlue = light; } };
+  // `light`: the host's own background is dark (the blue logo close-up), so the ball turns white there. The Concepts & KVs
+  // view is white by default: a white ball there vanished (Felipe, Dec 5 2026), so a dialog is read for its real colour.
+  const darkBg = el => { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return false;
+    const [r, g, b] = m.map(Number); return .2126 * r + .7152 * g + .0722 * b < 140; };
+  const cursorTo = (host, light = host !== document.body && darkBg(host)) => { if (cursorOn) { cursorLayer.append(trail, ball); host.append(cursorLayer, tag); onBlue = light; } };
   if (cursorOn) {
     ball.className = "ball"; trail.className = "trail"; tag.className = "ball-tag mono";
     ball.setAttribute("aria-hidden", "true"); trail.setAttribute("aria-hidden", "true"); tag.setAttribute("aria-hidden", "true");
@@ -2523,7 +2538,7 @@
   $("music-close").onclick = () => openMusic(false, true);
   musicSwap.onclick = () => { loadSong(suggested(), true); syncMusic(); renderSoundtrack(); };
   addEventListener("hashchange", syncMusic);
-  addEventListener("keydown", e => { if (e.key === "Escape" && !music.hidden) openMusic(false, true); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !music.hidden && !e.defaultPrevented) { e.preventDefault(); openMusic(false, true); } });
   // isConnected: picking a track re-renders the list, so its click target is gone by now and must not count as outside
   document.addEventListener("click", e => { if (!music.hidden && e.target.isConnected && !music.contains(e.target) && !musicBtn.contains(e.target) && !e.target.closest("#work-music-invite")) openMusic(false); });
 
