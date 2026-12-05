@@ -128,7 +128,8 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
 
 - Music (Felipe, Oct 27 2026): "Soundtrack" / "Trilha" (no ♪ since Oct 29 2026) in the top-right corner opens a small Spotify embed (loaded only when opened)
   with the song suggested for the page: each project's `track: { id, name, by }`, `homeTrack` on the home. It keeps
-  playing across pages; on another project it offers that project's song. The intro jingle was tried and removed (Felipe, Oct 27 2026: it did not work); no sound in the intro.
+  playing across pages; on another project it offers that project's song. Inside a brand page the open case's own song
+  comes first (Cinema Especial, PopStar, Tela Quente), else the brand's (Dec 5 2026). On phones the panel opens under the menu row. The intro jingle was tried and removed (Felipe, Oct 27 2026: it did not work); no sound in the intro.
 - All copy and projects live in `js/content.js`, in three languages as `{ en, pt, es }` (EN-US / PT-BR / Spanish, neutral
   Latin American, "tú"; added Oct 29 2026). New text needs all three; a missing `es` falls back to English.
 - Language on arrival (Felipe, Nov 16 2026: "mostre o site sempre em inglês primeiro"): English for everyone; only the

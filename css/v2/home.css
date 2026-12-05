@@ -30,8 +30,6 @@
 @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){ .grid{grid-template-columns:1fr;row-gap:calc(var(--gap) * 2.5)} .work-view{margin-left:0} }
 /* Logofolio has no cover photo: its card shows six marks from the wall, 3 by 2, black on the panel colour */
-.grid .card .card-logos{position:absolute;inset:12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12% 10%}
-.grid .card .card-logos img{position:static;width:100%;height:100%;object-fit:contain}
 /* Card motion: the loop sits on the still, invisible until it actually plays on hover (.moving); no motion on touch or reduced motion */
 .grid .card .ph video.card-film{opacity:0;transition:opacity .2s}
 .grid .card.moving .ph video.card-film{opacity:1}

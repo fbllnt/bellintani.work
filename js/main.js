@@ -1564,7 +1564,10 @@
       // A case with its own colours (Globo On's cream) takes the page over while it is open
       applyTheme((c && c.theme) || p.theme);
       if (li) { // (after the re-layout settles: rows above can change height on the resize)
-        const land = () => { if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); };
+        // a bar too narrow for every case name shows the open one (tablets)
+        const tabs = li.querySelector(".sl-tabs"), on = tabs?.querySelector(".sl-tab.on");
+        const centreTab = () => { if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft += on.getBoundingClientRect().left - tabs.getBoundingClientRect().left - (tabs.clientWidth - on.offsetWidth) / 2; };
+        const land = () => { if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); centreTab(); };
         requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); }); li.querySelector(".sub-open").focus({ preventScroll: true }); }
       else if (was && move) { requestAnimationFrame(() => { top(was); if (layer) { scrollBy(0, -Math.round(innerHeight * .3)); lenisSync(); } }); was.querySelector(".sub-open").focus({ preventScroll: true });
         // back on the brand page, the case just left flashes in its colour, as projects do on the work list
@@ -1584,7 +1587,7 @@
     caseListen(document, "keydown", e => { if (e.key !== "Escape" || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; go(""); });
     let wiping = false;
     const go = slug => {
-      const swap = () => { history.pushState(null, "", href(p) + (slug ? "#" + slug : "")); syncSub(); };
+      const swap = () => { history.pushState(null, "", href(p) + (slug ? "#" + slug : "")); syncSub(); syncMusic(); };
       if (SUBNAV !== "camada" || reduced || wiping) return swap();
       // camada: a sheet in the colour of where you are going rises over the page, the page changes under it, the sheet leaves upward
       const c = slug && p.cases.find(x => !x.soon && caseSlug(x) === slug), th = (c && c.theme) || p.theme;
@@ -2383,7 +2386,10 @@
   // The track in the player (`mountedId`) can differ from the one picked (`loaded`) while Spotify is still loading;
   // `mounts` numbers each player so a late callback from an older one is ignored.
   let mountedId = null, mounts = 0;
-  const suggested = () => { const i = projectFromLocation(); return (i >= 0 && S.projects[i].track) || S.homeTrack; };
+  // On a brand page the open case's own song comes first (Cinema Especial, PopStar, Tela Quente), then the brand's
+  const openCaseOf = p => { const s = decodeURIComponent(location.hash.slice(1)); return s && (p.cases || []).find(c => !c.soon && caseSlug(c) === s) || null; };
+  const suggested = () => { const i = projectFromLocation(); if (i < 0) return S.homeTrack;
+    const p = S.projects[i], c = openCaseOf(p); return (c && c.track) || p.track || S.homeTrack; };
   const songOf = t => `${t.name} — ${t.by}`;
   const playNote = $("music-play-note");
   const setPlayNote = (message = "") => { if (playNote) playNote.textContent = message; };
@@ -2446,7 +2452,8 @@
   };
   const syncMusic = () => {
     const t = suggested(), i = projectFromLocation();
-    $("music-title").textContent = T("nowSuggested") + (i >= 0 ? ` · ${L(S.projects[i].title)}` : "");
+    const c = i >= 0 && openCaseOf(S.projects[i]);
+    $("music-title").textContent = T("nowSuggested") + (i >= 0 ? ` · ${L((c && c.track ? c : S.projects[i]).title)}` : "");
     const other = !!(loaded && t && loaded.id !== t.id);
     musicSwap.hidden = !other;
     if (other) musicSwap.textContent = `▶ ${T("musicSwap")}: ${songOf(t)}`;
