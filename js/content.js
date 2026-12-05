@@ -2105,12 +2105,11 @@ window.SITE = {
       ],
     },
     // Concepts & KVs (Felipe, Dec 5 2026): loose visual pieces (concepts, key visuals) made for projects of several brands.
-    // DRAFT: shows only on the hidden preview until Felipe approves it. Each piece: { brand, year, src, ar, title?, note? }
+    // LIVE Dec 5 2026 (Felipe: "Publicar agora"). Each piece: { brand, year, src, ar, title?, note? }
     // (see conceptWall in main.js).
     {
       title: "Concepts & KVs",
       slug: "concepts-kvs",
-      hidden: true, draft: true,
       scope: { en: "Concepts // Key visuals", pt: "Conceitos // Key visuals", es: "Conceptos // Key visuals" },
       summary: {
         en: "Loose visual pieces, concepts and key visuals, made for projects of several brands. Open any of them to look closer.",

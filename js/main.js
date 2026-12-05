@@ -343,7 +343,7 @@
     "Globoplay": ["branding", "film", "digital"],
     "Lomography": ["digital"],
     "Logofolio": ["branding"],
-    "Concepts & KVs": ["campaigns"], // draft Dec 5 2026: ask Felipe which filters it joins
+    "Concepts & KVs": ["campaigns"], // Dec 5 2026: provisional, ask Felipe which filters it joins
     "DISORD/AIR": ["digital"], "Carbono": ["digital"], // Felipe, Nov 26 2026: both count as social media
     "PopStar": ["branding", "film"],
     "Popstar": ["branding", "film"],
