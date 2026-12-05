@@ -452,7 +452,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .pc-by span{opacity:.5;margin-left:6px}
 /* The picture's box: the tile minus room for the number and the brand line; the piece sits whole inside it */
 .pc-box{position:absolute;inset:40px 12% 38px;display:grid;place-items:center;container-type:size}
-.pc-box > .pc-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.pc-box > .pc-img{display:block;max-width:100cqw;max-height:100cqh;width:auto;height:auto;object-fit:contain}
 .pc-todo{display:grid;place-items:center;aspect-ratio:var(--ar);border:1.5px dashed var(--mute);color:var(--mute);font-size:11px;text-transform:uppercase;text-align:center;padding:8px;box-sizing:border-box}
 .pc-box > .pc-todo{width:min(100cqw,calc(100cqh * var(--arn,1)))}
 .logos.pieces .pc-box > *{opacity:0;translate:0 14px;transition:opacity .5s calc(var(--k) * 40ms),translate .7s var(--ease) calc(var(--k) * 40ms)}
