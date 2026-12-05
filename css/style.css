@@ -1465,3 +1465,16 @@ body.in-case:has(#corners.on:not(.calm)) .case-band.show{transform:none}
 .in-case .case-band.on-bar{border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.rv-jump,.in-case .case-band{transition:none}}
 @media (max-width:760px){.rv-tabs{justify-content:flex-start}}
+
+/* FIO result link (Dec 5 2026): still of the film + blue button that opens the case; text in cols 1-4, still in 6-12 */
+.result-link{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center;color:var(--fg);text-decoration:none;padding-block:clamp(20px,3vw,44px);border-top:var(--rule-w) solid var(--fg)}
+.result-txt{grid-column:1/5;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.result-btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:12px 18px;background:var(--blue);color:#fff;font-size:12px;letter-spacing:.04em;text-transform:uppercase;transition:background .25s ease}
+.result-btn .arw-i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .25s ease}
+.result-link:hover .result-btn,.result-link:focus-visible .result-btn{background:var(--fg)}
+.result-link:hover .result-btn .arw-i{transform:translateX(4px)}
+.result-note{font-size:13px;line-height:1.5;color:var(--mute);max-width:32ch}
+.result-thumb{grid-column:6/13;position:relative;display:block;aspect-ratio:16/9;background:var(--bg)}
+.result-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.result-tag{position:absolute;top:0;left:var(--tag-x,12px);padding:6px 10px;background:var(--blue);color:#fff;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:700px){.result-txt,.result-thumb{grid-column:1/-1}}

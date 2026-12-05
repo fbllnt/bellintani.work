@@ -2,7 +2,7 @@
 
 Felipe pediu remover as disciplinas dos cases. Foram removidas também do Sobre para evitar repetição. Manter serviços na homepage, filtros de trabalhos, hashtags, ficha técnica, introdução, números e materiais. Não restaurar `.case-disc` nem os antigos arrays `disciplines`; esta decisão substitui as referências anteriores abaixo. A navegação agora usa `/p/<slug>/` com History API e aceita os antigos links `#p-`. Executar `node tools/check-site.mjs` antes de publicar.
 
-## FIO (Felipe, Dec 5 2026; draft on rascunho/fio)
+## FIO (Felipe, Dec 5 2026; live, first in the work order)
 
 Felipe's own engine: a song + a script + drawings become a film drawn by one line of ink (code in his estudio-fio
 project, not in this repo). On the site it is a brand page with cases, FIRST in the work list ("number one work"):
@@ -12,7 +12,7 @@ high-energy rock song (Pearl Jam or Nirvana), kept as a `comingSoon` row until i
 Ideation / Concepting / Vibe Coding / Art Direction / Design. Copy says these are first tryouts, more videos and music
 to come. Cover = the Seedream drawing of the eyes under the crown of thorns (shot 34), animated with Kling v4 in
 FLORA (she looks at the viewer), slowed 0.6x and played as a boomerang. FLORA videos are expensive: never start one
-without Felipe asking. `hidden: true, draft: true` until he says "aprovado".
+without Felipe asking. Approved ("aprovado") and live Dec 5 2026. The brand page opens with a `resultLink` (blue button + thumb) that opens the Wait case in place.
 
 ## Password (Felipe, Dec 2 2026: "add password to my website and make all content private")
 

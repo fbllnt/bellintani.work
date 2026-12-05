@@ -195,9 +195,8 @@ window.SITE = {
   projects: [
     {
       // FIO (Felipe, Dec 5 2026): his own engine that turns drawings + a script + a song into a film drawn by one line.
-      // Draft until Felipe says "aprovado". Brand page = the engine (intro + how it works); each song is a case below it.
+      // Approved and live Dec 5 2026. Brand page = the engine (intro + how it works); each song is a case below it.
       title: "FIO",
-      hidden: true, draft: true,
       track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
       type: "motion",
       client: { en: "Personal project", pt: "Projeto pessoal", es: "Proyecto personal" },
@@ -218,9 +217,9 @@ window.SITE = {
       hero: "bleed",
       heroAr: "16/9",
       summary: {
-        en: "FIO (Portuguese for thread) is an engine that turns a song, a script and a set of drawings into a film drawn by a single line of ink. The thread wanders onto a white page, draws a scene, lets it breathe on the beat, then pulls loose and travels to the next. These are the first tryouts: each song is a new experiment, and more films are on the way.",
+        en: "FIO (Portuguese term for thread/wire/strand) is an engine that turns a song, a script and a set of drawings into a film drawn by a single line of ink. The thread wanders onto a white page, draws a scene, lets it breathe on the beat, then pulls loose and travels to the next. These are the first tryouts: each song is a new experiment, and more films are on the way.",
         pt: "FIO é um motor que transforma uma música, um roteiro e um conjunto de desenhos num filme desenhado por uma única linha de tinta. O fio entra na página branca, desenha a cena, deixa ela respirar no tempo da música, depois se solta e viaja até a próxima. Estes são os primeiros testes: cada música é um experimento novo, e vêm mais filmes por aí.",
-        es: "FIO (hilo, en portugués) es un motor que convierte una canción, un guion y un conjunto de dibujos en un video dibujado por una sola línea de tinta. El hilo entra en la página blanca, dibuja la escena, la deja respirar al ritmo de la música y después se suelta y viaja a la siguiente. Estas son las primeras pruebas: cada canción es un experimento nuevo, y vienen más videos.",
+        es: "FIO (término portugués para hilo/alambre/hebra) es un motor que convierte una canción, un guion y un conjunto de dibujos en un video dibujado por una sola línea de tinta. El hilo entra en la página blanca, dibuja la escena, la deja respirar al ritmo de la música y después se suelta y viaja a la siguiente. Estas son las primeras pruebas: cada canción es un experimento nuevo, y vienen más videos.",
       },
       stats: [
         ["6", { en: "Stations, song to film", pt: "Etapas, da música ao filme", es: "Etapas, de la canción al video" }],
@@ -230,6 +229,12 @@ window.SITE = {
       ],
       layout: "loose", grid: "fluxo",
       gallery: [
+        { resultLink: { case: "wait", thumb: "images/fio/wait-v2-70.jpg",
+            kicker: { en: "The result", pt: "O resultado", es: "El resultado" },
+            label: { en: "Watch Wait — M83", pt: "Assista Wait — M83", es: "Mira Wait — M83" },
+            note: { en: "Or pick a song in the list below to open each full case.", pt: "Ou escolha uma música na lista abaixo para abrir cada case completo.", es: "O elige una canción en la lista de abajo para abrir cada caso completo." },
+            tag: { en: "Film · 5:55", pt: "Filme · 5:55", es: "Video · 5:55" },
+            alt: { en: "Still from Wait: a girl whose hair turns into a galaxy, in black ink", pt: "Frame de Wait: uma menina cujo cabelo vira galáxia, em tinta preta", es: "Fotograma de Wait: una niña cuyo cabello se vuelve galaxia, en tinta negra" } } },
         { chapter: { en: "01 · The engine", pt: "01 · O motor", es: "01 · El motor" }, kicker: { en: "JavaScript · Canvas · Chromium", pt: "JavaScript · Canvas · Chromium", es: "JavaScript · Canvas · Chromium" },
           head: { en: "Not drawn frame by frame. *Performed by a line.*", pt: "Não é desenhado quadro a quadro. *É tocado por uma linha.*", es: "No se dibuja cuadro a cuadro. *Lo interpreta una línea.*" },
           text: { en: "A JavaScript engine reads the script and the music and performs the film on a canvas: the pen draws, holds and travels, cuts land on the beat, and the camera follows, drifts, rolls and pulls back. In the second version the pen uncovers the full drawing as it passes, split into three depth planes that move in parallax.", pt: "Um motor em JavaScript lê o roteiro e a música e toca o filme num canvas: a caneta desenha, segura e viaja, os cortes caem na batida e a câmera segue, deriva, gira e se afasta. Na segunda versão a caneta revela o desenho completo por onde passa, dividido em três planos de profundidade que se movem em paralaxe.", es: "Un motor en JavaScript lee el guion y la música y ejecuta el video en un canvas: la pluma dibuja, se detiene y viaja, los cortes caen en el beat y la cámara sigue, deriva, gira y se aleja. En la segunda versión la pluma revela el dibujo completo por donde pasa, dividido en tres planos de profundidad que se mueven en paralaje." },
@@ -283,6 +288,7 @@ window.SITE = {
             // Full 5:55 films as H.264 MP4 only (a VP9 copy under the 25 MB limit took too long to encode); every browser plays it
             { video: "images/fio/wait-v2.mp4", poster: "images/fio/wait-v2-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Version 2 — reveal and depth", pt: "Versão 2 — revelação e profundidade", es: "Versión 2 — revelación y profundidad" } },
             { video: "images/fio/wait-v1.mp4", poster: "images/fio/wait-v1-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Version 1 — the continuous thread", pt: "Versão 1 — o fio contínuo", es: "Versión 1 — el hilo continuo" } },
+            { spotify: "track/01Q3OyB05mLgH01fpdAMPP", h: 152, col: 1, span: 12, caption: { en: "The song: Wait, M83", pt: "A música: Wait, M83", es: "La canción: Wait, M83" } },
             { chapter: { en: "03 · Frames", pt: "03 · Frames", es: "03 · Frames" }, kicker: { en: "Style frames · version 2", pt: "Style frames · versão 2", es: "Style frames · versión 2" },
               head: { en: "Fine hatching, *full frame.*", pt: "Hachura fina, *quadro cheio.*", es: "Trama fina, *cuadro lleno.*" } },
             ...[["70", "1"], ["240", "7"], ["140", "1"], ["30", "7"], ["98", "1"], ["305", "7"], ["325", "1"], ["215", "7"], ["50", "1"], ["262", "7"]].map(([t, c]) => ({ src: `images/fio/wait-v2-${t}.jpg`, ar: "16/9", col: +c, span: 6 })),

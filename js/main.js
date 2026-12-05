@@ -716,6 +716,17 @@
         // `pillsAll` (Globo On, Felipe Nov 11 2026): every pill marked in the same accent, a plain list of what the chapter covers (no clicks)
         it.pills ? `<ul class="pills mono${it.pillsAll ? " all" : ""}">${it.pills.map(x => { const t = L(x); return `<li${it.pillsAll || t[0] === "*" ? ` class="on"` : ""}>${esc(t.replace(/^\*/, ""))}</li>`; }).join("")}</ul>` : ""}</section>`;
     // Something the story still needs (an image, a fact, a section): a dashed box saying what is missing
+    // `resultLink` (FIO, Felipe Dec 5 2026: "even before opening the case, a button and a thumb: see the result, or the
+    // menu below for the full cases"): a still of the film beside a blue button that opens that case of the brand (#slug)
+    if (it.resultLink) {
+      const r = it.resultLink;
+      return `<a class="result-link" href="${esc(href(p))}#${esc(r.case)}" data-go="${esc(r.case)}">
+        <span class="result-txt"><span class="chap-k mono">${esc(L(r.kicker))}</span>
+          <span class="result-btn mono">${esc(L(r.label))}${arwSvg("next")}</span>
+          <span class="result-note mono">${esc(L(r.note))}</span></span>
+        <span class="result-thumb"><img src="${esc(r.thumb)}" alt="${esc(L(r.alt || r.label))}" loading="lazy" decoding="async"><span class="result-tag mono">${esc(L(r.tag))}</span></span>
+      </a>`;
+    }
     if (it.episodeLink) {
       const e = it.episodeLink;
       return `<a class="case-episode-link" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(L(e.title))}">
@@ -1655,6 +1666,8 @@
       li.querySelectorAll(".sub-seg[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
       li.querySelectorAll(".sub-body [data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
     });
+    // FIO's "watch the result" button above the case list opens that case in place (Dec 5 2026)
+    document.querySelectorAll("#case .result-link[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(a.dataset.go); }));
     syncSub();
   }
 
