@@ -196,6 +196,8 @@ css/v2/ and stays still with reduced motion.
 - `device: "iphone" | "macbook"` on a gallery image or film: CSS device frame, content contained (never cropped). Only
   for real screen work (stories, feeds, Reels, sites, apps). `ar` stays the content's ratio; main.js swaps in the device
   ratio for the layout.
+- Rising motion (`motion()` in main.js): every gallery piece rises tilted back and flattens as it enters, tied to the scroll.
+  Ramón and DISORD/AIR pieces do the same since Dec 5 2026 (`MOTION_CUSTOM`); DISORD/AIR's hand and 3D logo and Ramón's boards don't.
 - `fold: N` on a project or sub-case: the first N chapters show, the rest opens with "See the full case" (nothing is
   removed). Used on the longest cases (Rebranding, Globo On, DJ Shadow at 4; Carbono at 3). DMA has no fold: every chapter stays open (Felipe, Nov 20 2026).
 - `preview: { video, webm, poster }` (optional) on a project: the loop shown beside the pointer on the work list;

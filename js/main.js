@@ -1905,13 +1905,14 @@
   // it rises tilted back in 3D and flattens into place, tied to the scroll (it reverses going back up).
   // Images stay whole inside their frames (never scaled up or shifted). Set `motion: false` on a project to turn it off.
   let motionFigs = [], motionRaf = 0;
+  const MOTION_CUSTOM = ".rv-camera, .rv-lockup, .rv-triptych, .rv-phone-figure, .rv-mockup, .dis-frame-stack, .dis-post";
   const motion = () => {
     motionRaf = 0;
     const H = innerHeight, rs = motionFigs.map(f => f.getBoundingClientRect());
     // all reads first (above), then all writes, so the layout is measured once per frame;
     // will-change only on pieces near the screen (saves memory on phones)
     motionFigs.forEach((f, i) => {
-      const r = rs[i], ph = f.querySelector(".ph"), near = r.bottom >= -50 && r.top <= H + 50;
+      const r = rs[i], ph = f.classList.contains("fig") ? f.querySelector(".ph") : f, near = r.bottom >= -50 && r.top <= H + 50;
       if (!ph) return;
       ph.style.willChange = near ? "transform,opacity" : "";
       if (!near) return;
@@ -1927,7 +1928,9 @@
   function setupMotion(p) {
     const on = !reduced && p.motion !== false;
     caseEl.classList.toggle("motion", on);
-    motionFigs = on ? [...caseEl.querySelectorAll(".case-gallery .fig")] : [];
+    // Ramón and DISORD/AIR build their own blocks: their pieces rise the same way (Felipe, Dec 5 2026: "sim"). Pieces that
+    // already move with the pointer (DISORD/AIR's hand and 3D logo) and the boards behind "See the boards" stay as they are.
+    motionFigs = on ? [...caseEl.querySelectorAll(`.case-gallery .fig, ${MOTION_CUSTOM}`)] : [];
     queueMotion();
   }
 
