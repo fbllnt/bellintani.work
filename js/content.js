@@ -938,7 +938,6 @@ window.SITE = {
           year: "2016",
           role: { en: "Head of Art / Illustrator / 3D / Motion Director / Style Frame Designer", pt: "Head of Art / Ilustrador / 3D / Diretor de motion / Style frame designer", es: "Head of Art / Ilustrador / 3D / Director de motion / Style frame designer" }, // Felipe, Dec 5 2026
           track: { id: "0BTub3Vk43uINbTv3tXNt7", name: "Mona Ki Ngi Xica", by: "Bonga" }, // Felipe, Dec 5 2026
-          before: "?",
           scope: { en: "Refresh // Branding // Visual and verbal identity // Full graphic package, on and offline", pt: "Refresh // Branding // Identidade visual e verbal // Pacote gráfico completo, on e offline", es: "Refresh // Branding // Identidad visual y verbal // Paquete gráfico completo, on y offline" },
           sector: { en: "International TV channel · Angola and Mozambique", pt: "Canal de TV internacional · Angola e Moçambique", es: "Canal de TV internacional · Angola y Mozambique" },
           deliverables: { en: "Logo and versions, colour and gradients, typography, verbal identity, 3D signature, on-air package, brand book", pt: "Logo e versões, cores e degradês, tipografia, identidade verbal, assinatura 3D, pacote on air, brandbook", es: "Logo y versiones, colores y degradados, tipografía, identidad verbal, firma 3D, paquete on air, brandbook" },
