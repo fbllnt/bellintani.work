@@ -110,6 +110,12 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
   previous / next case in the `case-neighbors` style and "Back to BRAND". Closing lands on that row, which flashes in the
   accent. Esc closes. (`layerTop` / `layerEnd` in main.js, `.sl-*` in style.css.) The old in-place bar, crumb, ← n/N →
   and segment track (Nov 14-15 2026) are no longer used. This is the rule for every job with sub-cases.
+- Sticky bars, one rule for all (Felipe, Dec 4 2026: "vamos arrumar todas as barras, seguindo o mesmo raciocínio"; base =
+  the Globo / Housecall Pro case bar): edge to edge in the page colour, 11px mono caps, 56px tall, current item in the page
+  ink with a 2px accent underline (site blue when black/white), others muted, one 1px rule in the page ink under it. While
+  reading (header hidden) it sits at the very top; when the header comes back it glides under it (0.5s) and page colour
+  fills everything above, so nothing shows behind the header. Ramón's chapter index (`.rv-jump`) follows it. Case pages
+  without a bar get the same band behind the returning header past the first screen (`.case-band`, rule under it).
 - Top menu (Nov 15 2026): Início/Home, Trabalhos/Work, Sobre/About, Trilha/Soundtrack, EN/PT. Home goes to the top of the home.
 
 ## Content

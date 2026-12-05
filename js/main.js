@@ -528,6 +528,17 @@
     lastY = y;
   };
   addEventListener("scroll", calmCheck, { passive: true });
+  // Sticky bars (Felipe, Dec 4 2026: one rule for all): --cnr-h is the height of the header band; inside a case, once the
+  // reader is past the first screen, the returning header gets a band of page colour (.case-band) so nothing shows behind
+  // it, the same band a sticky bar draws above itself. Measured without the header's own slide, so it holds while hidden.
+  const caseBand = $("case-band");
+  const measureHead = () => { const tr = document.querySelector(".corners .c-tr");
+    if (tr) document.documentElement.style.setProperty("--cnr-h", `${Math.ceil(tr.offsetTop + tr.offsetHeight + 8)}px`); };
+  const bandCheck = () => { if (!caseBand) return; caseBand.classList.toggle("show", scrollY > innerHeight * .6);
+    // a stuck bar right under the band already draws the rule, so the band leaves out its own
+    const bar = document.querySelector(".rv-jump, .sub.open .sl-bar"), r = bar?.getBoundingClientRect();
+    caseBand.classList.toggle("on-bar", !!r && r.height > 0 && r.top < caseBand.offsetHeight + 4); };
+  measureHead(); addEventListener("resize", measureHead); addEventListener("scroll", bandCheck, { passive: true });
 
   // ---------- Project pages ----------
   // Each job has a /p/<slug>/ URL and renders in place. Legacy #p- links still open it.
