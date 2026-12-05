@@ -937,6 +937,7 @@ window.SITE = {
           client: "Globo",
           year: "2016",
           role: { en: "Head of Art / Illustrator / 3D / Motion Director / Style Frame Designer", pt: "Head of Art / Ilustrador / 3D / Diretor de motion / Style frame designer", es: "Head of Art / Ilustrador / 3D / Director de motion / Style frame designer" }, // Felipe, Dec 5 2026
+          track: { id: "0BTub3Vk43uINbTv3tXNt7", name: "Mona Ki Ngi Xica", by: "Bonga" }, // Felipe, Dec 5 2026
           before: "?",
           scope: { en: "Refresh // Branding // Visual and verbal identity // Full graphic package, on and offline", pt: "Refresh // Branding // Identidade visual e verbal // Pacote gráfico completo, on e offline", es: "Refresh // Branding // Identidad visual y verbal // Paquete gráfico completo, on y offline" },
           sector: { en: "International TV channel · Angola and Mozambique", pt: "Canal de TV internacional · Angola e Moçambique", es: "Canal de TV internacional · Angola y Mozambique" },
@@ -1906,6 +1907,7 @@ window.SITE = {
       "type": "branding",
       "client": "Carbono",
       "year": "2025",
+      "track": { "id": "2ctvdKmETyOzPb2GiJJT53", "name": "Breathe (In the Air)", "by": "Pink Floyd" }, // Felipe, Dec 5 2026
       "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Conceito criativo / Designer visual / Brand strategist / Criador de conteúdo social", "es": "Concepto creativo / Diseñador visual / Brand strategist / Creador de contenido social" },
       "scope": {
         "en": "Rebrand // Social // Promotion",
