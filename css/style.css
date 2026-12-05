@@ -299,7 +299,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 /* Missing material: dashed box (or chip in the meta) that Felipe fills in later */
 .todo{display:grid;place-items:center;min-height:clamp(90px,10vw,150px);aspect-ratio:var(--ar,auto);border:1.5px dashed var(--mute);padding:16px;text-align:center;color:var(--mute)}
 .todo p{margin:0;max-width:48ch}
-.todo b{color:var(--ai-t,var(--blue))}.ai-tool{color:var(--ai-t,var(--ai,var(--blue)))}
+.todo b{color:var(--ai-t,var(--blue))}.ai-tool{color:var(--ai-t,var(--ai-ink,var(--ai,var(--blue))))}
 /* --ai-ink: the accent where it must stay legible (focus rings, small text left on screen). On a dark page with a black or
    white accent the site blue is 2.8:1, so applyTheme sets it to the page ink there; fills and hovers keep --ai */
 .ai-tool sup{font-size:.7em;margin-left:2px;vertical-align:super}
