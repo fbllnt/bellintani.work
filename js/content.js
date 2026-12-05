@@ -1907,6 +1907,7 @@ window.SITE = {
       "client": "Carbono",
       "year": "2025",
       "track": { "id": "2ctvdKmETyOzPb2GiJJT53", "name": "Breathe (In the Air)", "by": "Pink Floyd" }, // Felipe, Dec 5 2026
+      "tools": ["Adobe CC"], // Felipe, Dec 5 2026: no AI
       "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Conceito criativo / Designer visual / Brand strategist / Criador de conteúdo social", "es": "Concepto creativo / Diseñador visual / Brand strategist / Creador de contenido social" },
       "scope": {
         "en": "Rebrand // Social // Promotion",
