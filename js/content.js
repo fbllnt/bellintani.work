@@ -117,8 +117,6 @@ window.SITE = {
         { role: { en: "Native or bilingual", pt: "Nativo ou bilíngue", es: "Nativo o bilingüe" }, name: { en: "Portuguese", pt: "Português", es: "Portugués" } },
         { role: { en: "Native or bilingual", pt: "Nativo ou bilíngue", es: "Nativo o bilingüe" }, name: { en: "English", pt: "Inglês", es: "Inglés" } },
         { role: { en: "Native or bilingual", pt: "Nativo ou bilíngue", es: "Nativo o bilingüe" }, name: { en: "Spanish", pt: "Espanhol", es: "Español" } },
-        { role: { en: "Limited working", pt: "Proficiência limitada", es: "Competencia limitada" }, name: { en: "Italian", pt: "Italiano", es: "Italiano" } },
-        { role: { en: "Limited working", pt: "Proficiência limitada", es: "Competencia limitada" }, name: { en: "Catalan", pt: "Catalão", es: "Catalán" } },
       ] },
       { head: { en: "Contact", pt: "Contato", es: "Contacto" }, rows: [
         { role: "Email", name: "felipe@bellintani.work", url: "mailto:felipe@bellintani.work" },
@@ -311,7 +309,7 @@ window.SITE = {
       "layout": "ramon",
       "gallery": [],
       "summary": {
-        "en": "A visual identity for Toronto-based photographer Ramón Vasconcelos. The idea starts in his name: the accent becomes the element above the camera, joining the shutter click to the lens. A black-and-white signature leaves the colour to his photographs.",
+        "en": "A visual identity for Toronto-based photographer Ramón Vasconcelos. The idea starts in his name: the accent becomes the element above the camera, joining the shutter click to the lens. A black-and-white signature leaves the color to his photographs.",
         "pt": "Uma identidade visual para Ramón Vasconcelos, fotógrafo que vive em Toronto. A ideia começa no nome: o acento vira o elemento sobre a câmera, unindo o clique à lente. Uma assinatura em preto e branco deixa a cor por conta das fotografias.",
         "es": "Una identidad visual para Ramón Vasconcelos, fotógrafo que vive en Toronto. La idea nace en el nombre: el acento se convierte en el elemento sobre la cámara, uniendo el clic con la lente. Una firma en blanco y negro deja el color a las fotografías."
       },
@@ -337,7 +335,7 @@ window.SITE = {
       role: { en: "Brand Strategist / Brand Consultant / Lead Designer / Art Director / Motion Designer", pt: "Brand Strategist / Consultor de marca / Lead Designer / Diretor de Arte / Motion Designer", es: "Brand Strategist / Consultor de marca / Lead Designer / Director de Arte / Motion Designer" },
       scope: { en: "Rebranding // Positioning // Brand content", pt: "Rebranding // Posicionamento // Conteúdo de marca", es: "Rebranding // Posicionamiento // Contenido de marca" },
       sector: { en: "Branding and brand content agency", pt: "Agência de branding e conteúdo de marca", es: "Agencia de branding y contenido de marca" },
-      deliverables: { en: "Symbol, logo, colour, type, kinetic type, posters, social and deck", pt: "Símbolo, logotipo, cores, tipografia, tipografia cinética, lambe-lambes, redes e deck", es: "Símbolo, logotipo, colores, tipografía, tipografía cinética, carteles pegados en la calle, redes y deck" },
+      deliverables: { en: "Symbol, logo, color, type, kinetic type, posters, social and deck", pt: "Símbolo, logotipo, cores, tipografia, tipografia cinética, lambe-lambes, redes e deck", es: "Símbolo, logotipo, colores, tipografía, tipografía cinética, carteles pegados en la calle, redes y deck" },
       tags: { en: ["Rebranding", "Positioning", "BrandContent"], pt: ["Rebranding", "Posicionamento", "ConteúdoDeMarca"], es: ["Rebranding", "Posicionamiento", "ContenidoDeMarca"] },
       // SCRV's own code: Deep Black page, Hey Grey type, Red Fuse accent
       theme: { bg: "#000000", fg: "#c2cec9", mute: "#7f8a86", line: "#2a2e2c", panel: "#111111", accent: "#f61009" },
@@ -796,11 +794,11 @@ window.SITE = {
           role: { en: "Lead Designer / Head of Art / Illustrator / Senior Multidisciplinary Designer", pt: "Lead Designer / Head of Art / Ilustrador / Designer multidisciplinar sênior", es: "Lead Designer / Head of Art / Ilustrador / Diseñador multidisciplinario sénior" },
           scope: { en: "Branding // Rebrand // Motion", pt: "Branding // Rebranding // Motion", es: "Branding // Rebranding // Motion" },
           sector: { en: "TV broadcaster", pt: "Emissora de TV", es: "Canal de TV" },
-          deliverables: { en: "Design system, colours and gradients, type family, show identities, openings and vignettes", pt: "Sistema de design, cores e degradês, família tipográfica, identidades de programas, aberturas e vinhetas", es: "Sistema de diseño, colores y degradados, familia tipográfica, identidades de programas, aperturas y viñetas" },
+          deliverables: { en: "Design system, colors and gradients, type family, show identities, openings and vignettes", pt: "Sistema de design, cores e degradês, família tipográfica, identidades de programas, aberturas e vinhetas", es: "Sistema de diseño, colores y degradados, familia tipográfica, identidades de programas, aperturas y viñetas" },
           tags: { en: ["Branding", "Rebrand", "Motion"], pt: ["Branding", "Rebranding", "Motion"], es: ["Branding", "Rebranding", "Motion"] },
           tools: ["Adobe CC"],
           summary: {
-            en: "Globo's rebrand, Brazil's largest broadcaster: the new design system, brand volume rules, colours and gradients, the new type family and the materials behind the new brandbook. Around it, on-air studies, show identities, openings and vignettes.",
+            en: "Globo's rebrand, Brazil's largest broadcaster: the new design system, brand volume rules, colors and gradients, the new type family and the materials behind the new brandbook. Around it, on-air studies, show identities, openings and vignettes.",
             pt: "O rebranding da Globo, a maior emissora do Brasil: o novo sistema de design, as regras de volume da marca, cores e degradês, a nova família tipográfica e o material que alimentou o novo brandbook. Em volta dele, estudos on air, identidades de programas, aberturas e vinhetas.",
             es: "El rebranding de Globo, el canal más grande de Brasil: el nuevo sistema de diseño, las reglas de volumen de la marca, colores y degradados, la nueva familia tipográfica y el material que alimentó el nuevo brandbook. A su alrededor, estudios on air, identidades de programas, aperturas y viñetas.",
           },
@@ -817,12 +815,12 @@ window.SITE = {
             // (Felipe, Oct 29 2026: the repeated gradient here was redundant; degrade.jpg is kept in images/). `vh: 56` keeps it
             // well below the screen height (Felipe, Oct 29 2026: "dar uma boa diminuída").
             { src: "images/globo/movimento-diagrama.png", ar: "1854/1577", vh: 56, col: 1, span: 12, caption: { en: "Movement and its meanings", pt: "O movimento e seus significados", es: "El movimiento y sus significados" } },
-            { grid: "trilho", chapter: { en: "04 · System", pt: "04 · Sistema", es: "04 · Sistema" }, kicker: { en: "Logo · graphics · colour", pt: "Logo · grafismos · cores", es: "Logo · gráficos · colores" },
+            { grid: "trilho", chapter: { en: "04 · System", pt: "04 · Sistema", es: "04 · Sistema" }, kicker: { en: "Logo · graphics · color", pt: "Logo · grafismos · cores", es: "Logo · gráficos · colores" },
               head: { en: "A new design system for the *network.*", pt: "Um novo sistema de design para a *emissora.*", es: "Un nuevo sistema de diseño para el *canal.*" },
-              text: { en: "The logo's circle and rainbow take on new roles. The 3D logo stays institutional; the flat version takes the palette's colours. Gradients name the three pillars: news, sport and entertainment.", pt: "O círculo e o arco-íris do logo ganham novos papéis. O logo 3D fica com o institucional; o vetor assume as cores da paleta. Os degradês dão nome aos três pilares: jornalismo, esporte e entretenimento.", es: "El círculo y el arcoíris del logo ganan nuevos papeles. El logo 3D se queda con lo institucional; el vectorial toma los colores de la paleta. Los degradados le ponen nombre a los tres pilares: noticias, deportes y entretenimiento." },
-              pills: [{ en: "3D logo", pt: "Logo 3D", es: "Logo 3D" }, { en: "Flat logo", pt: "Logo vetor", es: "Logo vectorial" }, { en: "Circle pattern", pt: "Pattern de círculos", es: "Patrón de círculos" }, { en: "8 colours", pt: "8 cores", es: "8 colores" }, { en: "*Gradients", pt: "*Degradês", es: "*Degradados" }] },
+              text: { en: "The logo's circle and rainbow take on new roles. The 3D logo stays institutional; the flat version takes the palette's colors. Gradients name the three pillars: news, sport and entertainment.", pt: "O círculo e o arco-íris do logo ganham novos papéis. O logo 3D fica com o institucional; o vetor assume as cores da paleta. Os degradês dão nome aos três pilares: jornalismo, esporte e entretenimento.", es: "El círculo y el arcoíris del logo ganan nuevos papeles. El logo 3D se queda con lo institucional; el vectorial toma los colores de la paleta. Los degradados le ponen nombre a los tres pilares: noticias, deportes y entretenimiento." },
+              pills: [{ en: "3D logo", pt: "Logo 3D", es: "Logo 3D" }, { en: "Flat logo", pt: "Logo vetor", es: "Logo vectorial" }, { en: "Circle pattern", pt: "Pattern de círculos", es: "Patrón de círculos" }, { en: "8 colors", pt: "8 cores", es: "8 colores" }, { en: "*Gradients", pt: "*Degradês", es: "*Degradados" }] },
             { src: "images/globo/logo-3d-vetor.jpg", ar: "1397/646", col: 1, span: 6, caption: { en: "Logo — 3D and flat versions", pt: "Logo — versões 3D e vetor", es: "Logo — versiones 3D y vectorial" } },
-            { src: "images/globo/grafismos.jpg", ar: "1962/1088", col: 7, span: 6, caption: { en: "Free circle pattern, white and solid colour", pt: "Pattern livre de círculos, branco e cor sólida", es: "Patrón libre de círculos, blanco y color sólido" } },
+            { src: "images/globo/grafismos.jpg", ar: "1962/1088", col: 7, span: 6, caption: { en: "Free circle pattern, white and solid color", pt: "Pattern livre de círculos, branco e cor sólida", es: "Patrón libre de círculos, blanco y color sólido" } },
             // One large editorial infographic on the right; decorative gradient removed from this row.
             { src: "images/globo/gradientes-funcionais.jpg", ar: "1743/904", col: 1, span: 12, caption: { en: "Functional gradients — news, sport, entertainment", pt: "Degradês funcionais — jornalismo, esporte, entretenimento", es: "Degradados funcionales — noticias, deportes, entretenimiento" } },
             { gradientPalette: true },
@@ -859,7 +857,7 @@ window.SITE = {
             { src: "images/globo/chamada-logo.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "Tonight on Globo — news, drama, sport and the network signature", pt: "Hoje na Globo — jornalismo, novela, esporte e a assinatura da emissora", es: "Hoje na Globo — noticias, telenovela, deporte y la firma del canal" } },
             { grid: "trilho", chapter: { en: "08 · On-air studies", pt: "08 · Estudos on air", es: "08 · Estudios on air" }, kicker: { en: "4 routes", pt: "4 caminhos", es: "4 caminos" },
               head: { en: "One promo, *four routes.*", pt: "Uma chamada, *quatro caminhos.*", es: "Una promo, *cuatro caminos.*" },
-              text: { en: "One promo, drawn four ways: the gradient over the image (the films above), vertical colour bands, sliding panels and a typographic route. Click or use the arrows to flip through each album.", pt: "A mesma chamada, desenhada de quatro jeitos: o degradê sobre a imagem (os filmes lá em cima), faixas verticais de cor, painéis deslizantes e um caminho tipográfico. Clique ou use as setas pra folhear cada álbum.", es: "La misma promo, diseñada de cuatro maneras: el degradado sobre la imagen (los videos de arriba), franjas verticales de color, paneles que se deslizan y un camino tipográfico. Haz clic o usa las flechas para hojear cada álbum." },
+              text: { en: "One promo, drawn four ways: the gradient over the image (the films above), vertical color bands, sliding panels and a typographic route. Click or use the arrows to flip through each album.", pt: "A mesma chamada, desenhada de quatro jeitos: o degradê sobre a imagem (os filmes lá em cima), faixas verticais de cor, painéis deslizantes e um caminho tipográfico. Clique ou use as setas pra folhear cada álbum.", es: "La misma promo, diseñada de cuatro maneras: el degradado sobre la imagen (los videos de arriba), franjas verticales de color, paneles que se deslizan y un camino tipográfico. Haz clic o usa las flechas para hojear cada álbum." },
               pills: [{ en: "*1 · Gradient", pt: "*1 · Degradê", es: "*1 · Degradado" }, { en: "2 · Bands", pt: "2 · Faixas", es: "2 · Franjas" }, { en: "3 · Panels", pt: "3 · Painéis", es: "3 · Paneles" }, { en: "4 · Type", pt: "4 · Tipográfico", es: "4 · Tipográfico" }] },
             { text: { en: "Route 1 — Gradient", pt: "Caminho 1 — Degradê", es: "Camino 1 — Degradado" }, col: 1, span: 12 },
             { flip: [
@@ -941,7 +939,7 @@ window.SITE = {
           track: { id: "0BTub3Vk43uINbTv3tXNt7", name: "Mona Ki Ngi Xica", by: "Bonga" }, // Felipe, Dec 5 2026
           scope: { en: "Refresh // Branding // Visual and verbal identity // Full graphic package, on and offline", pt: "Refresh // Branding // Identidade visual e verbal // Pacote gráfico completo, on e offline", es: "Refresh // Branding // Identidad visual y verbal // Paquete gráfico completo, on y offline" },
           sector: { en: "International TV channel · Angola and Mozambique", pt: "Canal de TV internacional · Angola e Moçambique", es: "Canal de TV internacional · Angola y Mozambique" },
-          deliverables: { en: "Logo and versions, colour and gradients, typography, verbal identity, 3D signature, on-air package, brand book", pt: "Logo e versões, cores e degradês, tipografia, identidade verbal, assinatura 3D, pacote on air, brandbook", es: "Logo y versiones, colores y degradados, tipografía, identidad verbal, firma 3D, paquete on air, brandbook" },
+          deliverables: { en: "Logo and versions, color and gradients, typography, verbal identity, 3D signature, on-air package, brand book", pt: "Logo e versões, cores e degradês, tipografia, identidade verbal, assinatura 3D, pacote on air, brandbook", es: "Logo y versiones, colores y degradados, tipografía, identidad verbal, firma 3D, paquete on air, brandbook" },
           tags: { en: ["Branding", "Refresh", "OnAir", "VerbalIdentity"], pt: ["Branding", "Refresh", "OnAir", "IdentidadeVerbal"], es: ["Branding", "Refresh", "OnAir", "IdentidadVerbal"] },
           tools: ["Adobe CC"],
           image: "images/globo-on/cover-bege.jpg",
@@ -951,7 +949,7 @@ window.SITE = {
           heroAr: "1920/1080",
           theme: { bg: "#faf7ee", fg: "#1e1b18", mute: "#716a5e", line: "#e2dbc8", panel: "#f0eadb", accent: "#e71d73", accentText: "#c4145f", cursor: "#1a2bff" },
           summary: {
-            en: "A 2016 refresh of Globo On, Globo's channel for Angola and Mozambique: a new mark, a palette with no favourite colour, a voice built on one word, ON, and the on-air package that carries it all.",
+            en: "A 2016 refresh of Globo On, Globo's channel for Angola and Mozambique: a new mark, a palette with no favorite color, a voice built on one word, ON, and the on-air package that carries it all.",
             pt: "O refresh de 2016 do Globo On, o canal da Globo para Angola e Moçambique: marca nova, uma paleta sem cor preferida, uma voz construída sobre uma palavra, ON, e o pacote on air que leva tudo isso para a tela.",
             es: "El refresh de 2016 de Globo On, el canal de Globo para Angola y Mozambique: una marca nueva, una paleta sin color preferido, una voz construida sobre una palabra, ON, y el paquete on air que lo lleva todo a la pantalla.",
           },
@@ -959,7 +957,7 @@ window.SITE = {
           gallery: [
             { chapter: { en: "01 · Intro", pt: "01 · Intro", es: "01 · Intro" }, kicker: { en: "Angola · Mozambique · 2016", pt: "Angola · Moçambique · 2016", es: "Angola · Mozambique · 2016" },
               head: { en: "Stay *ON.*", pt: "Fique *ON.*", es: "Quédate *ON.*" },
-              text: { en: "Globo On is Globo's channel for Angola and Mozambique, launched in 2015. In 2016, on its first birthday, it got a refresh made with the Globo Internacional team: a new mark, new colours, a new voice and a new on-air package. It all starts with a 60-second film.", pt: "O Globo On é o canal da Globo para Angola e Moçambique, lançado em 2015. Em 2016, no primeiro aniversário, ganhou um refresh feito com a equipe da Globo Internacional: marca nova, cores novas, uma voz nova e um pacote on air novo. Tudo começa num filme de 60 segundos.", es: "Globo On es el canal de Globo para Angola y Mozambique, lanzado en 2015. En 2016, en su primer aniversario, recibió un refresh hecho con el equipo de Globo Internacional: una marca nueva, colores nuevos, una voz nueva y un paquete on air nuevo. Todo empieza con una película de 60 segundos." } },
+              text: { en: "Globo On is Globo's channel for Angola and Mozambique, launched in 2015. In 2016, on its first birthday, it got a refresh made with the Globo Internacional team: a new mark, new colors, a new voice and a new on-air package. It all starts with a 60-second film.", pt: "O Globo On é o canal da Globo para Angola e Moçambique, lançado em 2015. Em 2016, no primeiro aniversário, ganhou um refresh feito com a equipe da Globo Internacional: marca nova, cores novas, uma voz nova e um pacote on air novo. Tudo começa num filme de 60 segundos.", es: "Globo On es el canal de Globo para Angola y Mozambique, lanzado en 2015. En 2016, en su primer aniversario, recibió un refresh hecho con el equipo de Globo Internacional: una marca nueva, colores nuevos, una voz nueva y un paquete on air nuevo. Todo empieza con una película de 60 segundos." } },
             { video: "images/globo-on/filme-720.mp4", webm: "images/globo-on/filme-720.webm", poster: "images/globo-on/filme-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Institutional film — 60s", pt: "Filme institucional — 60s", es: "Película institucional — 60s" } },
             { chapter: { en: "02 · Challenge", pt: "02 · Desafio", es: "02 · Desafío" }, kicker: { en: "2015 → 2016", pt: "2015 → 2016", es: "2015 → 2016" },
               // Story from Felipe, Nov 11 2026: created from scratch in 2015, refresh at one year old, like Brazil's Viva but
@@ -976,9 +974,9 @@ window.SITE = {
             { goMarca: true, col: 1, span: 12 },
             { src: "images/globo-on/estudos/estudo-02-c.jpg", ar: "2000/1414", col: 1, span: 6, caption: { en: "Studies, March 2016 — weights of GLOBO against ON", pt: "Estudos, março de 2016 — pesos de GLOBO contra o ON", es: "Estudios, marzo de 2016 — pesos de GLOBO frente a ON" } },
             { src: "images/globo-on/estudos/estudo-04-c.jpg", ar: "2000/1414", col: 7, span: 6, caption: { en: "Studies, April 2016 — horizontal and vertical", pt: "Estudos, abril de 2016 — horizontal e vertical", es: "Estudios, abril de 2016 — horizontal y vertical" } },
-            { chapter: { en: "04 · Colour", pt: "04 · Cor", es: "04 · Color" }, kicker: { en: "Plurality and diversity", pt: "Pluralidade e diversidade", es: "Pluralidad y diversidad" },
-              head: { en: "A brand with *no favourite colour.*", pt: "Uma marca *sem cor preferida.*", es: "Una marca *sin color preferido.*" },
-              text: { en: "Like its parent brand, Globo On is always moving: six colours and a cream, mixed in gradients at 45°, always 75% of one and 25% of the other. The logo and text in negative are always cream, never white. On air, the gradient turns into diagonal bands.", pt: "Como a marca-mãe, o Globo On está sempre em movimento: seis cores e um creme, misturados em degradês a 45°, sempre 75% de uma e 25% de outra. Logo e textos em negativo são sempre creme, nunca branco. No ar, o degradê vira faixas diagonais.", es: "Como su marca madre, Globo On siempre está en movimiento: seis colores y un crema, mezclados en degradados a 45°, siempre 75% de uno y 25% del otro. El logo y los textos en negativo son siempre crema, nunca blancos. Al aire, el degradado se vuelve franjas diagonales." },
+            { chapter: { en: "04 · Color", pt: "04 · Cor", es: "04 · Color" }, kicker: { en: "Plurality and diversity", pt: "Pluralidade e diversidade", es: "Pluralidad y diversidad" },
+              head: { en: "A brand with *no favorite color.*", pt: "Uma marca *sem cor preferida.*", es: "Una marca *sin color preferido.*" },
+              text: { en: "Like its parent brand, Globo On is always moving: six colors and a cream, mixed in gradients at 45°, always 75% of one and 25% of the other. The logo and text in negative are always cream, never white. On air, the gradient turns into diagonal bands.", pt: "Como a marca-mãe, o Globo On está sempre em movimento: seis cores e um creme, misturados em degradês a 45°, sempre 75% de uma e 25% de outra. Logo e textos em negativo são sempre creme, nunca branco. No ar, o degradê vira faixas diagonais.", es: "Como su marca madre, Globo On siempre está en movimiento: seis colores y un crema, mezclados en degradados a 45°, siempre 75% de uno y 25% del otro. El logo y los textos en negativo son siempre crema, nunca blancos. Al aire, el degradado se vuelve franjas diagonales." },
               pillsAll: true, pills: ["#E71D73", "#E94E1B", "#32B3CA", "#FFCC00", "#A48A7B", "#F5F0E0"] },
             { goCores: true, col: 1, span: 12 },
             { chapter: { en: "05 · Type", pt: "05 · Tipografia", es: "05 · Tipografía" }, kicker: "Brandon Grotesque · Futura",
@@ -1002,9 +1000,9 @@ window.SITE = {
             { src: "images/globo-on/onair/fique-on-03.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "FIQUE ON, the signature in 3D", pt: "FIQUE ON, a assinatura em 3D", es: "FIQUE ON, la firma en 3D" } },
             { src: "images/globo-on/onair/fique-on-05.jpg", ar: "16/9", col: 1, span: 4 },
             { src: "images/globo-on/onair/fique-on-04.jpg", ar: "16/9", col: 5, span: 4 },
-            { src: "images/globo-on/onair/fique-on-06.jpg", ar: "16/9", col: 9, span: 4, caption: { en: "One card per colour", pt: "Uma cartela por cor", es: "Una cartela por color" } },
+            { src: "images/globo-on/onair/fique-on-06.jpg", ar: "16/9", col: 9, span: 4, caption: { en: "One card per color", pt: "Uma cartela por cor", es: "Una cartela por color" } },
             { src: "images/globo-on/fique-on-3d-1.jpg", ar: "16/9", col: 1, span: 6 },
-            { src: "images/globo-on/fique-on-3d-2.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "White on white — the object before the colour", pt: "Branco sobre branco — o objeto antes da cor", es: "Blanco sobre blanco — el objeto antes del color" } },
+            { src: "images/globo-on/fique-on-3d-2.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "White on white — the object before the color", pt: "Branco sobre branco — o objeto antes da cor", es: "Blanco sobre blanco — el objeto antes del color" } },
             { grid: "fluxo", fullWidthIntro: true, chapter: { en: "08 · On air", pt: "08 · No ar", es: "08 · Al aire" }, kicker: { en: "On air 2016", pt: "On air 2016", es: "On air 2016" },
               head: { en: "From *You're watching* to *Today.*", pt: "Do *Você está assistindo* ao *Hoje.*", es: "De *Estás viendo* a *Hoy.*" },
               text: { en: "The system on screen: schedule cards with the photo cut by an arc, Luanda and Maputo times side by side, and a FIQUE ON card closing each vignette.", pt: "O sistema na tela: os cards de programação com a foto recortada por um arco, os horários de Luanda e Maputo lado a lado e uma cartela FIQUE ON fechando cada vinheta.", es: "El sistema en pantalla: las tarjetas de programación con la foto cortada por un arco, los horarios de Luanda y Maputo lado a lado y una cartela FIQUE ON que cierra cada viñeta." } },
@@ -1012,7 +1010,7 @@ window.SITE = {
             { video: "images/globo-on/onair/assistindo-azul-escuro.mp4", webm: "images/globo-on/onair/assistindo-azul-escuro.webm", poster: "images/globo-on/onair/assistindo-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
             { video: "images/globo-on/onair/assistindo-laranja.mp4", webm: "images/globo-on/onair/assistindo-laranja.webm", poster: "images/globo-on/onair/assistindo-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
             { video: "images/globo-on/onair/assistindo-azul.mp4", webm: "images/globo-on/onair/assistindo-azul.webm", poster: "images/globo-on/onair/assistindo-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
-            { video: "images/globo-on/onair/assistindo-bege.mp4", webm: "images/globo-on/onair/assistindo-bege.webm", poster: "images/globo-on/onair/assistindo-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "You're watching — the same card in other colours", pt: "Você está assistindo — o mesmo card em outras cores", es: "Estás viendo — la misma tarjeta en otros colores" } },
+            { video: "images/globo-on/onair/assistindo-bege.mp4", webm: "images/globo-on/onair/assistindo-bege.webm", poster: "images/globo-on/onair/assistindo-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "You're watching — the same card in other colors", pt: "Você está assistindo — o mesmo card em outras cores", es: "Estás viendo — la misma tarjeta en otros colores" } },
             { video: "images/globo-on/onair/dia-azul-escuro.mp4", webm: "images/globo-on/onair/dia-azul-escuro.webm", poster: "images/globo-on/onair/dia-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "Show of the day — the photo inside the circle, Luanda and Maputo times, and the seal closing it", pt: "Programa do dia — a foto dentro do círculo, os horários de Luanda e Maputo e o selo fechando", es: "Programa del día — la foto dentro del círculo, los horarios de Luanda y Maputo y el sello que cierra" } },
             { video: "images/globo-on/onair/dia-rosa.mp4", webm: "images/globo-on/onair/dia-rosa.webm", poster: "images/globo-on/onair/dia-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
             { video: "images/globo-on/onair/dia-laranja.mp4", webm: "images/globo-on/onair/dia-laranja.webm", poster: "images/globo-on/onair/dia-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
@@ -1022,10 +1020,10 @@ window.SITE = {
             { video: "images/globo-on/onair/hoje-azul-escuro.mp4", webm: "images/globo-on/onair/hoje-azul-escuro.webm", poster: "images/globo-on/onair/hoje-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
             { video: "images/globo-on/onair/hoje-laranja.mp4", webm: "images/globo-on/onair/hoje-laranja.webm", poster: "images/globo-on/onair/hoje-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
             { video: "images/globo-on/onair/hoje-azul.mp4", webm: "images/globo-on/onair/hoje-azul.webm", poster: "images/globo-on/onair/hoje-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
-            { video: "images/globo-on/onair/hoje-bege.mp4", webm: "images/globo-on/onair/hoje-bege.webm", poster: "images/globo-on/onair/hoje-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "Today — the same card in other colours", pt: "Hoje — o mesmo card em outras cores", es: "Hoy — la misma tarjeta en otros colores" } },
+            { video: "images/globo-on/onair/hoje-bege.mp4", webm: "images/globo-on/onair/hoje-bege.webm", poster: "images/globo-on/onair/hoje-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "Today — the same card in other colors", pt: "Hoje — o mesmo card em outras cores", es: "Hoy — la misma tarjeta en otros colores" } },
             { grid: "fluxo", fullWidthIntro: true, chapter: { en: "09 · Styleframes", pt: "09 · Styleframes", es: "09 · Styleframes" }, kicker: { en: "The originals, 2016", pt: "Os originais, 2016", es: "Los originales, 2016" },
               head: { en: "The screen, *frame by frame.*", pt: "A tela, *quadro a quadro.*", es: "La pantalla, *cuadro a cuadro.*" },
-              text: { en: "The original styleframes, before they moved: the week line-up, Watch now, Today and Tomorrow, each show in its own colour, with Luanda and Maputo times side by side.", pt: "Os styleframes originais, antes de ganharem movimento: a grade da semana, o Assista agora, o Hoje e o Amanhã, cada programa na sua cor, com os horários de Luanda e Maputo lado a lado.", es: "Los styleframes originales, antes de moverse: la programación de la semana, Assista agora, Hoje y Amanhã, cada programa en su color, con los horarios de Luanda y Maputo lado a lado." } },
+              text: { en: "The original styleframes, before they moved: the week line-up, Watch now, Today and Tomorrow, each show in its own color, with Luanda and Maputo times side by side.", pt: "Os styleframes originais, antes de ganharem movimento: a grade da semana, o Assista agora, o Hoje e o Amanhã, cada programa na sua cor, com os horários de Luanda e Maputo lado a lado.", es: "Los styleframes originales, antes de moverse: la programación de la semana, Assista agora, Hoje y Amanhã, cada programa en su color, con los horarios de Luanda y Maputo lado a lado." } },
             { loop: { frames: ["images/globo-on/styleframes/semana-seq-a.jpg", "images/globo-on/styleframes/semana-seq-b.jpg", "images/globo-on/styleframes/semana-seq-c.jpg", "images/globo-on/styleframes/semana-seq-d.jpg", "images/globo-on/styleframes/semana-seq-e.jpg", "images/globo-on/styleframes/semana-seq-f.jpg", "images/globo-on/styleframes/semana-seq-g.jpg", "images/globo-on/styleframes/semana-seq-h.jpg", "images/globo-on/styleframes/semana-seq-i.jpg", "images/globo-on/styleframes/semana-seq-j.jpg"], fps: 3, ar: "16/9" }, caption: { en: "Series of the week — the promo frame by frame, Monday to Friday", pt: "Séries da semana — a chamada quadro a quadro, de segunda a sexta", es: "Series de la semana — la promo cuadro a cuadro, de lunes a viernes" }, col: 1, span: 12 }, // was a frame mosaic (Nov 16 2026)
             { goFrames: [
                 { src: "images/globo-on/styleframes/semana-1.jpg", big: true },
@@ -1057,7 +1055,7 @@ window.SITE = {
       role: { en: "Lead Designer / Illustrator", pt: "Lead Designer / Ilustrador", es: "Lead Designer / Ilustrador" },
       scope: { en: "TV opening // Style frames // Motion", pt: "Abertura de TV // Style frames // Motion", es: "Apertura de TV // Style frames // Motion" },
       sector: { en: "TV · Entertainment", pt: "TV · Entretenimento", es: "TV · Entretenimiento" },
-      deliverables: { en: "Opening (black & white base and colour version), style frames, logo and logo animation", pt: "Abertura (base P&B e versão colorida), style frames, logo e animação do logo", es: "Apertura (base en B&N y versión a color), style frames, logo y animación del logo" },
+      deliverables: { en: "Opening (black & white base and color version), style frames, logo and logo animation", pt: "Abertura (base P&B e versão colorida), style frames, logo e animação do logo", es: "Apertura (base en B&N y versión a color), style frames, logo y animación del logo" },
       tags: { en: ["TVOpening", "StyleFrames", "Motion"], pt: ["AberturaDeTV", "StyleFrames", "Motion"], es: ["AperturaDeTV", "StyleFrames", "Motion"] },
       theme: { bg: "#000000", fg: "#ffffff", mute: "#8e8e8e", line: "#2a2a2a", panel: "#111111", accent: "#ffffff" },
       tools: ["Adobe CC"],
@@ -1083,10 +1081,10 @@ window.SITE = {
           head: { en: "One base, *any film.*", pt: "Uma base, *qualquer filme.*", es: "Una base, *cualquier película.*" },
           text: { en: "The opening was built first in black and white, with no film inside: paper, ink stains, scratched film stock and the title. That base carries the whole sequence, from Globo Apresenta to the Cinema Especial logo.", pt: "A abertura nasceu em preto e branco, sem filme nenhum dentro: papel, manchas de tinta, película riscada e o título. Essa base segura a sequência inteira, do Globo Apresenta ao logo do Cinema Especial.", es: "La apertura nació en blanco y negro, sin ninguna película adentro: papel, manchas de tinta, película rayada y el título. Esa base sostiene toda la secuencia, desde Globo Apresenta hasta el logo de Cinema Especial." } },
         { loop: { frames: ["images/cinema-especial/base-01.jpg", "images/cinema-especial/base-02.jpg", "images/cinema-especial/base-03.jpg", "images/cinema-especial/base-04.jpg", "images/cinema-especial/base-05.jpg", "images/cinema-especial/base-06.jpg", "images/cinema-especial/base-07.jpg"], fps: 3, ar: "16/9" }, caption: { en: "Black & white base", pt: "Base P&B", es: "Base en B&N" }, col: 1, span: 12 }, // v2: was a flip of these frames (Nov 16 2026)
-        { chapter: { en: "04 · Colour version", pt: "04 · Versão colorida", es: "04 · Versión a color" }, kicker: { en: "The film of the night", pt: "O filme da noite", es: "La película de la noche" },
+        { chapter: { en: "04 · Color version", pt: "04 · Versão colorida", es: "04 · Versión a color" }, kicker: { en: "The film of the night", pt: "O filme da noite", es: "La película de la noche" },
           head: { en: "The same base, now *on fire.*", pt: "A mesma base, agora *pegando fogo.*", es: "La misma base, ahora *en llamas.*" },
           text: { en: "Over the same base, the paper turns warm, the ink burns in reds and browns, and the stars of the night's film surface from the stains while CINEMA and ESPECIAL slide in.", pt: "Na mesma base, o papel esquenta, a tinta queima em vermelhos e marrons e os astros do filme da noite surgem das manchas enquanto CINEMA e ESPECIAL deslizam pra dentro.", es: "Sobre la misma base, el papel se calienta, la tinta arde en rojos y marrones, y las estrellas de la película de la noche surgen de las manchas mientras CINEMA y ESPECIAL se deslizan en pantalla." } },
-        { loop: { frames: ["images/cinema-especial/color-01.jpg", "images/cinema-especial/color-02.jpg", "images/cinema-especial/color-03.jpg", "images/cinema-especial/color-04.jpg", "images/cinema-especial/color-05.jpg", "images/cinema-especial/color-06.jpg", "images/cinema-especial/color-07.jpg"], fps: 3, ar: "16/9" }, caption: { en: "Colour version", pt: "Versão colorida", es: "Versión a color" }, col: 1, span: 12 }, // v2: was a flip of these frames (Nov 16 2026)
+        { loop: { frames: ["images/cinema-especial/color-01.jpg", "images/cinema-especial/color-02.jpg", "images/cinema-especial/color-03.jpg", "images/cinema-especial/color-04.jpg", "images/cinema-especial/color-05.jpg", "images/cinema-especial/color-06.jpg", "images/cinema-especial/color-07.jpg"], fps: 3, ar: "16/9" }, caption: { en: "Color version", pt: "Versão colorida", es: "Versión a color" }, col: 1, span: 12 }, // v2: was a flip of these frames (Nov 16 2026)
         { fullWidthIntro: true, chapter: { en: "05 · Opening", pt: "05 · Abertura", es: "05 · Apertura" }, kicker: { en: "Globo's movie slot", pt: "A faixa de filmes da Globo", es: "La franja de películas de Globo" }, grid: "fluxo",
           head: { en: "Ink, old film and the *hero of the night.*", pt: "Tinta, película antiga e o *herói da noite.*", es: "Tinta, película antigua y el *héroe de la noche.*" },
           text: { en: "Ink spreads over old film stock, the featured film's hero surfaces from the stains, and the title lands before the Globo mark closes.", pt: "A tinta se espalha sobre película antiga, o herói do filme da noite surge das manchas e o título entra antes da marca da Globo fechar.", es: "La tinta se esparce sobre película antigua, el héroe del filme de la noche surge de las manchas y el título entra antes de que cierre la marca Globo." } },
@@ -1113,7 +1111,7 @@ window.SITE = {
       hero: "bleed",
       heroAr: "16/9",
       summary: {
-        en: "A stage built for familiar faces in unfamiliar roles. In Globo's 2017 musical reality PopStar, 14 TV personalities took the spotlight as singers. I worked on the show's opening: a star-shaped identity moving from a stripped-back graphic symbol into a colourful, glowing entertainment spectacle.",
+        en: "A stage built for familiar faces in unfamiliar roles. In Globo's 2017 musical reality PopStar, 14 TV personalities took the spotlight as singers. I worked on the show's opening: a star-shaped identity moving from a stripped-back graphic symbol into a colorful, glowing entertainment spectacle.",
         pt: "Um palco pra rostos conhecidos em papéis inesperados. No PopStar, reality musical da Globo de 2017, 14 personalidades da TV encararam o microfone como cantores. Trabalhei na abertura do programa: uma identidade em torno da estrela, que sai de um símbolo gráfico enxuto e vira um espetáculo de luz e cor.", es: "Un escenario para caras conocidas en papeles inesperados. En PopStar, el reality musical de Globo de 2017, 14 personalidades de la TV se animaron a cantar frente al micrófono. Trabajé en la apertura del programa: una identidad construida alrededor de la estrella, que pasa de un símbolo gráfico mínimo a un espectáculo de luz y color.",
       },
       layout: "loose", grid: "fluxo",
@@ -1131,7 +1129,7 @@ window.SITE = {
         { video: "images/popstar/opening-v2.mp4", webm: "images/popstar/opening.webm", poster: "images/popstar/neon.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Original PopStar opening · TV Globo · 2017", pt: "Abertura original do PopStar · TV Globo · 2017", es: "Apertura original de PopStar · TV Globo · 2017" } },
         { chapter: { en: "03 · Showtime", pt: "03 · Hora do show", es: "03 · Hora del show" }, kicker: { en: "The on-screen expression", pt: "A identidade na tela", es: "La identidad en pantalla" },
           head: { en: "From black lines to *neon lights.*", pt: "Do traço preto às *luzes de neon.*", es: "Del trazo negro a las *luces de neón.*" },
-          text: { en: "The restrained graphic foundation transforms into a bright stage-world of glowing lines, saturated colour and showtime spectacle.", pt: "A base gráfica contida vira um universo de palco: linhas luminosas, cores saturadas e clima de grande show.", es: "La base gráfica contenida se convierte en un universo de escenario: líneas luminosas, colores saturados y clima de gran show." } },
+          text: { en: "The restrained graphic foundation transforms into a bright stage-world of glowing lines, saturated color and showtime spectacle.", pt: "A base gráfica contida vira um universo de palco: linhas luminosas, cores saturadas e clima de grande show.", es: "La base gráfica contenida se convierte en un universo de escenario: líneas luminosas, colores saturados y clima de gran show." } },
         { src: "images/popstar/neon.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "PopStar — final on-screen identity", pt: "PopStar — identidade final na tela", es: "PopStar — identidad final en pantalla" } },
         { chapter: { en: "04 · On air", pt: "04 · No ar", es: "04 · Al aire" }, kicker: { en: "Sunday afternoons · Globo", pt: "Domingo à tarde · Globo", es: "Domingos por la tarde · Globo" },
           head: { en: "Familiar faces. *Unexpected voices.*", pt: "Rostos conhecidos. *Vozes inesperadas.*", es: "Rostros conocidos. *Voces inesperadas.*" },
@@ -1174,7 +1172,7 @@ window.SITE = {
             { src: "images/globo/globotipo-familia.jpg", ar: "1901/1028", col: 1, span: 12, caption: { en: "Globotipo, the family that grew out of it", pt: "Globotipo, a família que saiu daqui", es: "Globotipo, la familia que salió de aquí" } },
             { chapter: { en: "03 · Brand", pt: "03 · Marca", es: "03 · Marca" }, kicker: { en: "Logo and symbol", pt: "Logo e símbolo", es: "Logo y símbolo" },
               head: { en: "Globo's circle *hits play.*", pt: "O círculo da Globo *aperta o play.*", es: "El círculo de Globo *le da play.*" },
-              text: { en: "The symbol joins the Globo circle to a play button. In the vignette, strokes and colour build the full name, which then folds into the symbol.", pt: "O símbolo junta o círculo da Globo com o botão de play. Na vinheta, traços e cor vão montando o nome inteiro, que depois se fecha no símbolo.", es: "El símbolo junta el círculo de Globo con el botón de play. En la viñeta, trazos y color van armando el nombre completo, que después se cierra en el símbolo." } },
+              text: { en: "The symbol joins the Globo circle to a play button. In the vignette, strokes and color build the full name, which then folds into the symbol.", pt: "O símbolo junta o círculo da Globo com o botão de play. Na vinheta, traços e cor vão montando o nome inteiro, que depois se fecha no símbolo.", es: "El símbolo junta el círculo de Globo con el botón de play. En la viñeta, trazos y color van armando el nombre completo, que después se cierra en el símbolo." } },
             { loop: { frames: ["images/globoplay/logo-01.jpg", "images/globoplay/logo-02.jpg", "images/globoplay/logo-03.jpg", "images/globoplay/logo-04.jpg", "images/globoplay/logo-05.jpg", "images/globoplay/logo-06.jpg"], fps: 4, ar: "1920/480" }, caption: { en: "Vignette", pt: "Vinheta", es: "Viñeta" }, col: 1, span: 12 }, // v2: was a flip of these frames (Nov 16 2026)
             { chapter: { en: "04 · Launch", pt: "04 · Lançamento", es: "04 · Lanzamiento" }, kicker: { en: "Launch film", pt: "Filme de lançamento", es: "Comercial de lanzamiento" },
               head: { en: "Globo's faces, *in the palm of your hand.*", pt: "Os rostos da Globo *na palma da mão.*", es: "Los rostros de Globo, *en la palma de tu mano.*" },
@@ -1198,20 +1196,20 @@ window.SITE = {
       image: "images/tela-quente/render-branco.jpg",
       coverVideo: { mp4: "images/tela-quente/abertura.mp4", webm: "images/tela-quente/abertura.webm" }, // v2: film-first cover (Nov 16 2026)
       summary: {
-        en: "New opening for Tela Quente, one of Brazil's most classic movie slots, on Globo. The red and silver look gives way to Globo's white and 3D, and the coloured screens of the original logo come back as a rainbow.",
+        en: "New opening for Tela Quente, one of Brazil's most classic movie slots, on Globo. The red and silver look gives way to Globo's white and 3D, and the colored screens of the original logo come back as a rainbow.",
         pt: "Nova abertura da Tela Quente, uma das sessões de cinema mais clássicas do Brasil, na Globo. Sai o visual vermelho e prateado, entram o branco e o 3D da Globo, e as telas coloridas do logo original voltam em arco-íris.", es: "Nueva apertura de Tela Quente, una de las funciones de cine más clásicas de Brasil, en Globo. Sale el look rojo y plateado, entran el blanco y el 3D de Globo, y las pantallas de colores del logo original vuelven en arcoíris.",
       },
       layout: "loose", grid: "trilho",
       gallery: [
         { chapter: { en: "01 · Challenge", pt: "01 · Desafio", es: "01 · Desafío" }, kicker: { en: "Where it started", pt: "Onde tudo começou", es: "Dónde empezó todo" },
-          head: { en: "Bring back the *coloured screens.*", pt: "Trazer de volta as *telas coloridas.*", es: "Traer de vuelta las *pantallas de colores.*" },
-          text: { en: "The Tela Quente opening was all red and silver. I wanted to bring back the classic version, with coloured screens, and take it to Globo's new look: lots of white and 3D.", pt: "A abertura da Tela Quente era toda vermelha e prateada. Eu quis trazer de volta a versão clássica, com as telas coloridas, e levar isso pro visual novo da Globo: muito branco e 3D.", es: "La apertura de Tela Quente era toda roja y plateada. Quise traer de vuelta la versión clásica, con las pantallas de colores, y llevarla al nuevo look de Globo: mucho blanco y 3D." } },
+          head: { en: "Bring back the *colored screens.*", pt: "Trazer de volta as *telas coloridas.*", es: "Traer de vuelta las *pantallas de colores.*" },
+          text: { en: "The Tela Quente opening was all red and silver. I wanted to bring back the classic version, with colored screens, and take it to Globo's new look: lots of white and 3D.", pt: "A abertura da Tela Quente era toda vermelha e prateada. Eu quis trazer de volta a versão clássica, com as telas coloridas, e levar isso pro visual novo da Globo: muito branco e 3D.", es: "La apertura de Tela Quente era toda roja y plateada. Quise traer de vuelta la versión clásica, con las pantallas de colores, y llevarla al nuevo look de Globo: mucho blanco y 3D." } },
         { src: "images/tela-quente/logo-1999.jpg", ar: "820/593", col: 1, span: 5, caption: { en: "The classic logo, 1999 — historical reference", pt: "O logo clássico, 1999 — referência histórica", es: "El logo clásico, 1999 — referencia histórica" } },
         { video: "images/tela-quente/abertura-anterior.mp4", webm: "images/tela-quente/abertura-anterior.webm", poster: "images/tela-quente/abertura-anterior-poster.jpg", ar: "16/9", col: 6, span: 7, caption: { en: "The previous opening, red and silver — reference", pt: "A abertura anterior, vermelha e prateada — referência", es: "La apertura anterior, roja y plateada — referencia" } },
-        { chapter: { en: "02 · Concept", pt: "02 · Conceito", es: "02 · Concepto" }, kicker: { en: "White, 3D and colour", pt: "Branco, 3D e cor", es: "Blanco, 3D y color" },
+        { chapter: { en: "02 · Concept", pt: "02 · Conceito", es: "02 · Concepto" }, kicker: { en: "White, 3D and color", pt: "Branco, 3D e cor", es: "Blanco, 3D y color" },
           head: { en: "All white, and the screens *in rainbow.*", pt: "Tudo branco, e as telas *em arco-íris.*", es: "Todo blanco, y las pantallas *en arcoíris.*" },
-          text: { en: "The letters became white 3D blocks and the screens of the E got their colour back, in a parallel with the LGBT rainbow flag, a conversation also happening at the time.", pt: "As letras viraram blocos brancos em 3D e as telas do E ganharam cor de novo, num paralelo com a bandeira LGBT do arco-íris, uma conversa que também estava rolando na época.", es: "Las letras se volvieron bloques blancos en 3D y las pantallas de la E volvieron a tener color, en un paralelo con la bandera arcoíris LGBT, una conversación que también estaba en el aire en ese momento." },
-          pills: [{ en: "White", pt: "Branco", es: "Blanco" }, "3D", { en: "*Coloured screens", pt: "*Telas coloridas", es: "*Pantallas de colores" }, { en: "Rainbow", pt: "Arco-íris", es: "Arcoíris" }] },
+          text: { en: "The letters became white 3D blocks and the screens of the E got their color back, in a parallel with the LGBT rainbow flag, a conversation also happening at the time.", pt: "As letras viraram blocos brancos em 3D e as telas do E ganharam cor de novo, num paralelo com a bandeira LGBT do arco-íris, uma conversa que também estava rolando na época.", es: "Las letras se volvieron bloques blancos en 3D y las pantallas de la E volvieron a tener color, en un paralelo con la bandera arcoíris LGBT, una conversación que también estaba en el aire en ese momento." },
+          pills: [{ en: "White", pt: "Branco", es: "Blanco" }, "3D", { en: "*Colored screens", pt: "*Telas coloridas", es: "*Pantallas de colores" }, { en: "Rainbow", pt: "Arco-íris", es: "Arcoíris" }] },
         { src: "images/tela-quente/cover.jpg", ar: "2000/1124", col: 1, span: 12, caption: { en: "The new logo, white 3D with the rainbow screens", pt: "O novo logo, 3D branco com as telas em arco-íris", es: "El nuevo logo, 3D blanco con las pantallas en arcoíris" } },
         { chapter: { en: "03 · Opening", pt: "03 · Abertura", es: "03 · Apertura" }, kicker: { en: "The final opening", pt: "A abertura final", es: "La apertura final" },
           head: { en: "Glass, light and the logo *floating in the studio.*", pt: "Vidro, luz e o logo *flutuando no estúdio.*", es: "Vidrio, luz y el logo *flotando en el estudio.*" },
@@ -1225,9 +1223,9 @@ window.SITE = {
         { src: "images/tela-quente/filme-no-olho-do-tornado.jpg", ar: "16/9", col: 9, span: 4, caption: { en: "Into the Storm", pt: "No Olho do Tornado", es: "En el tornado" } },
         { chapter: { en: "05 · Process", pt: "05 · Processo", es: "05 · Proceso" }, kicker: { en: "Animatic · studies", pt: "Animático · estudos", es: "Animatic · estudios" },
           head: { en: "Before the final, *other paths.*", pt: "Antes da versão final, *outros caminhos.*", es: "Antes de la versión final, *otros caminos.*" },
-          text: { en: "The first animatic set the logo in an all-white world: a popcorn bucket opens onto it, surrounded by films turned into white objects. Another study dropped coloured glass pieces into the logo.", pt: "O primeiro animático colocava o logo num mundo todo branco: um balde de pipoca se abre e revela o logo, cercado de filmes transformados em objetos brancos. Outro estudo jogava peças de vidro coloridas sobre o logo.", es: "El primer animatic ponía el logo en un mundo todo blanco: un balde de palomitas se abre y revela el logo, rodeado de películas convertidas en objetos blancos. Otro estudio dejaba caer piezas de vidrio de colores sobre el logo." } },
+          text: { en: "The first animatic set the logo in an all-white world: a popcorn bucket opens onto it, surrounded by films turned into white objects. Another study dropped colored glass pieces into the logo.", pt: "O primeiro animático colocava o logo num mundo todo branco: um balde de pipoca se abre e revela o logo, cercado de filmes transformados em objetos brancos. Outro estudo jogava peças de vidro coloridas sobre o logo.", es: "El primer animatic ponía el logo en un mundo todo blanco: un balde de palomitas se abre y revela el logo, rodeado de películas convertidas en objetos blancos. Otro estudio dejaba caer piezas de vidrio de colores sobre el logo." } },
         { video: "images/tela-quente/animatico.mp4", webm: "images/tela-quente/animatico.webm", poster: "images/tela-quente/animatico-poster.jpg", ar: "16/9", col: 1, span: 6, caption: { en: "First animatic — 6s", pt: "Primeiro animático — 6s", es: "Primer animatic — 6s" } },
-        { video: "images/tela-quente/estudo-vidro.mp4", webm: "images/tela-quente/estudo-vidro.webm", poster: "images/tela-quente/estudo-vidro-poster.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "Study, coloured glass — 8s", pt: "Estudo, vidro colorido — 8s", es: "Estudio, vidrio de colores — 8s" } },
+        { video: "images/tela-quente/estudo-vidro.mp4", webm: "images/tela-quente/estudo-vidro.webm", poster: "images/tela-quente/estudo-vidro-poster.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "Study, colored glass — 8s", pt: "Estudo, vidro colorido — 8s", es: "Estudio, vidrio de colores — 8s" } },
         { src: "images/tela-quente/render-branco-icones.jpg", ar: "1920/1078", col: 1, span: 12, caption: { en: "The white world of the animatic, films turned into objects", pt: "O mundo branco do animático, com filmes virando objetos", es: "El mundo blanco del animatic, películas convertidas en objetos" } },
         { chapter: { en: "06 · Behind the scenes", pt: "06 · Bastidores", es: "06 · Detrás de cámaras" }, kicker: { en: "Many people, many ideas", pt: "Muita gente, muitas ideias", es: "Mucha gente, muchas ideas" },
           head: { en: "One opening, *many ideas.*", pt: "Uma abertura, *muitas ideias.*", es: "Una apertura, *muchas ideas.*" },
@@ -1264,7 +1262,7 @@ window.SITE = {
           text: { en: "An investment company shouldn't sound like any other sponsor. The crossed-out word becomes a statement that works for the Brazilian Olympic Committee and for sport as a whole.", pt: "Uma empresa de investimentos não podia soar como qualquer patrocinador. A palavra riscada vira um posicionamento que serve pro Comitê Olímpico Brasileiro e pro esporte como um todo.", es: "Una empresa de inversiones no podía sonar como cualquier patrocinador. La palabra tachada se convierte en un posicionamiento que sirve para el Comité Olímpico Brasileño y para el deporte en general." } },
         { swap: { before: { en: "Patrocinadora", pt: "Patrocinadora", es: "Patrocinadora" }, after: { en: "Investidora", pt: "Investidora", es: "Investidora" } }, col: 1, span: 12 },
         { chapter: { en: "02 · Key visuals", pt: "02 · Key visuals", es: "02 · Key visuals" }, kicker: { en: "Black, white and gold", pt: "Preto, branco e dourado", es: "Negro, blanco y dorado" },
-          head: { en: "The athlete at the centre, the *investment* around them.", pt: "O atleta no centro, o *investimento* em volta.", es: "El atleta en el centro, la *inversión* alrededor." },
+          head: { en: "The athlete at the center, the *investment* around them.", pt: "O atleta no centro, o *investimento* em volta.", es: "El atleta en el centro, la *inversión* alrededor." },
           text: { en: "Black and white portraits of the athletes, lit by a spray of gold, with the crossed-out sign-off always at hand.", pt: "Retratos dos atletas em preto e branco, iluminados por uma explosão dourada, com a assinatura riscada sempre por perto.", es: "Retratos de los atletas en blanco y negro, iluminados por una explosión dorada, con la firma tachada siempre cerca." } },
         { src: "images/xp/design-01.jpg", ar: "16/9", col: 1, span: 12 },
         { src: "images/xp/design-02.jpg", ar: "16/9", col: 1, span: 12 },
@@ -1309,14 +1307,14 @@ window.SITE = {
         { chapter: { en: "01 · Intro", pt: "01 · Intro", es: "01 · Intro" }, kicker: { en: "Digital Marketing Academy", pt: "Digital Marketing Academy", es: "Digital Marketing Academy" },
           head: { en: "Every screen starts with a *pixel.*", pt: "Toda tela começa num *pixel.*", es: "Toda pantalla empieza en un *pixel.*" },
           text: { en: "A school for digital marketing needed a brand that spoke the language of its subject. The idea starts at the smallest unit of a screen: the pixel. From it come the monogram, the palette, the pattern and everything the academy puts out into the world.", pt: "Uma escola de marketing digital precisava de uma marca que falasse a língua do que ensina. A ideia parte da menor unidade de uma tela: o pixel. Dele saem o monograma, a paleta, o padrão e tudo o que a academia põe no mundo.", es: "Una escuela de marketing digital necesitaba una marca que hablara el idioma de lo que enseña. La idea parte de la unidad más pequeña de una pantalla: el pixel. De ahí salen el monograma, la paleta, el patrón y todo lo que la academia pone en el mundo." } },
-        { src: "images/dma/teaser-four.jpg", ar: "2000/900", col: 1, span: 12, caption: { en: "One message, four colourways", pt: "Uma mensagem, quatro cores", es: "Un mensaje, cuatro colores" } },
+        { src: "images/dma/teaser-four.jpg", ar: "2000/900", col: 1, span: 12, caption: { en: "One message, four colorways", pt: "Uma mensagem, quatro cores", es: "Un mensaje, cuatro colores" } },
         { chapter: { en: "02 · Challenge", pt: "02 · Desafio", es: "02 · Desafío" }, kicker: { en: "The brief", pt: "O briefing", es: "El brief" },
           head: { en: "One academy, *one face.*", pt: "Uma academia, *uma cara só.*", es: "Una academia, *una sola cara.*" },
           text: { en: "Under contract with JBS, I worked directly with then-CMO Sérgio Valente. He wanted a digital academy to mentor staff and leaders at Seara, Swift, Friboi and the group's other companies, with one name and one face. Digital Marketing Academy was born from the pixel, and went on to become the base for all of JBS's digital initiatives.", pt: "Contratado pela JBS, trabalhei direto com o Sérgio Valente, CMO na época. Ele queria uma academia digital pra mentorar funcionários e líderes da Seara, Swift, Friboi e outras empresas do grupo, com um nome e uma cara só. Daí nasceu a Digital Marketing Academy, a partir do pixel, que virou a base de todas as iniciativas digitais da JBS.", es: "Contratado por JBS, trabajé directo con Sérgio Valente, el CMO de ese momento. Él quería una academia digital para mentorear a empleados y líderes de Seara, Swift, Friboi y otras empresas del grupo, con un solo nombre y una sola cara. De ahí nació Digital Marketing Academy, a partir del pixel, que se volvió la base de todas las iniciativas digitales de JBS." } },
         { src: "images/dma/mockup-stage.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "The academy on the big screen", pt: "A academia no telão", es: "La academia en la pantalla grande" } },
         { chapter: { en: "03 · The pixel", pt: "03 · O pixel", es: "03 · El pixel" }, kicker: "pix · el",
           head: { en: "The heart of the brand is *a pixel.*", pt: "O coração da marca é *um pixel.*", es: "El corazón de la marca es *un pixel.*" },
-          text: { en: "Pixel comes from pix (pictures) and el (element): the smallest element of an image on a screen. Each one alone is just a coloured square; thousands together make any picture. The brand works the same way, square by square.", pt: "Pixel vem de pix (pictures, imagens) e el (element, elemento): a menor parte de uma imagem numa tela. Sozinho é só um quadradinho colorido; aos milhares, forma qualquer imagem. A marca funciona do mesmo jeito, quadradinho por quadradinho.", es: "Pixel viene de pix (pictures, imágenes) y el (element, elemento): la parte más pequeña de una imagen en una pantalla. Solo es apenas un cuadrito de color; por miles, forma cualquier imagen. La marca funciona igual, cuadrito por cuadrito." } },
+          text: { en: "Pixel comes from pix (pictures) and el (element): the smallest element of an image on a screen. Each one alone is just a colored square; thousands together make any picture. The brand works the same way, square by square.", pt: "Pixel vem de pix (pictures, imagens) e el (element, elemento): a menor parte de uma imagem numa tela. Sozinho é só um quadradinho colorido; aos milhares, forma qualquer imagem. A marca funciona do mesmo jeito, quadradinho por quadradinho.", es: "Pixel viene de pix (pictures, imágenes) y el (element, elemento): la parte más pequeña de una imagen en una pantalla. Solo es apenas un cuadrito de color; por miles, forma cualquier imagen. La marca funciona igual, cuadrito por cuadrito." } },
         { word: { glyph: "pixel", lang: "en", head: "pix·el · pixel", note: { en: "noun · pix (pictures) + el (element), the smallest element of a digital image", pt: "subst. · pix (pictures) + el (element), a menor parte de uma imagem digital", es: "sust. · pix (pictures) + el (element), la parte más pequeña de una imagen digital" } }, col: 1, span: 12 },
         { src: "images/dma/pixel-born.jpg", ar: "2000/610", col: 1, span: 12, caption: { en: "A pixel-born brand", pt: "Uma marca que nasceu de um pixel", es: "Una marca que nació de un pixel" } },
         { chapter: { en: "04 · Monogram", pt: "04 · Monograma", es: "04 · Monograma" }, kicker: { en: "D · M · A", pt: "D · M · A", es: "D · M · A" },
@@ -1327,15 +1325,15 @@ window.SITE = {
         { src: "images/dma/logo-vertical-pair.jpg", ar: "1486/1245", col: 7, span: 6, caption: { en: "Full name at its foot", pt: "Nome completo embaixo", es: "Nombre completo abajo" } },
         { src: "images/dma/logo-horizontal-air.jpg", ar: "2000/769", col: 1, span: 12, caption: { en: "Full name beside it", pt: "Nome completo ao lado", es: "Nombre completo al lado" } },
         { chapter: { en: "05 · System", pt: "05 · Sistema", es: "05 · Sistema" }, kicker: { en: "A variable-voice brand", pt: "Uma marca de voz variável", es: "Una marca de voz variable" },
-          head: { en: "No favourite version, *a few clear rules.*", pt: "Nenhuma versão preferida, *poucas regras claras.*", es: "Ninguna versión preferida, *pocas reglas claras.*" },
-          text: { en: "DMA has no preferred logo: whoever applies it picks the version that fits best, in six colours or in negative. What holds it together is short: a safe area drawn from the monogram's own letters, minimum sizes for print and screen, and a list of what never to do.", pt: "A DMA não tem logo preferido: quem aplica escolhe a versão que funciona melhor, em seis cores ou em negativo. O que segura tudo é curto: uma área de proteção desenhada com as próprias letras do monograma, tamanhos mínimos pra impresso e tela e uma lista do que nunca fazer.", es: "DMA no tiene logo preferido: quien lo aplica elige la versión que mejor funciona, en seis colores o en negativo. Lo que sostiene todo es corto: un área de protección dibujada con las propias letras del monograma, tamaños mínimos para impreso y pantalla y una lista de lo que nunca hay que hacer." } },
-        { src: "images/dma/colour-tags.jpg", ar: "2000/760", col: 1, span: 12, caption: { en: "Six colours, full name below", pt: "Seis cores, nome completo embaixo", es: "Seis colores, nombre completo abajo" } },
+          head: { en: "No favorite version, *a few clear rules.*", pt: "Nenhuma versão preferida, *poucas regras claras.*", es: "Ninguna versión preferida, *pocas reglas claras.*" },
+          text: { en: "DMA has no preferred logo: whoever applies it picks the version that fits best, in six colors or in negative. What holds it together is short: a safe area drawn from the monogram's own letters, minimum sizes for print and screen, and a list of what never to do.", pt: "A DMA não tem logo preferido: quem aplica escolhe a versão que funciona melhor, em seis cores ou em negativo. O que segura tudo é curto: uma área de proteção desenhada com as próprias letras do monograma, tamanhos mínimos pra impresso e tela e uma lista do que nunca fazer.", es: "DMA no tiene logo preferido: quien lo aplica elige la versión que mejor funciona, en seis colores o en negativo. Lo que sostiene todo es corto: un área de protección dibujada con las propias letras del monograma, tamaños mínimos para impreso y pantalla y una lista de lo que nunca hay que hacer." } },
+        { src: "images/dma/colour-tags.jpg", ar: "2000/760", col: 1, span: 12, caption: { en: "Six colors, full name below", pt: "Seis cores, nome completo embaixo", es: "Seis colores, nombre completo abajo" } },
         { src: "images/dma/negatives-2.jpg", ar: "2091/940", col: 1, span: 12, caption: { en: "Negative versions", pt: "Versões em negativo", es: "Versiones en negativo" } },
         { src: "images/dma/safe-area.jpg", ar: "2000/1054", col: 1, span: 6, caption: { en: "Safe area and minimum sizes", pt: "Área de proteção e tamanhos mínimos", es: "Área de protección y tamaños mínimos" } },
         { src: "images/dma/dos-donts.jpg", ar: "2000/894", col: 7, span: 6, caption: { en: "What not to do", pt: "O que não fazer", es: "Qué no hacer" } },
-        { chapter: { en: "06 · Colour and type", pt: "06 · Cor e tipo", es: "06 · Color y tipo" }, kicker: "Gotham",
-          head: { en: "Six colours, *no shy ones.*", pt: "Seis cores, *nenhuma tímida.*", es: "Seis colores, *ninguno tímido.*" },
-          text: { en: "Paradise Pink, Midnight Blue, Fluorescent Blue, Sunglow Yellow, Deep Saffron and Smart Green, over a warm off-white and greys for the monogram. Gotham sets the type, from Light to Ultra. Less is more: two sizes per piece, three at most, aligned left.", pt: "Paradise Pink, Midnight Blue, Fluorescent Blue, Sunglow Yellow, Deep Saffron e Smart Green, sobre um off-white quente e cinzas pro monograma. A Gotham faz o texto, do Light ao Ultra. Menos é mais: dois tamanhos por peça, no máximo três, alinhados à esquerda.", es: "Paradise Pink, Midnight Blue, Fluorescent Blue, Sunglow Yellow, Deep Saffron y Smart Green, sobre un off-white cálido y grises para el monograma. Gotham compone el texto, del Light al Ultra. Menos es más: dos tamaños por pieza, como mucho tres, alineados a la izquierda." },
+        { chapter: { en: "06 · Color and type", pt: "06 · Cor e tipo", es: "06 · Color y tipo" }, kicker: "Gotham",
+          head: { en: "Six colors, *no shy ones.*", pt: "Seis cores, *nenhuma tímida.*", es: "Seis colores, *ninguno tímido.*" },
+          text: { en: "Paradise Pink, Midnight Blue, Fluorescent Blue, Sunglow Yellow, Deep Saffron and Smart Green, over a warm off-white and grays for the monogram. Gotham sets the type, from Light to Ultra. Less is more: two sizes per piece, three at most, aligned left.", pt: "Paradise Pink, Midnight Blue, Fluorescent Blue, Sunglow Yellow, Deep Saffron e Smart Green, sobre um off-white quente e cinzas pro monograma. A Gotham faz o texto, do Light ao Ultra. Menos é mais: dois tamanhos por peça, no máximo três, alinhados à esquerda.", es: "Paradise Pink, Midnight Blue, Fluorescent Blue, Sunglow Yellow, Deep Saffron y Smart Green, sobre un off-white cálido y grises para el monograma. Gotham compone el texto, del Light al Ultra. Menos es más: dos tamaños por pieza, como mucho tres, alineados a la izquierda." },
           pillsAll: true, pills: ["#FF0068", "#1B1464", "#00EFE8", "#FFCB05", "#FF9933", "#E2E214"] },
         { src: "images/dma/palette-main.jpg", ar: "2000/757", col: 1, span: 12, caption: { en: "Main palette", pt: "Paleta principal", es: "Paleta principal" } },
         { src: "images/dma/type-gotham.jpg", ar: "2000/845", col: 1, span: 12, caption: { en: "Gotham, six weights", pt: "Gotham, seis pesos", es: "Gotham, seis pesos" } },
@@ -1358,7 +1356,7 @@ window.SITE = {
         { src: "images/dma/mockup-phone-full.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "The teaser on social", pt: "O teaser nas redes", es: "El teaser en redes" } },
         { chapter: { en: "10 · Applied identity", pt: "10 · Identidade aplicada", es: "10 · Identidad aplicada" }, kicker: { en: "Stationery · Merchandise", pt: "Papelaria · Brindes", es: "Papelería · Merch" },
           head: { en: "A pixel at every *touchpoint.*", pt: "Um pixel em cada *ponto de contato.*", es: "Un pixel en cada *punto de contacto.*" },
-          text: { en: "Stationery for the day to day and a kit for whoever joins the academy: bags, badges, stickers and pins, phone cases, a desk mat, a bottle, a flash drive, sticky notes and a power bank. Every piece in the six colours, with the monogram never far away.", pt: "Papelaria pro dia a dia e um kit pra quem entra na academia: sacolas, crachá, adesivos e bottons, capinhas, mousepad, garrafa, pen drive, post-its e power bank. Tudo nas seis cores, com o monograma sempre por perto.", es: "Papelería para el día a día y un kit para quien entra a la academia: bolsas, credencial, stickers y pines, fundas, mousepad, botella, pendrive, notas adhesivas y power bank. Todo en los seis colores, con el monograma siempre cerca." } },
+          text: { en: "Stationery for the day to day and a kit for whoever joins the academy: bags, badges, stickers and pins, phone cases, a desk mat, a bottle, a flash drive, sticky notes and a power bank. Every piece in the six colors, with the monogram never far away.", pt: "Papelaria pro dia a dia e um kit pra quem entra na academia: sacolas, crachá, adesivos e bottons, capinhas, mousepad, garrafa, pen drive, post-its e power bank. Tudo nas seis cores, com o monograma sempre por perto.", es: "Papelería para el día a día y un kit para quien entra a la academia: bolsas, credencial, stickers y pines, fundas, mousepad, botella, pendrive, notas adhesivas y power bank. Todo en los seis colores, con el monograma siempre cerca." } },
         { src: "images/dma/mockup-stationery-2500.jpg", ar: "2500/1581", col: 1, span: 12, caption: { en: "Stationery on the desk", pt: "Papelaria na mesa", es: "Papelería en la mesa" } },
         { src: "images/dma/letter-pink-2.jpg", ar: "1831/979", col: 1, span: 6 },
         { src: "images/dma/letter-cyan-2.jpg", ar: "1968/1052", col: 7, span: 6 },
@@ -1462,13 +1460,13 @@ window.SITE = {
       hero: "bleed",
       heroAr: "16/9",
       summary: {
-        en: "CoreHuman Intelligence: human creativity at the core of artificial intelligence. The O of Core became the icon, a ring around an open centre where people sit. Shortened, the name says hello: Core.Hi.",
+        en: "CoreHuman Intelligence: human creativity at the core of artificial intelligence. The O of Core became the icon, a ring around an open center where people sit. Shortened, the name says hello: Core.Hi.",
         pt: "CoreHuman Intelligence: a criatividade humana no centro da inteligência artificial. O O de Core virou o ícone, um anel em volta de um centro aberto, que é onde ficam as pessoas. Abreviado, o nome dá oi: Core.Hi.", es: "CoreHuman Intelligence: la creatividad humana en el centro de la inteligencia artificial. La O de Core se volvió el ícono, un anillo alrededor de un centro abierto, que es donde están las personas. Abreviado, el nombre saluda: Core.Hi.",
       },
       stats: [
         ["3", { en: "Lockups", pt: "Assinaturas", es: "Firmas" }],
         ["2", { en: "Typefaces", pt: "Fontes", es: "Tipografías" }],
-        ["8", { en: "Colours", pt: "Cores", es: "Colores" }],
+        ["8", { en: "Colors", pt: "Cores", es: "Colores" }],
       ],
       // Editorial CoreHi case: four clear acts, from idea to identity in the world.
       layout: "loose", grid: "fluxo",
@@ -1476,7 +1474,7 @@ window.SITE = {
         { fullWidthIntro: true, chapter: { en: "01 · The idea", pt: "01 · A ideia", es: "01 · La idea" },
           kicker: { en: "Human creativity × artificial intelligence", pt: "Criatividade humana × inteligência artificial", es: "Creatividad humana × inteligencia artificial" },
           head: { en: "The human at the *core.*", pt: "O humano no *centro.*", es: "Lo humano en el *centro.*" },
-          text: { en: "What if an AI company put people, not technology, at the centre of its identity? I led the research, strategy and design to turn that proposition into a brand. The O became a bold ring around an open, human centre.", pt: "E se uma empresa de IA colocasse as pessoas, e não a tecnologia, no centro da sua identidade? Liderei a pesquisa, a estratégia e o design pra transformar essa proposta em marca. O O virou um anel forte em volta de um centro aberto e humano.", es: "¿Y si una empresa de IA pusiera a las personas, y no la tecnología, en el centro de su identidad? Lideré la investigación, la estrategia y el diseño para convertir esa idea en marca. La O se volvió un anillo potente alrededor de un centro abierto y humano." } },
+          text: { en: "What if an AI company put people, not technology, at the center of its identity? I led the research, strategy and design to turn that proposition into a brand. The O became a bold ring around an open, human center.", pt: "E se uma empresa de IA colocasse as pessoas, e não a tecnologia, no centro da sua identidade? Liderei a pesquisa, a estratégia e o design pra transformar essa proposta em marca. O O virou um anel forte em volta de um centro aberto e humano.", es: "¿Y si una empresa de IA pusiera a las personas, y no la tecnología, en el centro de su identidad? Lideré la investigación, la estrategia y el diseño para convertir esa idea en marca. La O se volvió un anillo potente alrededor de un centro abierto y humano." } },
         { src: "images/corehi/icon-light.jpg", corehiInteractive: true, ar: "16/9", col: 1, span: 12,
           caption: { en: "A simple shape. A human idea.", pt: "Uma forma simples. Uma ideia humana.", es: "Una forma simple. Una idea humana." } },
 
@@ -1490,9 +1488,9 @@ window.SITE = {
           caption: { en: "The compact signature", pt: "A assinatura compacta", es: "La firma compacta" } },
 
         { fullWidthIntro: true, chapter: { en: "03 · The system", pt: "03 · O sistema", es: "03 · El sistema" },
-          kicker: { en: "Colour · typography · expression", pt: "Cor · tipografia · expressão", es: "Color · tipografía · expresión" },
-          head: { en: "Quiet by default. Colour at the *core.*", pt: "Contido por fora. Cor no *núcleo.*", es: "Contenido por fuera. Color en el *núcleo.*" },
-          text: { en: "A restrained grey foundation makes room for energy where it matters. The palette gives the core a voice, while Nexa and Bodoni Moda balance system and personality.", pt: "Uma base contida, em cinzas, abre espaço pra energia onde ela faz diferença. A paleta dá voz ao núcleo, e Nexa e Bodoni Moda equilibram sistema e personalidade.", es: "Una base contenida, en grises, abre espacio a la energía donde hace la diferencia. La paleta le da voz al núcleo, y Nexa y Bodoni Moda equilibran sistema y personalidad." } },
+          kicker: { en: "Color · typography · expression", pt: "Cor · tipografia · expressão", es: "Color · tipografía · expresión" },
+          head: { en: "Quiet by default. Color at the *core.*", pt: "Contido por fora. Cor no *núcleo.*", es: "Contenido por fuera. Color en el *núcleo.*" },
+          text: { en: "A restrained gray foundation makes room for energy where it matters. The palette gives the core a voice, while Nexa and Bodoni Moda balance system and personality.", pt: "Uma base contida, em cinzas, abre espaço pra energia onde ela faz diferença. A paleta dá voz ao núcleo, e Nexa e Bodoni Moda equilibram sistema e personalidade.", es: "Una base contenida, en grises, abre espacio a la energía donde hace la diferencia. La paleta le da voz al núcleo, y Nexa y Bodoni Moda equilibran sistema y personalidad." } },
         { src: "images/corehi/palette-8.jpg", ar: "2500/496", col: 1, span: 12,
           caption: { en: "The palette: restraint meets energy", pt: "A paleta: contenção e energia", es: "La paleta: contención y energía" } },
         { flip: [
@@ -1515,8 +1513,8 @@ window.SITE = {
 
         { chapter: { en: "05 · Applied identity", pt: "05 · Identidade aplicada", es: "05 · Identidad aplicada" },
           kicker: { en: "Stationery · spaces · merch · social", pt: "Papelaria · espaços · brindes · redes", es: "Papelería · espacios · merch · redes" },
-          head: { en: "Grey on the outside. Red at the *core.*", pt: "Cinza por fora. Vermelho no *núcleo.*", es: "Gris por fuera. Rojo en el *núcleo.*" },
-          text: { en: "The full name signs the institutional pieces; Core.Hi speaks on social and everywhere else. The logo stays grey, or white over strong colour, and colour only ever goes to the core.", pt: "O nome completo assina as peças institucionais; o Core.Hi fala nas redes e no resto. O logo fica em cinza, ou branco sobre cor forte, e a cor só vai pro núcleo.", es: "El nombre completo firma las piezas institucionales; Core.Hi habla en redes y en todo lo demás. El logo queda en gris, o blanco sobre color fuerte, y el color solo va al núcleo." } },
+          head: { en: "Gray on the outside. Red at the *core.*", pt: "Cinza por fora. Vermelho no *núcleo.*", es: "Gris por fuera. Rojo en el *núcleo.*" },
+          text: { en: "The full name signs the institutional pieces; Core.Hi speaks on social and everywhere else. The logo stays gray, or white over strong color, and color only ever goes to the core.", pt: "O nome completo assina as peças institucionais; o Core.Hi fala nas redes e no resto. O logo fica em cinza, ou branco sobre cor forte, e a cor só vai pro núcleo.", es: "El nombre completo firma las piezas institucionales; Core.Hi habla en redes y en todo lo demás. El logo queda en gris, o blanco sobre color fuerte, y el color solo va al núcleo." } },
         { src: "images/corehi/mockup-stationery-1logo.jpg", ar: "2000/1342", col: 1, span: 12,
           caption: { en: "Letterhead, envelope and card", pt: "Papel timbrado, envelope e cartão", es: "Hoja membretada, sobre y tarjeta" } },
         { src: "images/corehi/mockup-cards.jpg", ar: "2000/1342", col: 1, span: 12,
@@ -1524,7 +1522,7 @@ window.SITE = {
         { src: "images/corehi/mockup-phone.jpg", ar: "1600/1986", col: 1, span: 5,
           caption: { en: "Or just, Core.hi!", pt: "Ou só, Core.hi!", es: "O solo, Core.hi!" } },
         { src: "images/corehi/feed-grid.jpg", ar: "2000/2000", col: 6, span: 7,
-          caption: { en: "A feed in red and greys", pt: "Um feed em vermelho e cinzas", es: "Un feed en rojo y grises" } },
+          caption: { en: "A feed in red and grays", pt: "Um feed em vermelho e cinzas", es: "Un feed en rojo y grises" } },
         { src: "images/corehi/app-reception-wall.jpg", ar: "2000/1116", col: 1, span: 12,
           caption: { en: "Reception wall", pt: "Parede da recepção", es: "Pared de la recepción" } },
         { src: "images/corehi/app-laptop-site.jpg", ar: "2000/1116", col: 1, span: 6,
@@ -1736,7 +1734,7 @@ window.SITE = {
     "accentText": "#a6260a"
   },
   "summary": {
-    "en": "DISORD/AIR was a personal digital project I launched and ran for a while. Discovering things and telling stories is one of my favourite things in life. Music is another passion, so I put them together on Instagram: discoveries, stories behind the artists and little oddities worth sharing. The project is on pause and should return soon, in a different format.",
+    "en": "DISORD/AIR was a personal digital project I launched and ran for a while. Discovering things and telling stories is one of my favorite things in life. Music is another passion, so I put them together on Instagram: discoveries, stories behind the artists and little oddities worth sharing. The project is on pause and should return soon, in a different format.",
     "pt": "DISORD/AIR foi um projeto pessoal digital que coloquei no ar e toquei durante um tempo. Descobrir coisas e contar histórias é um dos grandes baratos da minha vida. Como música é outra paixão, juntei tudo num Instagram: descobertas, histórias por trás dos artistas e umas doideirinhas que mereciam ser compartilhadas. O projeto está em pausa e deve voltar em breve, em outro formato.",
     "es": "DISORD/AIR fue un proyecto personal digital que lancé y llevé durante un tiempo. Descubrir cosas y contar historias es una de las cosas que más disfruto en la vida. La música es otra pasión, así que lo junté todo en Instagram: descubrimientos, historias de los artistas y pequeñas rarezas para compartir. El proyecto está en pausa y debería volver pronto, en otro formato."
 },
@@ -1770,7 +1768,7 @@ window.SITE = {
       gallery: [
         { chapter: { en: "01 · The poster", pt: "01 · O pôster", es: "01 · El póster" }, kicker: { en: "Cine Joia presents · 30.11.12", pt: "Cine Joia apresenta · 30.11.12", es: "Cine Joia presenta · 30.11.12" },
           head: { en: "Two faces, *one show.*", pt: "Dois rostos, *um show.*", es: "Dos rostros, *un concierto.*" },
-          text: { en: "A cyan face and a red face meet in the middle, eyes wide, a tear running. Flat colours on cream paper, and the band's name stacked in the corner.", pt: "Um rosto azul e um vermelho se encontram no meio, de olhos arregalados e uma lágrima escorrendo. Cores chapadas no papel creme e o nome da banda empilhado no canto.", es: "Un rostro azul y uno rojo se encuentran en el medio, con los ojos muy abiertos y una lágrima cayendo. Colores planos sobre papel crema y el nombre de la banda apilado en la esquina." } },
+          text: { en: "A cyan face and a red face meet in the middle, eyes wide, a tear running. Flat colors on cream paper, and the band's name stacked in the corner.", pt: "Um rosto azul e um vermelho se encontram no meio, de olhos arregalados e uma lágrima escorrendo. Cores chapadas no papel creme e o nome da banda empilhado no canto.", es: "Un rostro azul y uno rojo se encuentran en el medio, con los ojos muy abiertos y una lágrima cayendo. Colores planos sobre papel crema y el nombre de la banda apilado en la esquina." } },
         // The art and the printed poster side by side, one row filling the column (no empty side)
         { src: "images/dirty-projectors/poster.jpg", ar: "1337/1964", col: 1, span: 6 },
         { src: "images/dirty-projectors/poster-room.jpg", ar: "800/991", col: 7, span: 6, caption: { en: "Printed", pt: "Impresso", es: "Impreso" } },
@@ -1842,7 +1840,7 @@ window.SITE = {
       year: "2013",
       role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador", es: "Diseñador gráfico / Ilustrador" },
       scope: { en: "Gig poster // Illustration // Screen print", pt: "Pôster de show // Ilustração // Serigrafia", es: "Póster de concierto // Ilustración // Serigrafía" },
-      sector: { en: "Cultural centre, São Paulo", pt: "Centro cultural, São Paulo", es: "Centro cultural, São Paulo" },
+      sector: { en: "Cultural center, São Paulo", pt: "Centro cultural, São Paulo", es: "Centro cultural, São Paulo" },
       deliverables: { en: "Poster, skyline illustration, signed limited screen print", pt: "Pôster, ilustração da cidade, serigrafia limitada e assinada", es: "Póster, ilustración de la ciudad, serigrafía limitada y firmada" },
       tags: { en: ["GigPoster", "Illustration", "ScreenPrint", "Music"], pt: ["PôsterDeShow", "Ilustração", "Serigrafia", "Música"], es: ["PósterDeConcierto", "Ilustración", "Serigrafía", "Música"] },
       // The poster's own colours: dark slate ink, white, the pink of the windows (Felipe, Oct 29 2026)
@@ -1864,7 +1862,7 @@ window.SITE = {
           head: { en: "A city that *lights up.*", pt: "Uma cidade que *se acende.*", es: "Una ciudad que *se enciende.*" },
           text: { en: "Buildings drawn as lit windows in pink and white, the band's logo across the skyline, and the lights running down like rain.", pt: "Prédios desenhados como janelas acesas, em rosa e branco, o logo da banda cruzando a cidade e as luzes escorrendo feito chuva.", es: "Edificios dibujados como ventanas encendidas, en rosa y blanco, el logo de la banda cruzando la ciudad y las luces chorreando como lluvia." } },
         { src: "images/explosions-in-the-sky/poster-hanging.jpg", ar: "1856/2304", col: 1, span: 12, caption: { en: "The poster", pt: "O pôster", es: "El póster" } },
-        { grid: "trilho", chapter: { en: "02 · The invitation", pt: "02 · O convite", es: "02 · La invitación" }, kicker: { en: "One of my favourite bands", pt: "Uma das minhas bandas favoritas", es: "Una de mis bandas favoritas" },
+        { grid: "trilho", chapter: { en: "02 · The invitation", pt: "02 · O convite", es: "02 · La invitación" }, kicker: { en: "One of my favorite bands", pt: "Uma das minhas bandas favoritas", es: "Una de mis bandas favoritas" },
           head: { en: "A small show, *a deep sound.*", pt: "Um show pequeno, *um som profundo.*", es: "Un concierto pequeño, *un sonido profundo.*" },
           text: { en: "A small show at Sesc Belenzinho. A friend was producing it and invited me to make the poster. Music, and anything made for it, is one of the things I love most: drawing this one and then watching the band live was deeply moving.", pt: "Um show pequeno no Sesc Belenzinho. Uma amiga estava produzindo e me chamou pra fazer o pôster. Música, e tudo que se faz pra ela, é uma das coisas que eu mais amo: desenhar esse pôster e depois ver a banda ao vivo foi muito emocionante.", es: "Un concierto chico en el Sesc Belenzinho. Una amiga lo estaba produciendo y me llamó para hacer el póster. La música, y todo lo que se hace para ella, es de lo que más amo: dibujar este póster y después ver a la banda en vivo fue muy emocionante." } },
         // The band's own handwritten logo (not Felipe's lettering: Oct 29 2026), as a transparent PNG over the page's slate
@@ -1979,7 +1977,7 @@ window.SITE = {
         "accentText": "#9b4407"
       },
       "summary": {
-        "en": "A new breath for Carbono’s social and promotional communication. “Reoxigenar” connects the cut-corner Carbono Box, earthy colours, product photography and typography that opens up, repeats and breaks apart. The system extends to feeds, carousels and the “Quebra Tudo” promotion.",
+        "en": "A new breath for Carbono’s social and promotional communication. “Reoxigenar” connects the cut-corner Carbono Box, earthy colors, product photography and typography that opens up, repeats and breaks apart. The system extends to feeds, carousels and the “Quebra Tudo” promotion.",
         "pt": "Um novo respiro para a comunicação da Carbono em social e promoção. “Reoxigenar” conecta o Carbono Box, as cores terrosas, a fotografia de produto e uma tipografia que se abre, se repete e se desmonta. O sistema se desdobra em feeds, carrosséis e na promoção “Quebra Tudo”.",
         "es": "Un nuevo aire para la comunicación de Carbono en redes y promoción. “Reoxigenar” conecta el Carbono Box, los colores terrosos, la fotografía de producto y una tipografía que se abre, se repite y se desarma. El sistema se extiende a feeds, carruseles y la promoción “Quebra Tudo”."
       },
@@ -1987,17 +1985,17 @@ window.SITE = {
       "fold": 3,
       "grid": "fluxo",
       "gallery": [ // v2 (Nov 16 2026): Carbono on the site's standard case system; all 29 original boards in the flow
-        {"chapter":{"en":"01 · Reoxigenar","pt":"01 · Reoxigenar","es":"01 · Reoxigenar"},"head":{"en":"Rescue. Revitalise. *Give new meaning.*","pt":"Resgatar. Revitalizar. *Ressignificar.*","es":"Rescatar. Revitalizar. *Resignificar.*"},"text":{"en":"“Reoxigenar” is the starting point: bring Carbono’s own character back into its communication. The window opens. Typography echoes. There is room for what comes next.","pt":"“Reoxigenar” é o ponto de partida: trazer a cara da Carbono de volta à comunicação. A janela se abre. A tipografia se repete. Tem espaço para o que vem a seguir.","es":"“Reoxigenar” es el punto de partida: devolver el carácter de Carbono a su comunicación. La ventana se abre. La tipografía se repite. Hay espacio para lo que viene."}},
+        {"chapter":{"en":"01 · Reoxigenar","pt":"01 · Reoxigenar","es":"01 · Reoxigenar"},"head":{"en":"Rescue. Revitalize. *Give new meaning.*","pt":"Resgatar. Revitalizar. *Ressignificar.*","es":"Rescatar. Revitalizar. *Resignificar.*"},"text":{"en":"“Reoxigenar” is the starting point: bring Carbono’s own character back into its communication. The window opens. Typography echoes. There is room for what comes next.","pt":"“Reoxigenar” é o ponto de partida: trazer a cara da Carbono de volta à comunicação. A janela se abre. A tipografia se repete. Tem espaço para o que vem a seguir.","es":"“Reoxigenar” es el punto de partida: devolver el carácter de Carbono a su comunicación. La ventana se abre. La tipografía se repite. Hay espacio para lo que viene."}},
         {"src":"images/carbono/clean-03.jpg","ar":"2000/1125","caption":{"en":"Reoxigenar · typographic rhythm","pt":"Reoxigenar · ritmo tipográfico","es":"Reoxigenar · ritmo tipográfico"},"col":1,"span":12},
         {"src":"images/carbono/clean-04.jpg","ar":"2000/1125","caption":{"en":"The concept: renewal and new energy","pt":"O conceito: renovação e novo ânimo","es":"El concepto: renovación y nueva energía"},"col":1,"span":6},
         {"src":"images/carbono/clean-05.jpg","ar":"2000/1125","caption":{"en":"Shall we open the window?","pt":"Vamos abrir a janela?","es":"¿Abrimos la ventana?"},"span":6},
         {"src":"images/carbono/clean-02.jpg","ar":"2000/1125","caption":{"en":"Carbono Box · negative mark","pt":"Carbono Box · marca negativa","es":"Carbono Box · marca negativa"},"col":1,"span":12},
-        {"chapter":{"en":"02 · The system","pt":"02 · O sistema","es":"02 · El sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*","es":"Una esquina. *Todo un sistema.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a colour field and an invitation. Earthy colours connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta.","es":"La esquina recortada del Carbono Box se convierte en marco, campo de color e invitación. Los tonos terrosos acercan los gráficos al mobiliario. Prueba la paleta."}},
+        {"chapter":{"en":"02 · The system","pt":"02 · O sistema","es":"02 · El sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*","es":"Una esquina. *Todo un sistema.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta.","es":"La esquina recortada del Carbono Box se convierte en marco, campo de color e invitación. Los tonos terrosos acercan los gráficos al mobiliario. Prueba la paleta."}},
         {"cbPalette":true},
         {"loop":{"frames":["images/carbono/clean-06.jpg","images/carbono/clean-07.jpg","images/carbono/clean-08.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Motion study · the first window opens","pt":"Estudo de movimento · a primeira janela se abre","es":"Estudio de movimiento · se abre la primera ventana"},"col":1,"span":12},
         {"src":"images/carbono/clean-09.jpg","ar":"2000/1125","caption":{"en":"The frame meets typography","pt":"A moldura encontra a tipografia","es":"El marco encuentra la tipografía"},"col":1,"span":12},
-        {"src":"images/carbono/clean-10.jpg","ar":"2000/1125","caption":{"en":"Colour studies","pt":"Estudos de cor","es":"Estudios de color"},"col":1,"span":4},
-        {"src":"images/carbono/clean-11.jpg","ar":"2000/1125","caption":{"en":"Earthy colour palette","pt":"Paleta de tons terrosos","es":"Paleta de tonos terrosos"},"span":4},
+        {"src":"images/carbono/clean-10.jpg","ar":"2000/1125","caption":{"en":"Color studies","pt":"Estudos de cor","es":"Estudios de color"},"col":1,"span":4},
+        {"src":"images/carbono/clean-11.jpg","ar":"2000/1125","caption":{"en":"Earthy color palette","pt":"Paleta de tons terrosos","es":"Paleta de tonos terrosos"},"span":4},
         {"src":"images/carbono/clean-12.jpg","ar":"2000/1125","caption":{"en":"A palette drawn from the product","pt":"Uma paleta que vem do produto","es":"Una paleta que nace del producto"},"span":4},
         {"chapter":{"en":"03 · Social","pt":"03 · Social","es":"03 · Redes"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*","es":"Una cuadrícula con *espacio para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterne a visualização para comparar o feed original e os dois caminhos visuais.","es":"Productos, personas y tipografía comparten un mismo lenguaje. Cambia la vista para comparar el feed original y las dos propuestas visuales."}},
         {"cbFeed":true},
@@ -2658,12 +2656,12 @@ window.SITE.ramon = {
       "es": "Firma completa"
     },
     "photoHead": {
-      "en": "The photographs bring the colour.",
+      "en": "The photographs bring the color.",
       "pt": "A cor vem das fotografias.",
       "es": "El color viene de las fotografías."
     },
     "photoText": {
-      "en": "His portraits, food and architecture photographs bring the colour. A quick sequence puts the quiet signature beside the range of his work.",
+      "en": "His portraits, food and architecture photographs bring the color. A quick sequence puts the quiet signature beside the range of his work.",
       "pt": "Retratos, gastronomia e arquitetura trazem a cor. Uma sequência rápida coloca a assinatura discreta ao lado da variedade do trabalho dele.",
       "es": "Retratos, gastronomía y arquitectura aportan el color. Una secuencia rápida pone la firma discreta junto a la variedad de su trabajo."
     },
@@ -2678,7 +2676,7 @@ window.SITE.ramon = {
       "es": "Fotografías: Ramón Vasconcelos · de su portafolio"
     },
     "sequence": {
-      "en": "Colour in motion",
+      "en": "Color in motion",
       "pt": "Cor em movimento",
       "es": "Color en movimiento"
     },
@@ -2838,7 +2836,7 @@ window.SITE.carbono = {
       "src": "images/carbono/clean-10.jpg",
       "ar": "16/9",
       "caption": {
-        "en": "Colour studies",
+        "en": "Color studies",
         "pt": "Estudos de cor",
         "es": "Estudios de color"
       }
@@ -2847,7 +2845,7 @@ window.SITE.carbono = {
       "src": "images/carbono/clean-11.jpg",
       "ar": "16/9",
       "caption": {
-        "en": "Earthy colour palette",
+        "en": "Earthy color palette",
         "pt": "Paleta de tons terrosos",
         "es": "Paleta de tonos terrosos"
       }
@@ -2991,7 +2989,7 @@ window.SITE.carbono = {
       "src": "images/carbono/clean-28.jpg",
       "ar": "16/9",
       "caption": {
-        "en": "Type, colour and product",
+        "en": "Type, color and product",
         "pt": "Tipografia, cor e produto",
         "es": "Tipografía, color y producto"
       }
@@ -3093,7 +3091,7 @@ window.SITE.carbono = {
       "es": "Explora Carbono"
     },
     "ideaHead": {
-      "en": "Rescue. Revitalise.\nGive new meaning.",
+      "en": "Rescue. Revitalize.\nGive new meaning.",
       "pt": "Resgatar. Revitalizar.\nRessignificar.",
       "es": "Rescatar. Revitalizar.\nResignificar."
     },
@@ -3108,17 +3106,17 @@ window.SITE.carbono = {
       "es": "Una esquina.\nTodo un sistema."
     },
     "systemText": {
-      "en": "The cut corner of the Carbono Box becomes a frame, a colour field and an invitation. Earthy colours connect the graphics to the furniture. Try the palette.",
+      "en": "The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.",
       "pt": "O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta.",
       "es": "La esquina recortada del Carbono Box se convierte en marco, campo de color e invitación. Los tonos terrosos acercan los gráficos al mobiliario. Prueba la paleta."
     },
     "palette": {
-      "en": "Change the background colour",
+      "en": "Change the background color",
       "pt": "Mudar a cor de fundo",
       "es": "Cambiar el color de fondo"
     },
     "paletteStudy": {
-      "en": "Colour study · original product image",
+      "en": "Color study · original product image",
       "pt": "Estudo de cor · imagem original do produto",
       "es": "Estudio de color · imagen original del producto"
     },
@@ -3213,7 +3211,7 @@ window.SITE.carbono = {
       "es": "Explora las láminas originales"
     },
     "originalNote": {
-      "en": "Concept, colour, feeds, transitions and promotion.",
+      "en": "Concept, color, feeds, transitions and promotion.",
       "pt": "Conceito, cor, feeds, transições e promoção.",
       "es": "Concepto, color, feeds, transiciones y promoción."
     },
@@ -3238,4 +3236,70 @@ window.SITE.carbono = {
       "es": "Siguiente"
     }
   }
+};
+
+// Image descriptions for screen readers and search (alt text), by file (Felipe, Dec 5 2026: "resolva como fizer mais sentido"
+// for the 96 suggestions of Nov 1 2026). Images without an entry use their caption, else the project title.
+window.SITE.alts = {
+  "images/anti/skeletons.jpg": { en: "Four skeletons in streetwear with neon accessories pose on a stage with a lime-green backdrop", pt: "Quatro esqueletos com roupas streetwear e acessórios em neon posam num palco com fundo verde-limão", es: "Cuatro esqueletos con ropa streetwear y accesorios neón posan en un escenario con fondo verde lima" },
+  "images/anti/poster-skeleton.jpg": { en: "Black poster with a skeleton in a suit and the line “Não espere uma vida para receber” in lime green", pt: "Pôster preto com um esqueleto de terno e a frase “Não espere uma vida para receber” em verde-limão", es: "Póster negro con un esqueleto de traje y la frase “Não espere uma vida para receber” en verde lima" },
+  "images/anti/poster-anti.jpg": { en: "Black poster reading “Receba antes, seja ANTI” in lime green, with the brand symbol", pt: "Pôster preto com “Receba antes, seja ANTI” em verde-limão e o símbolo da marca", es: "Póster negro con la frase “Receba antes, seja ANTI” en verde lima y el símbolo de la marca" },
+  "images/anti/street-wall-night.jpg": { en: "A street wall at night covered in ANTI campaign posters in lime green and red", pt: "Muro de rua à noite coberto de lambe-lambes da campanha ANTI em verde-limão e vermelho", es: "Un muro en la calle, de noche, cubierto de pósters de la campaña ANTI en verde lima y rojo" },
+  "images/globo/cover.jpg": { en: "Soft gradient in pink, turquoise and blue, the colors of the new Globo brand", pt: "Degradê suave em rosa, turquesa e azul, as cores da nova marca Globo", es: "Degradado suave en rosa, turquesa y azul, los colores de la nueva marca Globo" },
+  "images/globo/a-seguir-04.jpg": { en: "“Up next” screen for Jornal Nacional, the anchors at the desk under a blue gradient", pt: "Tela “A seguir” do Jornal Nacional com os apresentadores na bancada sob um degradê azul", es: "Pantalla “A continuación” de Jornal Nacional: los presentadores en la bancada bajo un degradado azul" },
+  "images/globo/a-seguir-10.jpg": { en: "“Up next” screen for Velho Chico: a man in a leather hat under an orange and pink gradient", pt: "Tela “A seguir” de Velho Chico: um homem de chapéu de couro sob um degradê laranja e rosa", es: "Pantalla “A continuación” de Velho Chico: un hombre con sombrero de cuero bajo un degradado naranja y rosa" },
+  "images/globo/a-seguir-16.jpg": { en: "“Up next” screen for Brasileirão: two commentators in the booth under a yellow and green gradient", pt: "Tela “A seguir” do Brasileirão: dois comentaristas na cabine sob um degradê amarelo e verde", es: "Pantalla “A continuación” del Brasileirão: dos comentaristas en la cabina bajo un degradado amarillo y verde" },
+  "images/globo/a-seguir-18.jpg": { en: "The Brasileirão booth scene framed inside the Globo circle", pt: "A cena da cabine do Brasileirão recortada dentro do círculo da Globo", es: "La escena de la cabina del Brasileirão encuadrada dentro del círculo de Globo" },
+  "images/globo/a-seguir-20.jpg": { en: "The Globo circle, small, in an orange and pink gradient on a light gray ground", pt: "O círculo da Globo, pequeno, com degradê laranja e rosa, sobre fundo cinza-claro", es: "El círculo de Globo, pequeño, en degradado naranja y rosa sobre fondo gris claro" },
+  "images/globo/a-seguir-22.jpg": { en: "Three circles with the day's line-up: Jornal Nacional, Velho Chico and Brasileirão, with times", pt: "Três círculos com a programação do dia: Jornal Nacional, Velho Chico e Brasileirão, com horários", es: "Tres círculos con la programación del día: Jornal Nacional, Velho Chico y Brasileirão, con horarios" },
+  "images/globo/chamada-hoje-na-globo.jpg": { en: "The “Hoje na Globo” title in thin letters on a light gray ground", pt: "A assinatura “Hoje na Globo” em letras finas sobre fundo cinza-claro", es: "El título “Hoje na Globo” en letras finas sobre fondo gris claro" },
+  "images/globo/chamada-pilulas.jpg": { en: "“Hoje na Globo” promo with three colored pills, one per show and time", pt: "Chamada “Hoje na Globo” com três pílulas coloridas, uma para cada programa e horário", es: "Promo “Hoje na Globo” con tres píldoras de color, una por programa y horario" },
+  "images/globo/chamada-grade.jpg": { en: "Grid of three gradient bands: Jornal Nacional, Velho Chico and Brasileirão", pt: "Grade com três faixas em degradê: Jornal Nacional, Velho Chico e Brasileirão", es: "Grilla de tres franjas en degradado: Jornal Nacional, Velho Chico y Brasileirão" },
+  "images/globo/chamada-jornal-nacional.jpg": { en: "Jornal Nacional promo: the studio with a camera in the foreground and the “Hoje” tag", pt: "Chamada do Jornal Nacional: estúdio com câmera em primeiro plano e o selo “Hoje”", es: "Promo de Jornal Nacional: el estudio con una cámara en primer plano y la etiqueta “Hoje”" },
+  "images/globo/chamada-velho-chico.jpg": { en: "Velho Chico promo: portrait of the character in a hat with the “Hoje” tag and time", pt: "Chamada de Velho Chico: retrato do personagem de chapéu com o selo “Hoje” e o horário", es: "Promo de Velho Chico: retrato del personaje con sombrero, con la etiqueta “Hoje” y el horario" },
+  "images/globo/chamada-brasileirao.jpg": { en: "Brasileirão promo: the commentators in the stadium booth with the “Hoje” tag", pt: "Chamada do Brasileirão: os comentaristas na cabine do estádio com o selo “Hoje”", es: "Promo del Brasileirão: los comentaristas en la cabina del estadio con la etiqueta “Hoje”" },
+  "images/scriva/cover.jpg": { en: "The SCRV.ag logo in gray with the black asterisk on a red ground", pt: "Logo SCRV.ag em cinza com o asterisco preto sobre fundo vermelho", es: "El logo de SCRV.ag en gris con el asterisco negro sobre fondo rojo" },
+  "images/scriva/billboard-logo.jpg": { en: "A red billboard with the SCRV.ag logo at large scale", pt: "Outdoor vermelho com o logo SCRV.ag em grande escala", es: "Una valla roja con el logo de SCRV.ag en gran formato" },
+  "images/scriva/flag.jpg": { en: "A red flag with the SCRV logo hanging on the facade of an old building", pt: "Bandeira vermelha com o logo SCRV pendurada na fachada de um prédio antigo", es: "Una bandera roja con el logo de SCRV colgada en la fachada de un edificio antiguo" },
+  "images/scriva/bag.jpg": { en: "A hand holding a kraft bag with the red SCRV asterisk", pt: "Mão segurando uma sacola kraft com o asterisco vermelho da SCRV", es: "Una mano sostiene una bolsa kraft con el asterisco rojo de SCRV" },
+  "images/scriva/process.jpg": { en: "Photoshop screen with studies of the SCRV logo and asterisk in red and black", pt: "Tela do Photoshop com estudos do logo e do asterisco SCRV em vermelho e preto", es: "Pantalla de Photoshop con estudios del logo y el asterisco de SCRV en rojo y negro" },
+  "images/top50/van-scene.jpg": { en: "Vertical still: a tradesman beside the wrapped van at dusk", pt: "Still vertical: um profissional ao lado da van envelopada, ao entardecer", es: "Fotograma vertical: un técnico junto a la van rotulada al atardecer" },
+  "images/top50/van-worker.jpg": { en: "Vertical still: the tradesman opens the van's rear doors", pt: "Still vertical: o profissional abre as portas traseiras da van", es: "Fotograma vertical: el técnico abre las puertas traseras de la van" },
+  "images/top50/van-branding.jpg": { en: "Vertical still: the van's rear doors with the badge and trade icons", pt: "Still vertical: as portas traseiras da van com o selo e os ícones de ofícios", es: "Fotograma vertical: las puertas traseras de la van con el emblema y los íconos de oficios" },
+  "images/xp/stadium.jpg": { en: "Black and white stadium with “Investidora oficial do esporte brasileiro”, “patrocinadora” struck out, and the XP logo", pt: "Estádio em preto e branco com “Investidora oficial do esporte brasileiro”, “patrocinadora” riscado, e o logo XP", es: "Estadio en blanco y negro con “Investidora oficial do esporte brasileiro”, “patrocinadora” tachado, y el logo de XP" },
+  "images/xp/design-01.jpg": { en: "A swimmer in black and white cutting through water among gold particles", pt: "Nadador em preto e branco cortando a água entre partículas douradas", es: "Un nadador en blanco y negro atraviesa el agua entre partículas doradas" },
+  "images/xp/design-02.jpg": { en: "A swimmer in cap and goggles, in profile, with gold particles and the XP copy", pt: "Nadador de touca e óculos, de perfil, com partículas douradas e o texto da XP", es: "Un nadador con gorro y gafas, de perfil, con partículas doradas y el texto de XP" },
+  "images/xp/design-03.jpg": { en: "A judoka in a gi in fighting stance, with gold particles and the XP copy", pt: "Judoca de quimono em posição de luta, com partículas douradas e o texto da XP", es: "Una judoca con judogi en guardia, con partículas doradas y el texto de XP" },
+  "images/xp/volei-02.jpg": { en: "Volleyball piece: a player celebrating, with “Investidora oficial do esporte brasileiro” in yellow and white", pt: "Peça de vôlei: jogador comemorando, com “Investidora oficial do esporte brasileiro” em amarelo e branco", es: "Pieza de vóleibol: un jugador celebra, con “Investidora oficial do esporte brasileiro” en amarillo y blanco" },
+  "images/xp/volei-03.jpg": { en: "A variation of the volleyball piece with the big headline on top and the XP logo", pt: "Variação da peça de vôlei com o título grande no alto e o logo XP", es: "Una variación de la pieza de vóleibol con el gran titular arriba y el logo de XP" },
+  "images/xp/volei-04.jpg": { en: "Volleyball piece: “Se transforma um jogador de vôlei na voz da comunidade LGBTQIA+ no esporte, a XP investe”", pt: "Peça de vôlei: “Se transforma um jogador de vôlei na voz da comunidade LGBTQIA+ no esporte, a XP investe”", es: "Pieza de vóleibol: “Se transforma um jogador de vôlei na voz da comunidade LGBTQIA+ no esporte, a XP investe”" },
+  "images/cinema-especial/cover.jpg": { en: "The Cinema Especial logo in silver on a dark textured ground", pt: "Logo Cinema Especial em prata sobre fundo escuro texturizado", es: "El logo de Cinema Especial en plateado sobre un fondo oscuro con textura" },
+  "images/cinema-especial/logo-final-dark.jpg": { en: "The Cinema Especial logo in white on black", pt: "Logo Cinema Especial em branco sobre preto", es: "El logo de Cinema Especial en blanco sobre negro" },
+  "images/popstar/neon.jpg": { en: "The PopStar logo in neon with a star, in purple, pink and blue, with confetti", pt: "Logo PopStar em neon com estrela, em roxo, rosa e azul, com confetes", es: "El logo de PopStar en neón con una estrella, en morado, rosa y azul, con confeti" },
+  "images/tela-quente/render-branco.jpg": { en: "The Tela Quente logo in white 3D with its rainbow stripes", pt: "Logo Tela Quente em 3D branco com as faixas coloridas do arco-íris", es: "El logo de Tela Quente en 3D blanco con sus franjas de arcoíris" },
+  "images/corehi/tote.jpg": { en: "A person in black carrying a red tote bag with the CoreHi symbol", pt: "Uma pessoa de preto carregando uma ecobag vermelha com o símbolo do CoreHi", es: "Una persona vestida de negro lleva una bolsa roja con el símbolo de CoreHi" },
+  "images/corehi/window-manifesto.jpg": { en: "A shop window with the manifesto “Our brand is born at the core of human creativity”, “core of human” circled in red", pt: "Vitrine com o manifesto “Our brand is born at the core of human creativity”, com “core of human” circulado em vermelho", es: "Un escaparate con el manifiesto “Our brand is born at the core of human creativity”, con “core of human” rodeado en rojo" },
+  "images/warriors/key-visual.jpg": { en: "Key visual: players in Argentina and Brazil shirts fight for the ball on a soaked pitch, in the rain", pt: "Key visual: jogadores com camisas da Argentina e do Brasil disputam a bola num gramado encharcado, sob a chuva", es: "Key visual: jugadores con camisetas de Argentina y Brasil disputan el balón en un campo empapado, bajo la lluvia" },
+  "images/warriors/portrait-01.jpg": { en: "Portrait of a player in Argentina's striped shirt, wet with rain, under floodlights", pt: "Retrato de um jogador com a camisa listrada da Argentina, molhado de chuva, sob os refletores", es: "Retrato de un jugador con la camiseta a rayas de Argentina, mojado por la lluvia, bajo los reflectores" },
+  "images/warriors/portrait-02.jpg": { en: "Portrait of a player in a white shirt, wet with rain, under floodlights", pt: "Retrato de um jogador de camisa branca, molhado de chuva, sob os refletores", es: "Retrato de un jugador con camiseta blanca, mojado por la lluvia, bajo los reflectores" },
+  "images/warriors/frame-01.jpg": { en: "Film frame: a player runs with the ball on the wet stadium pitch", pt: "Quadro do filme: jogador conduz a bola no gramado molhado do estádio", es: "Fotograma de la película: un jugador corre con el balón por el campo mojado del estadio" },
+  "images/warriors/frame-02.jpg": { en: "Film frame: a player strikes the ball, spraying water from the pitch", pt: "Quadro do filme: jogador chuta a bola, levantando água do gramado", es: "Fotograma de la película: un jugador patea el balón y levanta agua del campo" },
+  "images/dj-shadow/poster-bw.jpg": { en: "The DJ Shadow poster in black and white: a halftone silhouette with open hands and a black circle with the name", pt: "Pôster do DJ Shadow em preto e branco: uma silhueta em retícula com as mãos espalmadas e um círculo preto com o nome", es: "El póster de DJ Shadow en blanco y negro: una silueta en semitono con las manos abiertas y un círculo negro con el nombre" },
+  "images/dj-shadow/version-black.jpg": { en: "Negative version: a pale silhouette on black with a white circle", pt: "Versão em negativo: silhueta clara sobre fundo preto e círculo branco", es: "Versión en negativo: una silueta clara sobre negro con un círculo blanco" },
+  "images/dj-shadow/detail-x.jpg": { en: "Detail: the halftone hand and the circle reading “apresenta DJ Shadow”", pt: "Detalhe: a mão em retícula e o círculo com “apresenta DJ Shadow”", es: "Detalle: la mano en semitono y el círculo con “apresenta DJ Shadow”" },
+  "images/dj-shadow/detail-x2.jpg": { en: "Detail: the line-up and the date 19.10.2012 in serif type", pt: "Detalhe: a lista de atrações e a data 19.10.2012 em letras serifadas", es: "Detalle: el line-up y la fecha 19.10.2012 en tipografía con serifa" },
+  "images/dj-shadow/detail-z.jpg": { en: "Detail: the footer with “10 anos de Chocolate” and ticket information", pt: "Detalhe: o rodapé com “10 anos de Chocolate” e as informações de ingresso", es: "Detalle: el pie con “10 anos de Chocolate” y la información de entradas" },
+  "images/dirty-projectors/cover-signed.jpg": { en: "The signed Dirty Projectors poster, framed on a white wall beside another print", pt: "O pôster do Dirty Projectors autografado, emoldurado numa parede branca ao lado de outro quadro", es: "El póster firmado de Dirty Projectors, enmarcado en una pared blanca junto a otra lámina" },
+  "images/dirty-projectors/poster.jpg": { en: "The Dirty Projectors poster: two faces, one blue and one red, with a tear, and the band name stacked", pt: "Pôster do Dirty Projectors: dois rostos, um azul e um vermelho, com uma lágrima, e o nome da banda empilhado", es: "El póster de Dirty Projectors: dos rostros, uno azul y uno rojo, con una lágrima, y el nombre de la banda apilado" },
+  "images/dirty-projectors/type-02.jpg": { en: "Lettering study: “Dirty Projectors” in red with “Dorgas, São Paulo 30.11.12” in blue", pt: "Estudo de lettering: “Dirty Projectors” em vermelho com “Dorgas, São Paulo 30.11.12” em azul", es: "Estudio de lettering: “Dirty Projectors” en rojo con “Dorgas, São Paulo 30.11.12” en azul" },
+  "images/dirty-projectors/type-01.jpg": { en: "Lettering study: “Dirty Projectors” in blue with red details", pt: "Estudo de lettering: “Dirty Projectors” em azul com detalhes em vermelho", es: "Estudio de lettering: “Dirty Projectors” en azul con detalles en rojo" },
+  "images/dirty-projectors/tshirt-01.jpg": { en: "Lettering study with “Cinejoia” at the bottom, in red and blue", pt: "Estudo de lettering com “Cinejoia” na base, em vermelho e azul", es: "Estudio de lettering con “Cinejoia” abajo, en rojo y azul" },
+  "images/dirty-projectors/print-01.jpg": { en: "Printed copies of the poster spread on a table", pt: "Cópias impressas do pôster espalhadas sobre uma mesa", es: "Copias impresas del póster extendidas sobre una mesa" },
+  "images/dirty-projectors/print-02.jpg": { en: "Copies of the poster stacked, seen at an angle", pt: "Cópias do pôster empilhadas, vistas em ângulo", es: "Copias del póster apiladas, vistas en ángulo" },
+  "images/dirty-projectors/print-detail.jpg": { en: "Print detail: the eye and the flat red, blue and cream colors", pt: "Detalhe da impressão: o olho e as cores chapadas em vermelho, azul e creme", es: "Detalle de la impresión: el ojo y los colores planos rojo, azul y crema" },
+  "images/globoplay/vinheta-poster.jpg": { en: "The Globoplay logo: “Globo” in gray and the circle with a gradient play button", pt: "Logo Globoplay: “Globo” em cinza e o círculo com o play em degradê", es: "El logo de Globoplay: “Globo” en gris y el círculo con un botón de play en degradado" },
+  "images/explosions-in-the-sky/cover-night.jpg": { en: "The Explosions in the Sky band logo in white script on a starry sky", pt: "O logo da banda Explosions in the Sky em letra cursiva branca sobre um céu estrelado", es: "El logo de Explosions in the Sky en letra manuscrita blanca sobre un cielo estrellado" },
+  "images/explosions-in-the-sky/print-01.jpg": { en: "Printed copies of the poster: pink buildings like lit windows and the band logo", pt: "Cópias impressas do pôster: prédios em rosa como janelas acesas e o logo da banda", es: "Copias impresas del póster: edificios rosas como ventanas encendidas y el logo de la banda" },
+  "images/explosions-in-the-sky/print-03.jpg": { en: "A stack of poster copies on cardboard", pt: "Pilha de cópias do pôster sobre papelão", es: "Una pila de copias del póster sobre cartón" },
+  "images/explosions-in-the-sky/print-02.jpg": { en: "Print detail: the pink city, the band logo and the show dates", pt: "Detalhe da impressão: a cidade em rosa, o logo da banda e as datas do show", es: "Detalle de la impresión: la ciudad rosa, el logo de la banda y las fechas de los shows" },
 };
