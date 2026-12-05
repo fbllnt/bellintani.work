@@ -23,6 +23,18 @@
   let lang = read("lang");
   if (!LANGS[lang]) lang = "en";
   const L = v => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "pt" in v)) ? (v[lang] ?? v.en) : v;
+  // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
+  // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.
+  const SRCSET = src => { const k = String(src || "").split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
+    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="100vw"` : ""; };
+  // Swap an <img> to another file, keeping its srcset in step (a stale srcset would keep showing the old picture)
+  const setSrc = (img, src) => { const m = SRCSET(src).match(/srcset="([^"]*)"/);
+    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    img.src = src; };
+  // Small copy for thumbnails (the 1200 px file when there is one)
+  const SMALL = src => { const k = String(src || "").split("?")[0]; return window.SITE_SIZES && window.SITE_SIZES[k] ? k.replace(/(\.[a-z]+)$/i, "-1200w$1") : src; };
+  // Alt text by file (SITE.alts in content.js); "" when the file has none
+  const ALT = src => (S.alts && S.alts[String(src || "").split("?")[0]]) ? L(S.alts[String(src).split("?")[0]]) : "";
   const T = k => S.ui[lang][k] ?? S.ui.en[k] ?? "";
   document.documentElement.lang = LANGS[lang];
   // Meta description: the home's own on the home; a project sets its summary in renderCase, closeCase restores this one
@@ -167,18 +179,20 @@
 
   // ---------- Project covers ----------
   // Real image if the project has one, otherwise a generated placeholder composition.
-  function cover(i, p) {
+  // `lazy` (cases inside a brand page): the film neither autoplays nor preloads while its case is closed; the cover
+  // observer starts it once it is on screen (Dec 5 2026: the closed Globo cases were pulling 13 MB of films)
+  function cover(i, p, lazy) {
     // `coverVideo`: a silent film loops in place of the still (`image` is its poster, and all that shows with reduced motion)
     // Films list the WebM first (smaller) with the MP4 as fallback; an item whose WebM came out bigger has no `webm` (Oct 29 2026).
-    if (p.coverVideo && !matchMedia("(prefers-reduced-motion: reduce)").matches) return `<video class="cover-vid" poster="${esc(p.image)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    if (p.coverVideo && !matchMedia("(prefers-reduced-motion: reduce)").matches) return `<video class="cover-vid" poster="${esc(p.image)}" ${lazy ? "" : "autoplay "}muted loop playsinline preload="${lazy ? "none" : "metadata"}" aria-hidden="true">
         ${p.coverVideo.webm ? `<source src="${esc(p.coverVideo.webm)}" type="video/webm">` : ""}<source src="${esc(p.coverVideo.mp4)}" type="video/mp4"></video>`;
     // `coverPlay`: the cover stays still, with a small Play tag; a click plays the film once in place, with sound,
     // then the still comes back (Felipe, Nov 13 2026: "capa estática… se o cara clicar na grande aí ela se mexe")
-    if (p.coverPlay) return `<button type="button" class="cover-play" aria-label="${esc(T("play"))}"><img src="${esc(p.image)}" alt="" loading="lazy"><span class="cover-play-tag mono">▶ ${esc(T("play"))}</span></button>`;
+    if (p.coverPlay) return `<button type="button" class="cover-play" aria-label="${esc(T("play"))}"><img src="${esc(p.image)}"${SRCSET(p.image)} alt="${esc(ALT(p.image))}" loading="lazy"><span class="cover-play-tag mono">▶ ${esc(T("play"))}</span></button>`;
     // `coverCycle`: more stills of the same cover in other colours, cross-fading slowly in turn over `image`; a click
     // (or Enter) moves to the next colour at once (Felipe, Nov 11 2026, Globo On).
-    if (p.coverCycle) return `<div class="cover-cycle" role="button" tabindex="0" aria-label="${esc(L({ en: "Change colour", pt: "Trocar a cor", es: "Cambiar el color" }))}"><img src="${esc(p.image)}" alt="" class="on">${p.coverCycle.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>`;
-    if (p.image) return `<img src="${esc(p.image)}" alt="" loading="lazy">`;
+    if (p.coverCycle) return `<div class="cover-cycle" role="button" tabindex="0" aria-label="${esc(L({ en: "Change color", pt: "Trocar a cor", es: "Cambiar el color" }))}"><img src="${esc(p.image)}" alt="${esc(ALT(p.image))}" class="on">${p.coverCycle.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>`;
+    if (p.image) return `<img src="${esc(p.image)}"${SRCSET(p.image)} alt="${esc(ALT(p.image))}" loading="lazy">`;
     const [h, s, l] = p.hue || [0, 0, 50];
     const c1 = `hsl(${h} ${s}% ${l}%)`, c2 = `hsl(${(h + 40) % 360} ${s}% ${Math.min(l + 25, 92)}%)`, ink = l < 30 ? "#f2f2f2" : "#111";
     const looks = [
@@ -721,10 +735,10 @@
          ["horizontal", "03", { en: "Secondary — GLOBOON, for narrow spaces and small sizes", pt: "Secundária — GLOBOON, para espaços estreitos e tamanhos pequenos", es: "Secundaria — GLOBOON, para espacios estrechos y tamaños pequeños" }]]
         .map(([k, n, cap]) => `<figure class="go-tile go-${k}"><div class="go-face" role="img" aria-label="${esc(L(cap))}"><i style="-webkit-mask-image:url(images/globo-on/marca/${k}.png);mask-image:url(images/globo-on/marca/${k}.png)"></i></div><figcaption class="mono muted">${n} · ${esc(L(cap))}</figcaption></figure>`).join("")}</section>`;
     if (it.goCores) { const C = [["magenta", "#E71D73", "#FFCC00"], ["laranja", "#E94E1B", "#FFCC00"], ["azul", "#32B3CA", "#28235D"], ["amarelo", "#FFCC00", "#E94E1B"], ["areia", "#A48A7B", "#5E4C40"], ["verde", "#95C11F", "#FFCC00"], ["creme", "#F5F0E0", "#A48A7B"]];
-      return `<section class="go-cores" style="${style};${C.map(([, a, b], k) => `--a${k}:${a};--b${k}:${b}`).join(";")}" aria-label="${esc(L({ en: "Colour palette", pt: "Paleta de cores", es: "Paleta de colores" }))}">
+      return `<section class="go-cores" style="${style};${C.map(([, a, b], k) => `--a${k}:${a};--b${k}:${b}`).join(";")}" aria-label="${esc(L({ en: "Color palette", pt: "Paleta de cores", es: "Paleta de colores" }))}">
         <div class="go-panel" aria-hidden="true"><span class="mono">45° · 75 / 25</span><i style="-webkit-mask-image:url(images/globo-on/marca/selo.png);mask-image:url(images/globo-on/marca/selo.png)"></i></div>
         <div class="go-bars mono">${C.map(([n, a, b], k) => `<button type="button" class="go-bar go-c${k}${k ? "" : " on"}" data-k="${a}" style="--a:${a};--b:${b}" aria-pressed="${!k}"><span>${a}</span></button>`).join("")}</div>
-        <p class="go-hint mono muted">${esc(L({ en: "Six colours and a cream. Click a colour to repaint the panel: 75% main colour, 25% second, always at 45°.", pt: "Seis cores e um creme. Clica numa cor pra repintar o painel: 75% da cor principal, 25% da segunda, sempre a 45°.", es: "Seis colores y un crema. Haz clic en un color para repintar el panel: 75% del color principal, 25% del segundo, siempre a 45°." }))}</p></section>`; }
+        <p class="go-hint mono muted">${esc(L({ en: "Six colors and a cream. Click a color to repaint the panel: 75% main color, 25% second, always at 45°.", pt: "Seis cores e um creme. Clica numa cor pra repintar o painel: 75% da cor principal, 25% da segunda, sempre a 45°.", es: "Seis colores y un crema. Haz clic en un color para repintar el panel: 75% del color principal, 25% del segundo, siempre a 45°." }))}</p></section>`; }
     // `goFrames`: the original on-air styleframes as a mosaic (Felipe, Nov 11 2026: "a nice grid with the original
     // styleframes"). A `big` frame takes 8 columns and two rows beside two small ones (`right` puts it on the right);
     // the rest sit three to a row; `seq` lays a sequence five to a row, in order. All frames are 16:9 and contained, never cropped. Phones: big frames full width, the rest in pairs.
@@ -763,7 +777,7 @@
     // `word.img`: the big word drawn in the brand's own typeface (an image, since the font can't ship with the site)
     if (it.word) return `<div class="word-def" style="${style}"><p class="word-big${it.word.img ? " word-img" : ""}" style="--n:${[...it.word.glyph].length}"${it.word.lang ? ` lang="${esc(it.word.lang)}"` : ""} aria-hidden="true">${it.word.img ? `<img src="${esc(it.word.img)}" alt="">` : esc(it.word.glyph)}</p>
       <p class="word-entry"><b${it.word.lang ? ` lang="${esc(it.word.lang)}"` : ""}>${esc(L(it.word.head))}</b><span class="mono">${esc(L(it.word.note))}</span></p></div>`;
-    if (it.marquee) { const imgs = it.marquee.map(m => { const [w, h] = String(m.ar || "1").split("/").map(Number); return `<img src="${esc(m.src)}" width="${w}" height="${h || 1}" alt="" loading="lazy">`; }).join("");
+    if (it.marquee) { const imgs = it.marquee.map(m => { const [w, h] = String(m.ar || "1").split("/").map(Number); return `<img src="${esc(m.src)}"${SRCSET(m.src)} width="${w}" height="${h || 1}" alt="${esc(ALT(m.src))}" loading="lazy">`; }).join("");
       return `<figure class="fig marquee-fig" style="${style}">${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}
         <div class="marquee" role="img" aria-label="${esc(L(it.caption) || L(p.title))}"><div class="marquee-track">${imgs}</div></div></figure>`; }
     if (it.text) return `<p class="ltext" style="${style}"${speed}>${esc(L(it.text))}</p>`;
@@ -789,7 +803,7 @@
     if (it.flip) { const f = it.flip[0];
       return `<div class="flip${it.flipWide ? " flip-wide" : ""}" style="${style}${it.cols ? `;--n:${+it.cols}` : ""}"${speed}>${fig({ ...f, caption: undefined }, p, `--ar:${esc(f.ar)}`)}
         ${it.flipWide ? `<div class="flip-controls arw-nav mono">${arw("prev", "flip-prev", T("prev"))}<span class="arw-count flip-count">01 / ${String(it.flip.length).padStart(2, "0")}</span>${arw("next", "flip-next", T("nextItem"))}</div>` : `<p class="flip-cap mono muted" aria-live="polite">${esc(L(f.caption) || "")}</p>`}
-        <div class="flip-thumbs" role="group">${it.flip.map((t, k) => `<button type="button" aria-pressed="${!k}" data-k="${k}" aria-label="${esc(L(t.caption) || "")}"><img src="${esc(t.src)}" alt="" loading="lazy"></button>`).join("")}</div></div>`; }
+        <div class="flip-thumbs" role="group">${it.flip.map((t, k) => `<button type="button" aria-pressed="${!k}" data-k="${k}" aria-label="${esc(L(t.caption) || "")}"><img src="${esc(SMALL(t.src))}" alt="" loading="lazy"></button>`).join("")}</div></div>`; }
     // Strip: a row of items sharing one height (each takes width in proportion to its ratio), like posters on a wall
     // `narrow: true` sets the strip in a little from both sides (desktop), for small process rows
     // Bars: a small column chart in the case accent, { bars: [[label, n], …], unit: { en, pt }, note: { en, pt } }
@@ -809,7 +823,7 @@
       const n = +it.scrub.count, src = k => esc(it.scrub.frames.replace(/#+/, m => String(k + 1).padStart(m.length, "0")));
       return `<figure class="fig scrub" style="--n:${n};${it.ar ? `--ar:${esc(it.ar)};` : ""}${style}"><div class="scrub-stick">
         ${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}
-        <div class="ph">${Array.from({ length: n }, (_, k) => `<img src="${src(k)}" alt="${esc(L(it.caption) || L(p.title))} — ${k + 1}/${n}"${k ? ` loading="lazy"` : ""}${k ? "" : ` class="on"`}>`).join("")}</div>
+        <div class="ph">${Array.from({ length: n }, (_, k) => `<img src="${src(k)}"${SRCSET(src(k))} alt="${esc(L(it.caption) || L(p.title))} — ${k + 1}/${n}"${k ? ` loading="lazy"` : ""}${k ? "" : ` class="on"`}>`).join("")}</div>
         <div class="scrub-ui mono"><span class="scrub-count">01 / ${pad(n)}</span><span class="scrub-bar"><i></i></span><span>${esc(T("scrollToPlay"))}</span></div>
       </div></figure>`;
     }
@@ -829,10 +843,10 @@
         <div class="vctl mono"><button class="playpause" type="button">${esc(T("play"))}</button><button class="sound" type="button" aria-pressed="false">${esc(T("soundOff"))}</button><button class="fsbtn" type="button" aria-label="${esc(T("fullscreen"))} — ${esc(L(it.caption) || L(p.title))}" title="${esc(T("fullscreen"))}">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>`
       // `href`: the image is a print of a live page; clicking opens that page in a new tab
-      : it.src && it.href ? `<a class="fig-link" href="${esc(it.href)}" target="_blank" rel="noopener"><img src="${esc(it.src)}" alt="${esc(L(it.caption) || L(p.title))}" loading="lazy"><span class="fig-open mono">${esc(T("openSite"))} ↗</span></a>`
+      : it.src && it.href ? `<a class="fig-link" href="${esc(it.href)}" target="_blank" rel="noopener"><img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"><span class="fig-open mono">${esc(T("openSite"))} ↗</span></a>`
       // `msrc` + `mar`: a version drawn for phones (e.g. a wide diagram stacked into one column)
-      : it.src && it.msrc ? `<picture><source media="(max-width:760px)" srcset="${esc(it.msrc)}"><img src="${esc(it.src)}" alt="${esc(L(it.caption) || L(p.title))}" loading="lazy"></picture>`
-      : it.src ? `<img src="${esc(it.src)}" alt="${esc(L(it.caption) || L(p.title))}" loading="lazy">` : cover(it.art, p))
+      : it.src && it.msrc ? `<picture><source media="(max-width:760px)" srcset="${esc(it.msrc)}"><img src="${esc(it.src)}" alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"></picture>`
+      : it.src ? `<img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy">` : cover(it.art, p))
     }${it.coverFlow && p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
   }
 
@@ -883,7 +897,7 @@
   const maskOf = (src, cls, label) => `<span class="mark${cls}" ${label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`} style="%S-webkit-mask-image:url('${esc(src)}');mask-image:url('${esc(src)}')"></span>`;
   const mark = (l, view) => !l.src ? `<span class="mark type" aria-hidden="true">${esc(l.name)}</span>`
     : (view && l.on ? maskOf(l.on, "", l.name)
-      : maskOf(l.src, l.on ? " has-on" : "", l.name) + (!view && l.on ? maskOf(l.on, " on") : "")).replaceAll("%S", markSize(l));
+      : maskOf(view ? l.src : SMALL(l.src), l.on ? " has-on" : "", l.name) + (!view && l.on ? maskOf(SMALL(l.on), " on") : "")).replaceAll("%S", markSize(l));
   // Real logos come in a fresh order on every visit; placeholders stay at the end
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function logoWall(p) {
@@ -916,7 +930,7 @@
       if (l._ar) return apply();
       const im = new Image();
       im.onload = () => { measureLogo(l, im); apply(); };
-      im.src = l.src;
+      im.src = SMALL(l.src); // the tile-sized copy: same proportions, far less to decode
     });
     const show = k => {
       cur = k;
@@ -1016,7 +1030,7 @@
         const d = k > cur ? 1 : -1, item = it.flip[k]; cur = k;
         lastChange = performance.now();
         const set = () => {
-          img.src = item.src; img.alt = L(item.alt || item.caption) || L(p.title);
+          setSrc(img, item.src); img.alt = L(item.alt || item.caption) || L(p.title);
           if (cap) cap.textContent = L(item.caption) || "";
           if (count) count.textContent = `${String(k + 1).padStart(2, "0")} / ${String(it.flip.length).padStart(2, "0")}`;
         };
@@ -1496,7 +1510,7 @@
           <div class="sub-body" id="sub-${esc(slug)}" hidden>
             ${layerTop(p, c, k)}
             ${sheetHTML(sp)}
-            ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
+            ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp, true)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
             <div class="case-gallery">${gallery(i, sp)}</div>
             <p class="sub-end"><button type="button" class="sub-close mono">${esc(T("closeCase"))} · ${esc(L(c.title))} <span aria-hidden="true">✕</span></button></p>
             ${layerEnd(p, c)}
@@ -1568,7 +1582,10 @@
         const tabs = li.querySelector(".sl-tabs"), on = tabs?.querySelector(".sl-tab.on");
         const centreTab = () => { if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft += on.getBoundingClientRect().left - tabs.getBoundingClientRect().left - (tabs.clientWidth - on.offsetWidth) / 2; };
         const land = () => { if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); centreTab(); };
-        requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); }); li.querySelector(".sub-open").focus({ preventScroll: true }); }
+        requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); });
+        // layer: the row is hidden under the case, so the reader lands on the case's own title
+        const ft = layer && li.querySelector(".sl-title"); if (ft) ft.tabIndex = -1;
+        (ft || li.querySelector(".sub-open")).focus({ preventScroll: true }); }
       else if (was && move) { requestAnimationFrame(() => { top(was); if (layer) { scrollBy(0, -Math.round(innerHeight * .3)); lenisSync(); } }); was.querySelector(".sub-open").focus({ preventScroll: true });
         // back on the brand page, the case just left flashes in its colour, as projects do on the work list
         if (layer) { const t = was.querySelector(".sub-t .ti"); t.classList.remove("sl-here"); void t.offsetWidth; t.classList.add("sl-here"); } }
@@ -1629,11 +1646,11 @@
       <div class="case-gallery">${gallery(i, p)}</div>
       ${p.cases ? subCases(i, p) : ""}
       <nav class="case-neighbors" aria-label="${esc(T("projectNav"))}">
-        <a class="case-neighbor previous" href="${href(prev)}" aria-label="${esc(T("prev"))}: ${esc(L(prev.title))}">
+        <a class="case-neighbor previous" href="${href(prev)}">
           <span class="cn-k mono muted">${arwSvg("prev")}${esc(T("prev"))} · ${String((i - 1 + S.projects.length) % S.projects.length + 1).padStart(2,"0")}</span>
           <span class="case-neighbor-title">${esc(L(prev.title))}</span>
         </a>
-        <a class="case-neighbor next" href="${href(next)}" aria-label="${esc(T("nextItem"))}: ${esc(L(next.title))}">
+        <a class="case-neighbor next" href="${href(next)}">
           <span class="cn-k mono muted">${esc(T("nextItem"))} · ${String((i + 1) % S.projects.length + 1).padStart(2,"0")}${arwSvg("next")}</span>
           <span class="case-neighbor-title">${esc(L(next.title))}</span>
         </a>
@@ -1724,12 +1741,12 @@
       stage.setAttribute("aria-label", L({ en: "Toggle CoreHi symbol light and dark", pt: "Trocar o símbolo CoreHi entre claro e escuro", es: "Alternar el símbolo CoreHi claro y oscuro" }));
       stage.setAttribute("aria-pressed", "false");
       const hint = document.createElement("span");
-      hint.className = "corehi-hint mono";
+      hint.className = "corehi-hint mono"; hint.setAttribute("aria-hidden", "true");
       hint.textContent = L({ en: "MOVE TO EXPLORE · CLICK TO SWITCH", pt: "MEXE PRA EXPLORAR · CLICA PRA TROCAR", es: "MUEVE PARA EXPLORAR · HAZ CLIC PARA ALTERNAR" });
       stage.appendChild(hint);
       const toggle = () => {
         alternate = !alternate;
-        image.src = alternate ? dark : light;
+        setSrc(image, alternate ? dark : light);
         stage.setAttribute("aria-pressed", String(alternate));
       };
       stage.addEventListener("click", toggle);
@@ -2508,7 +2525,7 @@
   listEl.setAttribute("role", "group");
   const workInvite = $("work-music-invite");
   if (workInvite) {
-    workInvite.textContent = L({ en: "♪ EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "♪ VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗", es: "♪ EXPLORA LOS PROYECTOS CON LA BANDA SONORA QUE ELEGÍ ↗" });
+    workInvite.textContent = L({ en: "EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗", es: "EXPLORA LOS PROYECTOS CON LA BANDA SONORA QUE ELEGÍ ↗" });
     workInvite.addEventListener("click", () => { openMusic(music.hidden, true); if (!music.hidden) renderSoundtrack(); });
   }
   // Spotify's API (~256 KB) loads only on the way to the music: first hover, focus or touch of ♪ or the invite

@@ -147,6 +147,11 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
 - Projects can use `layout: "loose"` (free placement: `col`, `span`, `shift`, `speed`, `{ text }` lines),
   `hero: "bleed"`, videos (`video` MP4 + `webm` + `poster`) and a 360° viewer (`spin`).
 - Compress media before adding: videos to 720p H.264 MP4 plus a VP9 WebM; images max 2000 px wide JPEG.
+- Phone-sized copies (Dec 5 2026, Felipe: "faça todas as melhorias maiores"): after adding or replacing images run
+  `python3 tools/make-sizes.py`. It writes `<name>-1200w.<ext>` next to every image wider than 1400 px and lists it in
+  `js/sizes.js`; main.js (`SRCSET`, `setSrc`, `SMALL`) and js/v2/loops.js then serve the copy to phones by srcset.
+  Same proportion, nothing cropped. Swap an <img> to another file with `setSrc()`, never `img.src =` alone.
+- Covers of the cases inside a brand page don't autoplay or preload while the case is closed (`cover(i, p, true)`).
 - Lomography (`layout: "lomo"`, Felipe Oct 27 2026): one horizontal film roll per camera (Fisheye, Super Sampler, LC-A),
   two or three photos in view, arrows + drag/swipe, no full-screen view. Camera = the `camera` field of each photo.
   Drag cues: "← Arraste →" in each roll head, a position bar under it, a one-time slide on entering view, and the
@@ -190,9 +195,10 @@ now but uses the same values:
 v1 is saved as tag `v1-2026-11-16` (preview branch `rascunho/v1-arquivo`). Each tool is its own file in js/v2/ and
 css/v2/ and stays still with reduced motion.
 - `loop: { frames: [...], fps, ar }` + `caption`: an image sequence plays as a silent loop (motion studies, storyboards,
-  vignette frames). Use it instead of a flip or a row of frames. A loop right next to the film its frames came from
-  repeats it: three do today (Tela Quente opening, Cinema Especial logo, Globoplay launch film), kept until Felipe
-  decides whether they go.
+  vignette frames). Use it instead of a flip or a row of frames. Don't put a loop right next to the film its frames
+  came from. Dec 5 2026 (Felipe: "resolva como preferir"): the remaining loops stay, since none repeats its film any more
+  (Cinema Especial's B&W base and colour version are process steps the final film doesn't show; Globoplay's is the logo
+  build, the only piece of its chapter; Tela Quente has none).
 - `device: "iphone" | "macbook"` on a gallery image or film: CSS device frame, content contained (never cropped). Only
   for real screen work (stories, feeds, Reels, sites, apps). `ar` stays the content's ratio; main.js swaps in the device
   ratio for the layout.
