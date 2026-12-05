@@ -684,8 +684,6 @@ window.SITE = {
             { src: "images/hcp-holidays/cm-paid-v3-logo-in-date-45.jpg", ar: "1200/1500", col: 4, span: 3, caption: { en: "Photo in the middle", pt: "Foto no meio", es: "Foto al medio" } },
             { src: "images/hcp-holidays/bf-paid-v4-logo-in-date-45.jpg", ar: "1200/1500", col: 7, span: 3, caption: { en: "Photo on top", pt: "Foto em cima", es: "Foto arriba" } },
             { src: "images/hcp-holidays/cm-paid-v6-logo-top-45.jpg", ar: "1200/1500", col: 10, span: 3, caption: { en: "Logo on top", pt: "Logo em cima", es: "Logo arriba" } },
-            // Felipe is redrawing the flags at 50% (Nov 19 2026); this placeholder only shows with ?missing until his art arrives
-            { todo: { en: "The 50% OFF flags (new art coming from Felipe)", pt: "As bandeiras 50% OFF (arte nova vindo do Felipe)", es: "Las banderas 50% OFF (arte nuevo de Felipe)" }, ar: "3/1", col: 1, span: 12 },
 
             { chapter: { en: "03 · Black Friday", pt: "03 · Black Friday", es: "03 · Black Friday" }, kicker: { en: "11/16 to 11/28 · 20 files", pt: "16/11 a 28/11 · 20 arquivos", es: "16/11 al 28/11 · 20 archivos" },
               head: { en: "Golden Hour owns the *opening weekend.*", pt: "O Golden Hour domina o *primeiro fim de semana.*", es: "El Golden Hour domina el *primer fin de semana.*" },
