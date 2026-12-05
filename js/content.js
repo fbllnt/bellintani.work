@@ -1905,7 +1905,7 @@ window.SITE = {
       "type": "branding",
       "client": "Carbono",
       "year": "2025",
-      "role": "?",
+      "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Conceito criativo / Designer visual / Brand strategist / Criador de conteúdo social", "es": "Concepto creativo / Diseñador visual / Brand strategist / Creador de contenido social" },
       "scope": {
         "en": "Rebrand // Social // Promotion",
         "pt": "Rebrand // Social // Promoção",
