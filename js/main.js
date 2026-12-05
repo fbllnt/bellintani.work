@@ -23,6 +23,16 @@
   let lang = read("lang");
   if (!LANGS[lang]) lang = "en";
   const L = v => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "pt" in v)) ? (v[lang] ?? v.en) : v;
+  // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
+  // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.
+  const SRCSET = src => { const k = String(src || "").split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
+    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="auto, 100vw"` : ""; };
+  // Swap an <img> to another file, keeping its srcset in step (a stale srcset would keep showing the old picture)
+  const setSrc = (img, src) => { const m = SRCSET(src).match(/srcset="([^"]*)"/);
+    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "auto, 100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    img.src = src; };
+  // Small copy for thumbnails (the 1200 px file when there is one)
+  const SMALL = src => { const k = String(src || "").split("?")[0]; return window.SITE_SIZES && window.SITE_SIZES[k] ? k.replace(/(\.[a-z]+)$/i, "-1200w$1") : src; };
   // Alt text by file (SITE.alts in content.js); "" when the file has none
   const ALT = src => (S.alts && S.alts[String(src || "").split("?")[0]]) ? L(S.alts[String(src).split("?")[0]]) : "";
   const T = k => S.ui[lang][k] ?? S.ui.en[k] ?? "";
@@ -169,18 +179,20 @@
 
   // ---------- Project covers ----------
   // Real image if the project has one, otherwise a generated placeholder composition.
-  function cover(i, p) {
+  // `lazy` (cases inside a brand page): the film neither autoplays nor preloads while its case is closed; the cover
+  // observer starts it once it is on screen (Dec 5 2026: the closed Globo cases were pulling 13 MB of films)
+  function cover(i, p, lazy) {
     // `coverVideo`: a silent film loops in place of the still (`image` is its poster, and all that shows with reduced motion)
     // Films list the WebM first (smaller) with the MP4 as fallback; an item whose WebM came out bigger has no `webm` (Oct 29 2026).
-    if (p.coverVideo && !matchMedia("(prefers-reduced-motion: reduce)").matches) return `<video class="cover-vid" poster="${esc(p.image)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    if (p.coverVideo && !matchMedia("(prefers-reduced-motion: reduce)").matches) return `<video class="cover-vid" poster="${esc(p.image)}" ${lazy ? "" : "autoplay "}muted loop playsinline preload="${lazy ? "none" : "metadata"}" aria-hidden="true">
         ${p.coverVideo.webm ? `<source src="${esc(p.coverVideo.webm)}" type="video/webm">` : ""}<source src="${esc(p.coverVideo.mp4)}" type="video/mp4"></video>`;
     // `coverPlay`: the cover stays still, with a small Play tag; a click plays the film once in place, with sound,
     // then the still comes back (Felipe, Nov 13 2026: "capa estática… se o cara clicar na grande aí ela se mexe")
-    if (p.coverPlay) return `<button type="button" class="cover-play" aria-label="${esc(T("play"))}"><img src="${esc(p.image)}" alt="${esc(ALT(p.image))}" loading="lazy"><span class="cover-play-tag mono">▶ ${esc(T("play"))}</span></button>`;
+    if (p.coverPlay) return `<button type="button" class="cover-play" aria-label="${esc(T("play"))}"><img src="${esc(p.image)}"${SRCSET(p.image)} alt="${esc(ALT(p.image))}" loading="lazy"><span class="cover-play-tag mono">▶ ${esc(T("play"))}</span></button>`;
     // `coverCycle`: more stills of the same cover in other colours, cross-fading slowly in turn over `image`; a click
     // (or Enter) moves to the next colour at once (Felipe, Nov 11 2026, Globo On).
     if (p.coverCycle) return `<div class="cover-cycle" role="button" tabindex="0" aria-label="${esc(L({ en: "Change color", pt: "Trocar a cor", es: "Cambiar el color" }))}"><img src="${esc(p.image)}" alt="${esc(ALT(p.image))}" class="on">${p.coverCycle.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>`;
-    if (p.image) return `<img src="${esc(p.image)}" alt="${esc(ALT(p.image))}" loading="lazy">`;
+    if (p.image) return `<img src="${esc(p.image)}"${SRCSET(p.image)} alt="${esc(ALT(p.image))}" loading="lazy">`;
     const [h, s, l] = p.hue || [0, 0, 50];
     const c1 = `hsl(${h} ${s}% ${l}%)`, c2 = `hsl(${(h + 40) % 360} ${s}% ${Math.min(l + 25, 92)}%)`, ink = l < 30 ? "#f2f2f2" : "#111";
     const looks = [
@@ -765,7 +777,7 @@
     // `word.img`: the big word drawn in the brand's own typeface (an image, since the font can't ship with the site)
     if (it.word) return `<div class="word-def" style="${style}"><p class="word-big${it.word.img ? " word-img" : ""}" style="--n:${[...it.word.glyph].length}"${it.word.lang ? ` lang="${esc(it.word.lang)}"` : ""} aria-hidden="true">${it.word.img ? `<img src="${esc(it.word.img)}" alt="">` : esc(it.word.glyph)}</p>
       <p class="word-entry"><b${it.word.lang ? ` lang="${esc(it.word.lang)}"` : ""}>${esc(L(it.word.head))}</b><span class="mono">${esc(L(it.word.note))}</span></p></div>`;
-    if (it.marquee) { const imgs = it.marquee.map(m => { const [w, h] = String(m.ar || "1").split("/").map(Number); return `<img src="${esc(m.src)}" width="${w}" height="${h || 1}" alt="${esc(ALT(m.src))}" loading="lazy">`; }).join("");
+    if (it.marquee) { const imgs = it.marquee.map(m => { const [w, h] = String(m.ar || "1").split("/").map(Number); return `<img src="${esc(m.src)}"${SRCSET(m.src)} width="${w}" height="${h || 1}" alt="${esc(ALT(m.src))}" loading="lazy">`; }).join("");
       return `<figure class="fig marquee-fig" style="${style}">${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}
         <div class="marquee" role="img" aria-label="${esc(L(it.caption) || L(p.title))}"><div class="marquee-track">${imgs}</div></div></figure>`; }
     if (it.text) return `<p class="ltext" style="${style}"${speed}>${esc(L(it.text))}</p>`;
@@ -791,7 +803,7 @@
     if (it.flip) { const f = it.flip[0];
       return `<div class="flip${it.flipWide ? " flip-wide" : ""}" style="${style}${it.cols ? `;--n:${+it.cols}` : ""}"${speed}>${fig({ ...f, caption: undefined }, p, `--ar:${esc(f.ar)}`)}
         ${it.flipWide ? `<div class="flip-controls arw-nav mono">${arw("prev", "flip-prev", T("prev"))}<span class="arw-count flip-count">01 / ${String(it.flip.length).padStart(2, "0")}</span>${arw("next", "flip-next", T("nextItem"))}</div>` : `<p class="flip-cap mono muted" aria-live="polite">${esc(L(f.caption) || "")}</p>`}
-        <div class="flip-thumbs" role="group">${it.flip.map((t, k) => `<button type="button" aria-pressed="${!k}" data-k="${k}" aria-label="${esc(L(t.caption) || "")}"><img src="${esc(t.src)}" alt="" loading="lazy"></button>`).join("")}</div></div>`; }
+        <div class="flip-thumbs" role="group">${it.flip.map((t, k) => `<button type="button" aria-pressed="${!k}" data-k="${k}" aria-label="${esc(L(t.caption) || "")}"><img src="${esc(SMALL(t.src))}" alt="" loading="lazy"></button>`).join("")}</div></div>`; }
     // Strip: a row of items sharing one height (each takes width in proportion to its ratio), like posters on a wall
     // `narrow: true` sets the strip in a little from both sides (desktop), for small process rows
     // Bars: a small column chart in the case accent, { bars: [[label, n], …], unit: { en, pt }, note: { en, pt } }
@@ -811,7 +823,7 @@
       const n = +it.scrub.count, src = k => esc(it.scrub.frames.replace(/#+/, m => String(k + 1).padStart(m.length, "0")));
       return `<figure class="fig scrub" style="--n:${n};${it.ar ? `--ar:${esc(it.ar)};` : ""}${style}"><div class="scrub-stick">
         ${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}
-        <div class="ph">${Array.from({ length: n }, (_, k) => `<img src="${src(k)}" alt="${esc(L(it.caption) || L(p.title))} — ${k + 1}/${n}"${k ? ` loading="lazy"` : ""}${k ? "" : ` class="on"`}>`).join("")}</div>
+        <div class="ph">${Array.from({ length: n }, (_, k) => `<img src="${src(k)}"${SRCSET(src(k))} alt="${esc(L(it.caption) || L(p.title))} — ${k + 1}/${n}"${k ? ` loading="lazy"` : ""}${k ? "" : ` class="on"`}>`).join("")}</div>
         <div class="scrub-ui mono"><span class="scrub-count">01 / ${pad(n)}</span><span class="scrub-bar"><i></i></span><span>${esc(T("scrollToPlay"))}</span></div>
       </div></figure>`;
     }
@@ -831,10 +843,10 @@
         <div class="vctl mono"><button class="playpause" type="button">${esc(T("play"))}</button><button class="sound" type="button" aria-pressed="false">${esc(T("soundOff"))}</button><button class="fsbtn" type="button" aria-label="${esc(T("fullscreen"))} — ${esc(L(it.caption) || L(p.title))}" title="${esc(T("fullscreen"))}">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>`
       // `href`: the image is a print of a live page; clicking opens that page in a new tab
-      : it.src && it.href ? `<a class="fig-link" href="${esc(it.href)}" target="_blank" rel="noopener"><img src="${esc(it.src)}" alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"><span class="fig-open mono">${esc(T("openSite"))} ↗</span></a>`
+      : it.src && it.href ? `<a class="fig-link" href="${esc(it.href)}" target="_blank" rel="noopener"><img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"><span class="fig-open mono">${esc(T("openSite"))} ↗</span></a>`
       // `msrc` + `mar`: a version drawn for phones (e.g. a wide diagram stacked into one column)
       : it.src && it.msrc ? `<picture><source media="(max-width:760px)" srcset="${esc(it.msrc)}"><img src="${esc(it.src)}" alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"></picture>`
-      : it.src ? `<img src="${esc(it.src)}" alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy">` : cover(it.art, p))
+      : it.src ? `<img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy">` : cover(it.art, p))
     }${it.coverFlow && p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
   }
 
@@ -1018,7 +1030,7 @@
         const d = k > cur ? 1 : -1, item = it.flip[k]; cur = k;
         lastChange = performance.now();
         const set = () => {
-          img.src = item.src; img.alt = L(item.alt || item.caption) || L(p.title);
+          setSrc(img, item.src); img.alt = L(item.alt || item.caption) || L(p.title);
           if (cap) cap.textContent = L(item.caption) || "";
           if (count) count.textContent = `${String(k + 1).padStart(2, "0")} / ${String(it.flip.length).padStart(2, "0")}`;
         };
@@ -1498,7 +1510,7 @@
           <div class="sub-body" id="sub-${esc(slug)}" hidden>
             ${layerTop(p, c, k)}
             ${sheetHTML(sp)}
-            ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
+            ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp, true)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
             <div class="case-gallery">${gallery(i, sp)}</div>
             <p class="sub-end"><button type="button" class="sub-close mono">${esc(T("closeCase"))} · ${esc(L(c.title))} <span aria-hidden="true">✕</span></button></p>
             ${layerEnd(p, c)}
@@ -1731,7 +1743,7 @@
       stage.appendChild(hint);
       const toggle = () => {
         alternate = !alternate;
-        image.src = alternate ? dark : light;
+        setSrc(image, alternate ? dark : light);
         stage.setAttribute("aria-pressed", String(alternate));
       };
       stage.addEventListener("click", toggle);

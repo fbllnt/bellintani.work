@@ -147,6 +147,11 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
 - Projects can use `layout: "loose"` (free placement: `col`, `span`, `shift`, `speed`, `{ text }` lines),
   `hero: "bleed"`, videos (`video` MP4 + `webm` + `poster`) and a 360° viewer (`spin`).
 - Compress media before adding: videos to 720p H.264 MP4 plus a VP9 WebM; images max 2000 px wide JPEG.
+- Phone-sized copies (Dec 5 2026, Felipe: "faça todas as melhorias maiores"): after adding or replacing images run
+  `python3 tools/make-sizes.py`. It writes `<name>-1200w.<ext>` next to every image wider than 1400 px and lists it in
+  `js/sizes.js`; main.js (`SRCSET`, `setSrc`, `SMALL`) and js/v2/loops.js then serve the copy to phones by srcset.
+  Same proportion, nothing cropped. Swap an <img> to another file with `setSrc()`, never `img.src =` alone.
+- Covers of the cases inside a brand page don't autoplay or preload while the case is closed (`cover(i, p, true)`).
 - Lomography (`layout: "lomo"`, Felipe Oct 27 2026): one horizontal film roll per camera (Fisheye, Super Sampler, LC-A),
   two or three photos in view, arrows + drag/swipe, no full-screen view. Camera = the `camera` field of each photo.
   Drag cues: "← Arraste →" in each roll head, a position bar under it, a one-time slide on entering view, and the
