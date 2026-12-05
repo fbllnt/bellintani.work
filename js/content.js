@@ -1669,6 +1669,7 @@ window.SITE = {
   "year": "2024",
   "client": {"en":"Personal project about music","pt":"Projeto pessoal sobre música","es":"Proyecto personal sobre música"}, // Felipe, Dec 5 2026
   "role": {"en":"Research / Writer / Art Director / Brand Designer","pt":"Pesquisa / Redação / Direção de arte / Branding","es":"Investigación / Redacción / Dirección de arte / Branding"}, // Felipe, Dec 5 2026
+  "tools": ["Adobe CC"], // Felipe, Dec 5 2026
   "scope": {
     "en": "Music, culture & editorial identity",
     "pt": "Música, cultura e identidade editorial",
