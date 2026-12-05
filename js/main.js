@@ -2507,7 +2507,7 @@
   listEl.setAttribute("role", "group");
   const workInvite = $("work-music-invite");
   if (workInvite) {
-    workInvite.textContent = L({ en: "♪ EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "♪ VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗", es: "♪ EXPLORA LOS PROYECTOS CON LA BANDA SONORA QUE ELEGÍ ↗" });
+    workInvite.textContent = L({ en: "EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗", es: "EXPLORA LOS PROYECTOS CON LA BANDA SONORA QUE ELEGÍ ↗" });
     workInvite.addEventListener("click", () => { openMusic(music.hidden, true); if (!music.hidden) renderSoundtrack(); });
   }
   // Spotify's API (~256 KB) loads only on the way to the music: first hover, focus or touch of ♪ or the invite

@@ -190,9 +190,10 @@ now but uses the same values:
 v1 is saved as tag `v1-2026-11-16` (preview branch `rascunho/v1-arquivo`). Each tool is its own file in js/v2/ and
 css/v2/ and stays still with reduced motion.
 - `loop: { frames: [...], fps, ar }` + `caption`: an image sequence plays as a silent loop (motion studies, storyboards,
-  vignette frames). Use it instead of a flip or a row of frames. A loop right next to the film its frames came from
-  repeats it: three do today (Tela Quente opening, Cinema Especial logo, Globoplay launch film), kept until Felipe
-  decides whether they go.
+  vignette frames). Use it instead of a flip or a row of frames. Don't put a loop right next to the film its frames
+  came from. Dec 5 2026 (Felipe: "resolva como preferir"): the remaining loops stay, since none repeats its film any more
+  (Cinema Especial's B&W base and colour version are process steps the final film doesn't show; Globoplay's is the logo
+  build, the only piece of its chapter; Tela Quente has none).
 - `device: "iphone" | "macbook"` on a gallery image or film: CSS device frame, content contained (never cropped). Only
   for real screen work (stories, feeds, Reels, sites, apps). `ar` stays the content's ratio; main.js swaps in the device
   ratio for the layout.
