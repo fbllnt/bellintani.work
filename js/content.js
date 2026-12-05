@@ -2110,6 +2110,7 @@ window.SITE = {
     {
       title: "Concepts & KVs",
       slug: "concepts-kvs",
+      hidden: true, // Felipe, Dec 5 2026: hide Concepts & KVs for now (draft with more pieces on rascunho/concepts-garimpo)
       scope: { en: "Concepts // Key visuals", pt: "Conceitos // Key visuals", es: "Conceptos // Key visuals" },
       summary: {
         en: "Loose visual pieces, concepts and key visuals, made for projects of several brands. Open any of them to look closer.",
