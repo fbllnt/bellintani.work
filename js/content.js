@@ -193,6 +193,126 @@ window.SITE = {
   //   layout: "loose" places each item freely: { col, span, shift, speed } and allows { text } lines.
   //   hero: "bleed" runs the cover edge to edge.
   projects: [
+    {
+      // FIO (Felipe, Dec 5 2026): his own engine that turns drawings + a script + a song into a film drawn by one line.
+      // Draft until Felipe says "aprovado". Brand page = the engine (intro + how it works); each song is a case below it.
+      title: "FIO",
+      hidden: true, draft: true,
+      track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
+      type: "motion",
+      client: { en: "Personal project", pt: "Projeto pessoal", es: "Proyecto personal" },
+      year: "2026",
+      role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideação / Conceito / Vibe Coding / Direção de arte / Design", es: "Ideación / Concepto / Vibe Coding / Dirección de arte / Diseño" },
+      scope: { en: "Music films // Generative drawing // Code", pt: "Filmes musicais // Desenho generativo // Código", es: "Videos musicales // Dibujo generativo // Código" },
+      sector: { en: "Music · Experimental animation", pt: "Música · Animação experimental", es: "Música · Animación experimental" },
+      deliverables: { en: "Animation engine, vectorizer, drawings, films in 16:9 and 9:16", pt: "Motor de animação, vetorizador, desenhos, filmes em 16:9 e 9:16", es: "Motor de animación, vectorizador, dibujos, videos en 16:9 y 9:16" },
+      tags: { en: ["MusicVideo", "Animation", "VibeCoding", "AI"], pt: ["Videoclipe", "Animação", "VibeCoding", "IA"], es: ["Videoclip", "Animación", "VibeCoding", "IA"] },
+      // Tools in use order; a leading * marks an AI tool
+      tools: ["*Claude Code", "*Flora.AI", "Python", "JavaScript", "ffmpeg", "Adobe CC"],
+      // Cover (Felipe, Dec 5 2026): the Seedream drawing of the eyes under the crown of thorns (shot 34 of "Wait")
+      // Felipe (Dec 5 2026): "a little parallax and motion, maybe she moves her eyes and looks at the viewer".
+      // Kling v4 image-to-video in FLORA from the drawing, slowed to 0.6x with
+      // interpolated frames and played forward then back (boomerang, 26.5s) so it loops softly. Poster = its first frame.
+      image: "images/fio/fio-cover-film.jpg",
+      coverVideo: { mp4: "images/fio/fio-cover.mp4", webm: "images/fio/fio-cover.webm" },
+      hero: "bleed",
+      heroAr: "16/9",
+      summary: {
+        en: "FIO (Portuguese for thread) is an engine that turns a song, a script and a set of drawings into a film drawn by a single line of ink. The thread wanders onto a white page, draws a scene, lets it breathe on the beat, then pulls loose and travels to the next. These are the first tryouts: each song is a new experiment, and more films are on the way.",
+        pt: "FIO é um motor que transforma uma música, um roteiro e um conjunto de desenhos num filme desenhado por uma única linha de tinta. O fio entra na página branca, desenha a cena, deixa ela respirar no tempo da música, depois se solta e viaja até a próxima. Estes são os primeiros testes: cada música é um experimento novo, e vêm mais filmes por aí.",
+        es: "FIO (hilo, en portugués) es un motor que convierte una canción, un guion y un conjunto de dibujos en un video dibujado por una sola línea de tinta. El hilo entra en la página blanca, dibuja la escena, la deja respirar al ritmo de la música y después se suelta y viaja a la siguiente. Estas son las primeras pruebas: cada canción es un experimento nuevo, y vienen más videos.",
+      },
+      stats: [
+        ["6", { en: "Stations, song to film", pt: "Etapas, da música ao filme", es: "Etapas, de la canción al video" }],
+        ["3", { en: "Depth planes per drawing", pt: "Planos de profundidade por desenho", es: "Planos de profundidad por dibujo" }],
+        ["21s", { en: "To trace one drawing", pt: "Para traçar um desenho", es: "Para trazar un dibujo" }],
+        ["2", { en: "Formats from one script", pt: "Formatos de um só roteiro", es: "Formatos de un solo guion" }],
+      ],
+      layout: "loose", grid: "fluxo",
+      gallery: [
+        { chapter: { en: "01 · The engine", pt: "01 · O motor", es: "01 · El motor" }, kicker: { en: "JavaScript · Canvas · Chromium", pt: "JavaScript · Canvas · Chromium", es: "JavaScript · Canvas · Chromium" },
+          head: { en: "Not drawn frame by frame. *Performed by a line.*", pt: "Não é desenhado quadro a quadro. *É tocado por uma linha.*", es: "No se dibuja cuadro a cuadro. *Lo interpreta una línea.*" },
+          text: { en: "A JavaScript engine reads the script and the music and performs the film on a canvas: the pen draws, holds and travels, cuts land on the beat, and the camera follows, drifts, rolls and pulls back. In the second version the pen uncovers the full drawing as it passes, split into three depth planes that move in parallax.", pt: "Um motor em JavaScript lê o roteiro e a música e toca o filme num canvas: a caneta desenha, segura e viaja, os cortes caem na batida e a câmera segue, deriva, gira e se afasta. Na segunda versão a caneta revela o desenho completo por onde passa, dividido em três planos de profundidade que se movem em paralaxe.", es: "Un motor en JavaScript lee el guion y la música y ejecuta el video en un canvas: la pluma dibuja, se detiene y viaja, los cortes caen en el beat y la cámara sigue, deriva, gira y se aleja. En la segunda versión la pluma revela el dibujo completo por donde pasa, dividido en tres planos de profundidad que se mueven en paralaje." },
+          pills: ["*Claude Code", "JavaScript", "Canvas 2D", "Playwright"] },
+        { src: "images/fio/reveal-sheet.jpg", ar: "1280/1080", col: 6, span: 7, caption: { en: "Caught mid-reveal: the pen uncovers the drawing as it passes", pt: "No meio da revelação: a caneta descobre o desenho por onde passa", es: "En plena revelación: la pluma descubre el dibujo por donde pasa" } },
+        { chapter: { en: "02 · Song to film", pt: "02 · Da música ao filme", es: "02 · De la canción al video" }, kicker: { en: "Listen · Cut · Draw · Trace · Perform · Render", pt: "Ouvir · Decupar · Desenhar · Traçar · Tocar · Renderizar", es: "Escuchar · Desglosar · Dibujar · Trazar · Interpretar · Renderizar" },
+          head: { en: "A new song is a new script, *not a new production.*", pt: "Uma música nova é um roteiro novo, *não uma produção nova.*", es: "Una canción nueva es un guion nuevo, *no una producción nueva.*" },
+          text: { en: "librosa reads tempo, beats and energy. ffmpeg scene detection rebuilds the shot list. FLORA draws each shot. A Python vectorizer turns every drawing into a pen path, with pen lifts, stroke weight and a depth map. The engine performs it in headless Chromium, four pages at a time, and ffmpeg writes a 1080p master that is finished in Adobe CC.", pt: "O librosa lê andamento, batidas e energia. A detecção de cenas do ffmpeg remonta a decupagem. O FLORA desenha cada plano. Um vetorizador em Python transforma cada desenho num caminho de caneta, com levantadas, peso de traço e mapa de profundidade. O motor toca tudo num Chromium headless, quatro páginas por vez, e o ffmpeg grava um master em 1080p finalizado no Adobe CC.", es: "librosa lee el tempo, los beats y la energía. La detección de escenas de ffmpeg rearma el desglose de planos. FLORA dibuja cada plano. Un vectorizador en Python convierte cada dibujo en un recorrido de pluma, con levantadas, peso de trazo y mapa de profundidad. El motor lo ejecuta en un Chromium headless, cuatro páginas a la vez, y ffmpeg graba un máster en 1080p que se termina en Adobe CC." },
+          pills: ["Python", "librosa", "scikit-image", "ffmpeg", "*Flora.AI", "Adobe CC"] },
+        { src: "images/fio/drawings-51.jpg", ar: "1800/1586", col: 6, span: 7, caption: { en: "51 drawings, one per shot, in film order", pt: "51 desenhos, um por plano, na ordem do filme", es: "51 dibujos, uno por plano, en el orden del video" } },
+        { chapter: { en: "03 · Choosing the hand", pt: "03 · Escolhendo a mão", es: "03 · Eligiendo la mano" }, kicker: { en: "Same prompt, four models", pt: "Mesmo prompt, quatro modelos", es: "Mismo prompt, cuatro modelos" },
+          head: { en: "Every model draws *with its own hand.*", pt: "Cada modelo desenha *com a sua mão.*", es: "Cada modelo dibuja *con su propia mano.*" },
+          text: { en: "The same two storyboard prompts went to each model in FLORA. Seedream 5.5 won: fine hatching, a full 16:9 frame and the line that survives tracing best, at $0.024 an image. FLUX 3 ($0.053) came close and is a pick for the next films; GPT Image 2.6 ($0.078) was rich but pricier; Nano Banana Pro ($0.18) looked like a comic. Nano Banana drew the first line tests.", pt: "Os mesmos dois prompts do storyboard foram pra cada modelo no FLORA. O Seedream 5.5 ganhou: hachura fina, quadro 16:9 cheio e a linha que melhor sobrevive ao traçado, a US$ 0,024 por imagem. O FLUX 3 (US$ 0,053) chegou perto e é aposta pros próximos filmes; o GPT Image 2.6 (US$ 0,078) veio rico, mas mais caro; o Nano Banana Pro (US$ 0,18) ficou com cara de quadrinho. O Nano Banana desenhou os primeiros testes de linha.", es: "Los mismos dos prompts del storyboard fueron a cada modelo en FLORA. Seedream 5.5 ganó: trama fina, cuadro 16:9 lleno y la línea que mejor sobrevive al trazado, a US$ 0,024 por imagen. FLUX 3 (US$ 0,053) quedó cerca y es apuesta para los próximos videos; GPT Image 2.6 (US$ 0,078) salió rico pero más caro; Nano Banana Pro (US$ 0,18) parecía cómic. Nano Banana dibujó las primeras pruebas de línea." },
+          pills: ["*Seedream 5.5", "*FLUX 3", "*GPT Image 2.6", "*Nano Banana"] },
+        { src: "images/fio/model-test.jpg", ar: "1800/536", col: 1, span: 12, caption: { en: "Seedream 5.5 · GPT Image 2.6 · FLUX 3 · Nano Banana Pro", pt: "Seedream 5.5 · GPT Image 2.6 · FLUX 3 · Nano Banana Pro", es: "Seedream 5.5 · GPT Image 2.6 · FLUX 3 · Nano Banana Pro" } },
+      ],
+      cases: [
+        {
+          slug: "wait",
+          title: { en: "Wait — M83", pt: "Wait — M83", es: "Wait — M83" },
+          track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
+          type: "motion",
+          year: "2026",
+          scope: { en: "Music film // 16:9 // Black and white", pt: "Filme musical // 16:9 // Preto e branco", es: "Video musical // 16:9 // Blanco y negro" },
+          role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideação / Conceito / Vibe Coding / Direção de arte / Design", es: "Ideación / Concepto / Vibe Coding / Dirección de arte / Diseño" },
+          deliverables: { en: "Two films (5:55), 51 drawings, a 9:16 cut", pt: "Dois filmes (5:55), 51 desenhos, um corte 9:16", es: "Dos videos (5:55), 51 dibujos, un corte 9:16" },
+          tools: ["*Claude Code", "*Flora.AI", "*Seedream 5.5", "Python", "JavaScript", "ffmpeg", "Adobe CC"],
+          summary: {
+            en: "The first FIO film: a study of M83's “Wait” and its music video. All 51 shots kept in order and at their real cut times, redrawn in black ink on white, and performed by the thread in sync with the song. Two versions: the continuous line, then the reveal with depth.",
+            pt: "O primeiro filme do FIO: um estudo de “Wait”, do M83, e do seu clipe. Os 51 planos na ordem e nos tempos de corte reais, redesenhados em tinta preta sobre branco e tocados pelo fio em sincronia com a música. Duas versões: a linha contínua e depois a revelação com profundidade.",
+            es: "El primer video de FIO: un estudio de “Wait”, de M83, y de su videoclip. Los 51 planos en orden y en sus tiempos de corte reales, redibujados en tinta negra sobre blanco e interpretados por el hilo en sincronía con la canción. Dos versiones: la línea continua y después la revelación con profundidad.",
+          },
+          stats: [
+            ["51", { en: "Shots drawn", pt: "Planos desenhados", es: "Planos dibujados" }],
+            ["5:55", { en: "In sync with the song", pt: "Em sincronia com a música", es: "En sincronía con la canción" }],
+            ["152", { en: "BPM, cuts on the beat", pt: "BPM, cortes na batida", es: "BPM, cortes en el beat" }],
+            [{ en: "<$4", pt: "<US$ 4", es: "<US$ 4" }, { en: "In drawings, both versions", pt: "Em desenhos, nas duas versões", es: "En dibujos, ambas versiones" }],
+          ],
+          image: "images/fio/wait-v2-70.jpg",
+          coverVideo: { mp4: "images/fio/wait-cover.mp4", webm: "images/fio/wait-cover.webm" },
+          heroAr: "16/9",
+          layout: "loose", grid: "fluxo",
+          gallery: [
+            { chapter: { en: "01 · Idea", pt: "01 · Ideia", es: "01 · Idea" }, kicker: { en: "A study of the music video", pt: "Um estudo do clipe", es: "Un estudio del videoclip" },
+              head: { en: "Deserts, jungles, ruins, space: *one line of ink.*", pt: "Desertos, selvas, ruínas, espaço: *uma linha de tinta.*", es: "Desiertos, selvas, ruinas, espacio: *una línea de tinta.*" },
+              text: { en: "The shot list came from the clip itself: dense contact sheets and scene detection gave 51 shots and their real cut times. Each was redrawn in black and white, and every cut snaps to a beat of the song.", pt: "A decupagem saiu do próprio clipe: folhas de contato densas e detecção de cenas deram 51 planos e seus tempos de corte reais. Cada um foi redesenhado em preto e branco, e todo corte cai numa batida da música.", es: "El desglose salió del propio videoclip: hojas de contacto densas y detección de escenas dieron 51 planos y sus tiempos de corte reales. Cada uno se redibujó en blanco y negro, y cada corte cae en un beat de la canción." } },
+            { src: "images/fio/shot-order.jpg", ar: "1680/1225", col: 6, span: 7, caption: { en: "Checking the shot order against the clip", pt: "Conferindo a ordem dos planos com o clipe", es: "Revisando el orden de los planos con el videoclip" } },
+            { chapter: { en: "02 · Films", pt: "02 · Filmes", es: "02 · Videos" }, kicker: { en: "Two versions · 5:55 each", pt: "Duas versões · 5:55 cada", es: "Dos versiones · 5:55 cada una" },
+              head: { en: "First the line. *Then the drawing, in depth.*", pt: "Primeiro a linha. *Depois o desenho, em profundidade.*", es: "Primero la línea. *Después el dibujo, en profundidad.*" },
+              text: { en: "Version 2 lets the pen uncover the full drawing, with bigger frames, three planes in parallax, faster travel and longer holds, and the line free to lift. Version 1 is the pure continuous thread, the one where the rhythm was found.", pt: "Na versão 2 a caneta revela o desenho completo, com quadros maiores, três planos em paralaxe, viagens mais rápidas, pausas mais longas e a linha livre pra levantar. A versão 1 é o fio contínuo puro, onde o ritmo foi encontrado.", es: "En la versión 2 la pluma revela el dibujo completo, con cuadros más grandes, tres planos en paralaje, viajes más rápidos, pausas más largas y la línea libre para levantarse. La versión 1 es el hilo continuo puro, donde se encontró el ritmo." } },
+            // Full 5:55 films as H.264 MP4 only (a VP9 copy under the 25 MB limit took too long to encode); every browser plays it
+            { video: "images/fio/wait-v2.mp4", poster: "images/fio/wait-v2-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Version 2 — reveal and depth", pt: "Versão 2 — revelação e profundidade", es: "Versión 2 — revelación y profundidad" } },
+            { video: "images/fio/wait-v1.mp4", poster: "images/fio/wait-v1-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Version 1 — the continuous thread", pt: "Versão 1 — o fio contínuo", es: "Versión 1 — el hilo continuo" } },
+            { chapter: { en: "03 · Frames", pt: "03 · Frames", es: "03 · Frames" }, kicker: { en: "Style frames · version 2", pt: "Style frames · versão 2", es: "Style frames · versión 2" },
+              head: { en: "Fine hatching, *full frame.*", pt: "Hachura fina, *quadro cheio.*", es: "Trama fina, *cuadro lleno.*" } },
+            ...[["70", "1"], ["240", "7"], ["140", "1"], ["30", "7"], ["98", "1"], ["305", "7"], ["325", "1"], ["215", "7"], ["50", "1"], ["262", "7"]].map(([t, c]) => ({ src: `images/fio/wait-v2-${t}.jpg`, ar: "16/9", col: +c, span: 6 })),
+            { src: "images/fio/wait-9x16.jpg", ar: "720/1280", col: 1, span: 4, caption: { en: "The same engine in 9:16", pt: "O mesmo motor em 9:16", es: "El mismo motor en 9:16" } },
+            { chapter: { en: "04 · Process", pt: "04 · Processo", es: "04 · Proceso" }, kicker: { en: "Version 1 → version 2", pt: "Versão 1 → versão 2", es: "Versión 1 → versión 2" },
+              head: { en: "Same moment, *two hands.*", pt: "Mesmo momento, *duas mãos.*", es: "Mismo momento, *dos manos.*" },
+              text: { en: "The line got lighter and the drawings richer. Pen lifts ended the over-thick strokes, a reveal brought back the hatching, and a depth map split each drawing into far, middle and near planes, with corrected alpha so they stack back to the original.", pt: "A linha ficou mais leve e os desenhos mais ricos. As levantadas de caneta acabaram com o traço grosso demais, a revelação trouxe a hachura de volta e um mapa de profundidade dividiu cada desenho em planos de fundo, meio e frente, com alfa corrigido pra somarem de volta ao original.", es: "La línea se volvió más liviana y los dibujos más ricos. Las levantadas de pluma acabaron con el trazo demasiado grueso, la revelación trajo de vuelta la trama y un mapa de profundidad dividió cada dibujo en planos de fondo, medio y frente, con alfa corregido para que sumen de nuevo el original." } },
+            ...["50", "120", "190", "305"].flatMap(t => [
+              { src: `images/fio/wait-v1-${t}.jpg`, ar: "16/9", col: 1, span: 6, caption: { en: "Version 1", pt: "Versão 1", es: "Versión 1" } },
+              { src: `images/fio/wait-v2-${t}.jpg`, ar: "16/9", col: 7, span: 6, caption: { en: "Version 2", pt: "Versão 2", es: "Versión 2" } },
+            ]),
+          ],
+        },
+        {
+          // Next film (Felipe, Dec 5 2026): a high-energy rock song, Pearl Jam or Nirvana. Locked row until it is made.
+          slug: "next-rock",
+          title: { en: "Next — rock", pt: "Próximo — rock", es: "Próximo — rock" },
+          comingSoon: true,
+          type: "motion",
+          year: "2026",
+          summary: {
+            en: "The next FIO film goes the other way from “Wait”: a rock song with a lot of energy, likely Pearl Jam or Nirvana. Faster cuts on the snare, the zoom pulse let loose, a rougher line and heavier ink.",
+            pt: "O próximo filme do FIO vai na direção oposta de “Wait”: um rock com muita energia, provavelmente Pearl Jam ou Nirvana. Cortes mais rápidos na caixa, o pulso de zoom solto, uma linha mais crua e tinta mais pesada.",
+            es: "El próximo video de FIO va en la dirección opuesta a “Wait”: un rock con mucha energía, probablemente Pearl Jam o Nirvana. Cortes más rápidos en la caja, el pulso de zoom suelto, una línea más cruda y tinta más pesada.",
+          },
+          layout: "loose", grid: "fluxo",
+          gallery: [],
+        },
+      ],
+    },
     // Curated work order (Oct 28 2026): brand and campaign work first, alternating disciplines; Logofolio last. Navigation follows this list.
     {
       title: "Seja ANTI",
