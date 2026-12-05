@@ -136,6 +136,7 @@ window.SITE = {
       client: "Client", year: "Year", scope: "Scope", role: "Role", type: "Type", before: "Before", after: "After", sector: "Sector", deliverables: "Deliverables", tools: "Tools & AI", openSite: "Open the site", aiMark: "AI", live: "Live",
       dragToRotate: "⟷ Drag to rotate", play: "Play", pause: "Pause", soundOn: "Sound on", soundOff: "Sound off", fullscreen: "Full screen", all: "All", filter: "Filter by sector", close: "Close", prev: "Previous", nextItem: "Next", brandCases: "Cases", caseOf: "Case {n} of {t}", backToBrand: "Back to {b}", closeCase: "Close", soon: "Under construction", scrollToPlay: "Scroll to play ↓", aboutNav: "About", scrollDown: "Scroll down to see the work", camera: "Camera", film: "Film", drag: "Drag", aboutTitle: "About",
       logoHint: "Click the logo to close · ← → to browse", logoHintTouch: "Tap the logo to close · Swipe to browse",
+      pieceHint: "Click the image to close · ← → to browse", pieceHintTouch: "Tap the image to close · Swipe to browse", filterBrand: "Filter by brand",
       placeholder: "Placeholder", missing: "Missing",
       placeholderText: "Placeholder text. Replace with the project story: the brief, the idea, and what was made.",
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
@@ -149,6 +150,7 @@ window.SITE = {
       client: "Cliente", year: "Ano", scope: "Escopo", role: "Função", type: "Tipo", before: "Antes", after: "Depois", sector: "Setor", deliverables: "Entregas", tools: "Ferramentas & IA", openSite: "Abrir o site", aiMark: "IA", live: "No ar",
       dragToRotate: "⟷ Arrasta pra girar", play: "Play", pause: "Pausar", soundOn: "Com som", soundOff: "Sem som", fullscreen: "Tela cheia", all: "Todos", filter: "Filtrar por setor", close: "Fechar", prev: "Anterior", nextItem: "Próximo", brandCases: "Cases", caseOf: "Case {n} de {t}", backToBrand: "Voltar para {b}", closeCase: "Fechar", soon: "Em construção", scrollToPlay: "Desce pra assistir ↓", aboutNav: "Sobre", scrollDown: "Desce pra ver os trabalhos", camera: "Câmera", film: "Filme", drag: "Arrasta", aboutTitle: "Sobre",
       logoHint: "Clica no logo pra fechar · ← → pra navegar", logoHintTouch: "Toca no logo pra fechar · Arrasta pro lado pra navegar",
+      pieceHint: "Clica na imagem pra fechar · ← → pra navegar", pieceHintTouch: "Toca na imagem pra fechar · Arrasta pro lado pra navegar", filterBrand: "Filtrar por marca",
       placeholder: "Provisório", missing: "Falta",
       placeholderText: "Texto provisório. Aqui entra a história do projeto: o briefing, a ideia e o que saiu dele.",
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
@@ -162,6 +164,7 @@ window.SITE = {
       client: "Cliente", year: "Año", scope: "Alcance", role: "Rol", type: "Tipo", before: "Antes", after: "Después", sector: "Sector", deliverables: "Entregables", tools: "Herramientas & IA", openSite: "Abrir el sitio", aiMark: "IA", live: "En línea",
       dragToRotate: "⟷ Arrastra para girar", play: "Play", pause: "Pausa", soundOn: "Con sonido", soundOff: "Sin sonido", fullscreen: "Pantalla completa", all: "Todos", filter: "Filtrar por sector", close: "Cerrar", prev: "Anterior", nextItem: "Siguiente", brandCases: "Casos", caseOf: "Caso {n} de {t}", backToBrand: "Volver a {b}", closeCase: "Cerrar", soon: "En construcción", scrollToPlay: "Desliza para ver ↓", aboutNav: "Sobre mí", scrollDown: "Desliza para ver los trabajos", camera: "Cámara", film: "Película", drag: "Arrastra", aboutTitle: "Sobre mí",
       logoHint: "Haz clic en el logo para cerrar · ← → para navegar", logoHintTouch: "Toca el logo para cerrar · Desliza para navegar",
+      pieceHint: "Haz clic en la imagen para cerrar · ← → para navegar", pieceHintTouch: "Toca la imagen para cerrar · Desliza para navegar", filterBrand: "Filtrar por marca",
       placeholder: "Provisional", missing: "Falta",
       placeholderText: "Texto provisional. Reemplázalo con la historia del proyecto: el brief, la idea y lo que se hizo.",
       music: "Banda sonora", musicLabel: "Banda sonora: música sugerida", nowSuggested: "Banda sonora sugerida", musicSwap: "Reproducir la canción de este proyecto",
@@ -2020,7 +2023,7 @@ window.SITE = {
         {"src":"images/carbono/clean-31.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · reel storyboard","pt":"Quebra Tudo · storyboard do reel","es":"Quebra Tudo · storyboard del reel"},"col":1,"span":12},
       ]
     },
-    // Logofolio stays the last project.
+    // Logofolio, then Concepts & KVs (Felipe, Dec 5 2026: the new area goes right after the Logofolio).
     {
       title: "Logofolio",
       tools: ["*AI"],
@@ -2099,6 +2102,32 @@ window.SITE = {
         { name: "Everything", src: "images/logos/everything-script.png" },
         { name: "Everything to run and grow your business", src: "images/logos/everything-stamp-lite.png" },
       // Leo Mafra and the flat House Party Orloff removed, and the empty "Logo 38–50" placeholders dropped (Felipe, Oct 27 2026)
+      ],
+    },
+    // Concepts & KVs (Felipe, Dec 5 2026): loose visual pieces (concepts, key visuals) made for projects of several brands.
+    // DRAFT: shows only on the hidden preview until Felipe approves it and sends the images. The "Marca A–D" boxes are
+    // placeholders showing the layout; replace each with { brand, year, src, ar, title?, note? } (see conceptWall in main.js).
+    {
+      title: "Concepts & KVs",
+      slug: "concepts-kvs",
+      hidden: true, draft: true,
+      scope: { en: "Concepts // Key visuals", pt: "Conceitos // Key visuals", es: "Conceptos // Key visuals" },
+      summary: {
+        en: "Loose visual pieces, concepts and key visuals, made for projects of several brands. Open any of them to look closer.",
+        pt: "Peças visuais avulsas, conceitos e key visuals, criadas para projetos de várias marcas. Abre qualquer uma pra ver de perto.",
+        es: "Piezas visuales sueltas, conceptos y key visuals, creadas para proyectos de varias marcas. Abre cualquiera para verla de cerca.",
+      },
+      hue: [230, 90, 55],
+      layout: "concepts",
+      pieces: [
+        { brand: "Marca A", ar: "16/9", todo: { en: "KV 16:9", pt: "KV 16:9", es: "KV 16:9" } },
+        { brand: "Marca A", ar: "4/5", todo: { en: "post 4:5", pt: "post 4:5", es: "post 4:5" } },
+        { brand: "Marca B", ar: "2/3", todo: { en: "poster", pt: "pôster", es: "póster" } },
+        { brand: "Marca B", ar: "1/1", todo: { en: "concept", pt: "conceito", es: "concepto" } },
+        { brand: "Marca C", ar: "9/16", todo: { en: "story 9:16", pt: "story 9:16", es: "story 9:16" } },
+        { brand: "Marca C", ar: "16/9", todo: { en: "KV 16:9", pt: "KV 16:9", es: "KV 16:9" } },
+        { brand: "Marca D", ar: "3/4", todo: { en: "concept", pt: "conceito", es: "concepto" } },
+        { brand: "Marca D", ar: "4/5", todo: { en: "post 4:5", pt: "post 4:5", es: "post 4:5" } },
       ],
     },
   ],

@@ -285,9 +285,10 @@
   const cardSlug = p => href(p).split("/").filter(Boolean).pop();
   const CARDV = "?v=20261118"; // bump when the card loops or stills are rebuilt (images are cached for a day)
   // the still is the loop's own first frame (images/cards/<slug>.jpg, no logos or text) unless a project sets cardImage
-  const cardStill = p => p.cardImage || !p.logos ? `<img src="${esc(p.cardImage || `images/cards/${cardSlug(p)}.jpg${CARDV}`)}" alt="" loading="lazy" decoding="async">`
+  const cardStill = p => p.cardImage || !(p.logos || p.pieces) ? `<img src="${esc(p.cardImage || `images/cards/${cardSlug(p)}.jpg${CARDV}`)}" alt="" loading="lazy" decoding="async">`
     : `<span class="card-word" aria-hidden="true">${esc(L(p.title))}</span>`; // Logofolio (Felipe, Nov 17 2026): its name, set like the section headings; the marks roll on hover
-  const cardFilm = p => { const v = p.cardVideo || { mp4: `images/cards/${cardSlug(p)}.mp4${CARDV}`, webm: `images/cards/${cardSlug(p)}.webm${CARDV}` };
+  const cardFilm = p => { if (p.pieces && !p.cardVideo) return ""; // Concepts & KVs: no loop until its pieces arrive
+    const v = p.cardVideo || { mp4: `images/cards/${cardSlug(p)}.mp4${CARDV}`, webm: `images/cards/${cardSlug(p)}.webm${CARDV}` };
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
@@ -342,6 +343,7 @@
     "Globoplay": ["branding", "film", "digital"],
     "Lomography": ["digital"],
     "Logofolio": ["branding"],
+    "Concepts & KVs": ["campaigns"], // draft Dec 5 2026: ask Felipe which filters it joins
     "DISORD/AIR": ["digital"], "Carbono": ["digital"], // Felipe, Nov 26 2026: both count as social media
     "PopStar": ["branding", "film"],
     "Popstar": ["branding", "film"],
@@ -917,14 +919,40 @@
         <div class="lv-nav mono">${arw("prev", "lv-prev", "", T("prev"))}<span class="lv-hint">${esc(T(matchMedia("(hover: hover) and (pointer: fine)").matches ? "logoHint" : "logoHintTouch"))}</span>${arw("next", "lv-next", "", T("nextItem"))}</div>
       </dialog>`;
   }
+  // Concepts & KVs (Felipe, Dec 5 2026: loose visual pieces made for projects of several brands): the Logofolio wall
+  // with whole pictures instead of marks. Each piece: { brand, year, src, ar: "w/h", title / note: { en, pt, es },
+  // bg / ink: optional close-up colours (default the page white and ink) }, or { brand, todo: { en, pt, es }, ar } while
+  // the image hasn't arrived (a dashed box). Square tiles, the picture whole inside (contain, never cropped), brand and
+  // year in the tile corner; a click opens it full screen with the same arrows, swipe and Esc as the logos.
+  // Brand filters appear when two or more brands are used. Pieces keep their order in content.js (no shuffle).
+  const pieceArt = (pc, view) => pc.src
+    ? `<img class="pc-img" src="${esc(pc.src)}"${view ? "" : SRCSET(pc.src)} alt="${esc([pc.brand, L(pc.title)].filter(Boolean).join(" · "))}"${view ? "" : ` loading="lazy" decoding="async"`}${pc.ar ? ` style="aspect-ratio:${esc(pc.ar)}"` : ""}>`
+    : `<span class="pc-todo mono" style="--ar:${esc(pc.ar || "1")};--arn:${String(pc.ar || "1").split("/").reduce((x, y) => x / y)}">${esc(T("missing"))} · ${esc(L(pc.todo) || "")}</span>`;
+  function conceptWall(p) {
+    const brands = [...new Set(p.pieces.map(pc => pc.brand).filter(Boolean))];
+    const filter = brands.length > 1 ? `<div class="seg mono logo-filter" role="group" aria-label="${esc(T("filterBrand"))}">${["", ...brands].map(t =>
+      `<button type="button" data-tag="${esc(t)}" aria-pressed="${!t}">${esc(t || T("all"))}</button>`).join("")}</div>` : "";
+    return `${filter}<ul class="logos pieces">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" style="--k:${k}">
+      <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
+        <span class="n mono">${pad(k + 1)}</span><span class="pc-box">${pieceArt(pc)}</span><span class="pc-by mono">${esc(pc.brand || "")}${pc.year ? ` <span>${esc(pc.year)}</span>` : ""}</span>
+      </button></li>`).join("")}</ul>
+      <dialog class="logo-view piece-view" aria-label="${esc(L(p.title))}">
+        <div class="lv-top mono"><span class="lv-count"></span>${arw("close", "lv-close", "", T("close"))}</div>
+        <div class="lv-mark"></div>
+        <div class="lv-info"><p class="mono lv-meta"></p><p class="lv-note"></p></div>
+        <div class="lv-nav mono">${arw("prev", "lv-prev", "", T("prev"))}<span class="lv-hint">${esc(T(matchMedia("(hover: hover) and (pointer: fine)").matches ? "pieceHint" : "pieceHintTouch"))}</span>${arw("next", "lv-next", "", T("nextItem"))}</div>
+      </dialog>`;
+  }
   function setupLogos(p) {
     const wall = caseEl.querySelector(".logos");
     if (!wall) return;
+    const isPieces = !!p.pieces && wall.classList.contains("pieces"), TILE = isPieces ? ".piece-tile" : ".logo", ART = isPieces ? ".pc-box > *" : ".mark";
+    const all = isPieces ? p.pieces : p.logos;
     const items = [...wall.children], dlg = caseEl.querySelector(".logo-view");
-    const shown = () => items.filter(li => !li.hidden).map(li => +li.querySelector(".logo").dataset.k);
+    const shown = () => items.filter(li => !li.hidden).map(li => +li.querySelector(TILE).dataset.k);
     let cur = 0;
     // Measure each file once, then size its mark
-    p.logos.forEach((l, k) => {
+    if (!isPieces) p.logos.forEach((l, k) => {
       if (!l.src) return;
       const apply = () => { if (!wall.isConnected) return; wall.querySelectorAll(`.logo[data-k="${k}"] .mark`).forEach(m => { m.style.setProperty("--mw", markWidth(l).toFixed(3)); m.style.setProperty("--ar", l._ar.toFixed(3)); }); };
       if (l._ar) return apply();
@@ -934,18 +962,18 @@
     });
     const show = k => {
       cur = k;
-      const l = p.logos[k], list = shown();
-      dlg.style.setProperty("--lb", l.bg || "var(--blue)"); dlg.style.setProperty("--li", l.ink || "#fff");
-      dlg.querySelector(".lv-mark").innerHTML = l.color ? `<img src="${esc(l.color)}" alt="${esc(l.name)}">` : mark(l, true);
+      const l = all[k], list = shown();
+      dlg.style.setProperty("--lb", l.bg || (isPieces ? "var(--bg)" : "var(--blue)")); dlg.style.setProperty("--li", l.ink || (isPieces ? "var(--fg)" : "#fff"));
+      dlg.querySelector(".lv-mark").innerHTML = isPieces ? pieceArt(l, true) : l.color ? `<img src="${esc(l.color)}" alt="${esc(l.name)}">` : mark(l, true);
       dlg.querySelector(".lv-count").textContent = `${pad(list.indexOf(k) + 1)} / ${pad(list.length)}`;
-      dlg.querySelector(".lv-meta").textContent = [l.year, L(l.tag)].filter(Boolean).join(" — ");
-      dlg.querySelector(".lv-note").textContent = L(l.note) || "";
+      dlg.querySelector(".lv-meta").textContent = (isPieces ? [l.brand, l.year] : [l.year, L(l.tag)]).filter(Boolean).join(" — ");
+      dlg.querySelector(".lv-note").textContent = isPieces ? [L(l.title), L(l.note)].filter(Boolean).join(". ") : L(l.note) || "";
     };
     // The view grows out of the clicked tile and the logo flies from its tile to the middle; closing reverses it
-    const tileOf = k => wall.querySelector(`.logo[data-k="${k}"]`);
+    const tileOf = k => wall.querySelector(`${TILE}[data-k="${k}"]`);
     const clip = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px)`;
     const fly = out => {
-      const tile = tileOf(cur), m0 = tile.querySelector(".mark").getBoundingClientRect();
+      const tile = tileOf(cur), m0 = tile.querySelector(ART).getBoundingClientRect();
       const mEl = dlg.querySelector(".lv-mark > *"), m1 = mEl.getBoundingClientRect();
       const there = `translate(${m0.left + m0.width / 2 - m1.left - m1.width / 2}px, ${m0.top + m0.height / 2 - m1.top - m1.height / 2}px) scale(${Math.min(m0.width / m1.width, m0.height / m1.height)})`;
       const o = { duration: out ? 420 : 620, easing: "cubic-bezier(.11,.82,.39,.92)", fill: "both" };
@@ -977,7 +1005,7 @@
       if (!reduced) dlg.querySelector(".lv-mark > *").animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.11,.82,.39,.92)" });
     };
     wall.addEventListener("click", e => {
-      const b = e.target.closest(".logo");
+      const b = e.target.closest(TILE);
       if (b) open(+b.dataset.k);
     });
     dlg.querySelector(".lv-close").addEventListener("click", shut);
@@ -1421,6 +1449,7 @@
     if (p.layout === "disorder") return disorderGallery(p);
     if (p.layout === "lomo" && p.photos) return lomoGallery(p);
     if (p.layout === "logos" && p.logos) return logoWall(p);
+    if (p.layout === "concepts" && p.pieces) return conceptWall(p);
     if (p.layout === "loose" && p.gallery && p.gallery.length) return looseGallery(p);
     // Real images: p.gallery = [{ src, size: "full" | "half" | "third" | "quarter", ar: "16/9", caption }].
     // Consecutive halves, thirds or quarters sit side by side in one row.
@@ -1642,7 +1671,7 @@
       ${`<h1 class="case-title" tabindex="-1" style="--longest:${Math.max(...L(p.title).split(" ").map(w => [...w].length))}" aria-label="${esc(L(p.title))}"><span class="letters" aria-hidden="true">${title}</span></h1>
       ${p.tags ? `<ul class="case-tags mono">${L(p.tags).map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}`}
       ${sheetHTML(p)}
-      ${["logos", "disorder", "ramon"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
+      ${["logos", "concepts", "disorder", "ramon"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       <div class="case-gallery">${gallery(i, p)}</div>
       ${p.cases ? subCases(i, p) : ""}
       <nav class="case-neighbors" aria-label="${esc(T("projectNav"))}">
@@ -2386,7 +2415,7 @@
       const sub = !onBlue && e.target.closest(".sub-open"), subOpen = sub && sub.closest(".sub.open");
       const label = drag ? `← ${T("drag")} →` : subOpen ? T("close") : T("viewProject");
       if (tag.textContent !== label) tag.textContent = label;
-      tag.classList.toggle("on", drag || !!sub || !onBlue && !!e.target.closest(".index a"));
+      tag.classList.toggle("on", drag || !!sub || !onBlue && !!e.target.closest(".index a, .piece-tile"));
       if (hover && tiles[0] !== hover) tiles = [hover, ...tiles.filter(t => t !== hover)];
       if (!raf) raf = requestAnimationFrame(draw);
     }, { passive: true });
