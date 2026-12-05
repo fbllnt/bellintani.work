@@ -2131,6 +2131,7 @@ window.SITE = {
         { brand: "Loveland", src: "images/concepts/loveland-quarta-colocada-poster.jpg", ar: "1872/2598" },
         { brand: "Garageira", src: "images/concepts/garageira-poster.jpg", ar: "1839/2600" },
         { brand: "The Velvet Underground", src: "images/concepts/velvet-underground-poster.jpg", ar: "1200/1387" },
+        { brand: "Nubank", src: "images/concepts/nubank-parede-cartazes.jpg", ar: "4/3" },
       ],
     },
   ],
