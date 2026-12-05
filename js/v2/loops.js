@@ -43,7 +43,7 @@
     const alt = k => `${base ? `${base} — ` : ""}${fl}${k + 1}/${n}`;
     // phone-sized copies (js/sizes.js, tools/make-sizes.py) via srcset
     const SS = src => { const k = String(src).split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
-      return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="auto, 100vw"` : ""; };
+      return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="100vw"` : ""; };
     const imgs = frames.map((src, k) => `<img src="${esc(src)}"${SS(src)} alt="${esc(alt(k))}" decoding="async"${
       k ? ` loading="lazy" aria-hidden="true"` : ` class="on"`}>`).join("");
     // A single frame is just a still: no button, no bar

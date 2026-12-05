@@ -26,10 +26,10 @@
   // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
   // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.
   const SRCSET = src => { const k = String(src || "").split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
-    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="auto, 100vw"` : ""; };
+    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="100vw"` : ""; };
   // Swap an <img> to another file, keeping its srcset in step (a stale srcset would keep showing the old picture)
   const setSrc = (img, src) => { const m = SRCSET(src).match(/srcset="([^"]*)"/);
-    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "auto, 100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
     img.src = src; };
   // Small copy for thumbnails (the 1200 px file when there is one)
   const SMALL = src => { const k = String(src || "").split("?")[0]; return window.SITE_SIZES && window.SITE_SIZES[k] ? k.replace(/(\.[a-z]+)$/i, "-1200w$1") : src; };
@@ -897,7 +897,7 @@
   const maskOf = (src, cls, label) => `<span class="mark${cls}" ${label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`} style="%S-webkit-mask-image:url('${esc(src)}');mask-image:url('${esc(src)}')"></span>`;
   const mark = (l, view) => !l.src ? `<span class="mark type" aria-hidden="true">${esc(l.name)}</span>`
     : (view && l.on ? maskOf(l.on, "", l.name)
-      : maskOf(l.src, l.on ? " has-on" : "", l.name) + (!view && l.on ? maskOf(l.on, " on") : "")).replaceAll("%S", markSize(l));
+      : maskOf(view ? l.src : SMALL(l.src), l.on ? " has-on" : "", l.name) + (!view && l.on ? maskOf(SMALL(l.on), " on") : "")).replaceAll("%S", markSize(l));
   // Real logos come in a fresh order on every visit; placeholders stay at the end
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function logoWall(p) {
@@ -930,7 +930,7 @@
       if (l._ar) return apply();
       const im = new Image();
       im.onload = () => { measureLogo(l, im); apply(); };
-      im.src = l.src;
+      im.src = SMALL(l.src); // the tile-sized copy: same proportions, far less to decode
     });
     const show = k => {
       cur = k;
