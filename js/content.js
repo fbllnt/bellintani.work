@@ -400,7 +400,10 @@ window.SITE = {
       coverPlay: { mp4: "images/top50/everything-stopmotion.mp4", webm: "images/top50/everything-stopmotion.webm" },
       hero: "bleed",
       heroAr: "2000/1116",
-      summary: "?",
+      summary: { // Felipe, Dec 5 2026: from housecallpro.com/about (founded 2013, 45,000+ businesses) + reported $1.1B valuation (2022)
+        en: "Housecall Pro is the app that runs home-service businesses: an American SaaS platform, founded in 2013 and already a unicorn, used by more than 45,000 HVAC, plumbing, electrical and cleaning companies to schedule, dispatch, quote, invoice and get paid. Since 2026 I've been its Senior Visual Designer, across brand, social and AI production.",
+        pt: "A Housecall Pro é o app que faz rodar empresas de serviços residenciais: um SaaS americano, fundado em 2013 e já unicórnio, usado por mais de 45 mil empresas de climatização, encanamento, elétrica e limpeza para agendar, despachar equipes, orçar, faturar e receber. Desde 2026 sou Senior Visual Designer lá, em marca, social e produção com IA.",
+        es: "Housecall Pro es la app que hace funcionar a las empresas de servicios para el hogar: un SaaS estadounidense, fundado en 2013 y ya unicornio, que usan más de 45 mil empresas de climatización, plomería, electricidad y limpieza para agendar, despachar equipos, cotizar, facturar y cobrar. Desde 2026 soy Senior Visual Designer ahí, en marca, social y producción con IA." },
       layout: "loose", grid: "fluxo",
       gallery: [
         { chapter: { en: "01 · The brand", pt: "01 · A marca", es: "01 · La marca" }, kicker: { en: "Lettering · stop motion", pt: "Lettering · stop motion", es: "Lettering · stop motion" },
