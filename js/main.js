@@ -1582,7 +1582,10 @@
         const tabs = li.querySelector(".sl-tabs"), on = tabs?.querySelector(".sl-tab.on");
         const centreTab = () => { if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft += on.getBoundingClientRect().left - tabs.getBoundingClientRect().left - (tabs.clientWidth - on.offsetWidth) / 2; };
         const land = () => { if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); centreTab(); };
-        requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); }); li.querySelector(".sub-open").focus({ preventScroll: true }); }
+        requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); });
+        // layer: the row is hidden under the case, so the reader lands on the case's own title
+        const ft = layer && li.querySelector(".sl-title"); if (ft) ft.tabIndex = -1;
+        (ft || li.querySelector(".sub-open")).focus({ preventScroll: true }); }
       else if (was && move) { requestAnimationFrame(() => { top(was); if (layer) { scrollBy(0, -Math.round(innerHeight * .3)); lenisSync(); } }); was.querySelector(".sub-open").focus({ preventScroll: true });
         // back on the brand page, the case just left flashes in its colour, as projects do on the work list
         if (layer) { const t = was.querySelector(".sub-t .ti"); t.classList.remove("sl-here"); void t.offsetWidth; t.classList.add("sl-here"); } }
@@ -1643,11 +1646,11 @@
       <div class="case-gallery">${gallery(i, p)}</div>
       ${p.cases ? subCases(i, p) : ""}
       <nav class="case-neighbors" aria-label="${esc(T("projectNav"))}">
-        <a class="case-neighbor previous" href="${href(prev)}" aria-label="${esc(T("prev"))}: ${esc(L(prev.title))}">
+        <a class="case-neighbor previous" href="${href(prev)}">
           <span class="cn-k mono muted">${arwSvg("prev")}${esc(T("prev"))} · ${String((i - 1 + S.projects.length) % S.projects.length + 1).padStart(2,"0")}</span>
           <span class="case-neighbor-title">${esc(L(prev.title))}</span>
         </a>
-        <a class="case-neighbor next" href="${href(next)}" aria-label="${esc(T("nextItem"))}: ${esc(L(next.title))}">
+        <a class="case-neighbor next" href="${href(next)}">
           <span class="cn-k mono muted">${esc(T("nextItem"))} · ${String((i + 1) % S.projects.length + 1).padStart(2,"0")}${arwSvg("next")}</span>
           <span class="case-neighbor-title">${esc(L(next.title))}</span>
         </a>
@@ -1738,7 +1741,7 @@
       stage.setAttribute("aria-label", L({ en: "Toggle CoreHi symbol light and dark", pt: "Trocar o símbolo CoreHi entre claro e escuro", es: "Alternar el símbolo CoreHi claro y oscuro" }));
       stage.setAttribute("aria-pressed", "false");
       const hint = document.createElement("span");
-      hint.className = "corehi-hint mono";
+      hint.className = "corehi-hint mono"; hint.setAttribute("aria-hidden", "true");
       hint.textContent = L({ en: "MOVE TO EXPLORE · CLICK TO SWITCH", pt: "MEXE PRA EXPLORAR · CLICA PRA TROCAR", es: "MUEVE PARA EXPLORAR · HAZ CLIC PARA ALTERNAR" });
       stage.appendChild(hint);
       const toggle = () => {
