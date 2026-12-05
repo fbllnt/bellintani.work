@@ -14,8 +14,7 @@
   // ---------- Language (EN-US / PT-BR; ES hidden for now) ----------
   // The visitor's saved choice, else English (Felipe, Nov 16 2026: English first; the worker's geo cookie is no longer read).
   // L() picks the current language from
-  // { en, pt, es } values, falling back to English. Spanish stays in content.js but is off (Felipe, Oct 29 2026): to bring
-  // it back, add es to LANGS, its button in index.html, and the SPANISH countries → "es" rule below.
+  // { en, pt } values, falling back to English. EN-US and PT-BR only (Felipe, Dec 5 2026: Spanish deleted).
   const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
   const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const LANGS = { en: "en-US", pt: "pt-BR" };
@@ -103,7 +102,7 @@
   const openSoon = (previewHost || q.has("soon")) && !q.has("locked");
   const stillLocked = c => c.comingSoon === true || (typeof c.comingSoon === "string" && Date.now() < Date.parse(c.comingSoon));
   S.projects.forEach(p => { if (Array.isArray(p.cases)) p.cases = p.cases.map(c => stillLocked(c) && (!openSoon || q.has("locked"))
-    ? { soon: c.title, soonTag: { en: "Coming soon", pt: "Em breve", es: "Próximamente" } } : c); });
+    ? { soon: c.title, soonTag: { en: "Coming soon", pt: "Em breve" } } : c); });
 
   // ---------- Missing material kept off the site (Felipe, Oct 27 2026) ----------
   // With `showMissing: false` in content.js, the "Falta" placeholders don't show: "?" meta values, todo boxes and a
@@ -191,7 +190,7 @@
     if (p.coverPlay) return `<button type="button" class="cover-play" aria-label="${esc(T("play"))}"><img src="${esc(p.image)}"${SRCSET(p.image)} alt="${esc(ALT(p.image))}" loading="lazy"><span class="cover-play-tag mono">▶ ${esc(T("play"))}</span></button>`;
     // `coverCycle`: more stills of the same cover in other colours, cross-fading slowly in turn over `image`; a click
     // (or Enter) moves to the next colour at once (Felipe, Nov 11 2026, Globo On).
-    if (p.coverCycle) return `<div class="cover-cycle" role="button" tabindex="0" aria-label="${esc(L({ en: "Change color", pt: "Trocar a cor", es: "Cambiar el color" }))}"><img src="${esc(p.image)}" alt="${esc(ALT(p.image))}" class="on">${p.coverCycle.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>`;
+    if (p.coverCycle) return `<div class="cover-cycle" role="button" tabindex="0" aria-label="${esc(L({ en: "Change color", pt: "Trocar a cor" }))}"><img src="${esc(p.image)}" alt="${esc(ALT(p.image))}" class="on">${p.coverCycle.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>`;
     if (p.image) return `<img src="${esc(p.image)}"${SRCSET(p.image)} alt="${esc(ALT(p.image))}" loading="lazy">`;
     const [h, s, l] = p.hue || [0, 0, 50];
     const c1 = `hsl(${h} ${s}% ${l}%)`, c2 = `hsl(${(h + 40) % 360} ${s}% ${Math.min(l + 25, 92)}%)`, ink = l < 30 ? "#f2f2f2" : "#111";
@@ -274,7 +273,7 @@
   // ---------- Work: index (the List, always the first view on arrival; Felipe, Nov 19 2026) ----------
   const index = $("index");
   index.innerHTML = S.projects.map((p, i) => `<li><a href="${href(p)}" data-i="${i}">
-    <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}${Array.isArray(p.tools) && p.tools.some(tool => typeof tool === "string" && tool.startsWith("*")) ? `<span class="k-ai" aria-label="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA", es: "Proyecto hecho con IA" }))}" title="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA", es: "Proyecto hecho con IA" }))}">${esc(T("aiMark"))}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span></a></li>`).join("");
+    <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}${Array.isArray(p.tools) && p.tools.some(tool => typeof tool === "string" && tool.startsWith("*")) ? `<span class="k-ai" aria-label="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}" title="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}">${esc(T("aiMark"))}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span></a></li>`).join("");
 
   // Grid view (Felipe, Nov 16 2026: "bring back the grid option for the home, 16:9 medium size"; removed Oct 28 2026):
   // medium 16:9 cards, 3 per row, cover contained on the panel colour (never cropped), title and year. Every visit opens
@@ -316,13 +315,13 @@
   // Curated, multi-discipline work filters. AI is based on the explicit *tool
   // convention in content.js, never on a project's year or aesthetic.
   const filterCategories = [
-    { id: "all", label: L({ en: "ALL", pt: "TODOS", es: "TODOS" }) },
+    { id: "all", label: L({ en: "ALL", pt: "TODOS" }) },
     { id: "branding", label: "BRANDING" },
-    { id: "campaigns", label: L({ en: "CAMPAIGNS / ADS", pt: "CAMPANHAS / PUBLICIDADE", es: "CAMPAÑAS / PUBLICIDAD" }) }, // Felipe, Oct 29 2026
-    { id: "film", label: L({ en: "FILM & TV", pt: "FILME & TV", es: "CINE & TV" }) },
+    { id: "campaigns", label: L({ en: "CAMPAIGNS / ADS", pt: "CAMPANHAS / PUBLICIDADE" }) }, // Felipe, Oct 29 2026
+    { id: "film", label: L({ en: "FILM & TV", pt: "FILME & TV" }) },
     { id: "digital", label: "DIGITAL / SOCIAL" },
     { id: "ai", label: T("aiMark") },
-    { id: "posters", label: L({ en: "POSTERS / MUSIC", pt: "PÔSTERES / MÚSICA", es: "PÓSTERES / MÚSICA" }) },
+    { id: "posters", label: L({ en: "POSTERS / MUSIC", pt: "PÔSTERES / MÚSICA" }) },
   ];
   // Each case can appear in multiple disciplines; order always follows S.projects.
   const curatedFilters = {
@@ -374,7 +373,7 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.filter === id));
     });
     filterResults.textContent = `${String(visible).padStart(2, "0")} / ${String(S.projects.length).padStart(2, "0")}`;
-    filterResults.setAttribute("aria-label", L({ en: `${visible} of ${S.projects.length} projects shown`, pt: `${visible} de ${S.projects.length} projetos visíveis`, es: `${visible} de ${S.projects.length} proyectos visibles` }));
+    filterResults.setAttribute("aria-label", L({ en: `${visible} of ${S.projects.length} projects shown`, pt: `${visible} de ${S.projects.length} projetos visíveis` }));
   };
   filterBar.addEventListener("click", e => {
     const btn = e.target.closest("button[data-filter]");
@@ -742,29 +741,29 @@
     // Globo On system, drawn on the page instead of brandbook pages (Felipe, Nov 11 2026: "não use nada cru, tirado
     // direto do brandbook"). `goMarca`: the three logo versions as masks over the brand's own gradients.
     // `goCores`: the palette as bars; hovering or focusing one repaints the big 45° panel at 75 / 25 (CSS :has, no JS).
-    if (it.goMarca) return `<section class="go-marca" style="${style}" aria-label="${esc(L({ en: "Logo versions", pt: "Versões do logo", es: "Versiones del logo" }))}">
-      ${[["selo", "01", { en: "Primary — the seal", pt: "Primária — o selo", es: "Primaria — el sello" }],
-         ["on", "02", { en: "Primary, complementary — without the outer circle", pt: "Primária complementar — sem o círculo de fora", es: "Primaria complementaria — sin el círculo exterior" }],
-         ["horizontal", "03", { en: "Secondary — GLOBOON, for narrow spaces and small sizes", pt: "Secundária — GLOBOON, para espaços estreitos e tamanhos pequenos", es: "Secundaria — GLOBOON, para espacios estrechos y tamaños pequeños" }]]
+    if (it.goMarca) return `<section class="go-marca" style="${style}" aria-label="${esc(L({ en: "Logo versions", pt: "Versões do logo" }))}">
+      ${[["selo", "01", { en: "Primary — the seal", pt: "Primária — o selo" }],
+         ["on", "02", { en: "Primary, complementary — without the outer circle", pt: "Primária complementar — sem o círculo de fora" }],
+         ["horizontal", "03", { en: "Secondary — GLOBOON, for narrow spaces and small sizes", pt: "Secundária — GLOBOON, para espaços estreitos e tamanhos pequenos" }]]
         .map(([k, n, cap]) => `<figure class="go-tile go-${k}"><div class="go-face" role="img" aria-label="${esc(L(cap))}"><i style="-webkit-mask-image:url(images/globo-on/marca/${k}.png);mask-image:url(images/globo-on/marca/${k}.png)"></i></div><figcaption class="mono muted">${n} · ${esc(L(cap))}</figcaption></figure>`).join("")}</section>`;
     if (it.goCores) { const C = [["magenta", "#E71D73", "#FFCC00"], ["laranja", "#E94E1B", "#FFCC00"], ["azul", "#32B3CA", "#28235D"], ["amarelo", "#FFCC00", "#E94E1B"], ["areia", "#A48A7B", "#5E4C40"], ["verde", "#95C11F", "#FFCC00"], ["creme", "#F5F0E0", "#A48A7B"]];
-      return `<section class="go-cores" style="${style};${C.map(([, a, b], k) => `--a${k}:${a};--b${k}:${b}`).join(";")}" aria-label="${esc(L({ en: "Color palette", pt: "Paleta de cores", es: "Paleta de colores" }))}">
+      return `<section class="go-cores" style="${style};${C.map(([, a, b], k) => `--a${k}:${a};--b${k}:${b}`).join(";")}" aria-label="${esc(L({ en: "Color palette", pt: "Paleta de cores" }))}">
         <div class="go-panel" aria-hidden="true"><span class="mono">45° · 75 / 25</span><i style="-webkit-mask-image:url(images/globo-on/marca/selo.png);mask-image:url(images/globo-on/marca/selo.png)"></i></div>
         <div class="go-bars mono">${C.map(([n, a, b], k) => `<button type="button" class="go-bar go-c${k}${k ? "" : " on"}" data-k="${a}" style="--a:${a};--b:${b}" aria-pressed="${!k}"><span>${a}</span></button>`).join("")}</div>
-        <p class="go-hint mono muted">${esc(L({ en: "Six colors and a cream. Click a color to repaint the panel: 75% main color, 25% second, always at 45°.", pt: "Seis cores e um creme. Clica numa cor pra repintar o painel: 75% da cor principal, 25% da segunda, sempre a 45°.", es: "Seis colores y un crema. Haz clic en un color para repintar el panel: 75% del color principal, 25% del segundo, siempre a 45°." }))}</p></section>`; }
+        <p class="go-hint mono muted">${esc(L({ en: "Six colors and a cream. Click a color to repaint the panel: 75% main color, 25% second, always at 45°.", pt: "Seis cores e um creme. Clica numa cor pra repintar o painel: 75% da cor principal, 25% da segunda, sempre a 45°." }))}</p></section>`; }
     // `goFrames`: the original on-air styleframes as a mosaic (Felipe, Nov 11 2026: "a nice grid with the original
     // styleframes"). A `big` frame takes 8 columns and two rows beside two small ones (`right` puts it on the right);
     // the rest sit three to a row; `seq` lays a sequence five to a row, in order. All frames are 16:9 and contained, never cropped. Phones: big frames full width, the rest in pairs.
     if (it.goFrames) return `<figure class="go-frames${it.seq ? " seq" : ""}" style="${style}"><div class="go-fr-grid">${it.goFrames.map(f =>
       `<div class="go-fr${f.big ? " big" : ""}${f.right ? " r" : ""}"><img src="${esc(f.src)}" alt="${esc(L(f.alt) || "")}" loading="lazy" decoding="async"></div>`).join("")}</div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
-    if (it.gradientPalette) return `<section class="globo-palette" aria-label="${esc(L({ en: "Globo functional gradients", pt: "Gradientes funcionais da Globo", es: "Gradientes funcionales de Globo" }))}">
-      <div class="globo-palette-head mono"><span>${esc(L({ en: "THREE COLOUR WORLDS", pt: "TRÊS UNIVERSOS DE COR", es: "TRES UNIVERSOS DE COLOR" }))}</span><span>${esc(L({ en: "MOVE THE POINTER OVER THE COLOURS", pt: "PASSA O MOUSE NAS CORES", es: "PASA EL CURSOR SOBRE LOS COLORES" }))}</span></div>
+    if (it.gradientPalette) return `<section class="globo-palette" aria-label="${esc(L({ en: "Globo functional gradients", pt: "Gradientes funcionais da Globo" }))}">
+      <div class="globo-palette-head mono"><span>${esc(L({ en: "THREE COLOUR WORLDS", pt: "TRÊS UNIVERSOS DE COR" }))}</span><span>${esc(L({ en: "MOVE THE POINTER OVER THE COLOURS", pt: "PASSA O MOUSE NAS CORES" }))}</span></div>
       <div class="globo-palette-grid">
         ${[
-          { name: { en: "News", pt: "Jornalismo", es: "Periodismo" }, cls: "news", number: "01" },
-          { name: { en: "Sport", pt: "Esporte", es: "Deportes" }, cls: "sport", number: "02" },
-          { name: { en: "Entertainment", pt: "Entretenimento", es: "Entretenimiento" }, cls: "entertainment", number: "03" }
-        ].map(x => `<div class="globo-palette-card ${x.cls}" tabindex="0" role="img" aria-label="${esc(L(x.name))}: ${esc(L({en:"animated gradient",pt:"degradê animado",es:"degradado animado"}))}">
+          { name: { en: "News", pt: "Jornalismo" }, cls: "news", number: "01" },
+          { name: { en: "Sport", pt: "Esporte" }, cls: "sport", number: "02" },
+          { name: { en: "Entertainment", pt: "Entretenimento" }, cls: "entertainment", number: "03" }
+        ].map(x => `<div class="globo-palette-card ${x.cls}" tabindex="0" role="img" aria-label="${esc(L(x.name))}: ${esc(L({en:"animated gradient",pt:"degradê animado"}))}">
           <div class="globo-palette-swatch" aria-hidden="true"></div>
           <div class="globo-palette-meta mono"><span>${x.number} / ${esc(L(x.name))}</span><span aria-hidden="true">↗</span></div>
         </div>`).join("")}
@@ -1091,7 +1090,7 @@
       const main = box.querySelector(".fig .ph");
       main.setAttribute("tabindex", "0");
       main.setAttribute("role", "button");
-      main.setAttribute("aria-label", L({ en: "Next gallery image", pt: "Próxima imagem da galeria", es: "Siguiente imagen de la galería" }));
+      main.setAttribute("aria-label", L({ en: "Next gallery image", pt: "Próxima imagem da galeria" }));
       main.addEventListener("click", () => { if (performance.now() >= suppressClickUntil) go(cur + 1, true); });
       // Small, inertial two-axis movement for the PopStar identity slides only.
       // CSS variables keep the artwork intact and return it to center on leave.
@@ -1780,11 +1779,11 @@
       let alternate = false;
       stage.setAttribute("role", "button");
       stage.setAttribute("tabindex", "0");
-      stage.setAttribute("aria-label", L({ en: "Toggle CoreHi symbol light and dark", pt: "Trocar o símbolo CoreHi entre claro e escuro", es: "Alternar el símbolo CoreHi claro y oscuro" }));
+      stage.setAttribute("aria-label", L({ en: "Toggle CoreHi symbol light and dark", pt: "Trocar o símbolo CoreHi entre claro e escuro" }));
       stage.setAttribute("aria-pressed", "false");
       const hint = document.createElement("span");
       hint.className = "corehi-hint mono"; hint.setAttribute("aria-hidden", "true");
-      hint.textContent = L({ en: "MOVE TO EXPLORE · CLICK TO SWITCH", pt: "MEXE PRA EXPLORAR · CLICA PRA TROCAR", es: "MUEVE PARA EXPLORAR · HAZ CLIC PARA ALTERNAR" });
+      hint.textContent = L({ en: "MOVE TO EXPLORE · CLICK TO SWITCH", pt: "MEXE PRA EXPLORAR · CLICA PRA TROCAR" });
       stage.appendChild(hint);
       const toggle = () => {
         alternate = !alternate;
@@ -2474,7 +2473,7 @@
         if (playRequested) {
           playRequested = false;
           controller.play();
-          setPlayNote(L({ en: "If audio does not start, your browser may require Play inside Spotify.", pt: "Se o som não começar, talvez o navegador peça o play no próprio Spotify.", es: "Si el audio no empieza, tu navegador puede pedir Play dentro de Spotify." }));
+          setPlayNote(L({ en: "If audio does not start, your browser may require Play inside Spotify.", pt: "Se o som não começar, talvez o navegador peça o play no próprio Spotify." }));
         }
       });
       controller.addListener("playback_started", () => { if (mount === mounts) setPlayNote(""); });
@@ -2501,7 +2500,7 @@
       if (play) {
         spotifyController.play();
         playRequested = false;
-        setPlayNote(L({ en: "If audio does not start, press Play in Spotify (browser restriction).", pt: "Se o som não começar, dá play no Spotify (coisa do navegador).", es: "Si el audio no empieza, toca Play en Spotify (restricción del navegador)." }));
+        setPlayNote(L({ en: "If audio does not start, press Play in Spotify (browser restriction).", pt: "Se o som não começar, dá play no Spotify (coisa do navegador)." }));
       }
     } else if (spotifyAPI) {
       // Do not create a temporary iframe and then replace it with a second one.
@@ -2509,7 +2508,7 @@
       if (!mounts) mountSpotify();
     } else {
       ensureSpotifyAPI();
-      setPlayNote(L({ en: "Loading Spotify player…", pt: "Carregando o player do Spotify…", es: "Cargando el reproductor de Spotify…" }));
+      setPlayNote(L({ en: "Loading Spotify player…", pt: "Carregando o player do Spotify…" }));
     }
   };
   const syncMusic = () => {
@@ -2543,10 +2542,10 @@
   // Curated listening queue from the existing project soundtrack. Choosing a track is explicit:
   // Spotify embeds control playback and may require the listener to press Play / sign in.
   // cases inside a brand keep their songs (Globo, Nov 26 2026)
-  const soundtrack = [{ project: { en: "Home", pt: "Início", es: "Inicio" }, track: S.homeTrack }, ...S.projects.flatMap(p => [p, ...(p.cases || []).filter(c => !c.soon)]).filter(p => p.track).map(p => ({ project: p.title, track: p.track }))];
+  const soundtrack = [{ project: { en: "Home", pt: "Início" }, track: S.homeTrack }, ...S.projects.flatMap(p => [p, ...(p.cases || []).filter(c => !c.soon)]).filter(p => p.track).map(p => ({ project: p.title, track: p.track }))];
   const listEl = $("music-tracklist");
-  $("music-list-count").textContent = String(soundtrack.length).padStart(2, "0") + " " + L({ en: "TRACKS", pt: "FAIXAS", es: "CANCIONES" });
-  $("music-list-label").textContent = L({ en: "PORTFOLIO SOUNDTRACK", pt: "TRILHA DO PORTFÓLIO", es: "BANDA SONORA DEL PORTAFOLIO" });
+  $("music-list-count").textContent = String(soundtrack.length).padStart(2, "0") + " " + L({ en: "TRACKS", pt: "FAIXAS" });
+  $("music-list-label").textContent = L({ en: "PORTFOLIO SOUNDTRACK", pt: "TRILHA DO PORTFÓLIO" });
   const renderSoundtrack = () => {
     listEl.innerHTML = soundtrack.map(({ project, track }, i) => `<button class="music-track${loaded && loaded.id === track.id ? " active" : ""}" type="button" data-track="${i}" aria-pressed="${String(!!loaded && loaded.id === track.id)}">
       <span class="music-track-index mono">${String(i + 1).padStart(2, "0")}</span>
@@ -2567,13 +2566,13 @@
   listEl.setAttribute("role", "group");
   const workInvite = $("work-music-invite");
   if (workInvite) {
-    workInvite.textContent = L({ en: "EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗", es: "EXPLORA LOS PROYECTOS CON LA BANDA SONORA QUE ELEGÍ ↗" });
+    workInvite.textContent = L({ en: "EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗" });
     workInvite.addEventListener("click", () => { openMusic(music.hidden, true); if (!music.hidden) renderSoundtrack(); });
   }
   // Spotify's API (~256 KB) loads only on the way to the music: first hover, focus or touch of ♪ or the invite
   [musicBtn, workInvite].forEach(el => el && ["pointerenter", "focus", "touchstart"].forEach(ev => el.addEventListener(ev, ensureSpotifyAPI, { once: true, passive: true })));
   const musicInvite = $("music-invite");
-  if (musicInvite) musicInvite.textContent = L({ en: "A SOUNDTRACK FOR EVERY PROJECT. PICK A SONG AND EXPLORE.", pt: "CADA PROJETO TEM A SUA TRILHA. ESCOLHE UMA MÚSICA E VAI FUNDO.", es: "CADA PROYECTO TIENE SU CANCIÓN. ELIGE UNA Y EXPLORA." });
+  if (musicInvite) musicInvite.textContent = L({ en: "A SOUNDTRACK FOR EVERY PROJECT. PICK A SONG AND EXPLORE.", pt: "CADA PROJETO TEM A SUA TRILHA. ESCOLHE UMA MÚSICA E VAI FUNDO." });
 
   const first = projectFromLocation();
   // Old shared #p- links remain valid, with one canonical address in history.

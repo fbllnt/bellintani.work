@@ -142,14 +142,14 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
   with the song suggested for the page: each project's `track: { id, name, by }`, `homeTrack` on the home. It keeps
   playing across pages; on another project it offers that project's song. Inside a brand page the open case's own song
   comes first (Cinema Especial, PopStar, Tela Quente), else the brand's (Dec 5 2026). On phones the panel opens under the menu row. The intro jingle was tried and removed (Felipe, Oct 27 2026: it did not work); no sound in the intro.
-- All copy and projects live in `js/content.js`, in three languages as `{ en, pt, es }` (EN-US / PT-BR / Spanish, neutral
-  Latin American, "tú"; added Oct 29 2026). New text needs all three; a missing `es` falls back to English.
+- All copy and projects live in `js/content.js`, in two languages as `{ en, pt }` (EN-US / PT-BR). New text needs both;
+  a missing `pt` falls back to English. Spanish was deleted from the whole site (Felipe, Dec 5 2026: "DELETE SPANISH",
+  "we just need PT-BR and EN-US"): never write `es` text again.
 - Language on arrival (Felipe, Nov 16 2026: "mostre o site sempre em inglês primeiro"): English for everyone; only the
   visitor's own EN / PT choice (saved) changes it. The country cookie (worker/index.js) and browser language no longer pick PT.
   (Was: saved choice, else the visitor's country (worker/index.js sets a `geo` cookie on page requests:)
   Brazil → PT, anywhere else → EN), else the browser language. Switcher: an EN / PT pill with a sliding knob (Felipe's
-  "Future / Now" reference, Oct 29 2026). Spanish is hidden for now (Felipe, Oct 29 2026) but its `es` text stays in
-  content.js and must still be written for new copy; main.js says how to switch it back on.
+  "Future / Now" reference, Oct 29 2026). No Spanish (deleted Dec 5 2026).
 - Work order (Felipe, Oct 28 2026): FIXED, exactly the order of `projects` in content.js (no shuffle). As of Oct 28 2026:
   Seja ANTI, Globo, SCRV*, HOUSECALL PRO, XP Inc., Cinema Especial, PopStar, (THURA hidden), Tela Quente, CoreHi,
   Adidas 60, DJ Shadow (added Oct 29 2026), DISORD/AIR, Dirty Projectors, Globo On (draft, Nov 11 2026), DMA, Explosions in the Sky (added Oct 29 2026), (Lomography hidden), Globoplay (moved Nov 11 2026), Logofolio last of the cases (Concepts & KVs follows it since Dec 5 2026).
