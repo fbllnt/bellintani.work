@@ -2091,8 +2091,10 @@
     queueRules();
   };
 
-  // Films play muted while on screen and pause when they leave. Every film has Play/Pause and Sound;
-  // sound is one film at a time. Pausing by hand keeps it paused until the visitor plays it again.
+  // Films loop muted while on screen and pause when they leave. Every film has Play/Pause and Sound;
+  // sound is one film at a time. Play means sound (Felipe, Dec 8 2026): while a film loops silently its button reads
+  // Play, and Play (or a click on the film) starts it from the top with sound and mutes the others. Pause then holds it;
+  // Play again resumes with sound. A film playing with sound that leaves the screen pauses and waits there.
   // Live embeds: scale the desktop-size frame to the width of its box
   let embedRO = null;
   function setupEmbeds() {
@@ -2113,23 +2115,30 @@
     };
     const vio = "IntersectionObserver" in window && !reduced ? new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting && e.intersectionRatio >= .4) { if (!v.dataset.held) v.play().catch(() => {}); } else if (fsEl() !== v) v.pause();
+      if (e.isIntersecting && e.intersectionRatio >= .4) { if (!v.dataset.held) v.play().catch(() => {}); }
+      else if (fsEl() !== v) { if (!v.muted && !v.paused) v.dataset.held = "1"; v.pause(); }
     }), { threshold: .4 }) : null;
     ownObserver(vio);
     vids.forEach(v => {
       const pp = v.parentElement.querySelector(".playpause");
-      const sync = () => { pp.textContent = T(v.paused ? "play" : "pause"); pp.setAttribute("aria-label", `${T(v.paused ? "play" : "pause")} — ${v.getAttribute("aria-label")}`); };
-      v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+      // "Pause" only while the film plays with sound; a silent loop offers "Play"
+      const sync = () => { const k = !v.paused && !v.muted ? "pause" : "play"; pp.textContent = T(k); pp.setAttribute("aria-label", `${T(k)} — ${v.getAttribute("aria-label")}`); };
+      v.addEventListener("play", sync); v.addEventListener("pause", sync); v.addEventListener("volumechange", sync); sync();
       const toggle = () => {
-        if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); }
-        else { v.dataset.held = "1"; v.pause(); }
+        if (!v.paused && !v.muted) { v.dataset.held = "1"; v.pause(); return; }
+        const resume = !v.muted && v.dataset.heard; // paused by hand mid-film with sound: carry on from there
+        vids.forEach(o => { if (o !== v) { setSound(o, false); delete o.dataset.heard; } });
+        setSound(v, true); v.dataset.heard = "1"; delete v.dataset.held;
+        if (!resume) v.currentTime = 0;
+        v.play().catch(() => {});
       };
       v.addEventListener("click", toggle);
       pp.addEventListener("click", toggle);
       v.parentElement.querySelector(".sound").addEventListener("click", () => {
         const turnOn = v.muted;
         vids.forEach(o => setSound(o, false));
-        if (turnOn) { setSound(v, true); delete v.dataset.held; v.play().catch(() => {}); }
+        vids.forEach(o => { delete o.dataset.heard; });
+        if (turnOn) { setSound(v, true); v.dataset.heard = "1"; delete v.dataset.held; v.play().catch(() => {}); }
       });
       // Full screen: plays with sound and the browser's own controls; back on the page it returns to how it was
       v.parentElement.querySelector(".fsbtn").addEventListener("click", () => {
