@@ -7,7 +7,8 @@
   // One arrow for every previous / next control: a line arrow drawn like the footer's, no circle, nudging its way on
   // hover (Felipe, Oct 29 2026: "sem bolinha, só as setas"). `text` adds a visible label beside it (logo close-up).
   const ARW = { prev: "M21 12H4M10 5l-7 7 7 7", next: "M3 12h17M14 5l7 7-7 7", close: "M5 5l14 14M19 5 5 19" };
-  const arwSvg = dir => `<svg class="arw-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ARW[dir]}"/></svg>`;
+  const diagonalArrow = document.querySelector("#mail-big .arrow-up-right").outerHTML;
+  const arwSvg = dir => dir === "external" ? diagonalArrow : `<svg class="arw-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ARW[dir]}"/></svg>`;
   const arw = (dir, cls, label, text) => `<button type="button" class="arw ${dir} ${cls}${text ? " lbl" : ""}"${text ? "" : ` aria-label="${esc(label)}"`}>${
     text && dir !== "prev" ? `<span>${esc(text)}</span>` : ""}${arwSvg(dir)}${text && dir === "prev" ? `<span>${esc(text)}</span>` : ""}</button>`;
 
@@ -147,7 +148,7 @@
   const contacts = () => `<div class="contact-actions mono">
     <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
     ${navigator.clipboard?.writeText ? `<button type="button" data-copy-email aria-live="polite">${esc(T("copyEmail"))}</button>` : ""}
-    ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${arwSvg("next")}</a>` : ""}
+    ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${diagonalArrow}</a>` : ""}
   </div>`;
   $("contact-links").innerHTML = contacts();
   document.addEventListener("click", async event => {
@@ -256,7 +257,7 @@
           <div><p>${esc(L(a.use))}</p><p class="ab-kit-models mono">${a.main.map(m => `<span>${esc(m)}</span>`).concat(a.also.map(m => `<span class="muted">${esc(m)}</span>`)).join(" · ")}</p></div>
         </li>`).join("")}</ol>
       </details>
-      <a class="ab-workflow-case mono" href="/p/seja-anti/">${esc(L(w.caseLabel))} <span aria-hidden="true">↗</span></a>
+      <a class="ab-workflow-case mono" href="/p/seja-anti/">${esc(L(w.caseLabel))} <span aria-hidden="true">${diagonalArrow}</span></a>
     </div>
   </div>`;
   };
@@ -303,7 +304,7 @@
     if (!p) return "";
     return `<a href="${href(p)}">
       <img loading="lazy" width="640" height="360" src="images/cards/${p.slug}.jpg" alt="">
-      <strong>${esc(L(p.title))} ${arwSvg("next")}</strong><span class="mono">${esc(L(pick))}</span>
+      <strong>${esc(L(p.title))} ${diagonalArrow}</strong><span class="mono">${esc(L(pick))}</span>
     </a>`;
   }).join("");
   const index = $("index");
@@ -326,12 +327,22 @@
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
-  // Card motion (Felipe, Nov 16-17 2026): every card has a loop that stays still and only moves on mouse over. The still
-  // is the loop's own first frame, so the first hover starts with no jump; leaving pauses it where it is (no snap back
-  // to the cover) and the next hover carries on from there. Touch screens and reduced motion keep the still.
+  // Wide screens magnify the smaller loop frames. Fade back to the original
+  // still on exit while preserving the playback position for the next hover.
+  const stopCard = card => {
+    const video = card?.querySelector("video.card-film");
+    if (!video) return;
+    video.onplaying = null;
+    if (!video.paused) video.pause();
+    if (innerWidth >= 1920) card.classList.remove("moving");
+  };
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const playCard = c => { const v = c?.querySelector("video.card-film"); if (!v || !v.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return; v.onplaying = () => c.classList.add("moving"); v.play().catch(() => {}); };
-    const stopCard = c => { const v = c?.querySelector("video.card-film"); if (v) v.pause(); };
+    const playCard = card => {
+      const video = card?.querySelector("video.card-film");
+      if (!video || !video.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      video.onplaying = () => card.classList.add("moving");
+      video.play().catch(() => {});
+    };
     grid.addEventListener("pointerover", e => playCard(e.target.closest(".card")));
     grid.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
       stopCard(c); });
@@ -340,7 +351,7 @@
     grid.addEventListener("focusout", e => stopCard(e.target.closest(".card")));
   }
   const works = document.querySelector(".works"), vList = $("view-list"), vGrid = $("view-grid");
-  const pauseCards = () => grid.querySelectorAll("video").forEach(v => { if (!v.paused) v.pause(); });
+  const pauseCards = () => grid.querySelectorAll(".card").forEach(stopCard);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCards(); });
   const setView = asGrid => {
     if (!asGrid) pauseCards();
@@ -412,7 +423,7 @@
       const card = grid.children[i];
       if (card) {
         card.hidden = !show;
-        if (!show) card.querySelector("video")?.pause();
+        if (!show) stopCard(card);
       }
       if (show) visible++;
     });
@@ -534,7 +545,14 @@
     const total = kids.reduce((s, k) => s + k.offsetWidth, 0), avail = nameEl.clientWidth;
     let size = 100 * avail / total * .98;
     if (size < 64) size = 100 * avail / Math.max(...kids.filter(k => k.classList.contains("word")).map(k => k.offsetWidth)) * .98;
-    nameEl.style.setProperty("--name-size", Math.min(size, 360) + "px");
+    // Fit wide displays without pushing the introduction into the bottom navigation.
+    if (avail > 1856) {
+      const head = nameEl.parentElement;
+      const remaining = head.parentElement.clientHeight - head.offsetTop
+        - head.querySelector(".tag").offsetHeight - parseFloat(getComputedStyle(head).rowGap) - 88;
+      size = Math.min(size, Math.max(64, remaining / .86));
+    } else size = Math.min(size, 360);
+    nameEl.style.setProperty("--name-size", size + "px");
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener("resize", fit);
@@ -777,7 +795,7 @@
       const e = it.episodeLink;
       return `<a class="case-episode-link" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(L(e.title))}">
         <span class="case-episode-meta mono">${esc(L(e.detail))}</span>
-        <span class="case-episode-title">${esc(L(e.title))}<span aria-hidden="true"> ↗</span></span>
+        <span class="case-episode-title">${esc(L(e.title))}<span aria-hidden="true"> ${diagonalArrow}</span></span>
       </a>`;
     }
     // Carbono's palette and feed pieces (js/carbono-case.js, Nov 16 2026)
@@ -812,7 +830,7 @@
           { name: { en: "Entertainment", pt: "Entretenimento" }, cls: "entertainment", number: "03" }
         ].map(x => `<div class="globo-palette-card ${x.cls}" tabindex="0" role="img" aria-label="${esc(L(x.name))}: ${esc(L({en:"animated gradient",pt:"degradê animado"}))}">
           <div class="globo-palette-swatch" aria-hidden="true"></div>
-          <div class="globo-palette-meta mono"><span>${x.number} / ${esc(L(x.name))}</span><span aria-hidden="true">↗</span></div>
+          <div class="globo-palette-meta mono"><span>${x.number} / ${esc(L(x.name))}</span><span aria-hidden="true">${diagonalArrow}</span></div>
         </div>`).join("")}
       </div>
     </section>`;
@@ -822,7 +840,7 @@
       return `<figure class="fig embed" style="--ar:${w}/${h};${style}">${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}<div class="ph">
         ${it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy">` : ""}
         <iframe src="${esc(src)}" width="${w}" height="${h}" loading="lazy" tabindex="-1" aria-hidden="true" style="--w:${w}"></iframe>
-        <a class="fig-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(T("openSite"))}: ${esc(url)}"><span class="fig-open mono">${esc(T("openSite"))} ↗</span></a></div></figure>`; }
+        <a class="fig-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(T("openSite"))}: ${esc(url)}"><span class="fig-open mono">${esc(T("openSite"))} ${diagonalArrow}</span></a></div></figure>`; }
     // A YouTube film playing in place (privacy-enhanced player), credited in the caption: { yt: "<video id>", ar, caption }
     if (it.yt) return `<figure class="fig yt" style="--ar:${esc(it.ar || "16/9")};${style}"><div class="ph"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.yt)}?rel=0" title="${esc(L(it.caption) || "YouTube")}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
     // A Spotify player in place (an artist's top tracks, an album or a playlist): { spotify: "artist/<id>", h, caption }.
@@ -902,7 +920,7 @@
         <div class="vctl mono"><button class="playpause" type="button">${esc(T("play"))}</button><button class="sound" type="button" aria-pressed="false">${esc(T("soundOff"))}</button><button class="fsbtn" type="button" aria-label="${esc(T("fullscreen"))} — ${esc(L(it.caption) || L(p.title))}" title="${esc(T("fullscreen"))}">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>`
       // `href`: the image is a print of a live page; clicking opens that page in a new tab
-      : it.src && it.href ? `<a class="fig-link" href="${esc(it.href)}" target="_blank" rel="noopener"><img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"><span class="fig-open mono">${esc(T("openSite"))} ↗</span></a>`
+      : it.src && it.href ? `<a class="fig-link" href="${esc(it.href)}" target="_blank" rel="noopener"><img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"><span class="fig-open mono">${esc(T("openSite"))} ${diagonalArrow}</span></a>`
       // `msrc` + `mar`: a version drawn for phones (e.g. a wide diagram stacked into one column)
       : it.src && it.msrc ? `<picture><source media="(max-width:760px)" srcset="${esc(it.msrc)}"><img src="${esc(it.src)}" alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy"></picture>`
       : it.src ? `<img src="${esc(it.src)}"${SRCSET(it.src)} alt="${esc(L(it.alt) || ALT(it.src) || L(it.caption) || L(p.title))}" loading="lazy">` : cover(it.art, p))
@@ -1412,8 +1430,8 @@
       <div class="dis-brand"><div class="dis-logo-loop" role="img" aria-label="DISORD/AIR — ${t('symbol')}"><img src="images/disorder/symbol-cream.png" width="600" height="600" alt="" aria-hidden="true"></div><button class="dis-logo-motion mono" type="button" aria-pressed="false" hidden>${t('pauseLoop')}</button></div>
       <div class="dis-lead"><div class="dis-intro"><p class="mono">01 / ${t('feed')}</p><h2>${t('headline')}</h2><p class="body">${t('intro')}</p><div class="dis-story-invite"><p>${t('storyInvite')}</p><span>${t('storyHelp')}</span><button type="button" data-story>${t('storyCta')}${arwSvg("next")}</button></div><p class="dis-return mono">${t('returnNote')}</p><a class="dis-jump mono" href="#dis-archive">${t('explore')} ↓</a><span class="dis-index mono">@DISORDAIR / MUSIC & CULTURE</span></div>
       <div class="dis-hand"><img class="dis-hand-image" src="images/disorder/hand-phone-transparent.png" width="1086" height="1448" alt="${t('mockup')}"><div class="dis-screen"><div class="dis-status">9:41 <span>● ▰</span></div><div class="dis-island" aria-hidden="true"></div><div class="dis-phone-title">disordair</div><div class="dis-profile"><img src="images/disorder/symbol-cream.png" alt="DISORD/AIR"><div><b>DISORD/AIR</b><p>${t('bio')}</p></div></div><p class="dis-phone-hint">${t('tap')}</p><div class="dis-phone-grid">${d.posts.map((post,i)=>`<button type="button" data-post="${i}" aria-label="${t('open')}: ${esc(post.title)}"><img src="${post.src}" alt="${esc(post.title)}" loading="lazy"></button>`).join('')}</div><button type="button" class="dis-phone-story" data-story aria-label="${t('storyCta')}: Daft Punk"><small>${t('story')}</small><img src="images/disorder/daft-punk/01.jpg" width="1080" height="1350" alt="Uma crítica de merd*. — Daft Punk"><span>${t('storyCta')}${arwSvg("next")}</span></button><div class="dis-phone-bottom" aria-hidden="true">⌂　⌕　⊞　♡</div></div></div></div>
-      <section class="dis-deck" tabindex="-1" aria-label="${t('story')}"><div class="dis-deck-copy"><p class="mono">${t('sideB')}</p><h2>${t('readStory')}</h2><p class="body">${t('deckIntro')}</p><label class="dis-mix-label mono"><input class="dis-mix" type="checkbox" checked> ${t('mix')}</label><p class="dis-deck-title"></p><div class="dis-deck-controls"><button class="dis-deck-prev" type="button" aria-label="${t('prev')}">←</button><span class="dis-deck-count mono" aria-live="polite"></span><button class="dis-deck-next" type="button" aria-label="${t('next')}">→</button></div><div class="dis-pages" role="group" aria-label="${t('page')}">${d.story.map((slide,i)=>`<button type="button" class="dis-page" data-page="${i}" aria-current="${i===0}" aria-label="${t('page')} ${i+1}: ${esc(slide.title)}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><p class="mono dis-swipe-hint">${t('swipe')}</p></div><div class="dis-deck-art"><div class="dis-frame-stack"><img src="${d.story[0].src}" width="1080" height="1350" alt="${esc(d.story[0].title)}"></div><p class="dis-art-source mono" hidden></p><button type="button" class="dis-full-art mono">${t('fullArt')} ↗</button></div></section>
-      <section class="dis-archive" id="dis-archive"><div class="dis-section-head"><p class="mono">03 / ${t('archive')}</p><span class="mono">${t('curated')}</span></div><div class="dis-filters" role="group" aria-label="${t('filter')}"><button type="button" data-filter="all" aria-pressed="true">${t('all')}</button><button type="button" data-filter="discovery" aria-pressed="false">${t('discoveries')}</button><button type="button" data-filter="brasil" aria-pressed="false">Brasil</button><button type="button" data-story>${t('story')} ↗</button></div><div class="dis-grid">${cards}</div><p class="dis-count mono" aria-live="polite">6 / 6</p></section>
+      <section class="dis-deck" tabindex="-1" aria-label="${t('story')}"><div class="dis-deck-copy"><p class="mono">${t('sideB')}</p><h2>${t('readStory')}</h2><p class="body">${t('deckIntro')}</p><label class="dis-mix-label mono"><input class="dis-mix" type="checkbox" checked> ${t('mix')}</label><p class="dis-deck-title"></p><div class="dis-deck-controls"><button class="dis-deck-prev" type="button" aria-label="${t('prev')}">←</button><span class="dis-deck-count mono" aria-live="polite"></span><button class="dis-deck-next" type="button" aria-label="${t('next')}">→</button></div><div class="dis-pages" role="group" aria-label="${t('page')}">${d.story.map((slide,i)=>`<button type="button" class="dis-page" data-page="${i}" aria-current="${i===0}" aria-label="${t('page')} ${i+1}: ${esc(slide.title)}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><p class="mono dis-swipe-hint">${t('swipe')}</p></div><div class="dis-deck-art"><div class="dis-frame-stack"><img src="${d.story[0].src}" width="1080" height="1350" alt="${esc(d.story[0].title)}"></div><p class="dis-art-source mono" hidden></p><button type="button" class="dis-full-art mono">${t('fullArt')} ${diagonalArrow}</button></div></section>
+      <section class="dis-archive" id="dis-archive"><div class="dis-section-head"><p class="mono">03 / ${t('archive')}</p><span class="mono">${t('curated')}</span></div><div class="dis-filters" role="group" aria-label="${t('filter')}"><button type="button" data-filter="all" aria-pressed="true">${t('all')}</button><button type="button" data-filter="discovery" aria-pressed="false">${t('discoveries')}</button><button type="button" data-filter="brasil" aria-pressed="false">Brasil</button><button type="button" data-story>${t('story')} ${diagonalArrow}</button></div><div class="dis-grid">${cards}</div><p class="dis-count mono" aria-live="polite">6 / 6</p></section>
       <section class="dis-voice"><p class="mono">04 / ${t('voice')}</p><blockquote>${t('quote')}</blockquote><p class="mono">DISORD/AIR — ${t('source')}</p></section>
       <dialog class="dis-dialog" aria-label="${t('viewer')}"><div class="dis-dialog-head"><span class="mono">DISORD/AIR</span><button type="button" class="dis-close" aria-label="${t('close')}">×</button></div><div class="dis-dialog-content"></div><div class="dis-dialog-nav"><button type="button" class="dis-prev" aria-label="${t('prev')}">←</button><span class="mono dis-position" aria-live="polite"></span><button type="button" class="dis-next" aria-label="${t('next')}">→</button></div></dialog>
     </section>`;
@@ -1440,7 +1458,7 @@
     };
     const paint=()=>{
       const post=d.posts[selected],slide=d.story[selected];dialog.classList.toggle('dis-dialog-story',story);dialog.classList.toggle('dis-dialog-clipping',!!(story&&slide.clipping));
-      content.innerHTML=story?`<img class="dis-original-page" src="${slide.src}" alt="${esc(slide.title)}">${slide.source?`<p class="dis-art-source mono">${esc(L(slide.source))}</p>`:""}<details class="dis-transcript" lang="pt-BR"><summary>${esc(tr('readText'))}</summary><p>${esc(slide.text)}</p></details>`:`<img src="${post.src}" alt="${esc(post.title)}"><div class="dis-record"><h2>${esc(post.title)}</h2><p>${esc(post.by)}</p><a class="mono" href="https://open.spotify.com/search/${encodeURIComponent(post.title+' '+post.by)}" target="_blank" rel="noopener noreferrer">${esc(tr('listen'))} ↗</a></div>`;
+      content.innerHTML=story?`<img class="dis-original-page" src="${slide.src}" alt="${esc(slide.title)}">${slide.source?`<p class="dis-art-source mono">${esc(L(slide.source))}</p>`:""}<details class="dis-transcript" lang="pt-BR"><summary>${esc(tr('readText'))}</summary><p>${esc(slide.text)}</p></details>`:`<img src="${post.src}" alt="${esc(post.title)}"><div class="dis-record"><h2>${esc(post.title)}</h2><p>${esc(post.by)}</p><a class="mono" href="https://open.spotify.com/search/${encodeURIComponent(post.title+' '+post.by)}" target="_blank" rel="noopener noreferrer">${esc(tr('listen'))} ${diagonalArrow}</a></div>`;
       const total=story?d.story.length:d.posts.length;
       el.querySelector('.dis-position').textContent=`${String(selected+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
       el.querySelector('.dis-prev').disabled=selected===0;el.querySelector('.dis-next').disabled=selected===total-1;
@@ -1555,8 +1573,8 @@
       <section class="case-sheet">
         <dl class="case-meta mono">${meta.map(([k, v]) => `<div${String(v).length > 40 ? ` class="wide"` : ""}><dt>${k}</dt><dd>${v === "?" ? `<span class="todo-chip mono">${esc(T("missing"))}</span>`
         : Array.isArray(v) ? v.map(t => t[0] === "*" ? `<span class="ai-tool">${esc(t.slice(1))}<sup>${esc(T("aiMark"))}</sup></span>` : esc(t)).join(", ") : esc(v)}</dd></div>`).join("")}${
-        (p.credits || []).map(c => `<div><dt>${esc(L(c.role))}</dt><dd>${c.url ? `<a class="swap" href="${esc(c.url)}" target="_blank" rel="noopener"><span>${esc(c.name)} ↗</span><span aria-hidden="true">${esc(c.name)} ↗</span></a>` : esc(c.name)}</dd></div>`).join("")}${
-        p.link ? `<div class="live"><dt>${esc(T("live"))}</dt><dd><a class="swap" href="${esc(p.link.url)}" target="_blank" rel="noopener"><span>${esc(p.link.label)} ↗</span><span aria-hidden="true">${esc(p.link.label)} ↗</span></a></dd></div>` : ""}</dl>
+        (p.credits || []).map(c => `<div><dt>${esc(L(c.role))}</dt><dd>${c.url ? `<a class="swap" href="${esc(c.url)}" target="_blank" rel="noopener"><span>${esc(c.name)} ${diagonalArrow}</span><span aria-hidden="true">${esc(c.name)} ${diagonalArrow}</span></a>` : esc(c.name)}</dd></div>`).join("")}${
+        p.link ? `<div class="live"><dt>${esc(T("live"))}</dt><dd><a class="swap" href="${esc(p.link.url)}" target="_blank" rel="noopener"><span>${esc(p.link.label)} ${diagonalArrow}</span><span aria-hidden="true">${esc(p.link.label)} ${diagonalArrow}</span></a></dd></div>` : ""}</dl>
         <div class="case-sheet-main">
           <p class="body case-summary">${p.summary === "?" ? `<span class="todo-chip mono">${esc(T("missing"))}</span>` : esc(L(p.summary) || (p.cases ? "" : T("placeholderText")))}${tagFor(p)}</p>
           ${p.stats ? `<ul class="case-stats">${p.stats.map(([n, label]) => `<li><b>${esc(L(n))}</b><span class="mono">${esc(L(label))}</span></li>`).join("")}</ul>` : ""}
@@ -1774,13 +1792,18 @@
     // columns, so the entry starts on a column line whatever the block's width (was 4fr / 8fr, off the grid in 7-column blocks)
     const wordCol = d => {
       if (!d.getBoundingClientRect().width) return; // hidden (a closed sub-case): measured when it appears
-      const gap = parseFloat(getComputedStyle(caseEl).getPropertyValue("--gap")) || 16, cs = getComputedStyle(caseEl);
+      const gap = parseFloat(getComputedStyle(d).columnGap) || 16, cs = getComputedStyle(caseEl);
       const inner = caseEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), col = (inner - 11 * gap) / 12;
       const n = Math.max(1, Math.min(12, Math.round((d.getBoundingClientRect().width + gap) / (col + gap))));
       d.style.setProperty("--wc", n); d.style.setProperty("--ws", Math.max(1, Math.round(n / 3)));
     };
     // measured on render and whenever a block changes size (window resize, a sub-case or fold opening)
-    const wordRO = ownObserver(new ResizeObserver(es => es.forEach(e => wordCol(e.target))));
+    const wordRO = ownObserver(new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        wordCol(target);
+        fitWord(target.querySelector(".word-big"));
+      }
+    }));
     caseEl.querySelectorAll(".word-def").forEach(d => { wordCol(d); wordRO.observe(d); });
     caseEl.querySelectorAll(".case-fold-btn").forEach(b => caseListen(b, "click", () => {
       const rest = b.previousElementSibling; if (!rest || !rest.classList.contains("case-fold")) return;
@@ -1871,10 +1894,12 @@
 
   // A big dictionary word stays on one line (Felipe, Oct 27 2026): the CSS size is the most it may take; if the
   // word (Didot on a Mac is wider than the fallback) runs past its column, the size shrinks until it fits.
-  const fitWords = () => caseEl.querySelectorAll(".word-big").forEach(el => {
+  const fitWord = el => {
+    if (!el?.clientWidth) return;
     el.style.fontSize = "";
     if (el.scrollWidth > el.clientWidth) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * el.clientWidth / el.scrollWidth * .96 + "px";
-  });
+  };
+  const fitWords = () => caseEl.querySelectorAll(".word-big").forEach(fitWord);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWords);
   addEventListener("resize", fitWords);
 
@@ -2647,7 +2672,7 @@
     listEl.innerHTML = soundtrack.map(({ project, track }, i) => `<button class="music-track${loaded && loaded.id === track.id ? " active" : ""}" type="button" data-track="${i}" aria-pressed="${String(!!loaded && loaded.id === track.id)}">
       <span class="music-track-index mono">${String(i + 1).padStart(2, "0")}</span>
       <span class="music-track-info"><b>${esc(track.name)}</b><small>${esc(track.by)} · ${esc(L(project))}</small></span>
-      <span class="music-track-play" aria-hidden="true">${loaded && loaded.id === track.id ? "♫" : "↗"}</span>
+      <span class="music-track-play" aria-hidden="true">${loaded && loaded.id === track.id ? "♫" : diagonalArrow}</span>
     </button>`).join("");
   };
   listEl.addEventListener("click", e => {
@@ -2663,7 +2688,7 @@
   listEl.setAttribute("role", "group");
   const workInvite = $("work-music-invite");
   if (workInvite) {
-    workInvite.textContent = L({ en: "EXPLORE THE WORK WITH MY CURATED SOUNDTRACK ↗", pt: "VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI ↗" });
+    workInvite.innerHTML = esc(L({ en: "EXPLORE THE WORK WITH MY CURATED SOUNDTRACK", pt: "VÊ OS PROJETOS OUVINDO A TRILHA QUE EU ESCOLHI" })) + " " + diagonalArrow;
     workInvite.addEventListener("click", () => { openMusic(music.hidden, true); if (!music.hidden) renderSoundtrack(); });
   }
   // Spotify's API (~256 KB) loads only on the way to the music: first hover, focus or touch of ♪ or the invite

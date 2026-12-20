@@ -13,8 +13,8 @@ window.SITE = {
     pt: "Felipe Bellintani · Designer gráfico e visual sênior",
   },
   subline: {
-    en: ["I design brand identities and campaigns for screens, print and motion.", "20+ years in design and art direction. Former Lead Designer at Globo. Now Senior Visual Designer at Housecall Pro."],
-    pt: ["Crio identidades visuais e campanhas para telas, impressos e motion.", "Mais de 20 anos em design e direção de arte. Fui Lead Designer na Globo e hoje sou Senior Visual Designer na Housecall Pro."],
+    en: ["I design brand identities and campaigns for screens, print and motion.", "20+ years in design and art direction. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
+    pt: ["Crio identidades visuais e campanhas para telas, impressos e motion.", "Mais de 20 anos em design e direção de arte. Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],
   },
   selected: [
     { slug: "globo", en: "Brand leadership & broadcast design", pt: "Liderança de marca e design para TV" },
@@ -47,7 +47,7 @@ window.SITE = {
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
-        { role: "Senior Visual Designer", name: "Housecall Pro", years: { en: "2026 — now", pt: "2026 — hoje" } },
+        { role: "Senior Visual Designer", name: "Housecall Pro", years: { en: "2026 — Dec 2026", pt: "2026 — dez 2026" } },
         { role: "Creative Director", name: "500 Designs", years: "2026" },
         { role: "Design Studio Owner", name: "Haute Rift", years: "2018 — 2025" },
         { role: "Brand Designer", name: "JBS", years: "2021 — 2023" },
@@ -882,8 +882,8 @@ window.SITE = {
       hero: "bleed",
       heroAr: "2000/1116",
       summary: { // Felipe, Dec 5 2026: from housecallpro.com/about (founded 2013, 45,000+ businesses) + reported $1.1B valuation (2022)
-        en: "Since 2026 I’ve worked as Senior Visual Designer at Housecall Pro, designing brand and social campaigns and using AI in production. The US platform helps more than 45,000 home service businesses schedule jobs, send quotes and get paid.",
-        pt: "Desde 2026 sou Senior Visual Designer na Housecall Pro. Crio campanhas de marca e conteúdo para redes sociais e uso IA na produção. A plataforma americana ajuda mais de 45 mil empresas de serviços residenciais a agendar trabalhos, enviar orçamentos e receber pagamentos." },
+        en: "As Senior Visual Designer at Housecall Pro through December 2026, I designed brand and social campaigns and used AI in production. I led paid creative for the Pro Business Hub pilot with The Home Depot, taking three concepts through four rounds to 30 ads in 10 formats in 17 days.",
+        pt: "Atuei como Senior Visual Designer na Housecall Pro até dezembro de 2026. Criei campanhas de marca e conteúdo para redes sociais com apoio de IA na produção. Liderei a criação de mídia paga para o piloto do Pro Business Hub com a Home Depot. Em 17 dias, três conceitos passaram por quatro rodadas até chegarmos a 30 peças em 10 formatos." },
       layout: "loose", grid: "fluxo",
       gallery: [
         { chapter: { en: "01 · The brand", pt: "01 · A marca" }, kicker: { en: "Lettering · stop motion", pt: "Lettering · stop motion" },

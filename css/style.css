@@ -1135,7 +1135,7 @@ button.arw.close .arw-i{width:14px;height:14px}
 .sub.open > .sub-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--rule-w);background:var(--fg)}
 .sub.stuck > .sub-row{margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding-inline:var(--side-l) var(--side-r)}
 .sub.stuck > .sub-row::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--cnr-h,0px);background:var(--bg)}
-body:has(#corners.on:not(.calm)) .sub.open > .sub-row{top:var(--cnr-h,0px)}
+body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .sub.open > .sub-row{top:var(--cnr-h,0px)}
 .sub-open{flex:1;min-width:0;display:grid;grid-template-columns:3em minmax(0,1fr) auto 1.1em;gap:16px;align-items:baseline;padding:clamp(14px,1.3vw,22px) 0 clamp(10px,1vw,16px);background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sub.soon .sub-row{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:clamp(14px,1.3vw,22px) 0 clamp(10px,1vw,16px);color:var(--mute)}
 .sub-t{font:900 clamp(34px,6vw,96px)/.9 var(--sans);letter-spacing:-.045em;text-transform:uppercase;overflow-wrap:anywhere;transition:font-size .45s var(--ease),transform .6s var(--ease),color .3s}
@@ -1336,7 +1336,7 @@ body:has(#corners.on:not(.calm)) .sub.open > .sub-row{top:var(--cnr-h,0px)}
 @media(max-width:760px){.rv-reel-photos{padding-top:16px;padding-bottom:16px;gap:6px}.rv-reel-photos img{height:clamp(155px,44vw,320px)}.rv-reel-photos .rv-open-photo:nth-child(1){translate:0 12px}.rv-reel-photos .rv-open-photo:nth-child(3){translate:0 -12px}.rv-reel-lead{margin-top:8px;margin-bottom:48px}.rv-sequence-bar{font-size:9px;gap:10px;flex-wrap:wrap}.rv-sequence-bar>span:first-child{flex-basis:100%;margin-bottom:5px}.rv-sequence-bar .rv-frame-nav{margin-left:auto}.rv-originals .rv-section-heading h2{font-size:clamp(30px,7.5vw,50px)}.rv-view-actions{gap:10px}}
 @media(prefers-reduced-motion:reduce){.rv-reel-photos .rv-open-photo{transition:none}}
 /* Ramón's chapter index shares the corner-menu clearance on upward scroll. */
-body:has(#corners.on:not(.calm)) .rv-section{scroll-margin-top:calc(var(--cnr-h,80px) + 70px)}
+body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .rv-section{scroll-margin-top:calc(var(--cnr-h,80px) + 70px)}
 body.in-case:has(.rv-case) .corners{mix-blend-mode:difference}
 body.in-case:has(.rv-case) .corners>*{color:#fff}
 /* Ramón is themed but its corners blend like the white pages: the EN / PT knob label stays black (it read white on white) */
@@ -1400,7 +1400,7 @@ body.in-case:has(#case.ramon-case) .ball-tag{background:#fff!important;color:#00
 .subnav-camada body.sub-layer .sub-list{border-top:0}
 .subnav-camada body.sub-layer .sub.open > .sub-body{animation:none}
 .subnav-camada .sub.open .sl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4vw,40px);position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:top .5s cubic-bezier(.22,1,.36,1)}
-body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
+body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .sl-bar{top:var(--cnr-h,0px)!important}
 /* everything above the bar keeps the layer colour, so the case never shows behind the site header, and the bar moves with
    the header in one soft glide (Felipe: "ficou seco"); the fill travels with it, so no frame leaks (Felipe, Dec 3 2026: "continua vazado") */
 .subnav-camada .sub.open .sl-bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--bg);pointer-events:none}
@@ -1452,19 +1452,19 @@ body:has(#corners.on:not(.calm)) .sl-bar{top:var(--cnr-h,0px)!important}
    behind the returning header (.case-band), with the same rule under it. */
 .rv-jump{position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);color:var(--fg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:top .5s cubic-bezier(.22,1,.36,1)}
 .rv-jump::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--bg);pointer-events:none}
-body:has(#corners.on:not(.calm)) .rv-jump{top:var(--cnr-h,0px)}
+body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .rv-jump{top:var(--cnr-h,0px)}
 .rv-tabs{position:relative;display:flex;align-items:center;justify-content:safe center;gap:clamp(14px,2vw,32px);min-height:28px;overflow-x:auto;scrollbar-width:none}
 .rv-tabs::-webkit-scrollbar{display:none}
 .rv-jump button{display:flex;gap:.7em;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:var(--mute);font:inherit;letter-spacing:inherit;text-transform:inherit;transition:color .2s,border-color .3s}
 .rv-jump button:is(:hover,:focus-visible){color:var(--fg)}
 .rv-jump button[aria-current]{color:var(--fg);border-bottom-color:var(--ai-t,var(--blue))}
 .case-band{display:block;position:fixed;z-index:28;left:0;right:0;top:0;height:var(--cnr-h,72px);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
-body:has(#corners.on:not(.calm)) .case-band.show{transform:none}
+body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .case-band.show{transform:none}
 .case-band:not(.on-bar){height:calc(var(--cnr-h,72px) + 8px)}
 .case-band.on-bar{border-bottom-color:transparent}
 /* Keep returning navigation legible over stills and moving media. */
 body:not(.in-case) .case-band{border:0}
-body:has(.case-band.show):has(#corners.on:not(.calm)):not(.cap-on)::after{
+body:has(.case-band.show):has(#corners.on:not(.calm),#corners.on :is(.c-bl,.c-br):focus-within):not(.cap-on)::after{
   content:"";position:fixed;z-index:28;pointer-events:none;inset:auto 0 0;
   height:calc(max(54px,2.6rem + 16px) + env(safe-area-inset-bottom,0px));background:var(--bg)
 }
@@ -1528,4 +1528,31 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
   #subline{font-size:12px}
 }
 :is(#picks,.project-footer,.contact-actions) .arw-i{display:inline-block;vertical-align:baseline;width:.85em;height:.85em;stroke:currentColor;stroke-width:2;fill:none}
-#picks .arw-i,.contact-actions .arw-i{transform:rotate(-45deg)}
+.arrow-up-right{display:inline-block;width:.9em;height:.9em;vertical-align:-.03em;flex:none;stroke:none;fill:currentColor}
+/* Wide desktops: preserve the twelve-column layout and three-card grid.
+   Use height as a second limit on panoramic displays. */
+@media (min-width:1920px){
+  :root{
+    --side:clamp(32px,1.667vw,64px);
+    --gap:clamp(16px,.833vw,32px);
+    --chap-pad:clamp(48px,2.5vw,80px);
+    --wide-small:clamp(12px,.625vw,19px);
+    --wide-nav:clamp(16px,.834vw,24px);
+  }
+  .head{top:clamp(90px,10svh,200px);gap:clamp(44px,4svh,76px)}
+  .tag{max-width:min(100%,clamp(1180px,61.46vw,2100px));font-size:clamp(13px,.678vw,20px)}
+  .tag b{font-size:clamp(38px,min(1.98vw,4svh),66px)}
+  .corners :is(.c-tl,.c-tr,.c-bl){font-size:var(--wide-nav)}
+  .corners .c-tr{gap:clamp(25px,1.31vw,40px)}
+  .work-filter{font-size:var(--wide-small);padding:.83em 1em .75em}
+  .work-filter sup{font-size:.75em}
+  .work-filter-results,.index .k-ai,#grid .card .row .mono{font-size:clamp(11px,.574vw,18px)}
+  .index .t{font-size:clamp(96px,5vw,156px)}
+  .index .k-year{font-size:clamp(24px,1.25vw,38px)}
+  .index .k-scope,.index a > .mono{font-size:clamp(13px,.678vw,20px)}
+  #grid .card .row b{font-size:clamp(26px,1.355vw,42px)}
+  .case-meta,.case-gallery .chap-k,.case-tags{font-size:var(--wide-small)}
+  .case-sheet .case-summary{font-size:clamp(20px,1.042vw,32px)}
+  .case-gallery .chap .body{font-size:clamp(18px,.938vw,28px)}
+  .case-gallery .chap.tr .chap-h{font-size:clamp(44px,2.292vw,72px)}
+}

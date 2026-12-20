@@ -27,7 +27,7 @@ def serve(route):
 def check(browser, width, language):
     page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
     page.set_default_timeout(5000)
-    page.add_init_script(f"localStorage.setItem('lang', '{language}')")
+    page.add_init_script(f"if (window === window.top && location.origin === '{ORIGIN}') localStorage.setItem('lang', '{language}')")
     page.route("**/*", serve)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -36,6 +36,10 @@ def check(browser, width, language):
         page.goto(ORIGIN + path, wait_until="domcontentloaded")
         assert page.locator("html").get_attribute("lang").startswith(language)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), path
+        assert page.evaluate("""() => {
+            const arrows = [...document.querySelectorAll('.arrow-up-right path')];
+            return arrows.length > 1 && arrows.every(a => a.getAttribute('d') === arrows[0].getAttribute('d'));
+        }"""), path
         assert not errors, (path, errors)
 
     def activate(selector):
