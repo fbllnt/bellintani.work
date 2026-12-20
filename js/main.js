@@ -296,12 +296,22 @@
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
-  // Card motion (Felipe, Nov 16-17 2026): every card has a loop that stays still and only moves on mouse over. The still
-  // is the loop's own first frame, so the first hover starts with no jump; leaving pauses it where it is (no snap back
-  // to the cover) and the next hover carries on from there. Touch screens and reduced motion keep the still.
+  // Wide screens magnify the smaller loop frames. Fade back to the original
+  // still on exit while preserving the playback position for the next hover.
+  const stopCard = card => {
+    const video = card?.querySelector("video.card-film");
+    if (!video) return;
+    video.onplaying = null;
+    if (!video.paused) video.pause();
+    if (innerWidth >= 1920) card.classList.remove("moving");
+  };
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const playCard = c => { const v = c?.querySelector("video.card-film"); if (!v || !v.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return; v.onplaying = () => c.classList.add("moving"); v.play().catch(() => {}); };
-    const stopCard = c => { const v = c?.querySelector("video.card-film"); if (v) v.pause(); };
+    const playCard = card => {
+      const video = card?.querySelector("video.card-film");
+      if (!video || !video.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      video.onplaying = () => card.classList.add("moving");
+      video.play().catch(() => {});
+    };
     grid.addEventListener("pointerover", e => playCard(e.target.closest(".card")));
     grid.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
       stopCard(c); });
@@ -310,7 +320,7 @@
     grid.addEventListener("focusout", e => stopCard(e.target.closest(".card")));
   }
   const works = document.querySelector(".works"), vList = $("view-list"), vGrid = $("view-grid");
-  const pauseCards = () => grid.querySelectorAll("video").forEach(v => { if (!v.paused) v.pause(); });
+  const pauseCards = () => grid.querySelectorAll(".card").forEach(stopCard);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCards(); });
   const setView = asGrid => {
     if (!asGrid) pauseCards();
@@ -382,7 +392,7 @@
       const card = grid.children[i];
       if (card) {
         card.hidden = !show;
-        if (!show) card.querySelector("video")?.pause();
+        if (!show) stopCard(card);
       }
       if (show) visible++;
     });
@@ -504,7 +514,14 @@
     const total = kids.reduce((s, k) => s + k.offsetWidth, 0), avail = nameEl.clientWidth;
     let size = 100 * avail / total * .98;
     if (size < 64) size = 100 * avail / Math.max(...kids.filter(k => k.classList.contains("word")).map(k => k.offsetWidth)) * .98;
-    nameEl.style.setProperty("--name-size", Math.min(size, 360) + "px");
+    // Fit wide displays without pushing the introduction into the bottom navigation.
+    if (avail > 1856) {
+      const head = nameEl.parentElement;
+      const remaining = head.parentElement.clientHeight - head.offsetTop
+        - head.querySelector(".tag").offsetHeight - parseFloat(getComputedStyle(head).rowGap) - 88;
+      size = Math.min(size, Math.max(64, remaining / .86));
+    } else size = Math.min(size, 360);
+    nameEl.style.setProperty("--name-size", size + "px");
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener("resize", fit);
@@ -1740,13 +1757,18 @@
     // columns, so the entry starts on a column line whatever the block's width (was 4fr / 8fr, off the grid in 7-column blocks)
     const wordCol = d => {
       if (!d.getBoundingClientRect().width) return; // hidden (a closed sub-case): measured when it appears
-      const gap = parseFloat(getComputedStyle(caseEl).getPropertyValue("--gap")) || 16, cs = getComputedStyle(caseEl);
+      const gap = parseFloat(getComputedStyle(d).columnGap) || 16, cs = getComputedStyle(caseEl);
       const inner = caseEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), col = (inner - 11 * gap) / 12;
       const n = Math.max(1, Math.min(12, Math.round((d.getBoundingClientRect().width + gap) / (col + gap))));
       d.style.setProperty("--wc", n); d.style.setProperty("--ws", Math.max(1, Math.round(n / 3)));
     };
     // measured on render and whenever a block changes size (window resize, a sub-case or fold opening)
-    const wordRO = ownObserver(new ResizeObserver(es => es.forEach(e => wordCol(e.target))));
+    const wordRO = ownObserver(new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        wordCol(target);
+        fitWord(target.querySelector(".word-big"));
+      }
+    }));
     caseEl.querySelectorAll(".word-def").forEach(d => { wordCol(d); wordRO.observe(d); });
     caseEl.querySelectorAll(".case-fold-btn").forEach(b => caseListen(b, "click", () => {
       const rest = b.previousElementSibling; if (!rest || !rest.classList.contains("case-fold")) return;
@@ -1837,10 +1859,12 @@
 
   // A big dictionary word stays on one line (Felipe, Oct 27 2026): the CSS size is the most it may take; if the
   // word (Didot on a Mac is wider than the fallback) runs past its column, the size shrinks until it fits.
-  const fitWords = () => caseEl.querySelectorAll(".word-big").forEach(el => {
+  const fitWord = el => {
+    if (!el?.clientWidth) return;
     el.style.fontSize = "";
     if (el.scrollWidth > el.clientWidth) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * el.clientWidth / el.scrollWidth * .96 + "px";
-  });
+  };
+  const fitWords = () => caseEl.querySelectorAll(".word-big").forEach(fitWord);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWords);
   addEventListener("resize", fitWords);
 
