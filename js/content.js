@@ -49,13 +49,13 @@ window.SITE = {
       { head: { en: "Experience", pt: "Experiência" }, rows: [
         { role: "Senior Visual Designer", name: "Housecall Pro", years: { en: "2026 — Dec 2026", pt: "2026 — dez 2026" } },
         { role: "Branding, Art Direction & Graphic Design", name: "Haute Rift", years: "2018 — 2025" },
-        { role: "Brand Designer", name: "JBS", years: "2021 — 2023" },
+        { role: "Senior Brand Designer", name: "JBS", years: "2021 — 2023" },
         { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
         { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
         { role: "Senior Integrated Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
-        { role: "Senior Integrated Art Director", name: "BETC Havas (EuroRSCG 4D)", years: "2010 — 2011" },
-        { role: "Interactive Art Director", name: "AgênciaClick", years: "2008 — 2010" },
-        { role: "Interactive Art Director / Team Lead", name: "Wunderman Thompson", years: "2006 — 2008" },
+        { role: "Head of Art", name: "BETC Havas (EuroRSCG 4D)", years: "2011 — 2012" },
+        { role: "Interactive Art Director", name: "AgênciaClick", years: "2009 — 2010" },
+        { role: "Interactive Art Director", name: "Wunderman Thompson", years: "2007 — 2009" },
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
         "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Meta", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
