@@ -64,6 +64,16 @@ def check(browser, width, language):
     load("/p/globo/#%ZZ")
     page.locator(".case-title").wait_for()
     load("/")
+    activate(".explore")
+    assert page.url.endswith("#selected")
+    assert page.locator("#picks a").count() == 3
+    for link in page.locator("#picks a").all():
+        url = link.get_attribute("href")
+        link.evaluate("el => el.click()")
+        assert page.url.endswith(url)
+        assert page.locator("#case > .project-footer a[href^='mailto:']").is_visible()
+        page.go_back()
+        assert page.url.endswith("#selected")
     for button in page.locator("#work-filters button").all():
         button.evaluate("el => el.click()")
         count = int(button.locator("sup").inner_text())

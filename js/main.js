@@ -1,6 +1,6 @@
 (() => {
   const S = window.SITE;
-  const homeTitle = `${S.name} — Felipe Bellintani, designer & art director`;
+
   const SITE_URL = "https://bellintani.work";
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -21,6 +21,7 @@
   // English first, always (Felipe, Nov 16 2026): the country and the browser language no longer pick PT; only the visitor's own EN / PT choice is kept
   let lang = read("lang");
   if (!LANGS[lang]) lang = "en";
+  const homeTitle = `Felipe Bellintani — ${lang === "pt" ? "Designer gráfico e visual sênior" : "Senior Graphic & Visual Designer"}`;
   const L = v => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "pt" in v)) ? (v[lang] ?? v.en) : v;
   // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
   // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.
@@ -140,10 +141,31 @@
     email: S.email,
   };
   document.querySelectorAll("[data-bind]").forEach(el => { el.textContent = binds[el.dataset.bind] ?? ""; });
-  // Hyphenated words in the tagline (7-year-old) never break at the hyphen
-  document.querySelectorAll('[data-bind="tagline"]').forEach(el => { el.innerHTML = esc(binds.tagline).replace(/\S+-\S+/g, w => `<span style="white-space:nowrap">${w}</span>`); });
   $("subline").innerHTML = L(S.subline).map(esc).join("<br>");
   $("mail-big").href = `mailto:${S.email}`;
+  const linkedin = S.social.find(item => item.label === "LinkedIn");
+  const contacts = () => `<div class="contact-actions mono">
+    <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
+    ${navigator.clipboard?.writeText ? `<button type="button" data-copy-email aria-live="polite">${esc(T("copyEmail"))}</button>` : ""}
+    ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${arwSvg("next")}</a>` : ""}
+  </div>`;
+  $("contact-links").innerHTML = contacts();
+  document.addEventListener("click", async event => {
+    const button = event.target.closest("[data-copy-email]");
+    if (!button) return;
+    try {
+      await navigator.clipboard.writeText(S.email);
+      button.textContent = T("copied");
+      setTimeout(() => { button.textContent = T("copyEmail"); }, 2000);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(button.previousElementSibling);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = L({ en: "Copy manually", pt: "Copie manualmente" });
+    }
+  });
   const socialLinks = S.social.map(s => `<a class="swap" href="${esc(s.url)}" target="_blank" rel="noopener"><span>${esc(s.label)}</span><span aria-hidden="true">${esc(s.label)}</span></a>`).join("");
   $("social-corner").innerHTML = socialLinks;
   $("services-list").innerHTML = L(S.services).map((s, i) => `<li><span>/ ${esc(s)}</span><span>${String(i + 1).padStart(2, "0")}</span></li>`).join("");
@@ -276,9 +298,17 @@
   };
 
   // ---------- Work: index (the List, always the first view on arrival; Felipe, Nov 19 2026) ----------
+  $("picks").innerHTML = S.selected.map(pick => {
+    const p = S.projects.find(project => project.slug === pick.slug);
+    if (!p) return "";
+    return `<a href="${href(p)}">
+      <img loading="lazy" width="640" height="360" src="images/cards/${p.slug}.jpg" alt="">
+      <strong>${esc(L(p.title))} ${arwSvg("next")}</strong><span class="mono">${esc(L(pick))}</span>
+    </a>`;
+  }).join("");
   const index = $("index");
   index.innerHTML = S.projects.map((p, i) => `<li><a href="${href(p)}" data-i="${i}">
-    <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}${Array.isArray(p.tools) && p.tools.some(tool => typeof tool === "string" && tool.startsWith("*")) ? `<span class="k-ai" aria-label="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}" title="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}">${esc(T("aiMark"))}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span></a></li>`).join("");
+    <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span><span class="mobile-scope mono">${esc(L(p.scope) || "")}</span></a></li>`).join("");
 
   // Grid view (Felipe, Nov 16 2026: "bring back the grid option for the home, 16:9 medium size"; removed Oct 28 2026):
   // medium 16:9 cards, 3 per row, cover contained on the panel colour (never cropped), title and year. Every visit opens
@@ -512,12 +542,11 @@
   const timers = [];
   const clear = () => { timers.forEach(clearTimeout); timers.length = 0; };
   const finish = () => { clear(); stage.classList.remove("play", "quick"); stage.classList.add("done"); corners.classList.add("on"); };
-  // Repeat visits (within a week) skip the countdown: only the name's wave and the tagline, about a second
+  // Start with the short reveal. Replay keeps the full intro.
   // (Felipe, Oct 30 2026, after ET Studio's first-visit-only loader). "Replay intro" still plays the whole thing.
   const quick = () => {
-    clear(); corners.classList.remove("on");
+    clear(); corners.classList.add("on");
     stage.classList.remove("play", "done"); void stage.offsetWidth; stage.classList.add("play", "quick");
-    timers.push(setTimeout(() => corners.classList.add("on"), 700));
     timers.push(setTimeout(finish, 1500));
   };
   const play = () => {
@@ -1592,8 +1621,12 @@
         <h2 class="sl-title">${esc(L(c.title))}</h2>
       </header>`;
   }
+  const projectFooter = () => `<div class="project-footer">
+    <a class="mono" href="#work">${arwSvg("prev")} ${esc(T("allProjects"))}</a>
+    ${contacts()}
+  </div>`;
   function layerEnd(p, c) {
-    const real = p.cases.filter(o => !o.soon); if (real.length < 2) return "";
+    const real = p.cases.filter(o => !o.soon); if (real.length < 2) return projectFooter();
     const k = real.indexOf(c), prev = real[(k - 1 + real.length) % real.length], next = real[(k + 1) % real.length];
     const num = o => pad(p.cases.indexOf(o) + 1);
     return `<nav class="case-neighbors sl-end" aria-label="${esc(L(p.title))}">
@@ -1606,7 +1639,7 @@
           <span class="case-neighbor-title">${esc(L(next.title))}</span>
         </button>
       </nav>
-      <p class="sl-home"><button type="button" class="sl-back mono" data-go="">${arwSvg("prev")}<span>${esc(T("backToBrand").replace("{b}", L(p.title)))}</span></button></p>`;
+      <p class="sl-home"><button type="button" class="sl-back mono" data-go="">${arwSvg("prev")}<span>${esc(T("backToBrand").replace("{b}", L(p.title)))}</span></button></p>${projectFooter()}`;
   }
   let syncSub = () => {};
   function setupSubs(p) {
@@ -1720,7 +1753,8 @@
           <span class="cn-k mono muted">${esc(T("nextItem"))} · ${String((i + 1) % S.projects.length + 1).padStart(2,"0")}${arwSvg("next")}</span>
           <span class="case-neighbor-title">${esc(L(next.title))}</span>
         </a>
-      </nav>`;
+      </nav>
+      ${projectFooter()}`;
     syncPageMeta(p);
     observe();
     setupVideos();
@@ -2282,7 +2316,7 @@
     const url = new URL(a.href);
     if (url.origin !== location.origin) return;
     const project = S.projects.some(p => url.pathname === href(p));
-    const home = ["#top", "#work", "#about", "#contact"].includes(url.hash);
+    const home = ["#top", "#selected", "#work", "#about", "#contact"].includes(url.hash);
     if (!project && !home) return;
     e.preventDefault(); navigate(project ? url.pathname + url.hash : "/" + url.hash);
   });
@@ -2643,8 +2677,7 @@
   if (first < 0) syncPageMeta(null);
   if (first >= 0) { finish(); openCase(first, false); }
   else if (reduced || resumeY !== null) finish();
-  else { const seen = +read("introSeen") || 0; Date.now() - seen < 7 * 864e5 ? quick() : play(); }
-  store("introSeen", String(Date.now()));
+  else quick();
   if (resumeY !== null) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     const back = () => requestAnimationFrame(() => { scrollTo({ top: +resumeY, behavior: "instant" }); lenisSync(); });

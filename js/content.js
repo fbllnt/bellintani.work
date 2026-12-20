@@ -9,13 +9,18 @@ window.SITE = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/fbellintani/" },
   ],
   tagline: {
-    en: "Multidisciplinary designer, art director, creative mind, hyperfocused ADHD brain, dad of a 7-year-old princess, music freak, amateur photographer, and whatever comes next.",
-    pt: "Designer multidisciplinar, diretor de arte, criativo hiperfocado (valeu, TDAH), pai de uma princesa de 7 anos, viciado em música, fotógrafo amador e o que mais vier.",
+    en: "Felipe Bellintani · Senior Graphic & Visual Designer",
+    pt: "Felipe Bellintani · Designer gráfico e visual sênior",
   },
   subline: {
-    en: ["Branding & Identity, Advertising, Digital, Social, Vibe Coding and AI Workflows"],
-    pt: ["Branding & identidade, publicidade, digital, social, vibe coding e workflows com IA"],
+    en: ["I design brand identities and campaigns for screens, print and motion.", "20+ years in design and art direction. Former Lead Designer at Globo. Now Senior Visual Designer at Housecall Pro."],
+    pt: ["Crio identidades visuais e campanhas para telas, impressos e motion.", "Mais de 20 anos em design e direção de arte. Fui Lead Designer na Globo e hoje sou Senior Visual Designer na Housecall Pro."],
   },
+  selected: [
+    { slug: "globo", en: "Brand leadership & broadcast design", pt: "Liderança de marca e design para TV" },
+    { slug: "ramon-vasconcelos", en: "Visual identity & art direction", pt: "Identidade visual e direção de arte" },
+    { slug: "housecall-pro", en: "Brand & campaigns for SaaS", pt: "Marca e campanhas para SaaS" },
+  ],
   // Intro loader: lines of words, left-aligned; each word cuts on in turn (a word starting with * shows in blue).
   // loaderBig ends on one huge line that then bursts toward the viewer and reveals the site (Felipe, Oct 27 2026).
   // English only, in both languages (Felipe).
@@ -37,8 +42,8 @@ window.SITE = {
   // value; `flow: true` runs single values as one line of text. `placeholder: true` marks unfinished blocks.
   about: {
     intro: {
-      en: "I build brands, design systems and creative operations that scale. Multidisciplinary designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Today I design B2B Tech/SaaS campaigns and build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
-      pt: "Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Designer multidisciplinar e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Hoje desenho campanhas B2B de Tech/SaaS e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
+      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Multidisciplinary designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Today I design B2B Tech/SaaS campaigns and build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
+      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Designer multidisciplinar e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Hoje desenho campanhas B2B de Tech/SaaS e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -141,7 +146,9 @@ window.SITE = {
       placeholderText: "Placeholder text. Replace with the project story: the brief, the idea, and what was made.",
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
-      description: "Bellintani — Multidisciplinary designer, art director, creative mind, hyperfocused ADHD brain, dad of a 7-year-old princess, music freak, amateur photographer, and whatever comes next.",
+      selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
+      copyEmail: "Copy email", copied: "Copied",
+      description: "Felipe Bellintani — Senior Graphic & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
     },
     pt: {
       homeNav: "Início", work: "Trabalhos", backHome: "← Início", services: "Serviços", letsTalk: "Vamos conversar",
@@ -155,7 +162,9 @@ window.SITE = {
       placeholderText: "Texto provisório. Aqui entra a história do projeto: o briefing, a ideia e o que saiu dele.",
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
-      description: "Bellintani — Designer multidisciplinar, diretor de arte, criativo hiperfocado (valeu, TDAH), pai de uma princesa de 7 anos, viciado em música, fotógrafo amador e o que mais vier.",
+      selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
+      copyEmail: "Copiar e-mail", copied: "Copiado",
+      description: "Felipe Bellintani — Designer gráfico e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
     },
   },
 
@@ -199,8 +208,8 @@ window.SITE = {
       heroAr: "16/9",
       // Intro of the brand page (Felipe, Nov 15 2026: suggestion based on his LinkedIn, Lead Designer 2014-2018)
       summary: {
-        en: "Four years at Globo, 2014 to 2018, as Lead Designer for branding and identity: from the brand itself to entertainment, news and sports products and events, in Brazil and abroad. The six projects cover Globo’s rebrand, Globo On, Cinema Especial, PopStar, Globoplay and Tela Quente.",
-        pt: "Quatro anos na Globo, de 2014 a 2018, como Lead Designer de branding e identidade: da própria marca a produtos e eventos de entretenimento, jornalismo e esporte, no Brasil e em outros países. Os seis projetos incluem o rebranding da Globo, Globo On, Cinema Especial, PopStar, Globoplay e Tela Quente.",
+        en: "From 2014 to 2018 I led visual identity projects at Globo, from the brand itself to entertainment, news and sports products and events, in Brazil and abroad. The six projects cover Globo’s rebrand, Globo On, Cinema Especial, PopStar, Globoplay and Tela Quente.",
+        pt: "De 2014 a 2018, liderei projetos de identidade visual na Globo, da própria marca a produtos e eventos de entretenimento, jornalismo e esporte, no Brasil e em outros países. Os seis projetos incluem o rebranding da Globo, Globo On, Cinema Especial, PopStar, Globoplay e Tela Quente.",
       },
       layout: "loose", grid: "fluxo",
       gallery: [],
@@ -784,8 +793,8 @@ window.SITE = {
       "layout": "ramon",
       "gallery": [],
       "summary": {
-        "en": "A visual identity for Toronto-based photographer Ramón Vasconcelos. The idea starts in his name: the accent becomes the element above the camera, joining the shutter click to the lens. A black-and-white signature leaves the color to his photographs.",
-        "pt": "Uma identidade visual para Ramón Vasconcelos, fotógrafo que vive em Toronto. A ideia começa no nome: o acento vira o elemento sobre a câmera, unindo o clique à lente. Uma assinatura em preto e branco deixa a cor por conta das fotografias."
+        "en": "A visual identity for Toronto-based photographer Ramón Vasconcelos. I used the accent in his name as the element above the camera, joining the shutter click to the lens. A black-and-white signature leaves the color to his photographs.",
+        "pt": "Uma identidade visual para Ramón Vasconcelos, fotógrafo que vive em Toronto. Transformei o acento do nome no elemento sobre a câmera, unindo o clique à lente. Uma assinatura em preto e branco deixa a cor por conta das fotografias."
       },
       "link": {
         "label": "ramonvasconcelos.com",
@@ -873,8 +882,8 @@ window.SITE = {
       hero: "bleed",
       heroAr: "2000/1116",
       summary: { // Felipe, Dec 5 2026: from housecallpro.com/about (founded 2013, 45,000+ businesses) + reported $1.1B valuation (2022)
-        en: "Housecall Pro is the app that runs home-service businesses: an American SaaS platform, founded in 2013 and already a unicorn, used by more than 45,000 HVAC, plumbing, electrical and cleaning companies to schedule, dispatch, quote, invoice and get paid. Since 2026 I've been its Senior Visual Designer, across brand, social and AI production.",
-        pt: "A Housecall Pro é o app que faz rodar empresas de serviços residenciais: um SaaS americano, fundado em 2013 e já unicórnio, usado por mais de 45 mil empresas de climatização, encanamento, elétrica e limpeza para agendar, despachar equipes, orçar, faturar e receber. Desde 2026 sou Senior Visual Designer lá, em marca, social e produção com IA." },
+        en: "Since 2026 I’ve worked as Senior Visual Designer at Housecall Pro, designing brand and social campaigns and using AI in production. The US platform helps more than 45,000 home service businesses schedule jobs, send quotes and get paid.",
+        pt: "Desde 2026 sou Senior Visual Designer na Housecall Pro. Crio campanhas de marca e conteúdo para redes sociais e uso IA na produção. A plataforma americana ajuda mais de 45 mil empresas de serviços residenciais a agendar trabalhos, enviar orçamentos e receber pagamentos." },
       layout: "loose", grid: "fluxo",
       gallery: [
         { chapter: { en: "01 · The brand", pt: "01 · A marca" }, kicker: { en: "Lettering · stop motion", pt: "Lettering · stop motion" },
@@ -1255,7 +1264,7 @@ window.SITE = {
       client: { en: "Personal project", pt: "Projeto pessoal" },
       year: "2026",
       role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideação / Conceito / Vibe Coding / Direção de arte / Design" },
-      scope: { en: "Music films // Generative drawing // Code", pt: "Filmes musicais // Desenho generativo // Código" },
+      scope: { en: "Experiment · Music films // Generative drawing // Code", pt: "Experimento · Filmes musicais // Desenho generativo // Código" },
       sector: { en: "Music · Experimental animation", pt: "Música · Animação experimental" },
       deliverables: { en: "Animation engine, vectorizer, drawings, films in 16:9 and 9:16", pt: "Motor de animação, vetorizador, desenhos, filmes em 16:9 e 9:16" },
       tags: { en: ["MusicVideo", "Animation", "VibeCoding", "AI"], pt: ["Videoclipe", "Animação", "VibeCoding", "IA"] },
@@ -1638,7 +1647,7 @@ window.SITE = {
       client: "Adidas",
       year: "2009 / 2026",
       role: { en: "Creative Director / Art Director / Motion Designer / AI Creator", pt: "Diretor de Criação / Diretor de Arte / Motion Designer / AI Creator" },
-      scope: { en: "Key Visual // Film", pt: "Key Visual // Filme" },
+      scope: { en: "Work in progress · Key Visual // Film", pt: "Em desenvolvimento · Key Visual // Filme" },
       sector: { en: "Sportswear · Football", pt: "Esporte · Futebol" },
       deliverables: { en: "Studies, storyboards, tests and key visuals, towards a film", pt: "Estudos, storyboards, testes e key visuals, rumo a um filme" },
       tags: { en: ["WorkInProgress", "KeyVisual", "Film", "Football"], pt: ["WorkInProgress", "KeyVisual", "Filme", "Futebol"] },
@@ -1775,8 +1784,8 @@ window.SITE = {
   "role": {"en":"Research / Writer / Art Director / Brand Designer","pt":"Pesquisa / Redação / Direção de arte / Branding"}, // Felipe, Dec 5 2026
   "tools": ["Adobe CC"], // Felipe, Dec 5 2026
   "scope": {
-    "en": "Music, culture & editorial identity",
-    "pt": "Música, cultura e identidade editorial"
+    "en": "Personal project · Music, culture & editorial identity",
+    "pt": "Projeto pessoal · Música, cultura e identidade editorial"
   },
   "sector": {
     "en": "Music & culture",
