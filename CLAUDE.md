@@ -81,7 +81,7 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
 
 - Oct 29 2026: a text on how he works with AI and the tools he uses (likely near the AI filter or the "Vibe Coding & AI
   Workflows" service). He is still thinking it through: don't write it unprompted, and the copy/tools must come from him.
-  DONE, approved and LIVE Nov 26 2026 as "AI in my workflow" in the About (`workflow` block in content.js, `renderWorkflow`
+  REMOVED from the site Dec 20 2026 (Felipe: "remover esta parte do site"); do not bring it back unless he asks. Was: DONE, approved and LIVE Nov 26 2026 as "AI in my workflow" in the About (`workflow` block in content.js, `renderWorkflow`
   in main.js, `.ab-workflow*` / `.ab-kit*` in style.css): title and the 2x2 stages always visible, the lit stage in the
   site blue following the pointer (it replaced a lime first card), FLORA named as his node-based canvas, and only a small
   "Full toolkit" row opens (6 areas, 24 models, main picks bright, "also" models muted). The copy and the model list are
