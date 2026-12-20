@@ -22,7 +22,7 @@
   // English first, always (Felipe, Nov 16 2026): the country and the browser language no longer pick PT; only the visitor's own EN / PT choice is kept
   let lang = read("lang");
   if (!LANGS[lang]) lang = "en";
-  const homeTitle = `Felipe Bellintani — ${lang === "pt" ? "Designer gráfico e visual sênior" : "Senior Graphic & Visual Designer"}`;
+  const homeTitle = `Felipe Bellintani — ${lang === "pt" ? "Designer de marca e visual sênior" : "Senior Brand & Visual Designer"}`;
   const L = v => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "pt" in v)) ? (v[lang] ?? v.en) : v;
   // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
   // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.

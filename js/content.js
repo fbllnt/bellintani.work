@@ -9,8 +9,8 @@ window.SITE = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/fbellintani/" },
   ],
   tagline: {
-    en: "Felipe Bellintani · Senior Graphic & Visual Designer",
-    pt: "Felipe Bellintani · Designer gráfico e visual sênior",
+    en: "Felipe Bellintani · Senior Brand & Visual Designer",
+    pt: "Felipe Bellintani · Designer de marca e visual sênior",
   },
   subline: {
     en: ["I design brand identities and campaigns for screens, print and motion.", "20+ years in design and art direction. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
@@ -147,7 +147,7 @@ window.SITE = {
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
       copyEmail: "Copy email", copied: "Copied",
-      description: "Felipe Bellintani — Senior Graphic & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
+      description: "Felipe Bellintani — Senior Brand & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
     },
     pt: {
       homeNav: "Início", work: "Trabalhos", backHome: "← Início", services: "Serviços", letsTalk: "Vamos conversar",
@@ -163,7 +163,7 @@ window.SITE = {
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
       copyEmail: "Copiar e-mail", copied: "Copiado",
-      description: "Felipe Bellintani — Designer gráfico e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
+      description: "Felipe Bellintani — Designer de marca e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
     },
   },
 
