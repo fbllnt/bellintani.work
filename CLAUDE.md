@@ -38,7 +38,9 @@ browser, OS, language, a daily visitor hash (IP + browser + day, never the IP). 
 (`bw_keep`), *.workers.dev previews, bots, files. Job links: `bellintani.work/2027_?ref=<company>-<role>` (lowercase,
 a-z 0-9 . _ -); the code is kept 30 days in the cookie `bw_ref`, so every later page carries it. Report:
 bellintani.work/__visitas in Felipe's remembered browser only. Claude can query it with the Cloudflare MCP
-(`d1_database_query`). Cloudflare Web Analytics (dashboard > Web Analytics, automatic setup) is the second view.
+(`d1_database_query`). Cloudflare Web Analytics is the second view: its beacon is added by the Worker (`BEACON` in
+worker/visits.js, same skip rules, so Felipe's own browser is never counted); the dashboard setting for the site must stay
+on "Enable with JS Snippet installation" (automatic injection would count him again and drop EU visitors).
 
 # Bellintani portfolio — working rules
 

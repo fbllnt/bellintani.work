@@ -87,6 +87,11 @@ async function write(env, request, url, kind, path, ref) {
 // Small script added to every page: counts moves between projects inside the page (History API, /p/<slug>/, #p-)
 const SCRIPT = `<script>(function(){var l=location.pathname+location.hash;function s(){var p=location.pathname+location.hash;if(p===l)return;l=p;try{navigator.sendBeacon('/__v',JSON.stringify({p:p}))}catch(e){}}var h=history.pushState;history.pushState=function(){var r=h.apply(this,arguments);setTimeout(s,0);return r};addEventListener('popstate',s);addEventListener('hashchange',s)})();</script>`;
 
+// Cloudflare Web Analytics (dashboard > Web analytics > bellintani.work, set to "Enable with JS Snippet installation"):
+// the Worker adds the beacon itself so it can leave Felipe's own browser out (Felipe, Dec 20 2026: "remova minhas
+// próprias visitas da contagem"). The token is public by design (it is in every page that loads the beacon).
+const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"fb019e05857e46c7b887f316a3b5a686","spa":true}'></script>`;
+
 // Wraps the whole Worker: logs pages, records in-page moves, keeps the link code, adds the script to pages.
 export async function track(request, env, ctx, handle) {
   const url = new URL(request.url);
@@ -119,8 +124,11 @@ export async function track(request, env, ctx, handle) {
   if (!isPage && !fromUrl) return res;
   const out = new Response(res.body, res);
   if (fromUrl) out.headers.append("Set-Cookie", `${REF_COOKIE}=${fromUrl}; Path=/; Max-Age=2592000; Secure; SameSite=Lax`);
-  if (!isPage || !env.VISITS) return out;
-  return new HTMLRewriter().on("head", { element(e) { e.append(SCRIPT, { html: true }); } }).transform(out);
+  if (!isPage) return out;
+  const counted = counts(request, url);
+  const add = (env.VISITS && counted ? SCRIPT : "") + (counted ? BEACON : "");
+  if (!add) return out;
+  return new HTMLRewriter().on("head", { element(e) { e.append(add, { html: true }); } }).transform(out);
 }
 
 // /__visitas: report for Felipe's remembered browser
