@@ -982,8 +982,18 @@
     const filter = tags.length > 1 ? `<div class="seg mono logo-filter" role="group" aria-label="${esc(T("filter"))}">${["", ...tags].map(t =>
       `<button type="button" data-tag="${esc(t)}" aria-pressed="${!t}">${esc(t || T("all"))}</button>`).join("")}</div>` : "";
     const idx = p.logos.map((_, k) => k);
-    const order = shuffle(idx.filter(k => p.logos[k].src)).concat(idx.filter(k => !p.logos[k].src));
-    return `${filter}<ul class="logos">${order.map((k, n) => { const l = p.logos[k]; return `<li data-tag="${esc(L(l.tag) || "")}" style="--k:${n};--lb:${esc(l.bg || "var(--blue)")};--li:${esc(l.ink || "#fff")}">
+    const features = [
+      ["Globoplay", "/p/globo/#globoplay"],
+      ["CoreHi", "/p/corehi/"],
+      ["Digital Marketing Academy by JBS", "/p/dma/"]
+    ].map(([name, url]) => ({ name, url, k: p.logos.findIndex(l => l.name === name && l.src) }))
+      .filter(item => item.k >= 0);
+    const pinned = features.map(item => item.k);
+    const order = pinned.concat(shuffle(idx.filter(k => p.logos[k].src && !pinned.includes(k))), idx.filter(k => !p.logos[k].src));
+    const stories = features.map(({name, url}) => `<a href="${url}">${esc(name)} ${diagonalArrow}</a>`).join("");
+    return `<nav class="identity-links mono" aria-label="${L({en:"Full identities",pt:"Identidades completas"})}">
+      <b>${L({en:"Explore the identities",pt:"Ver as identidades"})}</b>${stories}
+    </nav>${filter}<ul class="logos">${order.map((k, n) => { const l = p.logos[k]; return `<li data-tag="${esc(L(l.tag) || "")}" style="--k:${n};--lb:${esc(l.bg || "var(--blue)")};--li:${esc(l.ink || "#fff")}">
       <button type="button" class="logo" data-k="${k}" aria-label="${esc(l.name)}${l.year ? `, ${esc(l.year)}` : ""}">
         <span class="n mono">${pad(n + 1)}</span>${mark(l)}
       </button></li>`; }).join("")}</ul>

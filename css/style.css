@@ -1556,3 +1556,7 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
   .case-gallery .chap .body{font-size:clamp(18px,.938vw,28px)}
   .case-gallery .chap.tr .chap-h{font-size:clamp(44px,2.292vw,72px)}
 }
+
+.identity-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:40px 0 24px}
+.identity-links a{padding:10px 0;text-underline-offset:4px}
+.identity-links a:is(:hover,:focus-visible){color:var(--blue)}

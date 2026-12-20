@@ -2104,8 +2104,8 @@ window.SITE = {
       track: { id: "6hHc7Pks7wtBIW8Z6A0iFq", name: "Blue Monday", by: "New Order" },
       scope: { en: "Logo design // Brand identity", pt: "Design de logotipo // Identidade de marca" },
       summary: {
-        en: "A wall of marks, from full identities to a single sign, in a new order on every visit. Open any of them to look closer.",
-        pt: "Um mural de marcas, de identidades completas a um símbolo só, numa ordem diferente a cada visita. Abre qualquer uma pra ver de perto.",
+        en: "Start with three complete identity projects, then explore a rotating collection of marks. Select any mark for a closer look.",
+        pt: "Começa com três identidades completas e explora o restante do mural em uma ordem diferente a cada visita. Abre qualquer marca pra ver de perto.",
       },
       hue: [230, 90, 55],
       // The wall: one tile per logo, black on white; hover and the close-up flood in the site blue with the mark in white.

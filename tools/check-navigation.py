@@ -60,6 +60,11 @@ def check(browser, width, language):
             assert not item.locator(".sub-body").is_visible()
             cases += 1
 
+    load("/p/logofolio/")
+    assert page.locator(".identity-links a").count() == 3
+    activate(".identity-links a")
+    assert page.url.endswith("/p/globo/#globoplay")
+    assert page.locator(".sub.open").is_visible()
     load("/p/globo/#rebranding")
     page.locator(".sub.open").wait_for()
     activate('.c-tr a[href="#work"]')
