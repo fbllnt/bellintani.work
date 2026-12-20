@@ -151,6 +151,48 @@
     ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${diagonalArrow}</a>` : ""}
   </div>`;
   $("contact-links").innerHTML = contacts();
+  // Let's talk, letter by letter (Felipe, Dec 20 2026): each letter rises on its own slightly different timing as the
+  // footer comes up, tied to the scroll both ways; the arrow lands last. Screen readers get the plain words (.ft-sr).
+  (() => {
+    const foot = $("contact"), word = $("mail-big").firstElementChild, text = word.textContent;
+    let i = 0;
+    word.innerHTML = `<span class="ft-sr">${esc(text)}</span><span aria-hidden="true">${text.split(/(\s+)/).map(w => /^\s+$/.test(w) ? " " :
+      `<span class="ft-w">${[...w].map(ch => `<span class="ft-l" style="--i:${i++}">${esc(ch)}</span>`).join("")}</span>`).join("")}</span>`;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const letters = [...word.querySelectorAll(".ft-l")], n = letters.length, arrow = $("mail-big").querySelector(".arr svg");
+    const label = foot.querySelector(":scope > .mono.muted"), links = $("contact-links");
+    // a fixed, uneven start for each letter (0–0.42 of the ride) so they never move as one block or as a plain wave
+    const start = letters.map((_, k) => (((k * 7 + 3) % 11) / 10) * .3 + (k / Math.max(1, n - 1)) * .12);
+    const side = letters.map((_, k) => (k * 5 % 3) - 1);
+    let raf = 0;
+    const ease = t => 1 - (1 - t) ** 3, clamp = t => Math.min(1, Math.max(0, t));
+    const draw = () => {
+      raf = 0;
+      const H = innerHeight, r = $("mail-big").getBoundingClientRect();
+      if (!r.height || r.top > H + 40) return;
+      // 0 as the word's top meets the bottom of the screen; 1 once it climbs to 35% from the top, or at the page end
+      const toEnd = document.documentElement.scrollHeight - innerHeight - scrollY;
+      const endTop = Math.max(H * .35, r.top - toEnd);
+      const t = clamp((H - r.top) / Math.max(1, H - endTop));
+      foot.classList.toggle("ft-on", t > 0 && t < 1);
+      letters.forEach((l, k) => {
+        const e = ease(clamp((t - start[k]) / .55)), q = 1 - e;
+        l.style.transform = q > .001 ? `translateY(${(q * 62).toFixed(1)}%) rotate(${(q * 7 * side[k]).toFixed(2)}deg)` : "";
+        l.style.opacity = q > .001 ? (.08 + .92 * e).toFixed(3) : "";
+      });
+      const ea = ease(clamp((t - .5) / .5)), qa = 1 - ea;
+      arrow.style.transform = qa > .001 ? `translate(${(-qa * 40).toFixed(1)}%, ${(qa * 40).toFixed(1)}%)` : "";
+      arrow.style.opacity = qa > .001 ? ea.toFixed(3) : "";
+      const el = ease(clamp(t / .35)), ek = ease(clamp((t - .55) / .45));
+      label.style.transform = el < .999 ? `translateY(${((1 - el) * 14).toFixed(1)}px)` : ""; label.style.opacity = el < .999 ? el.toFixed(3) : "";
+      links.style.transform = ek < .999 ? `translateY(${((1 - ek) * 14).toFixed(1)}px)` : ""; links.style.opacity = ek < .999 ? ek.toFixed(3) : "";
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    document.fonts?.ready.then(queue);
+    queue();
+  })();
   document.addEventListener("click", async event => {
     const button = event.target.closest("[data-copy-email]");
     if (!button) return;
@@ -2142,15 +2184,6 @@
       });
       if (rule.drawn.size === rule.edges.length) settleRule(rule);
     });
-    if (!inCase && !reduced) {
-      const foot = $("contact"), cs = getComputedStyle(foot);
-      const y = foot.getBoundingClientRect().bottom - parseFloat(cs.paddingBottom);
-      if (!foot.dataset.drawn) {
-        const draw = y < line || scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-        foot.style.setProperty("--closing-rule-progress", draw ? 1 : 0);
-        if (draw) foot.dataset.drawn = "1";
-      }
-    }
   };
   const queueRules = () => { if (!reduced && !rulesRaf) rulesRaf = requestAnimationFrame(updateRules); };
   addEventListener("scroll", queueRules, { passive: true });
