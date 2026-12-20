@@ -34,6 +34,9 @@
     dlg.addEventListener('keydown', e => {if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){e.preventDefault();step(e.key === 'ArrowRight' ? 1 : -1);}}, { signal });
     let startX = 0;dlg.addEventListener('touchstart', e => {startX = e.changedTouches[0].clientX;}, {passive:true, signal});
     dlg.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - startX;if(Math.abs(dx)>45)step(dx<0?1:-1);}, {passive:true, signal});
+    // The page-colour band above the chapter bar only belongs while the bar is stuck at the top; in place it would paint over the title and fact sheet
+    const jump = root.querySelector('.rv-jump'), rv = root.querySelector('.rv-case');
+    if (jump && rv) { const stick = () => jump.classList.toggle('stuck', jump.getBoundingClientRect().top - rv.getBoundingClientRect().top > 1); stick(); addEventListener('scroll', stick, { passive: true, signal }); addEventListener('resize', stick, { signal }); }
     all('[data-rv-jump]').forEach(b => b.addEventListener('click', () => root.querySelector(`#rv-${b.dataset.rvJump}`).scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'}), {signal}));
     if(window.IntersectionObserver){const io = new IntersectionObserver(es => {for(const e of es)if(e.isIntersecting)all('[data-rv-jump]').forEach(b => { if (b.dataset.rvJump === e.target.dataset.rvSection) { b.setAttribute('aria-current', 'location'); const t = b.parentElement; if (t.scrollWidth > t.clientWidth) t.scrollTo({ left: b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2, behavior: reduced ? 'instant' : 'smooth' }); } else b.removeAttribute('aria-current'); });}, {rootMargin:'-15% 0px -60% 0px'});all('[data-rv-section]').forEach(s=>io.observe(s));observers.push(io);}
     all('[data-rv-invert]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));},{signal}));
