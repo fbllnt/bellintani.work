@@ -25,10 +25,10 @@
   // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
   // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.
   const SRCSET = src => { const k = String(src || "").split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
-    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="100vw"` : ""; };
+    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="auto, 100vw"` : ""; };
   // Swap an <img> to another file, keeping its srcset in step (a stale srcset would keep showing the old picture)
   const setSrc = (img, src) => { const m = SRCSET(src).match(/srcset="([^"]*)"/);
-    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "auto, 100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
     img.src = src; };
   // Small copy for thumbnails (the 1200 px file when there is one)
   const SMALL = src => { const k = String(src || "").split("?")[0]; return window.SITE_SIZES && window.SITE_SIZES[k] ? k.replace(/(\.[a-z]+)$/i, "-1200w$1") : src; };
@@ -174,7 +174,7 @@
     const done = () => { b.classList.remove("playing"); v.remove(); };
     v.addEventListener("ended", done); v.play().catch(done);
   });
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => document.querySelectorAll(".cover-cycle").forEach(el => { if (!el.dataset.t) el.dataset.t = Date.now(); else if (Date.now() - +el.dataset.t > 4800) cycleStep(el); }), 1000);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => document.querySelectorAll(".cover-cycle").forEach(el => { const r = el.getBoundingClientRect(); if (!r.height || r.bottom < 0 || r.top > innerHeight) return; if (!el.dataset.t) el.dataset.t = Date.now(); else if (Date.now() - +el.dataset.t > 4800) cycleStep(el); }), 1000);
 
   // ---------- Project covers ----------
   // Real image if the project has one, otherwise a generated placeholder composition.
@@ -288,6 +288,7 @@
     : `<span class="card-word" aria-hidden="true">${esc(L(p.title))}</span>`; // Logofolio (Felipe, Nov 17 2026): its name, set like the section headings; the marks roll on hover
   const cardFilm = p => { if (p.pieces && !p.cardVideo) return ""; // Concepts & KVs: no loop until its pieces arrive
     const v = p.cardVideo || { mp4: `images/cards/${cardSlug(p)}.mp4${CARDV}`, webm: `images/cards/${cardSlug(p)}.webm${CARDV}` };
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
@@ -305,7 +306,10 @@
     grid.addEventListener("focusout", e => stopCard(e.target.closest(".card")));
   }
   const worksSec = document.querySelector(".works"), vList = $("view-list"), vGrid = $("view-grid");
+  const pauseCards = () => grid.querySelectorAll("video").forEach(v => { if (!v.paused) v.pause(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCards(); });
   const setView = asGrid => {
+    if (!asGrid) pauseCards();
     worksSec.classList.toggle("as-grid", asGrid);
     vList.setAttribute("aria-pressed", String(!asGrid)); vGrid.setAttribute("aria-pressed", String(asGrid));
   };
@@ -366,7 +370,12 @@
     let visible = 0;
     [...index.children].forEach((li, i) => {
       const show = id === "all" || categoryFor(S.projects[i]).includes(id);
-      li.hidden = !show; if (grid.children[i]) grid.children[i].hidden = !show;
+      li.hidden = !show;
+      const card = grid.children[i];
+      if (card) {
+        card.hidden = !show;
+        if (!show) card.querySelector("video")?.pause();
+      }
       if (show) visible++;
     });
     filterBar.querySelectorAll("button[data-filter]").forEach(btn => {
@@ -543,17 +552,15 @@
     lastY = y;
   };
   addEventListener("scroll", calmCheck, { passive: true });
-  // Sticky bars (Felipe, Dec 4 2026: one rule for all): --cnr-h is the height of the header band; inside a case, once the
-  // reader is past the first screen, the returning header gets a band of page colour (.case-band) so nothing shows behind
-  // it, the same band a sticky bar draws above itself. Measured without the header's own slide, so it holds while hidden.
+  // Measure the shared header independently of its slide animation.
   const caseBand = $("case-band");
   const measureHead = () => { const tr = document.querySelector(".corners .c-tr");
     if (tr) document.documentElement.style.setProperty("--cnr-h", `${Math.ceil(tr.offsetTop + tr.offsetHeight + 8)}px`); };
-  const bandCheck = () => { if (!caseBand) return; caseBand.classList.toggle("show", scrollY > innerHeight * .6);
+  const bandCheck = () => { if (!caseBand) return; caseBand.classList.toggle("show", scrollY > 0);
     // a stuck bar right under the band already draws the rule, so the band leaves out its own
     const bar = document.querySelector(".rv-jump, .sub.open .sl-bar"), r = bar?.getBoundingClientRect();
     caseBand.classList.toggle("on-bar", !!r && r.height > 0 && r.top < caseBand.offsetHeight + 4); };
-  measureHead(); addEventListener("resize", measureHead); addEventListener("scroll", bandCheck, { passive: true });
+  measureHead(); document.fonts?.ready.then(measureHead); addEventListener("resize", measureHead); addEventListener("scroll", bandCheck, { passive: true });
 
   // ---------- Project pages ----------
   // Each job has a /p/<slug>/ URL and renders in place. Legacy #p- links still open it.
@@ -850,7 +857,7 @@
         <canvas data-tunnel="${esc(it.tunnel.word)}" data-bg="${esc(it.tunnel.bg || "#000")}" role="img" aria-label="${esc(L(it.caption) || L(p.title))}"></canvas>
       </div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
     return `<figure class="fig ${it.size || "full"}${it.popstarInvert ? " popstar-invert" : ""}${it.corehiInteractive ? " corehi-interactive" : ""}${it.device && window.V2Devices ? " has-device" : ""}" style="${it.ar ? `--ar:${esc(it.ar)};` : ""}${it.mar ? `--mar:${esc(it.mar)};` : ""}${style}"${speed}><div class="ph">${devWrap(it,
-      it.video ? `<video${it.poster ? ` poster="${esc(it.poster)}"` : ""}${it.offset ? ` data-offset="${+it.offset}"` : ""} muted loop playsinline preload="none" aria-label="${esc(L(it.caption) || L(p.title))}">
+      it.video ? `<video${it.poster ? ` data-poster="${esc(it.poster)}"` : ""}${it.offset ? ` data-offset="${+it.offset}"` : ""} muted loop playsinline preload="none" aria-label="${esc(L(it.caption) || L(p.title))}">
           ${it.webm ? `<source src="${esc(it.webm)}" type="video/webm">` : ""}<source src="${esc(it.video)}" type="video/mp4"></video>
         <div class="vctl mono"><button class="playpause" type="button">${esc(T("play"))}</button><button class="sound" type="button" aria-pressed="false">${esc(T("soundOff"))}</button><button class="fsbtn" type="button" aria-label="${esc(T("fullscreen"))} — ${esc(L(it.caption) || L(p.title))}" title="${esc(T("fullscreen"))}">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>`
@@ -1631,9 +1638,7 @@
       if (!li) stuckCheck();
     };
     // The open row sticks just under the top corner links while they show (scrolling up), at the very top otherwise
-    const cnr = () => { const r = document.querySelector(".corners .c-tr")?.getBoundingClientRect();
-      document.documentElement.style.setProperty("--cnr-h", r ? `${Math.ceil(r.bottom + 8)}px` : "0px"); };
-    cnr(); caseListen(window, "resize", cnr);
+    measureHead();
     // Once the open row reaches the top it turns into a full-width bar (`.stuck`); back in place it is a list row again
     const stuck = () => { const li = items.find(x => x.classList.contains("open"));
       items.forEach(x => { if (x !== li) x.classList.remove("stuck"); });
@@ -1735,11 +1740,7 @@
     caseEl.querySelectorAll("canvas[data-tunnel]").forEach(setupTunnel);
     setupLogos(p);
     setupDisorder();
-    if (p.layout === "ramon") {
-      const measureCorners = () => { const r = document.querySelector(".corners .c-tr")?.getBoundingClientRect();
-        document.documentElement.style.setProperty("--cnr-h", r ? `${Math.ceil(r.bottom + 8)}px` : "0px"); };
-      measureCorners(); caseListen(window, "resize", measureCorners);
-    }
+
     if (window.CarbonoCase && caseEl.querySelector("[data-cb-block]")) caseCleanups.push(window.CarbonoCase.setup({ root: caseEl, data: S.carbono, L, reduced }));
     if (p.layout === "ramon") caseCleanups.push(window.RamonCase.setup({ root: caseEl, data: S.ramon, L, reduced }));
     setupScrub();
@@ -1896,17 +1897,33 @@
     const count = +cv.dataset.count, pattern = cv.dataset.frames, ctx = cv.getContext("2d");
     const deg = cv.parentElement.querySelector(".spin-deg");
     const imgs = new Array(count);
-    let pos = 0, vel = 0, touched = false, visible = false, raf = 0, last = -1, loading = false;
+    let pos = 0, vel = 0, touched = false, visible = false, raf = 0, last = -1;
     const src = i => pattern.replace("###", String(i + 1).padStart(3, "0"));
+    const frame = () => ((Math.round(pos) % count) + count) % count;
+    // Keep a small look-ahead around the current angle. Dragging changes priority.
+    let pending = 0;
     const load = () => {
-      if (loading) return; loading = true;
-      // first frame, then the rest from nearest to farthest
-      const order = [...Array(count).keys()].sort((a, b) => Math.min(a, count - a) - Math.min(b, count - b));
-      order.forEach(i => { const im = new Image(); im.decoding = "async"; im.onload = () => { if (i === Math.round(pos) % count) last = -1; }; im.src = src(i); imgs[i] = im; });
+      if (!visible || !cv.isConnected) return;
+      const radius = reduced ? 0 : Math.min(8, count - 1);
+      for (let d = 0; d <= radius * 2 && pending < 4; d++) {
+        const i = (frame() + (d % 2 ? (d + 1) / 2 : -d / 2) + count) % count;
+        if (imgs[i]) continue;
+        const im = imgs[i] = new Image();
+        pending++;
+        im.decoding = "async";
+        im.onload = im.onerror = () => {
+          pending--;
+          if (!visible || !cv.isConnected) return;
+          if (i === frame() || last < 0) { last = -1; draw(); }
+          load();
+        };
+        im.src = src(i);
+      }
     };
     const draw = () => {
-      const i = ((Math.round(pos) % count) + count) % count;
+      const i = frame();
       if (i === last) return;
+      load();
       // nearest loaded frame while the rest arrive
       let k = i;
       for (let d = 0; d < count; d++) { const a = imgs[(i + d) % count], b = imgs[(i - d + count) % count];
@@ -1914,7 +1931,7 @@
       const im = imgs[k];
       if (!im || !im.complete || !im.naturalWidth) return;
       ctx.drawImage(im, 0, 0, cv.width, cv.height);
-      last = i;
+      last = k === i ? i : -1;
       const a = Math.round(i * 360 / count);
       deg.textContent = a + "°"; cv.setAttribute("aria-valuenow", a); cv.setAttribute("aria-valuetext", a + "°");
     };
@@ -1926,7 +1943,7 @@
         else if (!touched && !reduced) pos += .22;
       }
       draw();
-      raf = requestAnimationFrame(tick);
+      if (!down && (Math.abs(vel) > .01 || (!touched && !reduced))) raf = requestAnimationFrame(tick);
     };
     const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const observer = "IntersectionObserver" in window ? ownObserver(new IntersectionObserver(es => es.forEach(e => {
@@ -2104,6 +2121,18 @@
   }
 
   function setupVideos() {
+    // Posters can download even with preload=none. Keep closed chapters idle.
+    const revealPoster = v => { v.poster = v.dataset.poster; delete v.dataset.poster; };
+    const posters = caseEl.querySelectorAll("video[data-poster]");
+    if (posters.length && "IntersectionObserver" in window) {
+      const near = ownObserver(new IntersectionObserver(entries => {
+        for (const e of entries) if (e.isIntersecting) {
+          near.unobserve(e.target);
+          revealPoster(e.target);
+        }
+      }, { rootMargin: "600px 0px" }));
+      posters.forEach(v => near.observe(v));
+    } else posters.forEach(revealPoster);
     const vids = [...caseEl.querySelectorAll("video:not(.cover-vid)")];
     if (!vids.length) return;
     const setSound = (v, on) => {
@@ -2165,6 +2194,7 @@
 
   let openIdx = -1;
   const openCase = (i, animate = true) => {
+    pauseCards();
     openIdx = i;
     const go = () => {
       renderCase(i);

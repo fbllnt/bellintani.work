@@ -403,7 +403,7 @@ window.SITE = {
               head: { en: "Soap operas *never seen before.*", pt: "Novela *nunca vista.*" },
               text: { en: "Globo On was created from scratch in 2015. It works a bit like Viva, Globo's classics channel in Brazil, with one difference: in Angola and Mozambique these soap operas had never aired, so nothing on it was a rerun. The channel goes free on open TV and opens the door to Globo Internacional, the global reference for Portuguese-language television, for whoever wants to subscribe. One year later it was time for a refresh: the same channel, a brighter screen.", pt: "O Globo On foi criado do zero em 2015. Funciona um pouco como o nosso Viva, com uma diferença: em Angola e Moçambique essas novelas nunca tinham passado, então nada ali era reprise. O canal entra de graça na TV aberta e abre a porta da Globo Internacional, referência mundial de TV em língua portuguesa, para quem quiser assinar. Um ano depois chegou a hora do refresh: o mesmo canal, uma tela mais viva." } },
             // The 2015 GLOBOON wordmark (rebuilt Nov 20 2026 from the 2015 logo pack; the inline copy had been cut in half)
-            { src: "images/globo-on/marca-2015.png", ar: "750/266", col: 1, span: 12 },
+            { src: "images/globo-on/marca-2015.svg", ar: "750/266", col: 1, span: 12 },
             { chapter: { en: "03 · Symbol", pt: "03 · Símbolo" }, kicker: { en: "Studies · seal · 3 versions", pt: "Estudos · selo · 3 versões" },
               // Felipe, Nov 11 2026: the O is not a ring; it stands for the planet, the globe of the parent brand.
               head: { en: "The *O* is the globe.", pt: "O *O* é o globo." },

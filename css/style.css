@@ -1458,12 +1458,25 @@ body:has(#corners.on:not(.calm)) .rv-jump{top:var(--cnr-h,0px)}
 .rv-jump button{display:flex;gap:.7em;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:var(--mute);font:inherit;letter-spacing:inherit;text-transform:inherit;transition:color .2s,border-color .3s}
 .rv-jump button:is(:hover,:focus-visible){color:var(--fg)}
 .rv-jump button[aria-current]{color:var(--fg);border-bottom-color:var(--ai-t,var(--blue))}
-.case-band{display:none}
-.in-case .case-band{display:block;position:fixed;z-index:28;left:0;right:0;top:0;height:var(--cnr-h,72px);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
-body.in-case:has(#corners.on:not(.calm)) .case-band.show{transform:none}
-.in-case .case-band:not(.on-bar){height:calc(var(--cnr-h,72px) + 8px)}
-.in-case .case-band.on-bar{border-bottom-color:transparent}
-@media (prefers-reduced-motion:reduce){.rv-jump,.in-case .case-band{transition:none}}
+.case-band{display:block;position:fixed;z-index:28;left:0;right:0;top:0;height:var(--cnr-h,72px);background:var(--bg);border-bottom:var(--rule-w) solid var(--fg);transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+body:has(#corners.on:not(.calm)) .case-band.show{transform:none}
+.case-band:not(.on-bar){height:calc(var(--cnr-h,72px) + 8px)}
+.case-band.on-bar{border-bottom-color:transparent}
+/* Keep returning navigation legible over stills and moving media. */
+body:not(.in-case) .case-band{border:0}
+body:has(.case-band.show):has(#corners.on:not(.calm)):not(.cap-on)::after{
+  content:"";position:fixed;z-index:28;pointer-events:none;inset:auto 0 0;
+  height:calc(max(54px,2.6rem + 16px) + env(safe-area-inset-bottom,0px));background:var(--bg)
+}
+@media(max-width:560px){body.in-case::after{display:none}}
+@media(max-width:380px){
+  .corners .c-br.talk{font-size:13px!important}
+  .corners .c-bl{gap:7px;font-size:10px}
+}
+.grid .card .row b{min-width:0;overflow-wrap:anywhere}
+.fig .ph:has(> img[src$="/marca-2015.svg"]){background:transparent!important}
+html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
+@media (prefers-reduced-motion:reduce){.rv-jump,.case-band{transition:none}}
 @media (max-width:760px){.rv-tabs{justify-content:flex-start}}
 
 /* FIO result link (Dec 5 2026): still of the film + blue button that opens the case; text in cols 1-4, still in 6-12 */
