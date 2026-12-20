@@ -20,6 +20,11 @@ const keepCookies = expected => [
   `${KEEP}=1; Path=/; Max-Age=${FOREVER}; HttpOnly; Secure; SameSite=Lax`
 ];
 // Only what the password screen itself needs; everything else stays behind the password.
+// Open door (Felipe, Dec 20 2026: "deixe a senha para quem acessar bellintani.work, e deixe aberto para quem acessar
+// bellintani.work/2027_"): opening /2027_ signs the visitor in (the same 30-day cookie the password gives) and sends
+// them on to the site, so the whole site works without typing anything. /2027_/p/<slug>/ lands on that project.
+// Anyone holding this link gets in; change DOOR here (and push) to close it.
+const DOOR = "/2027_";
 const OPEN = new Set(["/favicon.svg", "/apple-touch-icon.png", "/robots.txt"]);
 
 async function token(password) {
@@ -104,6 +109,15 @@ export default {
           ...PRIVATE
         }
       });
+    }
+
+    if (url.pathname === DOOR || url.pathname.startsWith(DOOR + "/")) {
+      const rest = safeNext(url.pathname.slice(DOOR.length) || "/");
+      const out = new Response(null, { status: 303, headers: { Location: rest + url.search, ...PRIVATE } });
+      if (!same(cookie(request, COOKIE), expected)) {
+        out.headers.append("Set-Cookie", `${COOKIE}=${expected}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
+      }
+      return out;
     }
 
     if (!same(cookie(request, COOKIE), expected)) {

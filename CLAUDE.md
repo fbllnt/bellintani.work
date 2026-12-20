@@ -24,6 +24,9 @@ To set or change it: Actions > "Set site password" > Run workflow (.github/workf
 never write it in the repo, memory or chat. Changing it signs everyone out; deleting it opens the site again.
 Felipe's own browser (Dec 5 2026): opening bellintani.work/__lembrar once (signing in if asked) sets `bw_pass` +
 `bw_keep` for 400 days, renewed on every page, so that browser is never asked again. Others keep the 30 days.
+Open door (Felipe, Dec 20 2026): bellintani.work/2027_ lets anyone in without the password (sets the normal 30-day
+`bw_pass` and redirects to the site; /2027_/p/<slug>/ lands on that project). bellintani.work itself still asks for
+the password. `DOOR` in worker/index.js; tested in tools/check-worker.mjs.
 
 # Bellintani portfolio — working rules
 

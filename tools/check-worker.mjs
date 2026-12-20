@@ -33,4 +33,15 @@ const response = await worker.fetch(request(page, { headers: { cookie } }), lock
 assert.equal(response.status, 200);
 assert.match(response.headers.get("cache-control"), /private/);
 assert.match(response.headers.get("x-robots-tag"), /noindex/);
-console.log("PASS: public, missing, draft and gated routes, login, redirect and private cache.");
+// Open door /2027_: signs in without the password and lands on the site
+const door = await worker.fetch(request("/2027_"), locked);
+assert.equal(door.status, 303);
+assert.equal(door.headers.get("location"), "/");
+assert.equal(door.headers.get("set-cookie").split(";")[0], cookie);
+const doorDeep = await worker.fetch(request("/2027_/p/globo/"), locked);
+assert.equal(doorDeep.headers.get("location"), page);
+const doorEvil = await worker.fetch(request("/2027_//evil.example"), locked);
+assert.equal(doorEvil.headers.get("location"), "/");
+assert.equal((await worker.fetch(request("/2027"), locked)).status, 401);
+assert.equal((await worker.fetch(request("/"), locked)).status, 401);
+console.log("PASS: public, missing, draft and gated routes, login, redirect, private cache and the /2027_ door.");
