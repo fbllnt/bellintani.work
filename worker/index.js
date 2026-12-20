@@ -6,6 +6,7 @@
 //    Changing the password signs everyone out (the cookie is a hash of it).
 // 2. Tags the visitor's country in a cookie on HTML pages (kept for main.js; language no longer depends on it).
 import { gatePage } from "./gate.js";
+import { track, report } from "./visits.js";
 
 const COOKIE = "bw_pass";
 const LOGIN = "/__entrar";
@@ -80,8 +81,9 @@ async function serve(request, env) {
   return out;
 }
 
-export default {
-  async fetch(request, env) {
+// The site itself (password gate + files); the default export below wraps it with the visit log.
+async function handle(request, env) {
+  {
     const password = env.SITE_PASSWORD;
     if (!password) return serve(request, env); // no secret set: the site is open, as before
     const url = new URL(request.url);
@@ -124,6 +126,11 @@ export default {
       return gate(safeNext(url.pathname + url.search), false);
     }
 
+    // Visit report (worker/visits.js): only in Felipe's remembered browser
+    if (url.pathname === "/__visitas" && cookie(request, KEEP) === "1" && env.VISITS) {
+      return report(env, url);
+    }
+
     // Signed in and asking to be remembered: this browser stays in for good
     if (url.pathname === REMEMBER) {
       const out = new Response(null, { status: 303, headers: { Location: "/", ...PRIVATE } });
@@ -142,5 +149,12 @@ export default {
       keepCookies(expected).forEach(c => out.headers.append("Set-Cookie", c));
     }
     return out;
+  }
+}
+
+// 3. Visit log around everything (worker/visits.js): pages, password screen, logins, in-page moves, ?ref= link codes.
+export default {
+  fetch(request, env, ctx) {
+    return track(request, env, ctx, handle);
   }
 };

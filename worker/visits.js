@@ -1,0 +1,158 @@
+// Visit log (Felipe, Dec 20 2026: see who visits the portfolio, where they came from, and match visits to the jobs he
+// applies to). Every page the site serves (the password screen included) is written to the D1 database
+// "bellintani-visitas" (binding VISITS in wrangler.jsonc), together with the in-page moves between projects.
+// What is kept per view: time, page, the link code (?ref=company-job, kept 30 days in the first-party cookie bw_ref),
+// the referring site (host only), country/region/city and the network's organisation name as Cloudflare sees them,
+// device, browser, OS, language, and a visitor id that is a hash of IP + browser + day (changes every day, never the IP).
+// Not logged: Felipe's own remembered browser (bw_keep), preview links (*.workers.dev), bots, files (images, CSS, JS).
+// Report: /__visitas, only in the remembered browser. Queries for Claude: see CLAUDE.md "Visits".
+
+const REF_COOKIE = "bw_ref";
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|quora|whatsapp|telegram|discord|skype|vkshare|pinterest|bitly|curl|wget|python|httpclient|headless|lighthouse|monitor|uptime|scan/i;
+
+const cookieOf = (request, name) => {
+  const m = (request.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+  return m ? decodeURIComponent(m[1]) : "";
+};
+const cleanRef = v => {
+  const s = String(v || "").trim().toLowerCase().slice(0, 80);
+  return /^[a-z0-9][a-z0-9._-]*$/.test(s) ? s : "";
+};
+
+function device(ua) {
+  if (/ipad|tablet|kindle|silk|(android(?!.*mobile))/i.test(ua)) return "tablet";
+  if (/mobi|iphone|ipod|android/i.test(ua)) return "phone";
+  return "desktop";
+}
+function browser(ua) {
+  if (/edg\//i.test(ua)) return "Edge";
+  if (/opr\/|opera/i.test(ua)) return "Opera";
+  if (/samsungbrowser/i.test(ua)) return "Samsung";
+  if (/linkedinapp/i.test(ua)) return "LinkedIn app";
+  if (/instagram/i.test(ua)) return "Instagram app";
+  if (/fban|fbav/i.test(ua)) return "Facebook app";
+  if (/firefox|fxios/i.test(ua)) return "Firefox";
+  if (/chrome|crios/i.test(ua)) return "Chrome";
+  if (/safari/i.test(ua)) return "Safari";
+  return "other";
+}
+function os(ua) {
+  if (/iphone|ipad|ipod/i.test(ua)) return "iOS";
+  if (/android/i.test(ua)) return "Android";
+  if (/mac os x|macintosh/i.test(ua)) return "macOS";
+  if (/windows/i.test(ua)) return "Windows";
+  if (/cros/i.test(ua)) return "ChromeOS";
+  if (/linux/i.test(ua)) return "Linux";
+  return "other";
+}
+
+async function visitorId(request, ua) {
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  const day = new Date().toISOString().slice(0, 10);
+  const data = new TextEncoder().encode(`bw-visit|${day}|${ip}|${ua}`);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(hash).slice(0, 6)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function referrerHost(request, url) {
+  const r = request.headers.get("referer") || "";
+  try {
+    const h = new URL(r).hostname.replace(/^www\./, "");
+    return h && h !== url.hostname.replace(/^www\./, "") ? h : "";
+  } catch (e) { return ""; }
+}
+
+// Whether this request should be counted at all
+export function counts(request, url) {
+  const ua = request.headers.get("user-agent") || "";
+  if (!ua || BOT.test(ua)) return false;
+  if (/\.workers\.dev$/.test(url.hostname)) return false; // preview links: Felipe reviewing drafts
+  if (cookieOf(request, "bw_keep") === "1") return false;  // Felipe's own browser
+  return true;
+}
+
+async function write(env, request, url, kind, path, ref) {
+  const ua = request.headers.get("user-agent") || "";
+  const cf = request.cf || {};
+  const lang = (request.headers.get("accept-language") || "").split(",")[0].slice(0, 12);
+  await env.VISITS.prepare(
+    "INSERT INTO visits (kind, path, ref, referrer, country, region, city, org, device, browser, os, lang, visitor, host) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(
+    kind, String(path).slice(0, 300), ref || null, referrerHost(request, url) || null,
+    cf.country || null, cf.region || null, cf.city || null, cf.asOrganization || null,
+    device(ua), browser(ua), os(ua), lang || null, await visitorId(request, ua), url.hostname
+  ).run();
+}
+
+// Small script added to every page: counts moves between projects inside the page (History API, /p/<slug>/, #p-)
+const SCRIPT = `<script>(function(){var l=location.pathname+location.hash;function s(){var p=location.pathname+location.hash;if(p===l)return;l=p;try{navigator.sendBeacon('/__v',JSON.stringify({p:p}))}catch(e){}}var h=history.pushState;history.pushState=function(){var r=h.apply(this,arguments);setTimeout(s,0);return r};addEventListener('popstate',s);addEventListener('hashchange',s)})();</script>`;
+
+// Wraps the whole Worker: logs pages, records in-page moves, keeps the link code, adds the script to pages.
+export async function track(request, env, ctx, handle) {
+  const url = new URL(request.url);
+
+  // In-page move reported by the script
+  if (url.pathname === "/__v" && request.method === "POST") {
+    if (env.VISITS && counts(request, url)) {
+      const body = await request.json().catch(() => ({}));
+      const p = typeof body.p === "string" && body.p.startsWith("/") ? body.p : "";
+      if (p) ctx.waitUntil(write(env, request, url, "nav", p, cleanRef(cookieOf(request, REF_COOKIE))).catch(() => {}));
+    }
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
+
+  const res = await handle(request, env);
+  const type = res.headers.get("content-type") || "";
+  const isPage = request.method === "GET" && type.includes("text/html") && (res.status === 200 || res.status === 401 || res.status === 404);
+  const fromUrl = cleanRef(url.searchParams.get("ref"));
+  const isLogin = url.pathname === "/__entrar" && request.method === "POST";
+  // The open door /2027_ (a redirect into the site): logged here, since the referring site is lost after the redirect
+  const isDoor = request.method === "GET" && res.status === 303 && /^\/2027_(\/|$)/.test(url.pathname);
+
+  if (env.VISITS && counts(request, url) && (isPage || isLogin || isDoor)) {
+    const ref = fromUrl || cleanRef(cookieOf(request, REF_COOKIE));
+    const kind = isDoor ? "door" : isLogin ? (res.status === 303 ? "login" : "wrong-password")
+      : res.status === 401 ? "password-screen" : res.status === 404 ? "not-found" : "page";
+    ctx.waitUntil(write(env, request, url, kind, url.pathname + (url.search ? url.search : ""), ref).catch(() => {}));
+  }
+
+  if (!isPage && !fromUrl) return res;
+  const out = new Response(res.body, res);
+  if (fromUrl) out.headers.append("Set-Cookie", `${REF_COOKIE}=${fromUrl}; Path=/; Max-Age=2592000; Secure; SameSite=Lax`);
+  if (!isPage || !env.VISITS) return out;
+  return new HTMLRewriter().on("head", { element(e) { e.append(SCRIPT, { html: true }); } }).transform(out);
+}
+
+// /__visitas: report for Felipe's remembered browser
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+export async function report(env, url) {
+  const days = Math.min(365, Math.max(1, parseInt(url.searchParams.get("d") || "30", 10) || 30));
+  const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 19) + "Z";
+  const q = (sql, ...a) => env.VISITS.prepare(sql).bind(since, ...a).all().then(r => r.results || []);
+  const group = col => q(`SELECT COALESCE(${col},'—') AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND kind IN ('page','nav','password-screen','door') GROUP BY 1 ORDER BY people DESC, views DESC LIMIT 25`);
+  const [tot, refs, orgs, sources, countries, devices, pages, recent] = await Promise.all([
+    q(`SELECT COUNT(DISTINCT visitor) AS people, SUM(kind IN ('page','nav')) AS views, SUM(kind='password-screen') AS screens, SUM(kind='login') AS logins, SUM(kind='door') AS doors FROM visits WHERE ts >= ?`),
+    q(`SELECT ref AS k, COUNT(DISTINCT visitor) AS people, COUNT(*) AS views, MIN(ts) AS first, MAX(ts) AS last, GROUP_CONCAT(DISTINCT COALESCE(org,'')) AS orgs, GROUP_CONCAT(DISTINCT COALESCE(city,'')) AS cities FROM visits WHERE ts >= ? AND ref IS NOT NULL GROUP BY ref ORDER BY last DESC`),
+    group("org"), group("referrer"), group("country"), group("device"),
+    q(`SELECT path AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND kind IN ('page','nav') GROUP BY 1 ORDER BY views DESC LIMIT 30`),
+    q(`SELECT ts, kind, path, ref, referrer, country, city, org, device, browser, visitor FROM visits WHERE ts >= ? ORDER BY ts DESC LIMIT 200`)
+  ]);
+  const t = tot[0] || {};
+  const table = (title, rows, cols) => `<h2>${title}</h2>${rows.length ? `<table><tr>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(c[2] ? c[2](r[c[0]]) : r[c[0]])}</td>`).join("")}</tr>`).join("")}</table>` : `<p class="m">Nothing yet.</p>`}`;
+  const sp = v => (v || "").split(",").filter(Boolean).join(", ");
+  const time = v => new Date(v).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Visitas · Bellintani</title>
+<style>body{margin:0;padding:24px clamp(16px,2.2vw,32px);font:400 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#0a0a0a}h1{font:900 40px/1 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:0 0 8px}h2{font:300 11px/1 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;margin:36px 0 8px;padding-top:12px;border-top:1px solid #0a0a0a}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid #e2e2e2;vertical-align:top}th{font-weight:300;color:#6e6e6e;text-transform:uppercase;font-size:10px}.m{color:#6e6e6e}.n{display:flex;gap:32px;flex-wrap:wrap;margin:20px 0}.n b{display:block;font:900 36px/1 Figtree,system-ui,sans-serif}a{color:#1a2bff}</style></head><body>
+<h1>Visitas</h1><p class="m">Últimos ${days} dias · <a href="?d=7">7</a> · <a href="?d=30">30</a> · <a href="?d=90">90</a> · <a href="?d=365">365</a> · horário de São Paulo · seu navegador não entra na conta</p>
+<div class="n"><div><b>${t.people || 0}</b>pessoas (por dia)</div><div><b>${t.views || 0}</b>páginas vistas</div><div><b>${t.screens || 0}</b>telas de senha</div><div><b>${t.doors || 0}</b>entradas por /2027_</div><div><b>${t.logins || 0}</b>entradas com senha</div></div>
+${table("Links de candidatura (?ref=)", refs, [["k", "código"], ["people", "pessoas"], ["views", "views"], ["first", "primeira", time], ["last", "última", time], ["orgs", "rede", sp], ["cities", "cidade", sp]])}
+${table("Rede / empresa", orgs, [["k", "organização da rede"], ["people", "pessoas"], ["views", "views"]])}
+${table("Origem", sources, [["k", "site de origem (— = link direto)"], ["people", "pessoas"], ["views", "views"]])}
+${table("Países", countries, [["k", "país"], ["people", "pessoas"], ["views", "views"]])}
+${table("Dispositivos", devices, [["k", "tipo"], ["people", "pessoas"], ["views", "views"]])}
+${table("Páginas", pages, [["k", "página"], ["views", "views"], ["people", "pessoas"]])}
+${table("Últimas 200", recent, [["ts", "quando", time], ["kind", "tipo"], ["path", "página"], ["ref", "código"], ["referrer", "origem"], ["country", "país"], ["city", "cidade"], ["org", "rede"], ["device", "disp."], ["browser", "navegador"], ["visitor", "visitante"]])}
+</body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
+}
