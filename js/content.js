@@ -48,7 +48,6 @@ window.SITE = {
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
         { role: "Senior Visual Designer", name: "Housecall Pro", years: { en: "2026 — Dec 2026", pt: "2026 — dez 2026" } },
-        { role: "Creative Director", name: "500 Designs", years: "2026" },
         { role: "Design Studio Owner", name: "Haute Rift", years: "2018 — 2025" },
         { role: "Brand Designer", name: "JBS", years: "2021 — 2023" },
         { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
