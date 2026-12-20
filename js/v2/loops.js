@@ -43,9 +43,9 @@
     const alt = k => `${base ? `${base} — ` : ""}${fl}${k + 1}/${n}`;
     // phone-sized copies (js/sizes.js, tools/make-sizes.py) via srcset
     const SS = src => { const k = String(src).split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
-      return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="100vw"` : ""; };
+      return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="auto, 100vw"` : ""; };
     const imgs = frames.map((src, k) => `<img src="${esc(src)}"${SS(src)} alt="${esc(alt(k))}" decoding="async"${
-      k ? ` loading="lazy" aria-hidden="true"` : ` class="on"`}>`).join("");
+      k ? ` loading="lazy" aria-hidden="true"` : ` class="on" loading="lazy"`}>`).join("");
     // A single frame is just a still: no button, no bar
     const play = L(opts.labelPlay);
     const ui = n > 1 ? `<button class="loop-ctl mono" type="button" data-name="${esc(base)}" aria-label="${esc(NAME(play, base))}">${esc(play)}</button><span class="loop-bar" aria-hidden="true"><i></i></span>` : "";
