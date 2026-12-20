@@ -3,12 +3,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-for (const file of ["js/main.js", "js/content.js", "worker/index.js", "tools/build-pages.mjs"]) {
+for (const file of ["js/main.js", "js/content.js", "js/sizes.js", "js/ramon-case.js",
+  "js/carbono-case.js", "js/disorder-logo-3d.js", "js/v2/devices.js", "js/v2/loops.js",
+  "worker/index.js", "worker/gate.js", "tools/build-pages.mjs"]) {
   execFileSync(process.execPath, ["--check", path.join(root, file)]);
 }
 const context = { window: {} };
@@ -38,6 +41,20 @@ function collect(value) {
   }
 }
 collect(site);
+// Default card assets are derived at runtime, so they never appear in content.js.
+for (const p of projects) {
+  const base = `images/cards/${slug(p)}`;
+  if (!p.cardImage && !p.logos && !p.pieces) assets.add(base + ".jpg");
+  if (!p.cardVideo && !p.pieces) {
+    assets.add(base + ".mp4");
+    assets.add(base + ".webm");
+  }
+  const cases = (p.cases || []).filter(c => !c.soon).map(slug);
+  assert.equal(new Set(cases).size, cases.length, `Duplicate case in ${slug(p)}`);
+  for (const item of p.gallery || []) {
+    if (item.resultLink?.case) assert.ok(cases.includes(item.resultLink.case), `Unknown case in ${slug(p)}`);
+  }
+}
 for (const asset of assets) assert.ok(fs.existsSync(path.join(root, asset)), `Missing asset: ${asset}`);
 
 execFileSync(process.execPath, [path.join(root, "tools/build-pages.mjs")]);

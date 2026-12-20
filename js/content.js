@@ -199,8 +199,8 @@ window.SITE = {
       heroAr: "16/9",
       // Intro of the brand page (Felipe, Nov 15 2026: suggestion based on his LinkedIn, Lead Designer 2014-2018)
       summary: {
-        en: "Four years at Globo, 2014 to 2018, as Lead Designer for branding and identity: from the brand itself to entertainment, news and sports products and events, in Brazil and abroad. Three cases tell the story: Globo's rebrand, Globo On and Globoplay.",
-        pt: "Quatro anos na Globo, de 2014 a 2018, como Lead Designer de branding e identidade: da própria marca a produtos e eventos de entretenimento, jornalismo e esporte, no Brasil e em outros países. Três cases contam essa história: o rebranding da Globo, o Globo On e o Globoplay.",
+        en: "Four years at Globo, 2014 to 2018, as Lead Designer for branding and identity: from the brand itself to entertainment, news and sports products and events, in Brazil and abroad. The six projects cover Globo’s rebrand, Globo On, Cinema Especial, PopStar, Globoplay and Tela Quente.",
+        pt: "Quatro anos na Globo, de 2014 a 2018, como Lead Designer de branding e identidade: da própria marca a produtos e eventos de entretenimento, jornalismo e esporte, no Brasil e em outros países. Os seis projetos incluem o rebranding da Globo, Globo On, Cinema Especial, PopStar, Globoplay e Tela Quente.",
       },
       layout: "loose", grid: "fluxo",
       gallery: [],

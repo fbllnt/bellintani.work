@@ -256,7 +256,13 @@
   };
   tick();
   // Slugs come from the English title so links stay the same in both languages
-  S.projects.forEach(p => { p.slug = p.slug || String(p.title.en || p.title).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); });
+  const caseSlug = p => p.slug || String(p.title.en || p.title).toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  S.projects.forEach(p => { p.slug = caseSlug(p); });
+  const currentFragment = () => {
+    try { return decodeURIComponent(location.hash.slice(1)); }
+    catch { return ""; } // Malformed shared links still open the brand page.
+  };
   const href = p => `/p/${p.slug}/`;
   const projectFromLocation = () => {
     const hashSlug = location.hash.match(/^#p-(.+)$/)?.[1];
@@ -264,8 +270,7 @@
     const slug = hashSlug || pathSlug, k = S.projects.findIndex(p => p.slug === slug);
     if (k > -1 || !slug) return k;
     // A case that used to be its own project (Globo On, Globoplay: Nov 13 2026) opens inside its brand
-    const sl = c => c.slug || String(c.title.en || c.title).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const b = S.projects.findIndex(p => Array.isArray(p.cases) && p.cases.some(c => !c.soon && sl(c) === slug));
+    const b = S.projects.findIndex(p => Array.isArray(p.cases) && p.cases.some(c => !c.soon && caseSlug(c) === slug));
     if (b > -1) history.replaceState(null, "", href(S.projects[b]) + "#" + slug);
     return b;
   };
@@ -281,13 +286,12 @@
   const grid = $("grid");
   // Card covers (Felipe, Nov 16 2026): the still (cardImage, the cover, or Logofolio's six marks) always shows; every card also
   // has a silent loop (cardVideo, else images/cards/<slug>.mp4/.webm) stacked on top, invisible until the mouse is over it
-  const cardSlug = p => href(p).split("/").filter(Boolean).pop();
   const CARDV = "?v=20261118"; // bump when the card loops or stills are rebuilt (images are cached for a day)
   // the still is the loop's own first frame (images/cards/<slug>.jpg, no logos or text) unless a project sets cardImage
-  const cardStill = p => p.cardImage || !(p.logos || p.pieces) ? `<img src="${esc(p.cardImage || `images/cards/${cardSlug(p)}.jpg${CARDV}`)}" alt="" loading="lazy" decoding="async">`
+  const cardStill = p => p.cardImage || !(p.logos || p.pieces) ? `<img src="${esc(p.cardImage || `images/cards/${p.slug}.jpg${CARDV}`)}" alt="" loading="lazy" decoding="async">`
     : `<span class="card-word" aria-hidden="true">${esc(L(p.title))}</span>`; // Logofolio (Felipe, Nov 17 2026): its name, set like the section headings; the marks roll on hover
   const cardFilm = p => { if (p.pieces && !p.cardVideo) return ""; // Concepts & KVs: no loop until its pieces arrive
-    const v = p.cardVideo || { mp4: `images/cards/${cardSlug(p)}.mp4${CARDV}`, webm: `images/cards/${cardSlug(p)}.webm${CARDV}` };
+    const v = p.cardVideo || { mp4: `images/cards/${p.slug}.mp4${CARDV}`, webm: `images/cards/${p.slug}.webm${CARDV}` };
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
@@ -305,12 +309,14 @@
     grid.addEventListener("focusin", e => { const c = e.target.closest(".card"); if (c && c.matches(":focus-visible")) playCard(c); });
     grid.addEventListener("focusout", e => stopCard(e.target.closest(".card")));
   }
-  const worksSec = document.querySelector(".works"), vList = $("view-list"), vGrid = $("view-grid");
+  const works = document.querySelector(".works"), vList = $("view-list"), vGrid = $("view-grid");
   const pauseCards = () => grid.querySelectorAll("video").forEach(v => { if (!v.paused) v.pause(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCards(); });
   const setView = asGrid => {
     if (!asGrid) pauseCards();
-    worksSec.classList.toggle("as-grid", asGrid);
+    works.classList.toggle("as-grid", asGrid);
+    capHover = null;
+    capQueue();
     vList.setAttribute("aria-pressed", String(!asGrid)); vGrid.setAttribute("aria-pressed", String(asGrid));
   };
   vList.onclick = () => setView(false); vGrid.onclick = () => setView(true);
@@ -331,6 +337,8 @@
   const curatedFilters = {
     "Seja ANTI": ["campaigns", "digital"],
     "Globo": ["branding", "film"],
+    "Ramón": ["branding"],
+    "FIO": ["film", "posters"],
     "SCRV*": ["branding", "digital"],
     "HOUSECALL PRO": ["branding", "campaigns", "digital"], // was keyed "HCP Top 50 Names" before the Oct 28 rename
     "Adidas 60": ["campaigns", "film"],
@@ -364,7 +372,7 @@
   filterBar.innerHTML = filterButtons;
   let selectedFilter = "all";
   const selectWorkFilter = id => {
-    if (!filterCategories.some(f => f.id === id)) return;
+    if (!filterCategories.some(f => f.id === id)) id = "all";
     selectedFilter = id;
     try { sessionStorage.setItem("workFilter", id); } catch (e) {}
     let visible = 0;
@@ -386,15 +394,18 @@
   };
   filterBar.addEventListener("click", e => {
     const btn = e.target.closest("button[data-filter]");
-    if (btn) selectWorkFilter(btn.dataset.filter);
+    if (btn) {
+      selectWorkFilter(btn.dataset.filter);
+      capHover = null;
+      capQueue();
+    }
   });
   // A language switch reloads the page: the filter picked before it comes back with the scroll position
   let savedWorkFilter = null;
   try { savedWorkFilter = sessionStorage.getItem("workFilter"); } catch (e) {}
-  selectWorkFilter("all");
-  if (resumeFilter || savedWorkFilter) selectWorkFilter(resumeFilter || savedWorkFilter);
+  selectWorkFilter(resumeFilter || savedWorkFilter || "all");
 
-  const works = document.querySelector(".works");
+
   const syncSkipLink = inCase => {
     const skip = $("skip-link");
     if (skip) skip.setAttribute("href", inCase ? location.pathname + "#case" : "/#work");
@@ -1529,7 +1540,6 @@
   // `cases: [...]` on a project: the page opens on the brand (what Felipe did for it), then a numbered list of its
   // cases. A row opens its case in place (sheet, cover, gallery); the open row sticks to the top while you read, with
   // ← → to the brand's other cases and ✕ to close back to the list. Each case has its own address: /p/<brand>/#<case>.
-  const caseSlug = c => c.slug || String(c.title.en || c.title).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function subCases(i, p) {
     const real = p.cases.filter(c => !c.soon).length;
     return `<section class="subs" aria-label="${esc(T("brandCases"))}">
@@ -1598,10 +1608,15 @@
       </nav>
       <p class="sl-home"><button type="button" class="sl-back mono" data-go="">${arwSvg("prev")}<span>${esc(T("backToBrand").replace("{b}", L(p.title)))}</span></button></p>`;
   }
-  let syncSub = () => {}, stuckCheck = () => {};
+  let syncSub = () => {};
   function setupSubs(p) {
     const box = caseEl.querySelector(".subs"); if (!box) return;
     const items = [...box.querySelectorAll(".sub[data-slug]")];
+    const { signal } = caseAbort;
+    caseCleanups.push(() => {
+      document.body.classList.remove("sub-layer");
+      syncSub = () => {};
+    });
     const show = (li, on) => {
       li.classList.toggle("open", on);
       li.querySelector(".sub-open").setAttribute("aria-expanded", String(on));
@@ -1610,7 +1625,7 @@
     const top = el => scrollTo({ top: el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0), behavior: "instant" }) || lenisSync();
     // Open the case named in the address (or none), and bring it (or the list) into view
     syncSub = (move = true) => {
-      const slug = decodeURIComponent(location.hash.slice(1));
+      const slug = currentFragment();
       const li = items.find(x => x.dataset.slug === slug) || null, was = items.find(x => x.classList.contains("open")) || null;
       if (li === was) return;
       const layer = SUBNAV === "camada";
@@ -1627,15 +1642,15 @@
         // a bar too narrow for every case name shows the open one (tablets)
         const tabs = li.querySelector(".sl-tabs"), on = tabs?.querySelector(".sl-tab.on");
         const centreTab = () => { if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft += on.getBoundingClientRect().left - tabs.getBoundingClientRect().left - (tabs.clientWidth - on.offsetWidth) / 2; };
-        const land = () => { if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuckCheck(); centreTab(); };
+        const land = () => { if (signal.aborted || !li.classList.contains("open")) return; if (move) { scrollTo({ top: layer ? 0 : li.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); lenisSync(); } stuck(); centreTab(); };
         requestAnimationFrame(() => { inkAlign?.(); land(); setTimeout(land, 120); });
         // layer: the row is hidden under the case, so the reader lands on the case's own title
         const ft = layer && li.querySelector(".sl-title"); if (ft) ft.tabIndex = -1;
         (ft || li.querySelector(".sub-open")).focus({ preventScroll: true }); }
-      else if (was && move) { requestAnimationFrame(() => { top(was); if (layer) { scrollBy(0, -Math.round(innerHeight * .3)); lenisSync(); } }); was.querySelector(".sub-open").focus({ preventScroll: true });
+      else if (was && move) { requestAnimationFrame(() => { if (signal.aborted || items.some(x => x.classList.contains("open"))) return; top(was); if (layer) { scrollBy(0, -Math.round(innerHeight * .3)); lenisSync(); } }); was.querySelector(".sub-open").focus({ preventScroll: true });
         // back on the brand page, the case just left flashes in its colour, as projects do on the work list
         if (layer) { const t = was.querySelector(".sub-t .ti"); t.classList.remove("sl-here"); void t.offsetWidth; t.classList.add("sl-here"); } }
-      if (!li) stuckCheck();
+      if (!li) stuck();
     };
     // The open row sticks just under the top corner links while they show (scrolling up), at the very top otherwise
     measureHead();
@@ -1643,9 +1658,9 @@
     const stuck = () => { const li = items.find(x => x.classList.contains("open"));
       items.forEach(x => { if (x !== li) x.classList.remove("stuck"); });
       if (!li) return; li.classList.toggle("stuck", li.getBoundingClientRect().top < li.querySelector(".sub-row").getBoundingClientRect().top - 1); };
-    caseListen(window, "scroll", stuck, { passive: true }); caseListen(window, "resize", stuck); stuckCheck = stuck;
+    caseListen(window, "scroll", stuck, { passive: true }); caseListen(window, "resize", stuck);
     // Esc closes the open case (unless a full-screen view or dialog has it)
-    caseListen(document, "keydown", e => { if (e.key !== "Escape" || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; go(""); });
+    caseListen(document, "keydown", e => { if (e.key !== "Escape" || !music.hidden || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; go(""); });
     let wiping = false;
     const go = slug => {
       const swap = () => { history.pushState(null, "", href(p) + (slug ? "#" + slug : "")); syncSub(); syncMusic(); };
@@ -1655,6 +1670,7 @@
       const w = document.createElement("div"); w.className = "sl-wipe"; w.style.background = (th && th.bg) || "#fff";
       document.body.appendChild(w); wiping = true;
       w.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => {
+        if (signal.aborted) { w.remove(); return; }
         swap();
         setTimeout(() => w.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 520, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => { w.remove(); wiping = false; }, 140);
       };
@@ -1671,7 +1687,11 @@
       li.querySelectorAll(".sub-body [data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
     });
     // FIO's "watch the result" button above the case list opens that case in place (Dec 5 2026)
-    document.querySelectorAll("#case .result-link[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(a.dataset.go); }));
+    document.querySelectorAll("#case .result-link[data-go]").forEach(a => a.addEventListener("click", e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      go(a.dataset.go);
+    }));
     syncSub();
   }
 
@@ -2185,8 +2205,12 @@
 
   // Blue cut between pages, same language as the intro
   let cutTimers = [];
+  const cancelCut = () => {
+    cutTimers.forEach(clearTimeout);
+    cutTimers = [];
+    wipe.classList.remove("on");
+  };
   const cutTo = fn => {
-    cutTimers.forEach(clearTimeout); cutTimers = [];
     if (reduced) { fn(); return; }
     wipe.classList.add("on");
     cutTimers.push(setTimeout(fn, 160), setTimeout(() => wipe.classList.remove("on"), 340));
@@ -2195,8 +2219,8 @@
   let openIdx = -1;
   const openCase = (i, animate = true) => {
     pauseCards();
-    openIdx = i;
     const go = () => {
+      openIdx = i;
       renderCase(i);
       document.body.classList.add("in-case");
       syncSkipLink(true);
@@ -2234,9 +2258,14 @@
     ($(target) || $("work")).scrollIntoView({ behavior: "instant" }); lenisSync();
   });
   const route = () => {
+    cancelCut();
     const i = projectFromLocation();
     // Same brand page, another of its cases (or back to its list): no page change
-    if (i >= 0 && i === openIdx && document.body.classList.contains("in-case") && S.projects[i].cases) { syncSub(); return; }
+    if (i >= 0 && i === openIdx && document.body.classList.contains("in-case") && S.projects[i].cases) {
+      syncSub();
+      syncMusic();
+      return;
+    }
     if (i >= 0) openCase(i);
     else if (document.body.classList.contains("in-case")) closeCase(location.hash.slice(1));
     else { const target = $(location.hash.slice(1)); target?.scrollIntoView({ behavior: "instant" }); lenisSync(); }
@@ -2255,7 +2284,7 @@
     const project = S.projects.some(p => url.pathname === href(p));
     const home = ["#top", "#work", "#about", "#contact"].includes(url.hash);
     if (!project && !home) return;
-    e.preventDefault(); navigate(project ? url.pathname : "/" + url.hash);
+    e.preventDefault(); navigate(project ? url.pathname + url.hash : "/" + url.hash);
   });
 
   // ---------- Work list motion (chosen by Felipe, Oct 2026) ----------
@@ -2289,13 +2318,17 @@
   const capCheck = () => {
     capRaf = 0;
     const r = index.getBoundingClientRect(), mid = innerHeight / 2;
-    const on = !document.body.classList.contains("in-case") && r.top < innerHeight * .7 && r.bottom > innerHeight * .4;
+    const on = !works.classList.contains("as-grid") && !document.body.classList.contains("in-case") && r.top < innerHeight * .7 && r.bottom > innerHeight * .4;
     cap.classList.toggle("on", on); document.body.classList.toggle("cap-on", on);
     if (!on) return;
     if (capHover) return capSet(capHover);
     let best = null, d = 1e9;
     index.querySelectorAll("li:not([hidden]) a").forEach(a => { const b = a.getBoundingClientRect(), dd = Math.abs(b.top + b.height / 2 - mid); if (dd < d) { d = dd; best = a; } });
     if (best) capSet(best);
+    else {
+      cap.classList.remove("on");
+      document.body.classList.remove("cap-on");
+    }
   };
   const capQueue = () => { if (!capRaf) capRaf = requestAnimationFrame(capCheck); };
   addEventListener("scroll", capQueue, { passive: true }); addEventListener("resize", capQueue);
@@ -2478,7 +2511,7 @@
   // `mounts` numbers each player so a late callback from an older one is ignored.
   let mountedId = null, mounts = 0;
   // On a brand page the open case's own song comes first (Cinema Especial, PopStar, Tela Quente), then the brand's
-  const openCaseOf = p => { const s = decodeURIComponent(location.hash.slice(1)); return s && (p.cases || []).find(c => !c.soon && caseSlug(c) === s) || null; };
+  const openCaseOf = p => { const s = currentFragment(); return s && (p.cases || []).find(c => !c.soon && caseSlug(c) === s) || null; };
   const suggested = () => { const i = projectFromLocation(); if (i < 0) return S.homeTrack;
     const p = S.projects[i], c = openCaseOf(p); return (c && c.track) || p.track || S.homeTrack; };
   const songOf = t => `${t.name} — ${t.by}`;

@@ -7,9 +7,10 @@
 // working after in-page navigation; the pathname opens the matching project on load.
 import fs from "node:fs";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
 const SITE_URL = "https://bellintani.work";
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const read = f => fs.readFileSync(root + f, "utf8");
 
 const ctx = { window: {} };
@@ -73,7 +74,6 @@ for (const p of projects) {
   fs.writeFileSync(`${root}p/${slug}/index.html`, html);
 }
 
-const today = new Date().toISOString().slice(0, 10);
 // A case that lives inside a brand (`cases`) keeps its own old address as a redirect to /p/<brand>/#<case>
 for (const p of projects) for (const c of (p.cases || []).filter(c => !c.soon && !(c.comingSoon === true || (typeof c.comingSoon === "string" && Date.now() < Date.parse(c.comingSoon))))) { // locked cases get their address on release
   const cs = slugOf(c), to = `/p/${slugOf(p)}/#${cs}`;
@@ -85,7 +85,7 @@ for (const p of projects) for (const c of (p.cases || []).filter(c => !c.soon &&
 const urls = [`${SITE_URL}/`, ...projects.map(p => `${SITE_URL}/p/${slugOf(p)}/`)];
 fs.writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}
 </urlset>
 `);
 
