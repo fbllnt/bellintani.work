@@ -75,8 +75,8 @@ window.SITE = {
       ] },
       { head: { en: "Languages", pt: "Idiomas" }, rows: [
         { role: { en: "Native or bilingual", pt: "Nativo ou bilíngue" }, name: { en: "Portuguese", pt: "Português" } },
-        { role: { en: "Native or bilingual", pt: "Nativo ou bilíngue" }, name: { en: "English", pt: "Inglês" } },
-        { role: { en: "Native or bilingual", pt: "Nativo ou bilíngue" }, name: { en: "Spanish", pt: "Espanhol" } },
+        { role: { en: "Fluent / Full professional proficiency", pt: "Fluente / Proficiência profissional plena" }, name: { en: "English", pt: "Inglês" } },
+        { role: { en: "Fluent / Full professional proficiency", pt: "Fluente / Proficiência profissional plena" }, name: { en: "Spanish", pt: "Espanhol" } },
       ] },
       { head: { en: "Contact", pt: "Contato" }, rows: [
         { role: "Email", name: "felipe@bellintani.work", url: "mailto:felipe@bellintani.work" },
