@@ -59,6 +59,16 @@ AI did), rendered by `outro()` in main.js as `.case-outro` after the gallery. On
 line; the rest have none on purpose (Felipe: "o visual/design é o mais relevante"). AI tools (`*`) only where he used AI:
 Ramón, SCRV, DMA, CoreHi and Logofolio used none (Dec 21 2026), so they are out of the AI filter. Never list Meta as a client.
 
+## UX pass (Felipe, Dec 21 2026: "aplique o sistema do ESC, melhore menu, vamos remover soundtrack completamente ... aproveite melhor o espaço e respiros, elimine redundância ... é sempre bom ter mais de uma opção")
+
+- Soundtrack is OFF: `soundtrack: false` in content.js puts `.no-music` on <html> (menu item, work-list invite and panel
+  hidden; songs stay in the data). Don't bring it back unless he asks. The music notes below describe it when on.
+- Every project page has a ✕ top right (`#case-x`) and Esc goes back to the work list on that row (draft rascunho/fechar of
+  Dec 5 2026, merged here). ← → keys step to the previous / next project, or to the previous / next case inside a brand page.
+- Phones/touch: menu and corner links carry invisible ~44px touch areas (the hover swap stays still on touch); film buttons too.
+- Phones: Selected work = one swipeable row (next card peeks); count + List / Grid share one line; the project sheet shows
+  4 facts and "+ Full sheet" (`.meta-more`) opens the rest. "Replay intro" sits on the About end line beside the clock.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by
