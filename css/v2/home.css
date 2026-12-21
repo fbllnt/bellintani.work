@@ -19,10 +19,10 @@
 .works.as-grid .index{display:none}
 .grid .card{display:grid;gap:10px;min-width:0;color:var(--fg);text-decoration:none}
 .grid .card[hidden]{display:none}
-.grid .card .ph{position:relative;aspect-ratio:16/9;background:var(--panel);overflow:hidden;container-type:inline-size}
+.grid .card .ph,#picks .card .ph{position:relative;aspect-ratio:16/9;background:var(--panel);overflow:hidden;container-type:inline-size}
 /* Felipe, Nov 16 2026: no leftover bands on the cards; the cover scales up, keeping its ratio, until it fills the 16:9 mask
    (horizontally or vertically). The only place where a cover is trimmed: the full image is in the case. */
-.grid .card .ph img,.grid .card .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.grid .card .ph img,.grid .card .ph video,#picks .card .ph img,#picks .card .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .grid .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .grid .card .row b{font:900 clamp(18px,1.6vw,26px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase;transition:color .25s}
 .grid .card .row .mono{font-size:11px;white-space:nowrap}
@@ -31,9 +31,9 @@
 @media (max-width:560px){ .grid{grid-template-columns:1fr;row-gap:calc(var(--gap) * 2.5)} .work-view{margin-left:0} }
 /* Logofolio has no cover photo: its card shows six marks from the wall, 3 by 2, black on the panel colour */
 /* Card motion: the loop sits on the still, invisible until it actually plays on hover (.moving); no motion on touch or reduced motion */
-.grid .card .ph video.card-film{opacity:0;transition:opacity .2s}
-.grid .card.moving .ph video.card-film{opacity:1}
-@media (hover:none),(prefers-reduced-motion:reduce){ .grid .card .ph video.card-film{display:none} }
+.grid .card .ph video.card-film,#picks .card .ph video.card-film{opacity:0;transition:opacity .2s}
+.grid .card.moving .ph video.card-film,#picks .card.moving .ph video.card-film{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){ .grid .card .ph video.card-film,#picks .card .ph video.card-film{display:none} }
 /* Grid open: the card's picture grows to fill the screen (see growCard in main.js); filled edge to edge, never banded */
 .card-grow{position:fixed;z-index:70;overflow:hidden;pointer-events:none;will-change:left,top,width,height}
 .card-grow>img,.card-grow>canvas{display:block;width:100%;height:100%;object-fit:cover}

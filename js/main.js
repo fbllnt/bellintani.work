@@ -366,14 +366,6 @@
   };
 
   // ---------- Work: index (the List, always the first view on arrival; Felipe, Nov 19 2026) ----------
-  $("picks").innerHTML = S.selected.map(pick => {
-    const p = S.projects.find(project => project.slug === pick.slug);
-    if (!p) return "";
-    return `<a href="${href(p)}">
-      <img loading="lazy" width="640" height="360" src="images/cards/${p.slug}.jpg" alt="">
-      <strong>${esc(L(p.title))} ${diagonalArrow}</strong><span class="mono">${esc(L(pick))}</span>
-    </a>`;
-  }).join("");
   const index = $("index");
   index.innerHTML = S.projects.map((p, i) => `<li><a href="${href(p)}" data-i="${i}">
     <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span><span class="mobile-scope mono">${esc(L(p.scope) || "")}</span></a></li>`).join("");
@@ -394,6 +386,15 @@
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
+  // Selected work (the three picks above the list) share the Grid cards' still + hover loop (Felipe, Dec 21 2026)
+  const picks = $("picks");
+  picks.innerHTML = S.selected.map(pick => {
+    const p = S.projects.find(project => project.slug === pick.slug);
+    if (!p) return "";
+    return `<a class="card" href="${href(p)}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
+      <strong>${esc(L(p.title))} ${diagonalArrow}</strong><span class="mono">${esc(L(pick))}</span>
+    </a>`;
+  }).join("");
   // Wide screens magnify the smaller loop frames. Fade back to the original
   // still on exit while preserving the playback position for the next hover.
   const stopCard = card => {
@@ -410,15 +411,17 @@
       video.onplaying = () => card.classList.add("moving");
       video.play().catch(() => {});
     };
-    grid.addEventListener("pointerover", e => playCard(e.target.closest(".card")));
-    grid.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
-      stopCard(c); });
-    // keyboard focus only: a script focus (back from a case lands on the card) must not start a loop with no hover
-    grid.addEventListener("focusin", e => { const c = e.target.closest(".card"); if (c && c.matches(":focus-visible")) playCard(c); });
-    grid.addEventListener("focusout", e => stopCard(e.target.closest(".card")));
+    [grid, picks].forEach(box => {
+      box.addEventListener("pointerover", e => playCard(e.target.closest(".card")));
+      box.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
+        stopCard(c); });
+      // keyboard focus only: a script focus (back from a case lands on the card) must not start a loop with no hover
+      box.addEventListener("focusin", e => { const c = e.target.closest(".card"); if (c && c.matches(":focus-visible")) playCard(c); });
+      box.addEventListener("focusout", e => stopCard(e.target.closest(".card")));
+    });
   }
   const works = document.querySelector(".works"), vList = $("view-list"), vGrid = $("view-grid");
-  const pauseCards = () => grid.querySelectorAll(".card").forEach(stopCard);
+  const pauseCards = () => document.querySelectorAll(":is(#grid,#picks) .card").forEach(stopCard);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCards(); });
   const setView = asGrid => {
     if (!asGrid) pauseCards();
