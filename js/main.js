@@ -154,88 +154,54 @@
     ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${diagonalArrow}</a>` : ""}
   </div>`;
   $("contact-links").innerHTML = contacts();
-  // Let's talk as a typographic waterfall (Felipe, Dec 21 2026; reference: Nahuel Gerth's "Typographic waterfall", p5.js).
-  // The word is drawn off screen, a grid is laid over it and every cell with ink becomes a small block. As the footer
-  // comes up, the blocks pour down into their places column by column, each column on its own smooth-noise timing, in
-  // the site blue while they fall and white once they land; then the real letters take over (crisp, hover, selection).
-  // Tied to the scroll both ways. Screen readers get the plain words (.ft-sr); reduced motion shows the word still.
+  // Let's talk as a waterfall of letters (Felipe, Dec 21 2026: "vamos fazer a animação usando cada letra como um bloco";
+  // reference: Nahuel Gerth's "Typographic waterfall"). Each letter is one block: as the footer comes up the letters pour
+  // down into place, each on its own smooth-noise timing so neighbours flow together, in the site blue with a short blue
+  // stream above them while they fall, white once they land. Tied to the scroll both ways, only inside the footer (never
+  // over the About). Screen readers get the plain words (.ft-sr); reduced motion shows the word still. The earlier pixel
+  // version (the word split into small blocks) is kept for other moments in js/v2/blocks.js.
   (() => {
     const foot = $("contact"), big = $("mail-big"), word = big.firstElementChild, text = word.textContent;
     word.innerHTML = `<span class="ft-sr">${esc(text)}</span><span class="ft-vis" aria-hidden="true">${text.split(/(\s+)/).map(w => /^\s+$/.test(w) ? " " :
       `<span class="ft-w">${[...w].map(ch => `<span class="ft-l">${esc(ch)}</span>`).join("")}</span>`).join("")}</span>`;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const vis = word.querySelector(".ft-vis"), letters = [...vis.querySelectorAll(".ft-l")], arrow = big.querySelector(".arr svg");
+    const letters = [...word.querySelectorAll(".ft-l")], arrow = big.querySelector(".arr svg");
     const label = foot.querySelector(":scope > .mono.muted"), links = $("contact-links");
-    const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-    cv.className = "ft-fall"; cv.setAttribute("aria-hidden", "true"); foot.append(cv);
-    // smooth 1D value noise, fixed seed, so neighbouring columns flow together like water
     const hash = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i) * (1 - u) + hash(i + 1) * u; };
     const ease = t => 1 - (1 - t) ** 3, clamp = t => Math.min(1, Math.max(0, t));
-    let cells = [], cols = 0, cell = 8, box = null, fall = 0, raf = 0, dpr = 1;
-    const build = () => {
-      const fr = foot.getBoundingClientRect(), wr = vis.getBoundingClientRect();
-      if (!wr.width) return;
-      const fs = parseFloat(getComputedStyle(big).fontSize), cs = getComputedStyle(letters[0]);
-      cell = Math.max(3, Math.round(fs / 24));
-      box = { x: wr.left - fr.left, y: wr.top - fr.top, w: Math.ceil(wr.width), h: Math.ceil(wr.height) };
-      // the blocks pour only inside the footer: from its top edge (faded in) down to the word, never over the About above
-      fall = Math.max(40, Math.round(box.y));
-      // off-screen copy of the word, each letter at its own laid-out place, to sample which cells hold ink
-      const off = document.createElement("canvas"), o = off.getContext("2d", { willReadFrequently: true });
-      off.width = box.w; off.height = box.h;
-      o.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; o.fillStyle = "#fff"; o.textBaseline = "alphabetic";
-      const m = o.measureText("H"), asc = m.fontBoundingBoxAscent ?? fs * .95, desc = m.fontBoundingBoxDescent ?? fs * .25;
-      letters.forEach(l => {
-        const r = l.getBoundingClientRect(), ch = l.textContent;
-        o.fillText(cs.textTransform === "uppercase" ? ch.toUpperCase() : ch, r.left - wr.left, r.top - wr.top + (r.height - asc - desc) / 2 + asc);
-      });
-      const px = o.getImageData(0, 0, box.w, box.h).data, at = (x, y) => px[((Math.min(box.h - 1, y | 0)) * box.w + Math.min(box.w - 1, x | 0)) * 4 + 3];
-      cols = Math.ceil(box.w / cell); cells = [];
-      const rows = Math.ceil(box.h / cell);
-      for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
-        const x = c * cell, y = r * cell;
-        if (at(x + cell * .5, y + cell * .5) + at(x + cell * .25, y + cell * .25) + at(x + cell * .75, y + cell * .75) > 380) cells.push({ c, r, x, y, k: 1 - r / rows });
-      }
-      dpr = Math.min(2, devicePixelRatio || 1);
-      const top = box.y - fall;
-      cv.style.cssText = `left:${box.x}px;top:${top}px;width:${box.w}px;height:${box.h + fall}px`;
-      cv.width = Math.round(box.w * dpr); cv.height = Math.round((box.h + fall) * dpr);
-    };
     const blue = getComputedStyle(document.documentElement).getPropertyValue("--blue").trim() || "#1a2bff";
+    const [br, bg, bb] = (blue.match(/[0-9a-f]{2}/gi) || ["1a", "2b", "ff"]).map(h => parseInt(h, 16));
+    const rgba = a => `rgba(${br},${bg},${bb},${a.toFixed(3)})`;
+    // each letter's start: smooth noise along the word plus a little of its own, so it reads as water, not a wave
+    const delay = letters.map((_, i) => noise(i * .55) * .38 + hash(i + 7) * .1);
+    let fall = 0, raf = 0;
+    const measure = () => {
+      // the letters drop from the footer's top edge down to the word
+      const fr = foot.getBoundingClientRect(), wr = big.getBoundingClientRect();
+      fall = Math.max(40, wr.top - fr.top);
+    };
     const draw = () => {
       raf = 0;
       const H = innerHeight, r = big.getBoundingClientRect();
       if (!r.height || r.top > H + 40) return;
-      if (!box) build();
-      if (!box) return;
+      if (!fall) measure();
       // 0 as the word's top meets the bottom of the screen; 1 once it climbs to 35% from the top, or at the page end
       const toEnd = document.documentElement.scrollHeight - innerHeight - scrollY;
       const t = clamp((H - r.top) / Math.max(1, H - Math.max(H * .35, r.top - toEnd)));
-      // the blocks hand over to the real letters over the last stretch
-      // (the letters come up to full first, then the blocks under them go, so it never reads as a grey double)
-      const hand = clamp((t - .88) / .12), hv = clamp(hand * 2), hc = clamp(hand * 2 - 1);
-      vis.style.opacity = hv > 0 ? hv.toFixed(3) : "0";
-      cv.style.opacity = (1 - hc).toFixed(3);
       foot.classList.toggle("ft-on", t > 0 && t < 1);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, box.w, box.h + fall);
-      if (hand < 1) {
-        const prog = [];
-        for (let c = 0; c < cols; c++) prog[c] = ease(clamp((t - noise(c * .09) * .45) / .42));
-        const land = [], drop = [];
-        for (const q of cells) {
-          const p = prog[q.c], left = 1 - p;
-          // upper blocks of a column start higher, so each stream stretches out and closes up as it lands
-          if (left < .015) { land.push(q.x, q.y + fall); continue; }
-          const y = q.y + fall - left * fall * (1.1 + q.k * .7 + noise(q.c * .5 + q.r * .13) * .25);
-          if (y < -cell) continue;
-          drop.push(q.x, y);
-        }
-        const g = cell - (cell > 5 ? 1 : 0);
-        ctx.fillStyle = blue; for (let i = 0; i < drop.length; i += 2) ctx.fillRect(drop[i], drop[i + 1], g, g);
-        ctx.fillStyle = "#fff"; for (let i = 0; i < land.length; i += 2) ctx.fillRect(land[i], land[i + 1], cell, cell);
-      }
+      letters.forEach((l, i) => {
+        const p = ease(clamp((t - delay[i]) / .48)), left = 1 - p;
+        if (left < .004) { if (l.style.transform) l.style.cssText = ""; return; }
+        const y = -left * fall * (1 + noise(i * .9 + 3) * .35);
+        // the stream: three blue echoes above the letter, long while it falls fast, closing up as it lands
+        const s = Math.min(fall * .12, left * fall * .14);
+        l.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+        // fades in through the footer's top band, so nothing shows over the © line above (the footer also clips, see CSS)
+        l.style.opacity = Math.min(clamp(p * 2.2), clamp((fall + y) / (fall * .3))).toFixed(3);
+        l.style.color = left > .03 ? blue : "";
+        l.style.textShadow = s > .5 ? `0 ${(-s).toFixed(1)}px 0 ${rgba(.45)},0 ${(-2 * s).toFixed(1)}px 0 ${rgba(.22)},0 ${(-3 * s).toFixed(1)}px 0 ${rgba(.09)}` : "";
+      });
       const ea = ease(clamp((t - .7) / .3)), qa = 1 - ea;
       arrow.style.transform = qa > .001 ? `translate(${(-qa * 40).toFixed(1)}%, ${(qa * 40).toFixed(1)}%)` : "";
       arrow.style.opacity = qa > .001 ? ea.toFixed(3) : "";
@@ -244,10 +210,10 @@
       links.style.transform = ek < .999 ? `translateY(${((1 - ek) * 14).toFixed(1)}px)` : ""; links.style.opacity = ek < .999 ? ek.toFixed(3) : "";
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    const rebuild = () => { box = null; queue(); };
+    const remeasure = () => { fall = 0; queue(); };
     addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", rebuild);
-    document.fonts?.ready.then(rebuild);
+    addEventListener("resize", remeasure);
+    document.fonts?.ready.then(remeasure);
     queue();
   })();
   document.addEventListener("click", async event => {

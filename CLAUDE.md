@@ -234,6 +234,11 @@ First use: the footer's LET'S TALK (Dec 21 2026): blocks pour down column by col
 falling, white once landed, then the real letters take over; tied to the scroll, only inside the footer (never over the
 About), still with reduced motion. Code: the "typographic waterfall" block after the contact links in main.js, `.ft-*` in
 style.css. The Dec 20 letter-by-letter rise it replaced was judged not notable enough. Reuse this language for other big type moves.
+Dec 21 2026, later (Felipe: "vamos fazer a animação usando cada letra como um bloco"): the footer now pours whole letters,
+each letter one block on smooth-noise timing, blue with a short blue stream (text-shadow echoes) while falling, white once
+landed, clipped to the footer. The splitting code ("dividir algo em várias partes menores", Felipe asked to keep it for
+other moments) lives in js/v2/blocks.js (`window.BWBlocks`: fromText, fromImage, sample, pour, noise); not loaded by
+index.html until a page needs it.
 
 ## v2 motion and media tools (Nov 16 2026; references buck.co, santalarch.com, dennypratama.com)
 
