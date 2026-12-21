@@ -540,7 +540,7 @@
     if (!(key in inkCache)) { inkCtx.font = `${cs.fontWeight} 100px ${cs.fontFamily}`; inkCache[key] = -inkCtx.measureText(ch).actualBoundingBoxLeft / 100; }
     el.style.marginLeft = inkCache[key] > 0 ? `${(-inkCache[key]).toFixed(3)}em` : "";
   });
-  (document.fonts ? document.fonts.load("700 100px Figtree").then(() => document.fonts.ready) : Promise.resolve()).then(() => inkAlign());
+  (document.fonts ? Promise.all([document.fonts.load("700 100px Figtree"), document.fonts.load("400 100px \"Instrument Serif\"")]).then(() => document.fonts.ready) : Promise.resolve()).then(() => inkAlign());
 
   // ---------- Intro ----------
   const stage = $("top"), corners = $("corners");

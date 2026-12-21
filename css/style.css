@@ -1535,3 +1535,28 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .foot .ft-vis{transition:opacity .2s linear}
 .foot .ft-fall{position:absolute;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .foot.ft-on #mail-big .arr svg,.foot.ft-on > .mono.muted,.foot.ft-on #contact-links{will-change:transform,opacity}
+
+/* ===== Serif headlines, option A: Instrument Serif (OFL, self-hosted in /fonts; Felipe Dec 21 2026 draft rascunho/tipo-a).
+   Titles, headlines and sub-headlines in sentence case; the accent words (*words*) turn italic. Body stays JetBrains Mono;
+   Figtree stays on the intro, the name, the corners, filters and the footer's LET'S TALK. */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--serif:"Instrument Serif","Times New Roman",Georgia,serif}
+.h2,.index .t,.sub-t,.case-title,.sl-title,.chap-h,.ltext,.swap-ba b,.rv-section-heading h2,.case-neighbor-title,.case-episode-title,.tag b,.grid .card .row b,.grid .card .card-word,#picks strong{
+  font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-.025em}
+/* the display sizes, a touch larger since this cut is narrow and light */
+.h2{font-size:clamp(52px,9.4vw,172px);line-height:.86}
+.index .t,.sub-t{font-size:clamp(40px,7vw,112px);line-height:.92}
+.case-title{font-size:clamp(min(60px,calc(var(--fit) * 1.5)),min(14vw,calc(var(--fit) * 1.5)),280px);line-height:.88}
+.sl-title{font-size:clamp(56px,11.5vw,200px);line-height:.88}
+.chap-h,.ltext,.swap-ba b,.rv-section-heading h2{font-size:clamp(36px,5.2vw,86px);line-height:.98;letter-spacing:-.02em}
+.case-neighbor-title{font-size:clamp(32px,5.2vw,92px);line-height:.95}
+.case-episode-title{font-size:clamp(32px,5vw,76px)}
+.tag b{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.015em}
+.grid .card .row b{font-size:clamp(22px,1.9vw,32px);letter-spacing:-.015em}
+.chap-h em{font-style:italic}
+.case-stats b{font-family:var(--serif);font-weight:400;font-size:clamp(60px,7.4vw,128px);letter-spacing:-.03em}
+.ab-intro{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.8vw,60px);line-height:1.05;letter-spacing:-.015em}
+.ab-row > b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,32px);letter-spacing:-.01em}
