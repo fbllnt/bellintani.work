@@ -621,7 +621,7 @@
     } else size = Math.min(size, 360);
     nameEl.style.setProperty("--name-size", size + "px");
   };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  (document.fonts ? document.fonts.load("300 100px Fraunces").then(() => document.fonts.ready, () => {}) : Promise.resolve()).then(fit);
   addEventListener("resize", fit);
 
   const timers = [];
