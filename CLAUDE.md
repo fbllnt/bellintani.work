@@ -49,7 +49,7 @@ The home (a quiet line under the intro), the footer contact row and the About "C
 They are byte-for-byte copies of the files in the project files folder `carreira/` (the career hub uses the same ones).
 Names never change, so the links never change. WHENEVER a CV in `carreira/` is updated: `sh tools/sync-cv.sh`, commit,
 push to main (no preview needed), then download each PDF from the live site through /2027_ and compare its sha256 with
-`carreira/`. Data in `cv` / `workPdf` of content.js. Tailored per-job CVs (e.g. Resume_Clara) and the superseded
+`carreira/`. Each page language shows only its own CV (Felipe, Dec 21 2026: "o CV PT pode aparecer somente na versão em português, para o inglês a mesma coisa"): EN pages link Resume_EN, PT pages Curriculo_PT. A CV fix always lands in `carreira/` first (keep the old file in `carreira/_versoes-antigas/`); the script refuses to overwrite a newer site copy with an older `carreira/` file. Data in `cv` / `workPdf` of content.js. Tailored per-job CVs (e.g. Resume_Clara) and the superseded
 Senior_Brand_Visual_Designer_Resume stay off the site. The PDFs sit behind the password like everything else (/2027_ opens them).
 
 ## Result and AI lines (Felipe, Dec 21 2026)
