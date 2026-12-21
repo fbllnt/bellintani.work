@@ -50,8 +50,8 @@ window.SITE = {
   // value; `flow: true` runs single values as one line of text. `placeholder: true` marks unfinished blocks.
   about: {
     intro: {
-      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Multidisciplinary designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Today I design B2B Tech/SaaS campaigns and build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
-      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Designer multidisciplinar e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Hoje desenho campanhas B2B de Tech/SaaS e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
+      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Senior Brand & Visual Designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Today I design B2B Tech/SaaS campaigns and build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
+      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Brand & Visual Designer Sênior e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Hoje desenho campanhas B2B de Tech/SaaS e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -60,7 +60,7 @@ window.SITE = {
         { role: "Senior Brand Designer", name: "JBS", years: "2021 — 2023" },
         { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
         { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
-        { role: "Senior Integrated Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
+        { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
         { role: "Head of Art", name: "BETC Havas (EuroRSCG 4D)", years: "2011 — 2012" },
         { role: "Interactive Art Director", name: "AgênciaClick", years: "2009 — 2010" },
         { role: "Interactive Art Director", name: "Wunderman Thompson", years: "2007 — 2009" },
