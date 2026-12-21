@@ -687,7 +687,7 @@
   const clearCase = () => {
     caseAbort.abort(); caseAbort = new AbortController();
     caseCleanups.splice(0).forEach(cleanup => cleanup());
-    io?.disconnect(); embedRO?.disconnect();
+    io?.disconnect();
     caseEl.querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.querySelectorAll("source").forEach(s => s.removeAttribute("src")); v.load(); });
     // The custom cursor may have been moved into an open logo dialog.
     cursorTo(document.body);
@@ -890,12 +890,12 @@
         </div>`).join("")}
       </div>
     </section>`;
-    // A live page running inside the case, at desktop size scaled to fit; the print sits underneath while it loads,
-    // and a click anywhere opens the page itself: { embed: { url, w, h }, poster, caption }
-    if (it.embed) { const { url, src = url, w = 1440, h = 900 } = it.embed;
+    // A website shown by its print, a click anywhere opens the page itself: { embed: { url, w, h }, poster, caption }.
+    // No live page inside the case any more (Felipe, Dec 21 2026: "retire a página embedada, use uma imagem ou link"; the
+    // ANTI landing running in place took most of a phone's processor).
+    if (it.embed) { const { url, w = 1440, h = 900 } = it.embed;
       return `<figure class="fig embed" style="--ar:${w}/${h};${style}">${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}<div class="ph">
         ${it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy">` : ""}
-        <iframe data-src="${esc(src)}" width="${w}" height="${h}" tabindex="-1" aria-hidden="true" style="--w:${w}"></iframe>
         <a class="fig-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(T("openSite"))}: ${esc(url)}"><span class="fig-open mono">${esc(T("openSite"))} ${diagonalArrow}</span></a></div></figure>`; }
     // A YouTube film playing in place (privacy-enhanced player), credited in the caption: { yt: "<video id>", ar, caption }
     if (it.yt) return `<figure class="fig yt" style="--ar:${esc(it.ar || "16/9")};${style}"><div class="ph"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.yt)}?rel=0" title="${esc(L(it.caption) || "YouTube")}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
@@ -1885,7 +1885,6 @@
       window.dispatchEvent(new Event("resize"));
     }));
     setupControlColors();
-    setupEmbeds();
     caseEl.querySelectorAll("canvas[data-frames]").forEach(setupSpin);
     caseEl.querySelectorAll("canvas[data-tunnel]").forEach(setupTunnel);
     setupLogos(p);
@@ -2268,28 +2267,6 @@
   // Films play muted while on screen and pause when they leave. Every film has Play/Pause and Sound;
   // sound is one film at a time. Pausing by hand keeps it paused until the visitor plays it again.
   // Live embeds: scale the desktop-size frame to the width of its box
-  // Smoothness pass (Dec 21 2026): a live page costs as much as a second site (the ANTI landing took ~95% of a phone's
-  // processor), so it runs only while it is on screen (loaded within a screen of view, unloaded once far away) and never
-  // on phones, where the print shows instead and a tap opens the page itself.
-  let embedRO = null, embedIO = null;
-  const liveEmbeds = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)").matches;
-  function setupEmbeds() {
-    if (embedRO) embedRO.disconnect();
-    if (embedIO) embedIO.disconnect();
-    const frames = caseEl.querySelectorAll(".embed iframe");
-    if (frames.length && liveEmbeds && "IntersectionObserver" in window) {
-      embedIO = new IntersectionObserver(es => es.forEach(e => {
-        const f = e.target.querySelector("iframe");
-        if (e.isIntersecting) { if (f.dataset.live !== "1") { f.dataset.live = "1"; f.src = f.dataset.src; } }
-        else if (f.dataset.live === "1") { f.dataset.live = "0"; f.src = "about:blank"; }
-      }), { rootMargin: "100% 0px" });
-      frames.forEach(f => embedIO.observe(f.parentElement));
-    }
-    if (!frames.length || !window.ResizeObserver) return;
-    embedRO = new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector("iframe"); f.style.setProperty("--s", e.contentRect.width / f.width); }));
-    frames.forEach(f => embedRO.observe(f.parentElement));
-  }
-
   function setupVideos() {
     // Posters can download even with preload=none. Keep closed chapters idle.
     const revealPoster = v => { v.poster = v.dataset.poster; delete v.dataset.poster; };

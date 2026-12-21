@@ -76,8 +76,8 @@ Ramón, SCRV, DMA, CoreHi and Logofolio used none (Dec 21 2026), so they are out
 - Case pages open with title, hashtags, then the COVER, then the fact sheet (sub-cases too).
 - Timing: `--spring` no longer overshoots; chrome uses 150/200/300ms (`--t-hover/--t-small/--t-big`). Sub-case wipe 350ms,
   list panel 450ms, Grid card grow 600ms. Don't animate width/height/margin/padding for small UI.
-- Live embeds (ANTI landing) load only within a screen of view and unload when far; phones never load them (print + tap
-  to open). It used to take ~95% of a phone's processor.
+- No live embeds: the ANTI landing shows its print and a click opens the site (Felipe, Dec 21 2026: "retire a página embedada,
+  use uma imagem ou link"). Running in place it took ~95% of a phone's processor.
 - EN/PT switch: crossfade (cross-document view transition, only for that switch) and the scroll comes back at once.
 - Scroll handlers run once per frame (`perFrame`); `collectRules` reads all borders before writing.
 
