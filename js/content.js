@@ -1712,9 +1712,9 @@ window.SITE = {
             { src: "images/dj-shadow/show/show-01.jpg", ar: "1024/639", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } }
           ] },
         ], ar: "3/2", col: 1, span: 12 },
-        { yt: "YYq4k9wMJfs", ar: "16/9", caption: { en: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · video: Cine Joia / YouTube (camera Henrique EDMX Montanari, edit Abner Palma)", pt: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · vídeo: Cine Joia / YouTube (câmera Henrique EDMX Montanari, montagem Abner Palma)" } },
-        { yt: "j-TbaO_Bxik", ar: "16/9", caption: { en: "The night, by the party · video: GuigoChocolate / YouTube", pt: "A noite, pelo olhar da festa · vídeo: GuigoChocolate / YouTube" } },
-        { yt: "JTAPlO8-QeQ", ar: "16/9", caption: { en: "“Organ Donor”, from the crowd · video: MarcosB79 / YouTube", pt: "“Organ Donor”, da pista · vídeo: MarcosB79 / YouTube" } },
+        { video: "images/ao-vivo/YYq4k9wMJfs.mp4", webm: "images/ao-vivo/YYq4k9wMJfs.webm", poster: "images/ao-vivo/YYq4k9wMJfs.jpg", ar: "16/9", caption: { en: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · video: Cine Joia / YouTube (camera Henrique EDMX Montanari, edit Abner Palma)", pt: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · vídeo: Cine Joia / YouTube (câmera Henrique EDMX Montanari, montagem Abner Palma)" } },
+        { video: "images/ao-vivo/j-TbaO_Bxik.mp4", webm: "images/ao-vivo/j-TbaO_Bxik.webm", poster: "images/ao-vivo/j-TbaO_Bxik.jpg", ar: "16/9", caption: { en: "The night, by the party · video: GuigoChocolate / YouTube", pt: "A noite, pelo olhar da festa · vídeo: GuigoChocolate / YouTube" } },
+        { video: "images/ao-vivo/JTAPlO8-QeQ.mp4", webm: "images/ao-vivo/JTAPlO8-QeQ.webm", poster: "images/ao-vivo/JTAPlO8-QeQ.jpg", ar: "16/9", caption: { en: "“Organ Donor”, from the crowd · video: MarcosB79 / YouTube", pt: "“Organ Donor”, da pista · vídeo: MarcosB79 / YouTube" } },
         { episodeLink: { url: "https://www.flickr.com/photos/serjaocarvalho/albums/72157631839299293", title: { en: "More photos by Serjão Carvalho", pt: "Mais fotos de Serjão Carvalho" }, detail: { en: "Photos: Serjão Carvalho · Flickr", pt: "Fotos: Serjão Carvalho · Flickr" } } },
         { episodeLink: { url: "https://www.popload.com.br/dj-shadow-tem-show-confirmado-no-cine-joia-em-sp", title: { en: "Read the announcement", pt: "Ler o anúncio" }, detail: { en: "Popload · August 2012", pt: "Popload · agosto de 2012" } } },
         // Dec 3 2026: chapter 07 "Dubstrong live" hidden: the SoundCloud set was deleted (404), so the player came up empty.
@@ -1835,7 +1835,7 @@ window.SITE = {
         { chapter: { en: "05 · The show", pt: "05 · O show" }, kicker: { en: "Cine Joia · Friday, 30.11.12", pt: "Cine Joia · sexta, 30.11.12" }, grid: "trilho",
           head: { en: "The night *itself.*", pt: "A noite *em si.*" },
           text: { en: "Dirty Projectors at Cine Joia, São Paulo, with Holger opening. About an hour, encore included, mostly Swing Lo Magellan. The band loved the poster and took a stack of copies back home.", pt: "Dirty Projectors no Cine Joia, em São Paulo, com abertura do Holger. Coisa de uma hora, contando o bis, quase tudo do Swing Lo Magellan. A banda adorou o pôster e levou uma pilha de cópias pra casa." } },
-        { yt: "_Ekh2BRJwLc", ar: "16/9", caption: { en: "“About to Die”, live at Cine Joia · video: sapiamaia / YouTube", pt: "“About to Die”, ao vivo no Cine Joia · vídeo: sapiamaia / YouTube" } },
+        { video: "images/ao-vivo/Ekh2BRJwLc.mp4", webm: "images/ao-vivo/Ekh2BRJwLc.webm", poster: "images/ao-vivo/Ekh2BRJwLc.jpg", ar: "16/9", caption: { en: "“About to Die”, live at Cine Joia · video: sapiamaia / YouTube", pt: "“About to Die”, ao vivo no Cine Joia · vídeo: sapiamaia / YouTube" } },
         { src: "images/dirty-projectors/show-01.jpg", ar: "600/307", caption: { en: "Photo: Fabrício Vianna / Popload, via Monkeybuzz", pt: "Foto: Fabrício Vianna / Popload, via Monkeybuzz" } },
         { todo: { en: "More photos of the show", pt: "Mais fotos do show" }, ar: "3/2", col: 1, span: 6 },
       ],
@@ -1945,7 +1945,7 @@ window.SITE = {
           ] },
         ], ar: "3/2", col: 1, span: 12 },
         // The same night on film: "First Breath After Coma", 23.05.2013 (YouTube, Hominis Canidae)
-        { yt: "GNbmcK3z4J8", ar: "16/9", caption: { en: "“First Breath After Coma”, live at Sesc Belenzinho, 23.05.13 · video: Hominis Canidae / YouTube", pt: "“First Breath After Coma”, ao vivo no Sesc Belenzinho, 23.05.13 · vídeo: Hominis Canidae / YouTube" } },
+        { video: "images/ao-vivo/GNbmcK3z4J8.mp4", webm: "images/ao-vivo/GNbmcK3z4J8.webm", poster: "images/ao-vivo/GNbmcK3z4J8.jpg", ar: "4/3", caption: { en: "“First Breath After Coma”, live at Sesc Belenzinho, 23.05.13 · video: Hominis Canidae / YouTube", pt: "“First Breath After Coma”, ao vivo no Sesc Belenzinho, 23.05.13 · vídeo: Hominis Canidae / YouTube" } },
         { episodeLink: { url: "https://www.flickr.com/photos/efortini/", title: { en: "More by edi fortini", pt: "Mais fotos de edi fortini" }, detail: { en: "Photos: edi fortini · Flickr", pt: "Fotos: edi fortini · Flickr" } } },
         { chapter: { en: "06 · Listen", pt: "06 · Pra ouvir" }, kicker: { en: "Instrumental · post-rock", pt: "Instrumental · post-rock" }, grid: "trilho",
           head: { en: "If you don't know them, *you should.*", pt: "Quem não conhece *devia conhecer.*" },
