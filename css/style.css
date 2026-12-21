@@ -1558,3 +1558,10 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 /* Home name BELLINTANI® in Fraunces too (Felipe Dec 21 2026: "use a fonte tb no meu nome") */
 .name .word > span{font-family:var(--serif);font-variation-settings:"opsz" 144;font-weight:300;letter-spacing:-.04em;line-height:.9}
 .name .reg{font-weight:400;font-variation-settings:"opsz" 24}
+/* Footer Let's talk in the titles' typeface (Felipe, Dec 21 2026: "ajuste a fonte do let's talk para a mesma dos títulos"):
+   Fraunces light, sentence case, like the work list and headlines */
+.foot .big{font-family:var(--serif);font-optical-sizing:auto;font-weight:300;letter-spacing:-.04em;text-transform:none;line-height:.9}
+/* Fraunces light is narrower than Figtree Black, so the word grows to keep filling the width as the poster it was */
+.foot .big{font-size:min(26vw,380px)}
+@media (min-width:561px){ :lang(pt) .foot .big{font-size:min(14.5vw,300px,calc((100vw - var(--side-l) - var(--side-r) - 5vw) / 6.7))} }
+@media (max-width:560px){ .foot .big{font-size:20vw} :lang(pt) .foot .big{font-size:19vw} }
