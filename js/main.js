@@ -75,6 +75,8 @@
   // EN / PT pill (after Felipe's "Future / Now" reference, Oct 29 2026): the knob slides to the picked language, then the
   // page reloads in it, keeping the page, the scroll position and skipping the intro.
   const langPill = $("lang");
+  let langSwitching = false;
+  addEventListener("pageswap", e => { if (e.viewTransition && !langSwitching) e.viewTransition.skipTransition(); });
   langPill.dataset.on = lang;
   langPill.querySelectorAll("[data-lang]").forEach(b => {
     if (b.dataset.lang === lang) b.setAttribute("aria-current", "true");
@@ -84,7 +86,10 @@
       try { sessionStorage.setItem("resume", String(scrollY)); sessionStorage.setItem("resumeFilter", selectedFilter); } catch (e) {}
       langPill.dataset.on = b.dataset.lang;
       langPill.querySelectorAll("[data-lang]").forEach(x => x.toggleAttribute("aria-current", x === b));
-      setTimeout(() => location.reload(), reduced ? 0 : 320);
+      // Smoothness pass (Dec 21 2026): no blank flash. Browsers with cross-document view transitions crossfade the old page
+      // into the new one (only for this switch: pageswap below skips every other navigation); the rest reload as before.
+      langSwitching = true;
+      setTimeout(() => location.replace(location.href), reduced ? 0 : 200);
     });
   });
   let resumeY = null, resumeFilter = null;
@@ -623,12 +628,15 @@
   };
   $("skip").onclick = finish;
 
+  // Scroll handlers run at most once per frame, after the browser has scrolled (Dec 21 2026 smoothness pass: they used to
+  // measure the page on every scroll event, several times per frame on fast wheels and phones)
+  const perFrame = fn => { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; fn(); }); }; };
   // Scroll cue: jumps to the work list and hides once the visitor has started scrolling
   const cue = $("cue");
   if (!S.projects.length) { cue.href = "#services"; cue.setAttribute("aria-label", T("services")); }
   cue.addEventListener("click", e => { e.preventDefault(); $(S.projects.length ? "work" : "services").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
   const cueCheck = () => cue.classList.toggle("gone", scrollY > 40);
-  addEventListener("scroll", cueCheck, { passive: true }); cueCheck();
+  addEventListener("scroll", perFrame(cueCheck), { passive: true }); cueCheck();
   $("replay").onclick = () => { scrollTo({ top: 0 }); reduced ? finish() : play(); };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -657,7 +665,7 @@
     corners.classList.toggle("calm", dy > 0 && y > innerHeight * .6);
     lastY = y;
   };
-  addEventListener("scroll", calmCheck, { passive: true });
+  addEventListener("scroll", perFrame(calmCheck), { passive: true });
   // Measure the shared header independently of its slide animation.
   const caseBand = $("case-band");
   const measureHead = () => { const tr = document.querySelector(".corners .c-tr");
@@ -666,7 +674,7 @@
     // a stuck bar right under the band already draws the rule, so the band leaves out its own
     const bar = document.querySelector(".rv-jump, .sub.open .sl-bar"), r = bar?.getBoundingClientRect();
     caseBand.classList.toggle("on-bar", !!r && r.height > 0 && r.top < caseBand.offsetHeight + 4); };
-  measureHead(); document.fonts?.ready.then(measureHead); addEventListener("resize", measureHead); addEventListener("scroll", bandCheck, { passive: true });
+  measureHead(); document.fonts?.ready.then(measureHead); addEventListener("resize", measureHead); addEventListener("scroll", perFrame(bandCheck), { passive: true });
 
   // ---------- Project pages ----------
   // Each job has a /p/<slug>/ URL and renders in place. Legacy #p- links still open it.
@@ -683,7 +691,7 @@
     caseEl.querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.querySelectorAll("source").forEach(s => s.removeAttribute("src")); v.load(); });
     // The custom cursor may have been moved into an open logo dialog.
     cursorTo(document.body);
-    motionFigs = []; scrubEls = [];
+    motionFigs = []; scrubEls = []; if (motionIO) { motionIO.disconnect(); motionNear.clear(); }
   };
 
   // Loose layout: each item sets its own place on a 12-column grid: { col: 1-12, span: 1-12 }.
@@ -887,7 +895,7 @@
     if (it.embed) { const { url, src = url, w = 1440, h = 900 } = it.embed;
       return `<figure class="fig embed" style="--ar:${w}/${h};${style}">${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}<div class="ph">
         ${it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy">` : ""}
-        <iframe src="${esc(src)}" width="${w}" height="${h}" loading="lazy" tabindex="-1" aria-hidden="true" style="--w:${w}"></iframe>
+        <iframe data-src="${esc(src)}" width="${w}" height="${h}" tabindex="-1" aria-hidden="true" style="--w:${w}"></iframe>
         <a class="fig-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(T("openSite"))}: ${esc(url)}"><span class="fig-open mono">${esc(T("openSite"))} ${diagonalArrow}</span></a></div></figure>`; }
     // A YouTube film playing in place (privacy-enhanced player), credited in the caption: { yt: "<video id>", ar, caption }
     if (it.yt) return `<figure class="fig yt" style="--ar:${esc(it.ar || "16/9")};${style}"><div class="ph"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.yt)}?rel=0" title="${esc(L(it.caption) || "YouTube")}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>${it.caption ? `<figcaption class="mono muted">${esc(L(it.caption))}</figcaption>` : ""}</figure>`;
@@ -1672,8 +1680,8 @@
           </div>
           <div class="sub-body" id="sub-${esc(slug)}" hidden>
             ${layerTop(p, c, k)}
-            ${sheetHTML(sp)}
             ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp, true)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
+            ${sheetHTML(sp)}
             <div class="case-gallery">${gallery(i, sp)}</div>
             ${outro(c)}
             <p class="sub-end"><button type="button" class="sub-close mono">${esc(T("closeCase"))} · ${esc(L(c.title))} <span aria-hidden="true">✕</span></button></p>
@@ -1772,7 +1780,7 @@
     const stuck = () => { const li = items.find(x => x.classList.contains("open"));
       items.forEach(x => { if (x !== li) x.classList.remove("stuck"); });
       if (!li) return; li.classList.toggle("stuck", li.getBoundingClientRect().top < li.querySelector(".sub-row").getBoundingClientRect().top - 1); };
-    caseListen(window, "scroll", stuck, { passive: true }); caseListen(window, "resize", stuck);
+    caseListen(window, "scroll", perFrame(stuck), { passive: true }); caseListen(window, "resize", stuck);
     // Esc closes the open case (unless a full-screen view or dialog has it)
     caseListen(document, "keydown", e => { if (e.key !== "Escape" || fsEl() || document.querySelector("dialog[open]") || !items.some(x => x.classList.contains("open"))) return; e.preventDefault(); go(""); });
     let wiping = false;
@@ -1783,10 +1791,10 @@
       const c = slug && p.cases.find(x => !x.soon && caseSlug(x) === slug), th = (c && c.theme) || p.theme;
       const w = document.createElement("div"); w.className = "sl-wipe"; w.style.background = (th && th.bg) || "#fff";
       document.body.appendChild(w); wiping = true;
-      w.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => {
+      w.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => {
         if (signal.aborted) { w.remove(); return; }
         swap();
-        setTimeout(() => w.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 520, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => { w.remove(); wiping = false; }, 140);
+        setTimeout(() => w.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 350, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).onfinish = () => { w.remove(); wiping = false; }, 140);
       };
     };
     items.forEach((li, k) => {
@@ -1818,11 +1826,12 @@
     caseEl.classList.toggle("ramon-case", p.layout === "ramon");
     let n = 0;
     const title = L(p.title).split(" ").map(w => `<span class="w">${[...w].map(ch => `<span style="--y:${60 * ++n}px">${esc(ch)}</span>`).join("")}</span>`).join(`<span class="sp"></span>`);
+    // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
       ${`<h1 class="case-title" tabindex="-1" style="--longest:${Math.max(...L(p.title).split(" ").map(w => [...w].length))}" aria-label="${esc(L(p.title))}"><span class="letters" aria-hidden="true">${title}</span></h1>
       ${p.tags ? `<ul class="case-tags mono">${L(p.tags).map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}`}
-      ${sheetHTML(p)}
       ${["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
+      ${sheetHTML(p)}
       <div class="case-gallery">${gallery(i, p)}</div>
       ${outro(p)}
       ${p.cases ? subCases(i, p) : ""}
@@ -2119,25 +2128,32 @@
   }
 
 
-  // Content motion (after unifiersofjapan.framer.website): as a frame comes up from the bottom of the screen
-  // it rises tilted back in 3D and flattens into place, tied to the scroll (it reverses going back up).
+  // Content motion: as a frame comes up from the bottom of the screen it rises a little and fades in, tied to the
+  // scroll (it reverses going back up). Calm version since Dec 21 2026; the Nov 16 2026 one tilted back in 3D.
   // Images stay whole inside their frames (never scaled up or shifted). Set `motion: false` on a project to turn it off.
+  // Only pieces near the screen are measured each frame (an IntersectionObserver keeps that list), so a long case with
+  // 170 pieces costs the same per frame as a short one (Dec 21 2026 smoothness pass)
   let motionFigs = [], motionRaf = 0;
   const MOTION_CUSTOM = ".rv-camera, .rv-lockup, .rv-triptych, .rv-phone-figure, .rv-mockup, .dis-frame-stack, .dis-post";
+  const motionNear = new Set();
+  const motionIO = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) motionNear.add(en.target); else { motionNear.delete(en.target); const ph = en.target.classList.contains("fig") ? en.target.querySelector(".ph") : en.target; if (ph) ph.style.willChange = ""; } });
+    queueMotion();
+  }, { rootMargin: "60px 0px" }) : null;
   const motion = () => {
     motionRaf = 0;
-    const H = innerHeight, rs = motionFigs.map(f => f.getBoundingClientRect());
-    // all reads first (above), then all writes, so the layout is measured once per frame;
-    // will-change only on pieces near the screen (saves memory on phones)
-    motionFigs.forEach((f, i) => {
-      const r = rs[i], ph = f.classList.contains("fig") ? f.querySelector(".ph") : f, near = r.bottom >= -50 && r.top <= H + 50;
+    const H = innerHeight, list = motionIO ? [...motionNear] : motionFigs, rs = list.map(f => f.getBoundingClientRect());
+    // all reads first (above), then all writes, so the layout is measured once per frame
+    list.forEach((f, i) => {
+      const r = rs[i], ph = f.classList.contains("fig") ? f.querySelector(".ph") : f;
       if (!ph) return;
-      ph.style.willChange = near ? "transform,opacity" : "";
-      if (!near) return;
-      // 0 while the frame's top sits at the bottom edge, 1 once it has climbed 60% of the screen
-      const t = Math.min(1, Math.max(0, (H - r.top) / (H * .6))), e = 1 - (1 - t) ** 3, k = 1 - e, side = i % 2 ? -1 : 1;
-      ph.style.transform = k > .001 ? `perspective(1200px) translateY(${(k * 160).toFixed(1)}px) rotateX(${(k * 24).toFixed(2)}deg) rotate(${(k * 4 * side).toFixed(2)}deg) scale(${(1 - k * .08).toFixed(3)})` : "";
-      ph.style.opacity = (.25 + .75 * e).toFixed(3);
+      // Calm entrance (Felipe, Dec 21 2026: "muito suave ... focar só no conteúdo"): 0 while the frame's top sits at the
+      // bottom edge, 1 once it has climbed 20% of the screen, so a piece is still and sharp before the eye reaches it.
+      // A short rise and a fade only: no tilt, turn or scale (the Nov 16 2026 version tilted 24° over 60% of the screen).
+      const t = Math.min(1, Math.max(0, (H - r.top) / (H * .2))), e = 1 - (1 - t) ** 3, k = 1 - e;
+      ph.style.willChange = k > .001 ? "transform,opacity" : "";
+      ph.style.transform = k > .001 ? `translate3d(0,${(k * 24).toFixed(1)}px,0)` : "";
+      ph.style.opacity = k > .001 ? (.6 + .4 * e).toFixed(3) : "";
     });
   };
   const queueMotion = () => { if (motionFigs.length && !motionRaf) motionRaf = requestAnimationFrame(motion); };
@@ -2149,6 +2165,7 @@
     // Ramón and DISORD/AIR build their own blocks: their pieces rise the same way (Felipe, Dec 5 2026: "sim"). Pieces that
     // already move with the pointer (DISORD/AIR's hand and 3D logo) and the boards behind "See the boards" stay as they are.
     motionFigs = on ? [...caseEl.querySelectorAll(`.case-gallery .fig, ${MOTION_CUSTOM}`)] : [];
+    if (motionIO) { motionIO.disconnect(); motionNear.clear(); motionFigs.forEach(f => motionIO.observe(f)); }
     queueMotion();
   }
 
@@ -2185,21 +2202,27 @@
   const ruleSelector = ".sub-list, .sub, .ab, .ab-row, .ab-end, .chap:not(.tr), .pair.ch, .trilho, .case-sheet, .case-meta, .case-stats, .roll-head, .word-entry, .swap-ba, .globo-palette, .case-neighbor, .case-episode-link, .rooms-tabs, .index, .index a, .services, .services li";
   let homeRules = [], caseRules = [], rulesRaf = 0;
   const RULE_MS = 950;
+  // Reads every element's borders first, then writes, so the page's style is worked out once instead of once per line
+  // (Dec 21 2026 smoothness pass; it was ~160 ms on a slow phone)
   const collectRules = root => {
     if (reduced) return [];
-    return [...root.querySelectorAll(ruleSelector)].flatMap(el => {
-      if (el.dataset.ruled) return [];
-      const cs = getComputedStyle(el), edges = [];
-      for (const edge of ["top", "bottom"]) {
-        const width = cs.getPropertyValue(`border-${edge}-width`);
-        const color = cs.getPropertyValue(`border-${edge}-color`);
+    const els = [...root.querySelectorAll(ruleSelector)].filter(el => !el.dataset.ruled);
+    const reads = els.map(el => {
+      const cs = getComputedStyle(el);
+      return ["top", "bottom"].map(edge => {
+        const width = cs.getPropertyValue(`border-${edge}-width`), color = cs.getPropertyValue(`border-${edge}-color`);
         const on = parseFloat(width) > 0 && cs.getPropertyValue(`border-${edge}-style`) !== "none" && color !== "transparent" && !color.endsWith(", 0)");
-        if (on) edges.push(edge);
+        return { edge, width, color, on };
+      });
+    });
+    return els.flatMap((el, i) => {
+      const edges = reads[i].filter(r => r.on).map(r => r.edge);
+      if (!edges.length) return [];
+      reads[i].forEach(({ edge, width, color, on }) => {
         el.style.setProperty(`--rule-${edge}-color`, on ? color : "transparent");
         el.style.setProperty(`--rule-${edge}-width`, on ? width : "0px");
         el.style.setProperty(`--rule-${edge}-progress`, "0%");
-      }
-      if (!edges.length) { ["top", "bottom"].forEach(e => ["color", "width", "progress"].forEach(k => el.style.removeProperty(`--rule-${e}-${k}`))); return []; }
+      });
       el.dataset.ruled = "1";
       el.classList.add("scroll-rule", ...edges.map(edge => `scroll-rule-${edge}`));
       return [{ el, edges, drawn: new Set() }];
@@ -2245,10 +2268,23 @@
   // Films play muted while on screen and pause when they leave. Every film has Play/Pause and Sound;
   // sound is one film at a time. Pausing by hand keeps it paused until the visitor plays it again.
   // Live embeds: scale the desktop-size frame to the width of its box
-  let embedRO = null;
+  // Smoothness pass (Dec 21 2026): a live page costs as much as a second site (the ANTI landing took ~95% of a phone's
+  // processor), so it runs only while it is on screen (loaded within a screen of view, unloaded once far away) and never
+  // on phones, where the print shows instead and a tap opens the page itself.
+  let embedRO = null, embedIO = null;
+  const liveEmbeds = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)").matches;
   function setupEmbeds() {
     if (embedRO) embedRO.disconnect();
+    if (embedIO) embedIO.disconnect();
     const frames = caseEl.querySelectorAll(".embed iframe");
+    if (frames.length && liveEmbeds && "IntersectionObserver" in window) {
+      embedIO = new IntersectionObserver(es => es.forEach(e => {
+        const f = e.target.querySelector("iframe");
+        if (e.isIntersecting) { if (f.dataset.live !== "1") { f.dataset.live = "1"; f.src = f.dataset.src; } }
+        else if (f.dataset.live === "1") { f.dataset.live = "0"; f.src = "about:blank"; }
+      }), { rootMargin: "100% 0px" });
+      frames.forEach(f => embedIO.observe(f.parentElement));
+    }
     if (!frames.length || !window.ResizeObserver) return;
     embedRO = new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector("iframe"); f.style.setProperty("--s", e.contentRect.width / f.width); }));
     frames.forEach(f => embedRO.observe(f.parentElement));
@@ -2495,12 +2531,12 @@
     const ease = "cubic-bezier(.7,0,.2,1)";
     const clip = `inset(${Math.max(0, r.top)}px ${Math.max(0, W - r.right)}px ${Math.max(0, H - r.bottom)}px ${Math.max(0, r.left)}px)`;
     const bg = (p.theme && p.theme.bg) || "#fff";
-    const a = veil.animate([{ clipPath: clip, background: getComputedStyle(veil).backgroundColor }, { clipPath: "inset(0px 0px 0px 0px)", background: bg }], { duration: 700, easing: ease, fill: "forwards" });
+    const a = veil.animate([{ clipPath: clip, background: getComputedStyle(veil).backgroundColor }, { clipPath: "inset(0px 0px 0px 0px)", background: bg }], { duration: 450, easing: ease, fill: "forwards" });
     a.finished
       .then(() => {
         grown = true;
         navigate(href(p));
-        return veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 60, easing: "ease-out", fill: "forwards" }).finished;
+        return veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: 40, easing: "ease-out", fill: "forwards" }).finished;
       })
       .catch(() => {})
       .finally(() => { veil.remove(); growing = false; grown = false; });
@@ -2528,12 +2564,12 @@
     document.body.append(layer);
     const box = (x, y, w, h) => ({ left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
     const a = layer.animate([box(r.left, r.top, r.width, r.height), box(0, 0, innerWidth, innerHeight)],
-      { duration: 900, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" });
+      { duration: 600, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" });
     a.finished
       .then(() => {
         grown = true;
         navigate(href(p));
-        return layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 80, easing: "ease-out", fill: "forwards" }).finished;
+        return layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, delay: 40, easing: "ease-out", fill: "forwards" }).finished;
       })
       .catch(() => {})
       .finally(() => { layer.remove(); growing = false; grown = false; });
@@ -2791,8 +2827,10 @@
   else quick();
   if (resumeY !== null) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    const back = () => requestAnimationFrame(() => { scrollTo({ top: +resumeY, behavior: "instant" }); lenisSync(); });
-    document.readyState === "complete" ? back() : addEventListener("load", back, { once: true });
+    // back at once (no top-then-jump after a language switch), and again once images have loaded, in case the page grew
+    const back = () => { scrollTo({ top: +resumeY, behavior: "instant" }); lenisSync(); };
+    back(); requestAnimationFrame(back);
+    if (document.readyState !== "complete") addEventListener("load", () => requestAnimationFrame(back), { once: true });
   }
   // ---------- Brand names that keep their own case (Felipe, Dec 21 2026: "ao invés de HOUSECALL PRO o correto é Housecall Pro") ----------
   // Many small labels are uppercase by CSS; these names are wrapped in .keep-case (text-transform: none) wherever they appear.

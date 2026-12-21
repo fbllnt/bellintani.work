@@ -14,7 +14,8 @@
   --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.11,.82,.39,.92);
-  --spring:cubic-bezier(.3,1.32,.5,1);
+  /* was an overshooting spring (.3,1.32,.5,1); calm ease-out since the Dec 21 2026 smoothness pass, nothing bounces */
+  --spring:cubic-bezier(.2,.8,.2,1);
   --over:cubic-bezier(.25,.1,.05,1.2);
   /* Grid (Oct 27 2026 review): 12 columns, one --gap between them, the same side margin left and right
      (16px on a phone up to 32px on a wide screen). Text blocks, meta, stats and images all snap to these columns. */
@@ -193,7 +194,6 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .fx-cascade .index .t{clip-path:inset(-1em -2em -.08em -2em)}
 .fx-cascade .index .ti{transform:translateY(105%);transition:transform 1s var(--ease) calc(var(--i,0) * 70ms)}
 .fx-cascade .index a > .mono,.fx-cascade .index .k{opacity:0;transition:opacity .6s ease calc(var(--i,0) * 70ms + 250ms)}
-.fx-cascade .index a{transition:padding .5s var(--ease)}
 .fx-cascade .index.in .ti{transform:none}
 .fx-cascade .index.in a > .mono,.fx-cascade .index.in .k{opacity:1}
 /* 2. Hover: the title slides further on a spring; number and tags stay put */
@@ -505,7 +505,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .ball.on{opacity:1}
 .ball.press{scale:.7}
 /* Over a film roll (Lomography) the ball grows into a drag handle with a label */
-.ball{display:grid;place-items:center;transition:opacity .2s,scale .35s var(--spring),width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring)}
+.ball{display:grid;place-items:center;transition:opacity .2s,scale .2s var(--spring)}
 .ball::after{content:attr(data-label);font:400 10px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transition:opacity .2s}
 .ball.accent ~ .ball-tag{color:var(--bg)}
 /* Over a roll / 360° viewer the ball stays 11px; the "← Drag →" label rides in the .ball-tag chip (Felipe, Nov 1 2026) */
@@ -629,9 +629,9 @@ button.arw.close .arw-i{width:14px;height:14px}
 
 /* Content motion: frames rise tilted in 3D and flatten as they enter (scroll-linked), photos drift inside them, text lines rise */
 .case.motion :is(.case-gallery .fig .ph,.rv-camera,.rv-lockup,.rv-triptych,.rv-phone-figure,.rv-mockup,.dis-frame-stack,.dis-post){transform-origin:50% 100%}/* will-change is set by main.js only on pieces near the screen */
-.case.motion .ltext{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1.2s var(--ease)}
+.case.motion .ltext{opacity:0;transform:translateY(16px);transition:opacity .4s ease-out,transform .5s var(--ease)}
 .case.motion .ltext.in{opacity:1;transform:none}
-.case.motion .chap{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1.2s var(--ease)}
+.case.motion .chap{opacity:0;transform:translateY(16px);transition:opacity .4s ease-out,transform .5s var(--ease)}
 .case.motion .chap.in{opacity:1;transform:none}
 
 /* Strip: items share one height, widths follow their aspect ratios; on phones it wraps two per row */
@@ -1653,3 +1653,17 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
   .vctl button{position:relative;padding:10px 12px}
   .vctl button::before{content:"";position:absolute;inset:0 0 -10px 0}
 }
+
+/* Smoothness pass (Felipe, Dec 21 2026: "muito suave ... focar só no conteúdo"; Revisão 2). One timing scale for the
+   site's chrome: 150ms hover, 200ms small open/close, 300ms bigger moves; ease-out, no overshoot. Signature moments
+   (intro, the list's entrance, the case wipe, Let's talk) keep their own timing. */
+:root{--t-hover:.15s;--t-small:.2s;--t-big:.3s}
+.langs::before{transition-duration:var(--t-small)}
+.c-x .arw-i{transition-duration:var(--t-small)}
+.swap > span{transition-duration:var(--t-big)}
+@media (hover:hover) and (pointer:fine){.fx-hover .index .t{transition-duration:var(--t-big)}}
+.arw-i{transition-duration:var(--t-small)}
+/* Language switch crossfade (main.js skips it for every other navigation) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
