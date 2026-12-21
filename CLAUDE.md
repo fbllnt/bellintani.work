@@ -42,6 +42,23 @@ bellintani.work/__visitas in Felipe's remembered browser only. Claude can query 
 worker/visits.js, same skip rules, so Felipe's own browser is never counted); the dashboard setting for the site must stay
 on "Enable with JS Snippet installation" (automatic injection would count him again and drop EU visitors).
 
+## Résumé downloads (Felipe, Dec 21 2026: "um link para baixar o meu currículo nas versões disponíveis e mantenha eles sempre atualizados")
+
+The home (a quiet line under the intro), the footer contact row and the About "Contact" block link the PDFs in `cv/`:
+`Felipe_Bellintani_Resume_EN.pdf`, `Felipe_Bellintani_Curriculo_PT.pdf` and `Felipe_Bellintani_Selected_Work.pdf` (home only).
+They are byte-for-byte copies of the files in the project files folder `carreira/` (the career hub uses the same ones).
+Names never change, so the links never change. WHENEVER a CV in `carreira/` is updated: `sh tools/sync-cv.sh`, commit,
+push to main (no preview needed), then download each PDF from the live site through /2027_ and compare its sha256 with
+`carreira/`. Data in `cv` / `workPdf` of content.js. Tailored per-job CVs (e.g. Resume_Clara) and the superseded
+Senior_Brand_Visual_Designer_Resume stay off the site. The PDFs sit behind the password like everything else (/2027_ opens them).
+
+## Result and AI lines (Felipe, Dec 21 2026)
+
+A case (or sub-case) may end with `result: { en, pt }` (role · what shipped · a number) and `aiNote: { en, pt }` (what the
+AI did), rendered by `outro()` in main.js as `.case-outro` after the gallery. Only cases with a real number get a result
+line; the rest have none on purpose (Felipe: "o visual/design é o mais relevante"). AI tools (`*`) only where he used AI:
+Ramón, SCRV, DMA, CoreHi and Logofolio used none (Dec 21 2026), so they are out of the AI filter. Never list Meta as a client.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by
@@ -200,7 +217,7 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
   Supawvisor (fine engraving) left as it was.
 - Logos project (`layout: "logos"`): every logo file must be pure black #000000 on a transparent background
   (PNG or SVG, trimmed). Check each upload and correct off-blacks such as #231F20 before adding it.
-- Typefaces: Figtree (display) and JetBrains Mono (small copy / body). White page, black type, blue accents.
+- Typefaces: Fraunces (OFL, self-hosted in fonts/, light 300/350 with optical size, sentence case, accent words italic) for titles, headlines, numbers and the work list since Dec 21 2026 (Felipe chose it over Instrument Serif, kept on branch rascunho/tipo-a); the home name BELLINTANI® too (Felipe, Dec 21 2026; pinned at opsz 144 so the fit-to-width measure stays linear); the footer Let's talk too (Felipe, Dec 21 2026: "ajuste a fonte do let's talk para a mesma dos títulos"; sentence case, sized up to keep filling the width); Figtree stays on the intro, menu, corners and filters; JetBrains Mono for small copy / body. The `--serif` block is at the end of style.css. White page, black type, blue accents.
   More blue (Felipe, Dec 5 2026): the site blue marks clickable things at rest too: case-row +, previous/next labels
   and arrows, the soundtrack invite, blue strike on list hover (end of style.css). Corners stay white/difference.
 - Colour rule (Felipe, Oct 29 2026): highlights and hovers use the project's own contrast colour (theme `accent`).
@@ -234,6 +251,13 @@ First use: the footer's LET'S TALK (Dec 21 2026): blocks pour down column by col
 falling, white once landed, then the real letters take over; tied to the scroll, only inside the footer (never over the
 About), still with reduced motion. Code: the "typographic waterfall" block after the contact links in main.js, `.ft-*` in
 style.css. The Dec 20 letter-by-letter rise it replaced was judged not notable enough. Reuse this language for other big type moves.
+Dec 21 2026, later (Felipe: "vamos fazer a animação usando cada letra como um bloco"): the footer now pours whole letters,
+each letter one block on smooth-noise timing, blue with a short blue stream (text-shadow echoes) while falling, white once
+landed, clipped to the footer. The splitting code ("dividir algo em várias partes menores", Felipe asked to keep it for
+other moments) lives in js/v2/blocks.js (`window.BWBlocks`: fromText, fromImage, sample, pour, noise); not loaded by
+index.html until a page needs it.
+The same letter pour on the work list titles was tried the same day (branch rascunho/lista-cascata, preview only) and
+rejected (Felipe: "não publicar a lista, não gostei"): keep the list's own entrance; don't bring it back unless he asks.
 
 ## v2 motion and media tools (Nov 16 2026; references buck.co, santalarch.com, dennypratama.com)
 

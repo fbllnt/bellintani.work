@@ -8,6 +8,14 @@ window.SITE = {
     { label: "Instagram", url: "https://www.instagram.com/bllnt_/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/fbellintani/" },
   ],
+  // Résumé downloads (Felipe, Dec 21 2026: "um link para baixar o meu currículo nas versões disponíveis").
+  // The files in cv/ are byte-for-byte copies of /mnt/project-files/carreira/ (same names): when a CV changes there,
+  // copy it here with the same name and publish (see CLAUDE.md "Résumé downloads"). Fixed names = the links never change.
+  cv: [
+    { file: "cv/Felipe_Bellintani_Resume_EN.pdf", short: "EN", label: { en: "English", pt: "Inglês" }, lang: "en" },
+    { file: "cv/Felipe_Bellintani_Curriculo_PT.pdf", short: "PT", label: { en: "Portuguese", pt: "Português" }, lang: "pt-BR" },
+  ],
+  workPdf: { file: "cv/Felipe_Bellintani_Selected_Work.pdf", label: { en: "Selected work", pt: "Trabalhos selecionados" } },
   tagline: {
     en: "Senior Brand & Visual Designer", // name removed (Felipe, Dec 20 2026)
     pt: "Designer de marca e visual sênior",
@@ -42,8 +50,8 @@ window.SITE = {
   // value; `flow: true` runs single values as one line of text. `placeholder: true` marks unfinished blocks.
   about: {
     intro: {
-      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Multidisciplinary designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Today I design B2B Tech/SaaS campaigns and build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
-      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Designer multidisciplinar e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Hoje desenho campanhas B2B de Tech/SaaS e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
+      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Senior Brand & Visual Designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Today I design B2B Tech/SaaS campaigns and build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
+      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Brand & Visual Designer Sênior e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Hoje desenho campanhas B2B de Tech/SaaS e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -52,13 +60,13 @@ window.SITE = {
         { role: "Senior Brand Designer", name: "JBS", years: "2021 — 2023" },
         { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
         { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
-        { role: "Senior Integrated Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
+        { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
         { role: "Head of Art", name: "BETC Havas (EuroRSCG 4D)", years: "2011 — 2012" },
         { role: "Interactive Art Director", name: "AgênciaClick", years: "2009 — 2010" },
         { role: "Interactive Art Director", name: "Wunderman Thompson", years: "2007 — 2009" },
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
-        "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Meta", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
+        "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
         "Land Rover", "Nokia", "Philips", "FIAT", "TIM", "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
         "Housecall Pro", "The Home Depot", "ANTI Creative Finance", "SCRV.ag",
       ] },
@@ -82,6 +90,8 @@ window.SITE = {
         { role: "Email", name: "felipe@bellintani.work", url: "mailto:felipe@bellintani.work" },
         { role: "Instagram", name: "@bllnt_", url: "https://www.instagram.com/bllnt_/" },
         { role: "LinkedIn", name: "in/fbellintani", url: "https://www.linkedin.com/in/fbellintani/" },
+        { role: { en: "Résumé · PDF", pt: "Currículo · PDF" }, name: { en: "English", pt: "Inglês" }, url: "cv/Felipe_Bellintani_Resume_EN.pdf" },
+        { role: { en: "Résumé · PDF", pt: "Currículo · PDF" }, name: { en: "Portuguese", pt: "Português" }, url: "cv/Felipe_Bellintani_Curriculo_PT.pdf" },
       ] },
     ],
     end: { en: "No pixels were harmed in the making of this portfolio.", pt: "Nenhum pixel foi ferido durante a produção deste portfólio." },
@@ -100,9 +110,9 @@ window.SITE = {
       placeholder: "Placeholder", missing: "Missing",
       placeholderText: "Placeholder text. Replace with the project story: the brief, the idea, and what was made.",
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
-      fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
+      fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
-      copyEmail: "Copy email", copied: "Copied",
+      copyEmail: "Copy email", copied: "Copied", cvTitle: "Résumé · PDF", cvShort: "Résumé", workPdfShort: "Selected work · PDF",
       description: "Felipe Bellintani — Senior Brand & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
     },
     pt: {
@@ -116,9 +126,9 @@ window.SITE = {
       placeholder: "Provisório", missing: "Falta",
       placeholderText: "Texto provisório. Aqui entra a história do projeto: o briefing, a ideia e o que saiu dele.",
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
-      fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
+      fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
-      copyEmail: "Copiar e-mail", copied: "Copiado",
+      copyEmail: "Copiar e-mail", copied: "Copiado", cvTitle: "Currículo · PDF", cvShort: "Currículo", workPdfShort: "Trabalhos selecionados · PDF",
       description: "Felipe Bellintani — Designer de marca e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
     },
   },
@@ -151,7 +161,7 @@ window.SITE = {
       type: "branding",
       client: "Globo",
       year: "2014 — 2018",
-      role: { en: "Lead Designer / Head of Art / Illustrator / Senior Multidisciplinary Designer", pt: "Lead Designer / Head of Art / Ilustrador / Designer multidisciplinar sênior" },
+      role: { en: "Lead Designer / Head of Art", pt: "Lead Designer / Head of Art" },
       scope: { en: "Branding // On air // Streaming", pt: "Branding // On air // Streaming" },
       sector: { en: "TV broadcaster", pt: "Emissora de TV" },
       tags: { en: ["Branding", "OnAir", "Motion", "Streaming"], pt: ["Branding", "OnAir", "Motion", "Streaming"] },
@@ -195,7 +205,7 @@ window.SITE = {
             { role: { en: "Signage", pt: "Sinalização" }, name: "Estúdio Sílvia Girão" },
           ],
           year: "2014 — 2018",
-          role: { en: "Lead Designer / Head of Art / Illustrator / Senior Multidisciplinary Designer", pt: "Lead Designer / Head of Art / Ilustrador / Designer multidisciplinar sênior" },
+          role: { en: "Lead Designer / Head of Art", pt: "Lead Designer / Head of Art" },
           scope: { en: "Branding // Rebrand // Motion", pt: "Branding // Rebranding // Motion" },
           sector: { en: "TV broadcaster", pt: "Emissora de TV" },
           deliverables: { en: "Design system, colors and gradients, type family, show identities, openings and vignettes", pt: "Sistema de design, cores e degradês, família tipográfica, identidades de programas, aberturas e vinhetas" },
@@ -260,7 +270,7 @@ window.SITE = {
             { src: "images/globo/chamada-logo.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "Tonight on Globo — news, drama, sport and the network signature", pt: "Hoje na Globo — jornalismo, novela, esporte e a assinatura da emissora" } },
             { grid: "trilho", chapter: { en: "08 · On-air studies", pt: "08 · Estudos on air" }, kicker: { en: "4 routes", pt: "4 caminhos" },
               head: { en: "One promo, *four routes.*", pt: "Uma chamada, *quatro caminhos.*" },
-              text: { en: "One promo, drawn four ways: the gradient over the image (the films above), vertical color bands, sliding panels and a typographic route. Click or use the arrows to flip through each album.", pt: "A mesma chamada, desenhada de quatro jeitos: o degradê sobre a imagem (os filmes lá em cima), faixas verticais de cor, painéis deslizantes e um caminho tipográfico. Clique ou use as setas pra folhear cada álbum." },
+              text: { en: "One promo, drawn four ways: the gradient over the image (the films above), vertical color bands, sliding panels and a typographic route. Click or use the arrows to flip through each album.", pt: "A mesma chamada, desenhada de quatro jeitos: o degradê sobre a imagem (os filmes lá em cima), faixas verticais de cor, painéis deslizantes e um caminho tipográfico. Clica ou usa as setas pra folhear cada álbum." },
               pills: [{ en: "*1 · Gradient", pt: "*1 · Degradê" }, { en: "2 · Bands", pt: "2 · Faixas" }, { en: "3 · Panels", pt: "3 · Painéis" }, { en: "4 · Type", pt: "4 · Tipográfico" }] },
             { text: { en: "Route 1 — Gradient", pt: "Caminho 1 — Degradê" }, col: 1, span: 12 },
             { flip: [
@@ -610,7 +620,7 @@ window.SITE = {
         { video: "images/tela-quente/abertura-anterior.mp4", webm: "images/tela-quente/abertura-anterior.webm", poster: "images/tela-quente/abertura-anterior-poster.jpg", ar: "16/9", col: 6, span: 7, caption: { en: "The previous opening, red and silver — reference", pt: "A abertura anterior, vermelha e prateada — referência" } },
         { chapter: { en: "02 · Concept", pt: "02 · Conceito" }, kicker: { en: "White, 3D and color", pt: "Branco, 3D e cor" },
           head: { en: "All white, and the screens *in rainbow.*", pt: "Tudo branco, e as telas *em arco-íris.*" },
-          text: { en: "The letters became white 3D blocks and the screens of the E got their color back, in a parallel with the LGBT rainbow flag, a conversation also happening at the time.", pt: "As letras viraram blocos brancos em 3D e as telas do E ganharam cor de novo, num paralelo com a bandeira LGBT do arco-íris, uma conversa que também estava rolando na época." },
+          text: { en: "The letters became white 3D blocks and the screens of the E got their color back, in a parallel with the LGBT rainbow flag, a conversation also happening at the time.", pt: "As letras viraram blocos brancos em 3D e as telas do E ganharam cor de novo, num paralelo com a bandeira LGBTQIA+ do arco-íris, uma conversa que também estava rolando na época." },
           pills: [{ en: "White", pt: "Branco" }, "3D", { en: "*Colored screens", pt: "*Telas coloridas" }, { en: "Rainbow", pt: "Arco-íris" }] },
         { src: "images/tela-quente/cover.jpg", ar: "2000/1124", col: 1, span: 12, caption: { en: "The new logo, white 3D with the rainbow screens", pt: "O novo logo, 3D branco com as telas em arco-íris" } },
         { chapter: { en: "03 · Opening", pt: "03 · Abertura" }, kicker: { en: "The final opening", pt: "A abertura final" },
@@ -639,6 +649,9 @@ window.SITE = {
     // Curated work order (Oct 28 2026): brand and campaign work first, alternating disciplines; Logofolio last. Navigation follows this list.
     {
       title: "Seja ANTI",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      aiNote: { en: "Concept explored in Midjourney; the main material and every hero made in FLORA with Claude Code, and the whole rollout built in Claude Code", pt: "Conceito explorado no Midjourney; o material principal e todos os heroes feitos no FLORA com Claude Code, e todo o desdobramento em Claude Code" },
+      result: { en: "Lead Designer & Art Director · activation, films, posters, social and landing page · 23 posters, 117 social statics, 4 films", pt: "Lead Designer e Diretor de Arte · ativação, filmes, pôsteres, social e landing page · 23 pôsteres, 117 posts estáticos, 4 filmes" },
       track: { id: "59WN2psjkt1tyaxjspN8fp", name: "Killing In The Name", by: "Rage Against The Machine" },
       type: "campaign",
       client: "ANTI Creative Finance",
@@ -701,7 +714,7 @@ window.SITE = {
           head: { en: "A landing page that counts the *wait.*", pt: "Uma landing page que conta a *espera.*" } },
         { embed: { url: "https://naoespere.sejaanti.com.br", src: "embeds/anti/index.html", w: 1440, h: 900 }, poster: "images/anti/site-espere.jpg", col: 1, span: 12, featureWide: true,
           side: { video: "images/anti/film-ccsp.mp4", poster: "images/anti/film-ccsp-poster.jpg", ar: "9/16", caption: { en: "Backstage — ANTI at the CCSP festival", pt: "Bastidores — ANTI no festival do CCSP" } },
-          caption: { en: "Landing page, live — click to open the site", pt: "Landing page no ar — clique para abrir o site" } },
+          caption: { en: "Landing page, live — click to open the site", pt: "Landing page no ar — clica pra abrir o site" } },
         { chapter: { en: "05 · Films", pt: "05 · Filmes" }, kicker: { en: "4 films", pt: "4 filmes" },
           head: { en: "The same wait, *in motion.*", pt: "A mesma espera, *em movimento.*" } },
         // 2×2, yellow and red on the diagonal; each film starts at a different point so the four never look in sync
@@ -742,7 +755,7 @@ window.SITE = {
         ]
       },
       "tools": [
-        "*Flora.AI"
+        "Adobe CC"
       ],
       "image": "images/ramon/cover-bubble-hd.jpg", // Felipe, Dec 21 2026: the bubble-gum portrait is the cover (the B&W fence photo was tried first); rebuilt from photo-01 and upscaled 2x with EDSR to 2500 px
       "layout": "ramon",
@@ -777,7 +790,7 @@ window.SITE = {
       tags: { en: ["Rebranding", "Positioning", "BrandContent"], pt: ["Rebranding", "Posicionamento", "ConteúdoDeMarca"] },
       // SCRV's own code: Deep Black page, Hey Grey type, Red Fuse accent
       theme: { bg: "#000000", fg: "#c2cec9", mute: "#7f8a86", line: "#2a2e2c", panel: "#111111", accent: "#f61009" },
-      tools: ["Adobe CC", "*Midjourney", "*Flora.AI"],
+      tools: ["Adobe CC"],
       image: "images/scriva/cover.jpg",
       summary: {
         en: "Rebranding for SCRV.ag, an agency that only posts when it makes sense. Think (+), create (×), position (✱): three verbs, three marks that together make the asterisk. Red Fuse, Deep Black and Hey Grey, in Mango Grotesque and Space Mono.",
@@ -849,6 +862,9 @@ window.SITE = {
         {
           // Full name "Top 50 Unforgettable Home Service Brand Names"; under the Housecall Pro umbrella it is "Top 50 Brands" (Felipe, Nov 13 2026)
           slug: "top-50",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Campaign logo, AI van and films, social and kit · 1,340 names submitted, 460+ in the first 6 hours", pt: "Logo da campanha, van e filmes com IA, social e kit · 1.340 nomes inscritos, mais de 460 nas primeiras 6 horas" },
+          aiNote: { en: "Logo, vans and films made with AI in FLORA", pt: "Logo, vans e filmes feitos com IA no FLORA" },
           title: "Top 50 Brands",
           type: "campaign",
           year: "2026",
@@ -924,6 +940,8 @@ window.SITE = {
           // The Home Depot × Housecall Pro: paid launch creative for the Pro Business Hub app (Felipe's Behance panels, Nov 13 2026).
           // It wears the material's own look: the panels' warm grey page, near-black ink and Home Depot orange.
           slug: "the-home-depot-pilot",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Lead designer on the paid creative · 30 ad units in 10 formats, 17 days from first concept to sign-off", pt: "Designer líder da mídia paga · 30 peças em 10 formatos, 17 dias do primeiro conceito à aprovação" },
           title: "The Home Depot (Pilot)",
           type: "campaign",
           year: "2026",
@@ -1005,6 +1023,9 @@ window.SITE = {
           // `comingSoon` keeps it locked on the public site ("Coming soon" row) until Felipe releases it, likely on Black Friday.
           // Everything here comes from the approved set (shared Final folder, approved Nov 13 2026) and the project's own rounds.
           slug: "holidays",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Layout system and production · 65 approved files across four moments", pt: "Sistema de layout e produção · 65 arquivos aprovados em quatro momentos" },
+          aiNote: { en: "Rollout and variations of the pieces made with FLORA and Claude Code", pt: "Desdobramento e variações das peças feitos com FLORA e Claude Code" },
           title: "Black Friday & More",
           // Unlocks by itself on Thursday Nov 26 2026, 00:00 São Paulo, the day before Black Friday (Felipe, Nov 19 2026)
           comingSoon: "2026-11-26T00:00:00-03:00",
@@ -1102,6 +1123,9 @@ window.SITE = {
           // Organic social, Apr 2026 on (Felipe's case pages, Nov 13 2026). It is the Housecall Pro brand itself
           // (Denim + Golden Hour), so it keeps the brand page's colours.
           slug: "social-media",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Owner of organic social design · 61 deliverables in July, up from 9 in April", pt: "Responsável pelo design de social orgânico · 61 entregas em julho, contra 9 em abril" },
+          aiNote: { en: "A Claude skill and a Photoshop script turn one calendar row into a five-slide carousel; a designer reviews every one", pt: "Uma skill do Claude e um script de Photoshop transformam uma linha do calendário num carrossel de cinco slides; um designer revisa cada um" },
           title: "Social Media",
           type: "campaign",
           year: "2026",
@@ -1270,6 +1294,9 @@ window.SITE = {
       cases: [
         {
           slug: "wait",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Ideation, vibe coding and art direction · 51 drawings, a 5:55 film, under $4 in drawings", pt: "Ideação, vibe coding e direção de arte · 51 desenhos, um filme de 5:55, menos de US$ 4 em desenhos" },
+          aiNote: { en: "Every drawing made in FLORA with Seedream 5.5; the engine that draws the film written with Claude Code", pt: "Todos os desenhos feitos no FLORA com Seedream 5.5; o motor que desenha o filme foi escrito com Claude Code" },
           title: { en: "Wait — M83", pt: "Wait — M83" },
           track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
           type: "motion",
@@ -1346,7 +1373,7 @@ window.SITE = {
       deliverables: { en: "Monogram, logo system, palette, typography, pattern, brandbook, launch campaign, stationery and merchandise", pt: "Monograma, sistema de logos, paleta, tipografia, padrão, brandbook, campanha de lançamento, papelaria e brindes" },
       tags: { en: ["Branding", "VisualSystem", "Brandbook", "Launch"], pt: ["Branding", "SistemaVisual", "Brandbook", "Lançamento"] },
       // Felipe, Nov 13 2026: done alone; the academy launched and became the base for all of JBS's digital initiatives (incl. Seara Minha Receita, a case still to come). Photo scenes are Flora mockups; Felipe, Nov 15 2026: never say "mockup" in site text.
-      tools: ["Adobe CC", "*Flora.AI"],
+      tools: ["Adobe CC"],
       image: "images/dma/mockup-mural.jpg",
       hero: "bleed",
       heroAr: "2500/1061",
@@ -1417,13 +1444,10 @@ window.SITE = {
         { src: "images/dma/cracha-pessoa.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "Badge in use", pt: "Crachá em uso" } },
         { src: "images/dma/mockup-tote-final.jpg", ar: "2000/2000", col: 1, span: 12, caption: { en: "Tote bag", pt: "Sacola" } },
         { src: "images/dma/totes-4.jpg", ar: "1996/691", col: 1, span: 12, caption: { en: "Bags", pt: "Sacolas" } },
-        { src: "images/dma/stickers-pins.jpg", ar: "1944/1014", col: 1, span: 12, caption: { en: "Stickers and pins", pt: "Adesivos e bottons" } },
         { src: "images/dma/mockup-deskpad.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Desk mat, 90 × 40 cm", pt: "Mousepad, 90 × 40 cm" } },
         { src: "images/dma/gamer-pads.jpg", ar: "2000/930", col: 1, span: 12, caption: { en: "Desk mats", pt: "Mousepads" } },
         { src: "images/dma/mockup-phonecase.jpg", ar: "1600/1986", col: 1, span: 6, caption: { en: "Phone case", pt: "Capinha" } },
         { src: "images/dma/mockup-bottle.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "Bottle", pt: "Garrafa" } },
-        { src: "images/dma/mockup-powerbank.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Power bank", pt: "Power bank" } },
-        { src: "images/dma/posters-wall.jpg", ar: "2000/900", col: 1, span: 12, caption: { en: "Posters", pt: "Pôsteres" } },
       ],
     },
     {
@@ -1497,6 +1521,8 @@ window.SITE = {
     },
     {
       title: "CoreHi",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      result: { en: "Research, strategy and design · 3 lockups, 2 typefaces, 8 colors", pt: "Pesquisa, estratégia e design · 3 assinaturas, 2 tipografias, 8 cores" },
       track: { id: "5BXBi5pLeJhblMVH2ltjpl", name: "Computer Love", by: "Kraftwerk" },
       type: "branding",
       client: "CoreHuman Intelligence",
@@ -1508,7 +1534,7 @@ window.SITE = {
       tags: { en: ["BrandIdentity", "Logo", "Brandbook"], pt: ["IdentidadeDeMarca", "Logo", "Brandbook"] },
       // White page; the core red is the only accent
       theme: { accent: "#ea1e2a", accentText: "#d01436" },
-      tools: ["Adobe CC", "*Flora.AI"],
+      tools: ["Adobe CC"],
       image: "images/corehi/tote.jpg",
       hero: "bleed",
       heroAr: "16/9",
@@ -1598,6 +1624,8 @@ window.SITE = {
     },
     {
       title: "Adidas 60",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      aiNote: { en: "Studies, storyboards and tests made with AI, towards a finished film", pt: "Estudos, storyboards e testes feitos com IA, a caminho de um filme finalizado" },
       track: { id: "04HOx7AhRXimqJETzRRAS9", name: "Filho Maravilha (Fio Maravilha)", by: "Jorge Ben Jor" },
       type: "motion",
       client: "Adidas",
@@ -2023,14 +2051,14 @@ window.SITE = {
         {"src":"images/carbono/clean-04.jpg","ar":"2000/1125","caption":{"en":"The concept: renewal and new energy","pt":"O conceito: renovação e novo ânimo"},"col":1,"span":6},
         {"src":"images/carbono/clean-05.jpg","ar":"2000/1125","caption":{"en":"Shall we open the window?","pt":"Vamos abrir a janela?"},"span":6},
         {"src":"images/carbono/clean-02.jpg","ar":"2000/1125","caption":{"en":"Carbono Box · negative mark","pt":"Carbono Box · marca negativa"},"col":1,"span":12},
-        {"chapter":{"en":"02 · The system","pt":"02 · O sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta."}},
+        {"chapter":{"en":"02 · The system","pt":"02 · O sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimenta a paleta."}},
         {"cbPalette":true},
         {"loop":{"frames":["images/carbono/clean-06.jpg","images/carbono/clean-07.jpg","images/carbono/clean-08.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Motion study · the first window opens","pt":"Estudo de movimento · a primeira janela se abre"},"col":1,"span":12},
         {"src":"images/carbono/clean-09.jpg","ar":"2000/1125","caption":{"en":"The frame meets typography","pt":"A moldura encontra a tipografia"},"col":1,"span":12},
         {"src":"images/carbono/clean-10.jpg","ar":"2000/1125","caption":{"en":"Color studies","pt":"Estudos de cor"},"col":1,"span":4},
         {"src":"images/carbono/clean-11.jpg","ar":"2000/1125","caption":{"en":"Earthy color palette","pt":"Paleta de tons terrosos"},"span":4},
         {"src":"images/carbono/clean-12.jpg","ar":"2000/1125","caption":{"en":"A palette drawn from the product","pt":"Uma paleta que vem do produto"},"span":4},
-        {"chapter":{"en":"03 · Social","pt":"03 · Social"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterne a visualização para comparar o feed original e os dois caminhos visuais."}},
+        {"chapter":{"en":"03 · Social","pt":"03 · Social"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterna a visualização para comparar o feed original e os dois caminhos visuais."}},
         {"cbFeed":true},
         {"src":"images/carbono/clean-14-new.jpg","ar":"2000/1125","caption":{"en":"Instagram · communication direction","pt":"Instagram · direção da comunicação"},"col":1,"span":12},
         {"src":"images/carbono/clean-15.jpg","ar":"2000/1125","caption":{"en":"Feed 01 · before and after","pt":"Feed 01 · antes e depois"},"col":1,"span":6},
@@ -2056,7 +2084,6 @@ window.SITE = {
     // Logofolio, then Concepts & KVs (Felipe, Dec 5 2026: the new area goes right after the Logofolio).
     {
       title: "Logofolio",
-      tools: ["*AI"],
       track: { id: "6hHc7Pks7wtBIW8Z6A0iFq", name: "Blue Monday", by: "New Order" },
       scope: { en: "Logo design // Brand identity", pt: "Design de logotipo // Identidade de marca" },
       summary: {
@@ -2270,7 +2297,7 @@ window.SITE.disorder = {
     },
     "deckIntro": {
       "en": "A bad review. A new name. Nine original pages and the review clipping that connects them. Move through the story, one sleeve at a time.",
-      "pt": "Uma crítica ruim. Um novo nome. Nove páginas originais e o recorte da crítica que liga essa história. Passe por ela como quem escolhe o próximo disco."
+      "pt": "Uma crítica ruim. Um novo nome. Nove páginas originais e o recorte da crítica que liga essa história. Passa por ela como quem escolhe o próximo disco."
     },
     "mix": {
       "en": "Mix transitions",
@@ -2298,7 +2325,7 @@ window.SITE.disorder = {
     },
     "storyInvite": {
       "en": "Take the story out of the phone.",
-      "pt": "Tire a história de dentro do celular."
+      "pt": "Tira a história de dentro do celular."
     },
     "storyHelp": {
       "en": "Tap the Daft Punk cover on the phone, or open it here.",
@@ -3038,7 +3065,7 @@ window.SITE.carbono = {
     },
     "systemText": {
       "en": "The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.",
-      "pt": "O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta."
+      "pt": "O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimenta a paleta."
     },
     "palette": {
       "en": "Change the background color",
@@ -3054,7 +3081,7 @@ window.SITE.carbono = {
     },
     "socialText": {
       "en": "Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.",
-      "pt": "Produtos, pessoas e tipografia passam a falar a mesma língua. Alterne a visualização para comparar o feed original e os dois caminhos visuais."
+      "pt": "Produtos, pessoas e tipografia passam a falar a mesma língua. Alterna a visualização para comparar o feed original e os dois caminhos visuais."
     },
     "before": {
       "en": "Before",

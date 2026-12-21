@@ -1475,7 +1475,7 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 #selected{padding-top:clamp(88px,8vw,130px)}
 #picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 #picks a{display:flex;flex-direction:column;gap:8px;text-decoration:none}
-#picks img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eee}
+#picks .ph{background:#eee}
 #picks strong{font:900 clamp(22px,2.7vw,52px)/1 var(--sans);letter-spacing:-.05em;text-transform:uppercase;margin-top:8px}
 #picks a:is(:hover,:focus-visible) strong{color:var(--blue)}
 .mobile-scope{display:none}
@@ -1526,12 +1526,60 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .identity-links a{padding:10px 0;text-underline-offset:4px}
 .identity-links a:is(:hover,:focus-visible){color:var(--blue)}
 
-/* Footer: no closing rule under Let's talk (Felipe, Dec 20 2026). Let's talk pours in as a typographic waterfall of blocks
-   on a canvas over the word (Dec 21 2026; setup in main.js after the contact links); words never break inside */
-.foot{position:relative}
+/* Footer: no closing rule under Let's talk (Felipe, Dec 20 2026). Let's talk pours in as a waterfall of letters,
+   each letter one block (Dec 21 2026; setup in main.js after the contact links); words never break inside */
+.foot{position:relative;margin-top:-1px} /* overlaps the About by 1px: no white hairline between the two black blocks at fractional scroll positions (Safari) */
 .foot .ft-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .foot .ft-w{display:inline-block;white-space:nowrap}
 .foot .ft-l{display:inline-block}
-.foot .ft-vis{transition:opacity .2s linear}
-.foot .ft-fall{position:absolute;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.foot.ft-on .ft-l{will-change:transform,opacity}
+.foot.ft-on{clip-path:inset(0 -100vw)} /* while the letters fall: nothing leaves the footer at the top or bottom */
 .foot.ft-on #mail-big .arr svg,.foot.ft-on > .mono.muted,.foot.ft-on #contact-links{will-change:transform,opacity}
+
+/* ===== Serif headlines, option B: Fraunces (OFL, variable weight + optical size, self-hosted in /fonts; Felipe Dec 21 2026
+   draft rascunho/tipo-b). Light weight at display sizes (the optical size sharpens it as it grows), sentence case, accent
+   words (*words*) in italic. Body stays JetBrains Mono; Figtree stays on the intro, the name, the corners, filters and the footer. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--serif:"Fraunces",Georgia,"Times New Roman",serif}
+.h2,.index .t,.sub-t,.case-title,.sl-title,.chap-h,.ltext,.swap-ba b,.rv-section-heading h2,.case-neighbor-title,.case-episode-title,.tag b,.grid .card .row b,.grid .card .card-word,#picks strong,.case-stats b,.ab-intro,.ab-row > b{
+  font-family:var(--serif);font-optical-sizing:auto;text-transform:none}
+.h2,.index .t,.sub-t,.case-title,.sl-title,.case-neighbor-title,.case-stats b,.grid .card .card-word{font-weight:300;letter-spacing:-.04em}
+.chap-h,.ltext,.swap-ba b,.rv-section-heading h2,.case-episode-title,.tag b,.grid .card .row b,#picks strong{font-weight:350;letter-spacing:-.03em}
+.h2{line-height:.9}
+.index .t,.sub-t{font-size:clamp(31px,6.4vw,104px);line-height:.95}
+.case-title{line-height:.92}
+.chap-h,.ltext,.swap-ba b,.rv-section-heading h2{line-height:1.02}
+.chap-h em{font-style:italic}
+.ab-intro{font-weight:330;letter-spacing:-.025em;line-height:1.1}
+.ab-row > b{font-weight:400;letter-spacing:-.02em}
+/* Home name BELLINTANI® in Fraunces too (Felipe Dec 21 2026: "use a fonte tb no meu nome") */
+.name .word > span{font-family:var(--serif);font-variation-settings:"opsz" 144;font-weight:300;letter-spacing:-.04em;line-height:.9}
+.name .reg{font-weight:400;font-variation-settings:"opsz" 24}
+/* Footer Let's talk in the titles' typeface (Felipe, Dec 21 2026: "ajuste a fonte do let's talk para a mesma dos títulos"):
+   Fraunces light, sentence case, like the work list and headlines */
+.foot .big{font-family:var(--serif);font-optical-sizing:auto;font-weight:300;letter-spacing:-.04em;text-transform:none;line-height:.9}
+/* Fraunces light is narrower than Figtree Black, so the word grows to keep filling the width as the poster it was */
+.foot .big{font-size:min(26vw,380px)}
+@media (min-width:561px){ :lang(pt) .foot .big{font-size:min(14.5vw,300px,calc((100vw - var(--side-l) - var(--side-r) - 5vw) / 6.7))} }
+@media (max-width:560px){ .foot .big{font-size:20vw} :lang(pt) .foot .big{font-size:19vw} }
+
+/* Résumé downloads (Felipe, Dec 21 2026): one quiet line under the home intro, plus the footer and the About contact block.
+   Site blue = clickable, a thin download arrow, no box. */
+.cv-dl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(16px,1.6vw,26px);margin-top:clamp(14px,2.2vh,24px)}
+.cv-dl:empty{display:none}
+.cv-dl .cv-k{color:var(--mute)}
+.cv-dl a{color:var(--blue);text-decoration:none;white-space:nowrap;text-underline-offset:4px}
+.cv-dl a:is(:hover,:focus-visible){text-decoration:underline}
+.dl-i{display:inline-block;width:.95em;height:.95em;margin-left:.35em;vertical-align:-.12em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:square}
+.contact-actions a[download]{white-space:nowrap}
+
+/* Closing lines of a case (Felipe, Dec 21 2026): result and what the AI did, small, on the 12-column grid */
+.case-outro{margin:clamp(48px,6vw,96px) 0 clamp(32px,4vw,48px);padding-top:14px;border-top:var(--rule-w) solid var(--fg)}
+.case-outro div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:6px 0}
+.case-outro dt{grid-column:1 / 5;font-weight:300;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:3px}
+.case-outro dd{grid-column:5 / 13;margin:0;text-transform:none;font-size:13px;line-height:1.5}
+.case-outro .ai dt{color:var(--ai,var(--blue))}
+@media(max-width:700px){.case-outro div{display:block}.case-outro dd{margin-top:2px}}
