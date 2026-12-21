@@ -1528,7 +1528,7 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 
 /* Footer: no closing rule under Let's talk (Felipe, Dec 20 2026). Let's talk pours in as a waterfall of letters,
    each letter one block (Dec 21 2026; setup in main.js after the contact links); words never break inside */
-.foot{position:relative}
+.foot{position:relative;margin-top:-1px} /* overlaps the About by 1px: no white hairline between the two black blocks at fractional scroll positions (Safari) */
 .foot .ft-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .foot .ft-w{display:inline-block;white-space:nowrap}
 .foot .ft-l{display:inline-block}
