@@ -744,7 +744,7 @@ window.SITE = {
       "tools": [
         "*Flora.AI"
       ],
-      "image": "images/ramon/identity-01_black.jpg",
+      "image": "images/ramon/cover-faith.jpg", // Felipe, Dec 21 2026: photo by Ramón as the cover, upscaled locally to 2500 px
       "layout": "ramon",
       "gallery": [],
       "summary": {
