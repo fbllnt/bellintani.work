@@ -1417,13 +1417,10 @@ window.SITE = {
         { src: "images/dma/cracha-pessoa.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "Badge in use", pt: "Crachá em uso" } },
         { src: "images/dma/mockup-tote-final.jpg", ar: "2000/2000", col: 1, span: 12, caption: { en: "Tote bag", pt: "Sacola" } },
         { src: "images/dma/totes-4.jpg", ar: "1996/691", col: 1, span: 12, caption: { en: "Bags", pt: "Sacolas" } },
-        { src: "images/dma/stickers-pins.jpg", ar: "1944/1014", col: 1, span: 12, caption: { en: "Stickers and pins", pt: "Adesivos e bottons" } },
         { src: "images/dma/mockup-deskpad.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Desk mat, 90 × 40 cm", pt: "Mousepad, 90 × 40 cm" } },
         { src: "images/dma/gamer-pads.jpg", ar: "2000/930", col: 1, span: 12, caption: { en: "Desk mats", pt: "Mousepads" } },
         { src: "images/dma/mockup-phonecase.jpg", ar: "1600/1986", col: 1, span: 6, caption: { en: "Phone case", pt: "Capinha" } },
         { src: "images/dma/mockup-bottle.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "Bottle", pt: "Garrafa" } },
-        { src: "images/dma/mockup-powerbank.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Power bank", pt: "Power bank" } },
-        { src: "images/dma/posters-wall.jpg", ar: "2000/900", col: 1, span: 12, caption: { en: "Posters", pt: "Pôsteres" } },
       ],
     },
     {
