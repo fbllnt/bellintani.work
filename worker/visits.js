@@ -132,11 +132,14 @@ export async function track(request, env, ctx, handle) {
 }
 
 // /__visitas: report for Felipe's remembered browser
+// Counters start on Dec 21 2026, 00:00 in São Paulo (Felipe, Dec 21 2026: "vamos zerar os contadores, vale à partir de hoje").
+// Older rows stay in D1 but the report never reads them.
+const COUNT_FROM = "2026-12-21T03:00:00Z";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export async function report(env, url) {
   const days = Math.min(365, Math.max(1, parseInt(url.searchParams.get("d") || "30", 10) || 30));
-  const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 19) + "Z";
+  const since = [new Date(Date.now() - days * 864e5).toISOString().slice(0, 19) + "Z", COUNT_FROM].sort().pop();
   const q = (sql, ...a) => env.VISITS.prepare(sql).bind(since, ...a).all().then(r => r.results || []);
   const group = col => q(`SELECT COALESCE(${col},'—') AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND kind IN ('page','nav','password-screen','door') GROUP BY 1 ORDER BY people DESC, views DESC LIMIT 25`);
   const [tot, refs, orgs, sources, countries, devices, pages, recent] = await Promise.all([
@@ -152,7 +155,7 @@ export async function report(env, url) {
   const time = v => new Date(v).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Visitas · Bellintani</title>
 <style>body{margin:0;padding:24px clamp(16px,2.2vw,32px);font:400 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#0a0a0a}h1{font:900 40px/1 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:0 0 8px}h2{font:300 11px/1 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;margin:36px 0 8px;padding-top:12px;border-top:1px solid #0a0a0a}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid #e2e2e2;vertical-align:top}th{font-weight:300;color:#6e6e6e;text-transform:uppercase;font-size:10px}.m{color:#6e6e6e}.n{display:flex;gap:32px;flex-wrap:wrap;margin:20px 0}.n b{display:block;font:900 36px/1 Figtree,system-ui,sans-serif}a{color:#1a2bff}</style></head><body>
-<h1>Visitas</h1><p class="m">Últimos ${days} dias · <a href="?d=7">7</a> · <a href="?d=30">30</a> · <a href="?d=90">90</a> · <a href="?d=365">365</a> · horário de São Paulo · seu navegador não entra na conta</p>
+<h1>Visitas</h1><p class="m">Últimos ${days} dias (contagem desde 21/12/2026) · <a href="?d=7">7</a> · <a href="?d=30">30</a> · <a href="?d=90">90</a> · <a href="?d=365">365</a> · horário de São Paulo · seu navegador não entra na conta</p>
 <div class="n"><div><b>${t.people || 0}</b>pessoas (por dia)</div><div><b>${t.views || 0}</b>páginas vistas</div><div><b>${t.screens || 0}</b>telas de senha</div><div><b>${t.doors || 0}</b>entradas por /2027_</div><div><b>${t.logins || 0}</b>entradas com senha</div></div>
 ${table("Links de candidatura (?ref=)", refs, [["k", "código"], ["people", "pessoas"], ["views", "views"], ["first", "primeira", time], ["last", "última", time], ["orgs", "rede", sp], ["cities", "cidade", sp]])}
 ${table("Rede / empresa", orgs, [["k", "organização da rede"], ["people", "pessoas"], ["views", "views"]])}

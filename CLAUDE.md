@@ -37,7 +37,7 @@ path, `ref` link code, referring host, country/region/city, network organisation
 browser, OS, language, a daily visitor hash (IP + browser + day, never the IP). Not logged: Felipe's remembered browser
 (`bw_keep`), *.workers.dev previews, bots, files. Job links: `bellintani.work/2027_?ref=<company>-<role>` (lowercase,
 a-z 0-9 . _ -); the code is kept 30 days in the cookie `bw_ref`, so every later page carries it. Report:
-bellintani.work/__visitas in Felipe's remembered browser only. Claude can query it with the Cloudflare MCP
+bellintani.work/__visitas in Felipe's remembered browser only. Counters start Dec 21 2026 00:00 São Paulo (`COUNT_FROM` in worker/visits.js; Felipe: "vamos zerar os contadores, vale à partir de hoje"); older rows stay in D1 but neither the report nor the career hub reads them. Claude can query it with the Cloudflare MCP
 (`d1_database_query`). Cloudflare Web Analytics is the second view: its beacon is added by the Worker (`BEACON` in
 worker/visits.js, same skip rules, so Felipe's own browser is never counted); the dashboard setting for the site must stay
 on "Enable with JS Snippet installation" (automatic injection would count him again and drop EU visitors).
