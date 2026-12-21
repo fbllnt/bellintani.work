@@ -1583,3 +1583,6 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .case-outro dd{grid-column:5 / 13;margin:0;text-transform:none;font-size:13px;line-height:1.5}
 .case-outro .ai dt{color:var(--ai,var(--blue))}
 @media(max-width:700px){.case-outro div{display:block}.case-outro dd{margin-top:2px}}
+
+/* Brand names that keep their own case inside uppercase labels (Felipe, Dec 21 2026) */
+.keep-case{text-transform:none}

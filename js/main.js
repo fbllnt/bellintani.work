@@ -424,7 +424,7 @@
     "Ramón": ["branding"],
     "FIO": ["film", "posters"],
     "SCRV*": ["branding", "digital"],
-    "HOUSECALL PRO": ["branding", "campaigns", "digital"], // was keyed "HCP Top 50 Names" before the Oct 28 rename
+    "Housecall Pro": ["branding", "campaigns", "digital"], // was keyed "HCP Top 50 Names" before the Oct 28 rename
     "Adidas 60": ["campaigns", "film"],
     "Cinema Especial": ["film"],
     "XP Investments": ["branding", "campaigns"],
@@ -2756,4 +2756,40 @@
     const back = () => requestAnimationFrame(() => { scrollTo({ top: +resumeY, behavior: "instant" }); lenisSync(); });
     document.readyState === "complete" ? back() : addEventListener("load", back, { once: true });
   }
+  // ---------- Brand names that keep their own case (Felipe, Dec 21 2026: "ao invés de HOUSECALL PRO o correto é Housecall Pro") ----------
+  // Many small labels are uppercase by CSS; these names are wrapped in .keep-case (text-transform: none) wherever they appear.
+  const KEEP_CASE = /Housecall Pro/g;
+  const keepCase = (root) => {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    let n;
+    while ((n = tw.nextNode())) {
+      if (!n.nodeValue || n.nodeValue.indexOf("Housecall Pro") < 0) continue;
+      const par = n.parentElement;
+      if (!par || par.closest(".keep-case, script, style, title, textarea")) continue;
+      hits.push(n);
+    }
+    hits.forEach((t) => {
+      let node = t;
+      KEEP_CASE.lastIndex = 0;
+      let m;
+      while (node && (m = KEEP_CASE.exec(node.nodeValue))) {
+        const hit = node.splitText(m.index);
+        node = hit.splitText(m[0].length);
+        const span = document.createElement("span");
+        span.className = "keep-case";
+        hit.parentNode.insertBefore(span, hit);
+        span.appendChild(hit);
+        KEEP_CASE.lastIndex = 0;
+      }
+    });
+  };
+  keepCase(document.body);
+  new MutationObserver((list) => {
+    for (const r of list) {
+      if (r.type === "characterData") { if (r.target.parentNode) keepCase(r.target.parentNode); }
+      else r.addedNodes.forEach((a) => { if (a.nodeType === 1) keepCase(a); else if (a.nodeType === 3 && a.parentNode) keepCase(a.parentNode); });
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
 })();
