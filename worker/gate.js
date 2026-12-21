@@ -18,9 +18,7 @@ export function gatePage({ next = "/", wrong = false } = {}) {
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@900&family=JetBrains+Mono:wght@300;400&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css?v=202612210111">
 <style>
 :root{--bg:#fff;--fg:#0a0a0a;--mute:#6e6e6e;--line:#e2e2e2;--blue:#1a2bff;--side:clamp(16px,2.2vw,32px);
   --sans:Figtree,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}

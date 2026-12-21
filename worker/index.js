@@ -91,7 +91,8 @@ async function handle(request, env) {
     if (url.pathname === "/robots.txt") {
       return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain", ...PRIVATE } });
     }
-    if (OPEN.has(url.pathname)) return env.ASSETS.fetch(request);
+    // The site's own fonts (free, Open Font License) stay open so the password screen can use them.
+    if (OPEN.has(url.pathname) || url.pathname.startsWith("/fonts/")) return env.ASSETS.fetch(request);
 
     const expected = await token(password);
 

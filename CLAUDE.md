@@ -348,6 +348,13 @@ For launch (Felipe, Oct 27 2026) `showMissing: false` in content.js keeps the pl
 todo boxes and a chapter left empty are dropped and chapters renumber themselves. Add `?missing` to the address to see
 them; set `showMissing: true` to bring them back for everyone. Keep adding placeholders as before.
 
+## Nothing from outside (Felipe, Dec 21 2026: "baixe ... para garantir que não sumam", "mantenha um repositório de tudo")
+
+Every image, film and font the site shows lives in this repo. Figtree and JetBrains Mono are self-hosted in `fonts/`
+(fonts.css + woff2 from Google Fonts, OFL; `/fonts/` stays open past the password so the gate uses them). Don't add
+Google Fonts or images by external URL again. Spotify players stay as embeds (can't be copied). The archive of every
+outside source (fonts, YouTube films, links) is in the project files `arquivo-externo/` with a LEIA-ME list.
+
 ## Domain
 
 Registrar: Namecheap. Hosting: Cloudflare Worker `bellintani-work` (custom domains bellintani.work and www.bellintani.work).

@@ -69,7 +69,7 @@ for (const p of projects) {
   // The cover replaces the site card; its size differs, so the fixed 1200×630 is dropped
   html = swap(html, /<meta property="og:image" content="[^"]*">\n<meta property="og:image:width" content="\d+">\n<meta property="og:image:height" content="\d+">/,
     `<meta property="og:image" content="${image}">\n<meta property="og:image:alt" content="${esc(en(p.title))}">`);
-  html = swap(html, /<\/script>\n(<link rel="preconnect")/, `</script>\n<script id="project-schema" type="application/ld+json">${JSON.stringify(ld)}</script>\n$1`);
+  html = swap(html, /<\/script>\n(<link rel="stylesheet" href="fonts\/)/, `</script>\n<script id="project-schema" type="application/ld+json">${JSON.stringify(ld)}</script>\n$1`);
   fs.mkdirSync(`${root}p/${slug}`, { recursive: true });
   fs.writeFileSync(`${root}p/${slug}/index.html`, html);
 }
