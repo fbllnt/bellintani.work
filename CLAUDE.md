@@ -8,7 +8,7 @@ Felipe's own engine: a song + a script + drawings become a film drawn by one lin
 project, not in this repo). On the site it is a brand page with cases, in the work list right after XP Inc. (was first Dec 5 2026; Felipe Dec 8 2026 put Globo first and FIO after XP):
 the FIO page = header, intro, the technical part (engine, song-to-film pipeline, model test); then one case per song
 ("blocks for each music", not a menu): 01 Wait — M83 (both full films, style frames, v1 vs v2), 02 the next one, a
-high-energy rock song (Pearl Jam or Nirvana), kept as a `comingSoon` row until it is made. Role is Felipe's words:
+high-energy rock song (Pearl Jam or Nirvana): HIDDEN since Dec 20 2026 (Felipe: "esconder do portfolio"; `hidden: true` on the case, which main.js and build-pages now honour for cases). Role is Felipe's words:
 Ideation / Concepting / Vibe Coding / Art Direction / Design. Copy says these are first tryouts, more videos and music
 to come. Cover = the Seedream drawing of the eyes under the crown of thorns (shot 34), animated with Kling v4 in
 FLORA (she looks at the viewer), slowed 0.6x and played as a boomerang. FLORA videos are expensive: never start one
@@ -136,6 +136,8 @@ Limits: 25 MB per file, 20,000 files, free builds a month are limited. Still bat
 - Top menu (Nov 15 2026): Início/Home, Trabalhos/Work, Sobre/About, Trilha/Soundtrack, EN/PT. Home goes to the top of the home.
 
 ## Content
+
+- Home tagline (Felipe, Dec 20 2026: "remover meu nome completo daqui"): title only, no "Felipe Bellintani ·" in front.
 
 - Lines (Felipe approved Nov 11 2026): every separator is `var(--rule-w) solid var(--fg)` (1px, the section's own ink); the light
   `--line` grey is only for control outlines (filters, pills, player, logo tiles). Lines draw once on entering view, then stay.
