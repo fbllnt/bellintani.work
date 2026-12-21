@@ -158,6 +158,13 @@ export default {
   // If the visit log fails (it did on preview links, Dec 21 2026), the page is still served, just not logged
   async fetch(request, env, ctx) {
     try { return await track(request, env, ctx, handle); }
-    catch (e) { console.error("visit log failed", e && e.stack || e); return handle(request, env); }
+    catch (e) {
+      console.error("visit log failed", e && e.stack || e);
+      try { return await handle(request, env); }
+      catch (e2) { // preview links only: show what broke, since their logs can't be read
+        if (/\.workers\.dev$/.test(new URL(request.url).hostname)) return new Response("preview error: " + (e2 && e2.stack || e2) + "\nfirst: " + (e && e.stack || e), { status: 500, headers: { "content-type": "text/plain" } });
+        throw e2;
+      }
+    }
   }
 };
