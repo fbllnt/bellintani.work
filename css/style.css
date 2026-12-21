@@ -1416,7 +1416,7 @@ body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .sl-b
    page colour filling everything above, so nothing shows behind the header. Pages without a bar get the same band
    behind the returning header (.case-band), with the same rule under it. */
 .rv-jump{position:sticky;top:0;z-index:29;margin-inline:calc(-1 * var(--side-l)) calc(-1 * var(--side-r));padding:14px var(--side-r) 14px var(--side-l);background:var(--bg);color:var(--fg);border-bottom:var(--rule-w) solid var(--fg);font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:top .5s cubic-bezier(.22,1,.36,1)}
-.rv-jump::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--bg);pointer-events:none}
+.rv-jump.stuck::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--bg);pointer-events:none}
 body:has(#corners.on:not(.calm),#corners.on :is(.c-tl,.c-tr):focus-within) .rv-jump{top:var(--cnr-h,0px)}
 .rv-tabs{position:relative;display:flex;align-items:center;justify-content:safe center;gap:clamp(14px,2vw,32px);min-height:28px;overflow-x:auto;scrollbar-width:none}
 .rv-tabs::-webkit-scrollbar{display:none}
