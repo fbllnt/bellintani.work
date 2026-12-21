@@ -1575,3 +1575,11 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .cv-dl a:is(:hover,:focus-visible){text-decoration:underline}
 .dl-i{display:inline-block;width:.95em;height:.95em;margin-left:.35em;vertical-align:-.12em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:square}
 .contact-actions a[download]{white-space:nowrap}
+
+/* Closing lines of a case (Felipe, Dec 21 2026): result and what the AI did, small, on the 12-column grid */
+.case-outro{margin:clamp(48px,6vw,96px) 0 clamp(32px,4vw,48px);padding-top:14px;border-top:var(--rule-w) solid var(--fg)}
+.case-outro div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:6px 0}
+.case-outro dt{grid-column:1 / 5;font-weight:300;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:3px}
+.case-outro dd{grid-column:5 / 13;margin:0;text-transform:none;font-size:13px;line-height:1.5}
+.case-outro .ai dt{color:var(--ai,var(--blue))}
+@media(max-width:700px){.case-outro div{display:block}.case-outro dd{margin-top:2px}}

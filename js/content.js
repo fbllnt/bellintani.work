@@ -110,7 +110,7 @@ window.SITE = {
       placeholder: "Placeholder", missing: "Missing",
       placeholderText: "Placeholder text. Replace with the project story: the brief, the idea, and what was made.",
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
-      fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
+      fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
       copyEmail: "Copy email", copied: "Copied", cvTitle: "Résumé · PDF", cvShort: "Résumé", workPdfShort: "Selected work · PDF",
       description: "Felipe Bellintani — Senior Brand & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
@@ -126,7 +126,7 @@ window.SITE = {
       placeholder: "Provisório", missing: "Falta",
       placeholderText: "Texto provisório. Aqui entra a história do projeto: o briefing, a ideia e o que saiu dele.",
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
-      fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
+      fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
       copyEmail: "Copiar e-mail", copied: "Copiado", cvTitle: "Currículo · PDF", cvShort: "Currículo", workPdfShort: "Trabalhos selecionados · PDF",
       description: "Felipe Bellintani — Designer de marca e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
@@ -649,6 +649,9 @@ window.SITE = {
     // Curated work order (Oct 28 2026): brand and campaign work first, alternating disciplines; Logofolio last. Navigation follows this list.
     {
       title: "Seja ANTI",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      aiNote: { en: "Concept explored in Midjourney; the main material and every hero made in FLORA with Claude Code, and the whole rollout built in Claude Code", pt: "Conceito explorado no Midjourney; o material principal e todos os heroes feitos no FLORA com Claude Code, e todo o desdobramento em Claude Code" },
+      result: { en: "Lead Designer & Art Director · activation, films, posters, social and landing page · 23 posters, 117 social statics, 4 films", pt: "Lead Designer e Diretor de Arte · ativação, filmes, pôsteres, social e landing page · 23 pôsteres, 117 posts estáticos, 4 filmes" },
       track: { id: "59WN2psjkt1tyaxjspN8fp", name: "Killing In The Name", by: "Rage Against The Machine" },
       type: "campaign",
       client: "ANTI Creative Finance",
@@ -752,7 +755,7 @@ window.SITE = {
         ]
       },
       "tools": [
-        "*Flora.AI"
+        "Adobe CC"
       ],
       "image": "images/ramon/cover-bubble-hd.jpg", // Felipe, Dec 21 2026: the bubble-gum portrait is the cover (the B&W fence photo was tried first); rebuilt from photo-01 and upscaled 2x with EDSR to 2500 px
       "layout": "ramon",
@@ -787,7 +790,7 @@ window.SITE = {
       tags: { en: ["Rebranding", "Positioning", "BrandContent"], pt: ["Rebranding", "Posicionamento", "ConteúdoDeMarca"] },
       // SCRV's own code: Deep Black page, Hey Grey type, Red Fuse accent
       theme: { bg: "#000000", fg: "#c2cec9", mute: "#7f8a86", line: "#2a2e2c", panel: "#111111", accent: "#f61009" },
-      tools: ["Adobe CC", "*Midjourney", "*Flora.AI"],
+      tools: ["Adobe CC"],
       image: "images/scriva/cover.jpg",
       summary: {
         en: "Rebranding for SCRV.ag, an agency that only posts when it makes sense. Think (+), create (×), position (✱): three verbs, three marks that together make the asterisk. Red Fuse, Deep Black and Hey Grey, in Mango Grotesque and Space Mono.",
@@ -859,6 +862,9 @@ window.SITE = {
         {
           // Full name "Top 50 Unforgettable Home Service Brand Names"; under the Housecall Pro umbrella it is "Top 50 Brands" (Felipe, Nov 13 2026)
           slug: "top-50",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Campaign logo, AI van and films, social and kit · 1,340 names submitted, 460+ in the first 6 hours", pt: "Logo da campanha, van e filmes com IA, social e kit · 1.340 nomes inscritos, mais de 460 nas primeiras 6 horas" },
+          aiNote: { en: "Logo, vans and films made with AI in FLORA", pt: "Logo, vans e filmes feitos com IA no FLORA" },
           title: "Top 50 Brands",
           type: "campaign",
           year: "2026",
@@ -934,6 +940,8 @@ window.SITE = {
           // The Home Depot × Housecall Pro: paid launch creative for the Pro Business Hub app (Felipe's Behance panels, Nov 13 2026).
           // It wears the material's own look: the panels' warm grey page, near-black ink and Home Depot orange.
           slug: "the-home-depot-pilot",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Lead designer on the paid creative · 30 ad units in 10 formats, 17 days from first concept to sign-off", pt: "Designer líder da mídia paga · 30 peças em 10 formatos, 17 dias do primeiro conceito à aprovação" },
           title: "The Home Depot (Pilot)",
           type: "campaign",
           year: "2026",
@@ -1015,6 +1023,9 @@ window.SITE = {
           // `comingSoon` keeps it locked on the public site ("Coming soon" row) until Felipe releases it, likely on Black Friday.
           // Everything here comes from the approved set (shared Final folder, approved Nov 13 2026) and the project's own rounds.
           slug: "holidays",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Layout system and production · 65 approved files across four moments", pt: "Sistema de layout e produção · 65 arquivos aprovados em quatro momentos" },
+          aiNote: { en: "Rollout and variations of the pieces made with FLORA and Claude Code", pt: "Desdobramento e variações das peças feitos com FLORA e Claude Code" },
           title: "Black Friday & More",
           // Unlocks by itself on Thursday Nov 26 2026, 00:00 São Paulo, the day before Black Friday (Felipe, Nov 19 2026)
           comingSoon: "2026-11-26T00:00:00-03:00",
@@ -1112,6 +1123,9 @@ window.SITE = {
           // Organic social, Apr 2026 on (Felipe's case pages, Nov 13 2026). It is the Housecall Pro brand itself
           // (Denim + Golden Hour), so it keeps the brand page's colours.
           slug: "social-media",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Owner of organic social design · 61 deliverables in July, up from 9 in April", pt: "Responsável pelo design de social orgânico · 61 entregas em julho, contra 9 em abril" },
+          aiNote: { en: "A Claude skill and a Photoshop script turn one calendar row into a five-slide carousel; a designer reviews every one", pt: "Uma skill do Claude e um script de Photoshop transformam uma linha do calendário num carrossel de cinco slides; um designer revisa cada um" },
           title: "Social Media",
           type: "campaign",
           year: "2026",
@@ -1280,6 +1294,9 @@ window.SITE = {
       cases: [
         {
           slug: "wait",
+          // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+          result: { en: "Ideation, vibe coding and art direction · 51 drawings, a 5:55 film, under $4 in drawings", pt: "Ideação, vibe coding e direção de arte · 51 desenhos, um filme de 5:55, menos de US$ 4 em desenhos" },
+          aiNote: { en: "Every drawing made in FLORA with Seedream 5.5; the engine that draws the film written with Claude Code", pt: "Todos os desenhos feitos no FLORA com Seedream 5.5; o motor que desenha o filme foi escrito com Claude Code" },
           title: { en: "Wait — M83", pt: "Wait — M83" },
           track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
           type: "motion",
@@ -1356,7 +1373,7 @@ window.SITE = {
       deliverables: { en: "Monogram, logo system, palette, typography, pattern, brandbook, launch campaign, stationery and merchandise", pt: "Monograma, sistema de logos, paleta, tipografia, padrão, brandbook, campanha de lançamento, papelaria e brindes" },
       tags: { en: ["Branding", "VisualSystem", "Brandbook", "Launch"], pt: ["Branding", "SistemaVisual", "Brandbook", "Lançamento"] },
       // Felipe, Nov 13 2026: done alone; the academy launched and became the base for all of JBS's digital initiatives (incl. Seara Minha Receita, a case still to come). Photo scenes are Flora mockups; Felipe, Nov 15 2026: never say "mockup" in site text.
-      tools: ["Adobe CC", "*Flora.AI"],
+      tools: ["Adobe CC"],
       image: "images/dma/mockup-mural.jpg",
       hero: "bleed",
       heroAr: "2500/1061",
@@ -1504,6 +1521,8 @@ window.SITE = {
     },
     {
       title: "CoreHi",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      result: { en: "Research, strategy and design · 3 lockups, 2 typefaces, 8 colors", pt: "Pesquisa, estratégia e design · 3 assinaturas, 2 tipografias, 8 cores" },
       track: { id: "5BXBi5pLeJhblMVH2ltjpl", name: "Computer Love", by: "Kraftwerk" },
       type: "branding",
       client: "CoreHuman Intelligence",
@@ -1515,7 +1534,7 @@ window.SITE = {
       tags: { en: ["BrandIdentity", "Logo", "Brandbook"], pt: ["IdentidadeDeMarca", "Logo", "Brandbook"] },
       // White page; the core red is the only accent
       theme: { accent: "#ea1e2a", accentText: "#d01436" },
-      tools: ["Adobe CC", "*Flora.AI"],
+      tools: ["Adobe CC"],
       image: "images/corehi/tote.jpg",
       hero: "bleed",
       heroAr: "16/9",
@@ -1605,6 +1624,8 @@ window.SITE = {
     },
     {
       title: "Adidas 60",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      aiNote: { en: "Studies, storyboards and tests made with AI, towards a finished film", pt: "Estudos, storyboards e testes feitos com IA, a caminho de um filme finalizado" },
       track: { id: "04HOx7AhRXimqJETzRRAS9", name: "Filho Maravilha (Fio Maravilha)", by: "Jorge Ben Jor" },
       type: "motion",
       client: "Adidas",
@@ -2063,7 +2084,6 @@ window.SITE = {
     // Logofolio, then Concepts & KVs (Felipe, Dec 5 2026: the new area goes right after the Logofolio).
     {
       title: "Logofolio",
-      tools: ["*AI"],
       track: { id: "6hHc7Pks7wtBIW8Z6A0iFq", name: "Blue Monday", by: "New Order" },
       scope: { en: "Logo design // Brand identity", pt: "Design de logotipo // Identidade de marca" },
       summary: {

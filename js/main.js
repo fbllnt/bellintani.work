@@ -1668,6 +1668,7 @@
             ${sheetHTML(sp)}
             ${c.image ? `<figure class="fig full cover-fig"${c.heroAr ? ` style="--ar:${esc(c.heroAr)}"` : ""}><div class="ph">${cover(i, sp, true)}${sp.coverFlow && !reduced ? coverFlow(sp.coverFlow) : ""}</div></figure>` : ""}
             <div class="case-gallery">${gallery(i, sp)}</div>
+            ${outro(c)}
             <p class="sub-end"><button type="button" class="sub-close mono">${esc(T("closeCase"))} · ${esc(L(c.title))} <span aria-hidden="true">✕</span></button></p>
             ${layerEnd(p, c)}
           </div>
@@ -1692,6 +1693,8 @@
         <h2 class="sl-title">${esc(L(c.title))}</h2>
       </header>`;
   }
+  // Closing lines (Felipe, Dec 21 2026): result (role · what shipped · a number) and, where marked, what the AI did
+  const outro = p => (p.result || p.aiNote) ? `<dl class="case-outro mono">${p.result ? `<div><dt>${esc(T("resultLabel"))}</dt><dd>${esc(L(p.result))}</dd></div>` : ""}${p.aiNote ? `<div class="ai"><dt>${esc(T("aiLabel"))}</dt><dd>${esc(L(p.aiNote))}</dd></div>` : ""}</dl>` : "";
   const projectFooter = () => `<div class="project-footer">
     <a class="mono" href="#work">${arwSvg("prev")} ${esc(T("allProjects"))}</a>
     ${contacts()}
@@ -1814,6 +1817,7 @@
       ${sheetHTML(p)}
       ${["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       <div class="case-gallery">${gallery(i, p)}</div>
+      ${outro(p)}
       ${p.cases ? subCases(i, p) : ""}
       <nav class="case-neighbors" aria-label="${esc(T("projectNav"))}">
         <a class="case-neighbor previous" href="${href(prev)}">
