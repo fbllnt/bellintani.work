@@ -260,7 +260,7 @@ window.SITE = {
             { src: "images/globo/chamada-logo.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "Tonight on Globo — news, drama, sport and the network signature", pt: "Hoje na Globo — jornalismo, novela, esporte e a assinatura da emissora" } },
             { grid: "trilho", chapter: { en: "08 · On-air studies", pt: "08 · Estudos on air" }, kicker: { en: "4 routes", pt: "4 caminhos" },
               head: { en: "One promo, *four routes.*", pt: "Uma chamada, *quatro caminhos.*" },
-              text: { en: "One promo, drawn four ways: the gradient over the image (the films above), vertical color bands, sliding panels and a typographic route. Click or use the arrows to flip through each album.", pt: "A mesma chamada, desenhada de quatro jeitos: o degradê sobre a imagem (os filmes lá em cima), faixas verticais de cor, painéis deslizantes e um caminho tipográfico. Clique ou use as setas pra folhear cada álbum." },
+              text: { en: "One promo, drawn four ways: the gradient over the image (the films above), vertical color bands, sliding panels and a typographic route. Click or use the arrows to flip through each album.", pt: "A mesma chamada, desenhada de quatro jeitos: o degradê sobre a imagem (os filmes lá em cima), faixas verticais de cor, painéis deslizantes e um caminho tipográfico. Clica ou usa as setas pra folhear cada álbum." },
               pills: [{ en: "*1 · Gradient", pt: "*1 · Degradê" }, { en: "2 · Bands", pt: "2 · Faixas" }, { en: "3 · Panels", pt: "3 · Painéis" }, { en: "4 · Type", pt: "4 · Tipográfico" }] },
             { text: { en: "Route 1 — Gradient", pt: "Caminho 1 — Degradê" }, col: 1, span: 12 },
             { flip: [
@@ -610,7 +610,7 @@ window.SITE = {
         { video: "images/tela-quente/abertura-anterior.mp4", webm: "images/tela-quente/abertura-anterior.webm", poster: "images/tela-quente/abertura-anterior-poster.jpg", ar: "16/9", col: 6, span: 7, caption: { en: "The previous opening, red and silver — reference", pt: "A abertura anterior, vermelha e prateada — referência" } },
         { chapter: { en: "02 · Concept", pt: "02 · Conceito" }, kicker: { en: "White, 3D and color", pt: "Branco, 3D e cor" },
           head: { en: "All white, and the screens *in rainbow.*", pt: "Tudo branco, e as telas *em arco-íris.*" },
-          text: { en: "The letters became white 3D blocks and the screens of the E got their color back, in a parallel with the LGBT rainbow flag, a conversation also happening at the time.", pt: "As letras viraram blocos brancos em 3D e as telas do E ganharam cor de novo, num paralelo com a bandeira LGBT do arco-íris, uma conversa que também estava rolando na época." },
+          text: { en: "The letters became white 3D blocks and the screens of the E got their color back, in a parallel with the LGBT rainbow flag, a conversation also happening at the time.", pt: "As letras viraram blocos brancos em 3D e as telas do E ganharam cor de novo, num paralelo com a bandeira LGBTQIA+ do arco-íris, uma conversa que também estava rolando na época." },
           pills: [{ en: "White", pt: "Branco" }, "3D", { en: "*Colored screens", pt: "*Telas coloridas" }, { en: "Rainbow", pt: "Arco-íris" }] },
         { src: "images/tela-quente/cover.jpg", ar: "2000/1124", col: 1, span: 12, caption: { en: "The new logo, white 3D with the rainbow screens", pt: "O novo logo, 3D branco com as telas em arco-íris" } },
         { chapter: { en: "03 · Opening", pt: "03 · Abertura" }, kicker: { en: "The final opening", pt: "A abertura final" },
@@ -701,7 +701,7 @@ window.SITE = {
           head: { en: "A landing page that counts the *wait.*", pt: "Uma landing page que conta a *espera.*" } },
         { embed: { url: "https://naoespere.sejaanti.com.br", src: "embeds/anti/index.html", w: 1440, h: 900 }, poster: "images/anti/site-espere.jpg", col: 1, span: 12, featureWide: true,
           side: { video: "images/anti/film-ccsp.mp4", poster: "images/anti/film-ccsp-poster.jpg", ar: "9/16", caption: { en: "Backstage — ANTI at the CCSP festival", pt: "Bastidores — ANTI no festival do CCSP" } },
-          caption: { en: "Landing page, live — click to open the site", pt: "Landing page no ar — clique para abrir o site" } },
+          caption: { en: "Landing page, live — click to open the site", pt: "Landing page no ar — clica pra abrir o site" } },
         { chapter: { en: "05 · Films", pt: "05 · Filmes" }, kicker: { en: "4 films", pt: "4 filmes" },
           head: { en: "The same wait, *in motion.*", pt: "A mesma espera, *em movimento.*" } },
         // 2×2, yellow and red on the diagonal; each film starts at a different point so the four never look in sync
@@ -2023,14 +2023,14 @@ window.SITE = {
         {"src":"images/carbono/clean-04.jpg","ar":"2000/1125","caption":{"en":"The concept: renewal and new energy","pt":"O conceito: renovação e novo ânimo"},"col":1,"span":6},
         {"src":"images/carbono/clean-05.jpg","ar":"2000/1125","caption":{"en":"Shall we open the window?","pt":"Vamos abrir a janela?"},"span":6},
         {"src":"images/carbono/clean-02.jpg","ar":"2000/1125","caption":{"en":"Carbono Box · negative mark","pt":"Carbono Box · marca negativa"},"col":1,"span":12},
-        {"chapter":{"en":"02 · The system","pt":"02 · O sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta."}},
+        {"chapter":{"en":"02 · The system","pt":"02 · O sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimenta a paleta."}},
         {"cbPalette":true},
         {"loop":{"frames":["images/carbono/clean-06.jpg","images/carbono/clean-07.jpg","images/carbono/clean-08.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Motion study · the first window opens","pt":"Estudo de movimento · a primeira janela se abre"},"col":1,"span":12},
         {"src":"images/carbono/clean-09.jpg","ar":"2000/1125","caption":{"en":"The frame meets typography","pt":"A moldura encontra a tipografia"},"col":1,"span":12},
         {"src":"images/carbono/clean-10.jpg","ar":"2000/1125","caption":{"en":"Color studies","pt":"Estudos de cor"},"col":1,"span":4},
         {"src":"images/carbono/clean-11.jpg","ar":"2000/1125","caption":{"en":"Earthy color palette","pt":"Paleta de tons terrosos"},"span":4},
         {"src":"images/carbono/clean-12.jpg","ar":"2000/1125","caption":{"en":"A palette drawn from the product","pt":"Uma paleta que vem do produto"},"span":4},
-        {"chapter":{"en":"03 · Social","pt":"03 · Social"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterne a visualização para comparar o feed original e os dois caminhos visuais."}},
+        {"chapter":{"en":"03 · Social","pt":"03 · Social"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterna a visualização para comparar o feed original e os dois caminhos visuais."}},
         {"cbFeed":true},
         {"src":"images/carbono/clean-14-new.jpg","ar":"2000/1125","caption":{"en":"Instagram · communication direction","pt":"Instagram · direção da comunicação"},"col":1,"span":12},
         {"src":"images/carbono/clean-15.jpg","ar":"2000/1125","caption":{"en":"Feed 01 · before and after","pt":"Feed 01 · antes e depois"},"col":1,"span":6},
@@ -2270,7 +2270,7 @@ window.SITE.disorder = {
     },
     "deckIntro": {
       "en": "A bad review. A new name. Nine original pages and the review clipping that connects them. Move through the story, one sleeve at a time.",
-      "pt": "Uma crítica ruim. Um novo nome. Nove páginas originais e o recorte da crítica que liga essa história. Passe por ela como quem escolhe o próximo disco."
+      "pt": "Uma crítica ruim. Um novo nome. Nove páginas originais e o recorte da crítica que liga essa história. Passa por ela como quem escolhe o próximo disco."
     },
     "mix": {
       "en": "Mix transitions",
@@ -2298,7 +2298,7 @@ window.SITE.disorder = {
     },
     "storyInvite": {
       "en": "Take the story out of the phone.",
-      "pt": "Tire a história de dentro do celular."
+      "pt": "Tira a história de dentro do celular."
     },
     "storyHelp": {
       "en": "Tap the Daft Punk cover on the phone, or open it here.",
@@ -3038,7 +3038,7 @@ window.SITE.carbono = {
     },
     "systemText": {
       "en": "The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.",
-      "pt": "O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimente a paleta."
+      "pt": "O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimenta a paleta."
     },
     "palette": {
       "en": "Change the background color",
@@ -3054,7 +3054,7 @@ window.SITE.carbono = {
     },
     "socialText": {
       "en": "Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.",
-      "pt": "Produtos, pessoas e tipografia passam a falar a mesma língua. Alterne a visualização para comparar o feed original e os dois caminhos visuais."
+      "pt": "Produtos, pessoas e tipografia passam a falar a mesma língua. Alterna a visualização para comparar o feed original e os dois caminhos visuais."
     },
     "before": {
       "en": "Before",
