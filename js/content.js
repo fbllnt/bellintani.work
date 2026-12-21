@@ -38,6 +38,9 @@ window.SITE = {
   // Each project sets track: { id (Spotify track id, from open.spotify.com/track/<id>), name, by }; the home plays homeTrack.
   // false: "Falta" placeholders ("?" meta, todo boxes, empty chapters) stay off the site; true brings them back
   showMissing: false,
+  // Soundtrack (Spotify player, menu item, work-list invite): OFF since Dec 21 2026 (Felipe: "vamos remover soundtrack
+  // completamente, esconda e não usaremos mais por hora"). Songs stay in the data; set true to bring it all back.
+  soundtrack: false,
   homeTrack: { id: "73mlvsfJM2qwlDUJxeaatI", name: "Daft Punk Is Playing at My House", by: "LCD Soundsystem" },
   // Services follow the tagline/subline and the kinds of work shown (Oct 27 2026 review)
   services: {
@@ -103,7 +106,7 @@ window.SITE = {
       skip: "Skip intro →", replay: "↻ Replay intro", index: "Index", grid: "Grid", view: "View",
       gotProject: "( Got a project? )", next: "( Next project )", about: "( About )",
       client: "Client", year: "Year", scope: "Scope", role: "Role", type: "Type", before: "Before", after: "After", sector: "Sector", deliverables: "Deliverables", tools: "Tools & AI", openSite: "Open the site", aiMark: "AI", live: "Live",
-      dragToRotate: "⟷ Drag to rotate", play: "Play", pause: "Pause", soundOn: "Sound on", soundOff: "Sound off", fullscreen: "Full screen", all: "All", filter: "Filter by sector", close: "Close", prev: "Previous", nextItem: "Next", brandCases: "Cases", caseOf: "Case {n} of {t}", backToBrand: "Back to {b}", closeCase: "Close", soon: "Under construction", scrollToPlay: "Scroll to play ↓", aboutNav: "About", scrollDown: "Scroll down to see the work", camera: "Camera", film: "Film", drag: "Drag", aboutTitle: "About",
+      dragToRotate: "⟷ Drag to rotate", play: "Play", pause: "Pause", soundOn: "Sound on", soundOff: "Sound off", fullscreen: "Full screen", all: "All", filter: "Filter by sector", close: "Close", prev: "Previous", nextItem: "Next", brandCases: "Cases", caseOf: "Case {n} of {t}", backToBrand: "Back to {b}", closeCase: "Close", fullSheet: "+ Full sheet", lessSheet: "− Less", soon: "Under construction", scrollToPlay: "Scroll to play ↓", aboutNav: "About", scrollDown: "Scroll down to see the work", camera: "Camera", film: "Film", drag: "Drag", aboutTitle: "About",
       logoHint: "Click the logo to close · ← → to browse", logoHintTouch: "Tap the logo to close · Swipe to browse",
       pieceHint: "Click the image to close · ← → to browse", pieceHintTouch: "Tap the image to close · Swipe to browse", filterBrand: "Filter by brand",
       placeholder: "Placeholder", missing: "Missing",
@@ -119,7 +122,7 @@ window.SITE = {
       skip: "Pular intro →", replay: "↻ Rever intro", index: "Lista", grid: "Grade", view: "Ver",
       gotProject: "( Tem um projeto? )", next: "( Próximo projeto )", about: "( Sobre )",
       client: "Cliente", year: "Ano", scope: "Escopo", role: "Função", type: "Tipo", before: "Antes", after: "Depois", sector: "Setor", deliverables: "Entregas", tools: "Ferramentas & IA", openSite: "Abrir o site", aiMark: "IA", live: "No ar",
-      dragToRotate: "⟷ Arrasta pra girar", play: "Play", pause: "Pausar", soundOn: "Com som", soundOff: "Sem som", fullscreen: "Tela cheia", all: "Todos", filter: "Filtrar por setor", close: "Fechar", prev: "Anterior", nextItem: "Próximo", brandCases: "Cases", caseOf: "Case {n} de {t}", backToBrand: "Voltar para {b}", closeCase: "Fechar", soon: "Em construção", scrollToPlay: "Desce pra assistir ↓", aboutNav: "Sobre", scrollDown: "Desce pra ver os trabalhos", camera: "Câmera", film: "Filme", drag: "Arrasta", aboutTitle: "Sobre",
+      dragToRotate: "⟷ Arrasta pra girar", play: "Play", pause: "Pausar", soundOn: "Com som", soundOff: "Sem som", fullscreen: "Tela cheia", all: "Todos", filter: "Filtrar por setor", close: "Fechar", prev: "Anterior", nextItem: "Próximo", brandCases: "Cases", caseOf: "Case {n} de {t}", backToBrand: "Voltar para {b}", closeCase: "Fechar", fullSheet: "+ Ficha completa", lessSheet: "− Menos", soon: "Em construção", scrollToPlay: "Desce pra assistir ↓", aboutNav: "Sobre", scrollDown: "Desce pra ver os trabalhos", camera: "Câmera", film: "Filme", drag: "Arrasta", aboutTitle: "Sobre",
       logoHint: "Clica no logo pra fechar · ← → pra navegar", logoHintTouch: "Toca no logo pra fechar · Arrasta pro lado pra navegar",
       pieceHint: "Clica na imagem pra fechar · ← → pra navegar", pieceHintTouch: "Toca na imagem pra fechar · Arrasta pro lado pra navegar", filterBrand: "Filtrar por marca",
       placeholder: "Provisório", missing: "Falta",

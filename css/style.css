@@ -1604,3 +1604,52 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 }
 /* Ramón's chapter index pinned at the top leaves room at its right end for the ✕ */
 .in-case .rv-jump{padding-right:calc(var(--side-r) + 44px)}
+
+/* Soundtrack switched off (Felipe, Dec 21 2026): `soundtrack: false` in content.js puts .no-music on <html>; nothing of
+   the player shows (menu item, work-list invite, panel). */
+.no-music :is(#music-btn,#work-music-invite,#music){display:none!important}
+
+/* Menu on phones and touch screens (Felipe, Dec 21 2026: "melhore menu"): bigger touch areas, same look. The roll-over
+   swap is a hover effect, so on touch it stays still; that lets each link carry an invisible touch area about 44px tall
+   (its overflow used to clip it to 12px). Soundtrack is gone, so the row has room for 13px type. */
+@media (hover:none),(max-width:760px){
+  .corners :is(.c-tr,.c-bl) > .swap,.corners .c-br.swap{overflow:visible}
+  .corners :is(.c-tr,.c-bl) > .swap > span + span,.corners .c-br.swap > span + span{visibility:hidden}
+  .corners :is(.c-tr,.c-bl) > :is(a,button)::before,.corners .c-br::before{content:"";position:absolute;inset:-16px -8px}
+  .corners .lang::after{content:"";position:absolute;inset:-14px -2px}
+  .corners .c-x::before{content:"";position:absolute;inset:-4px}
+}
+@media(max-width:560px){
+  .corners .c-tr,.corners .c-tl{font-size:13px}
+  .corners .c-tr{gap:14px}
+}
+
+/* Space on phones (Felipe, Dec 21 2026: "aproveite melhor o espaço e respiros, elimine redundância"):
+   - the three selected projects become one swipeable row (the next card peeks in), so the work list starts on the
+     second screen instead of the third; the same three stay in the list below (featured, not removed)
+   - the count and the List / Grid switch share one line under the filters */
+@media(max-width:760px){
+  #picks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--side-l));padding-inline:var(--side-l);scroll-padding-inline:var(--side-l)}
+  #picks::-webkit-scrollbar{display:none}
+  #picks > *{scroll-snap-align:start;min-width:0}
+  #picks strong{font-size:26px}
+  #selected{padding-top:clamp(56px,14vw,88px)}
+  .works .work-filter-area{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px}
+  .works .work-filter-area .work-filters{grid-column:1 / -1}
+  .works .work-filter-area .work-filter-results{grid-column:1;grid-row:2;justify-self:start;align-self:center;margin:0}
+  .works .work-filter-area .work-view{grid-column:2;grid-row:2;justify-self:end;margin:0}
+}
+/* Project sheet on phones: four facts, the rest behind "+ Full sheet" (Dec 21 2026) */
+.meta-more{display:none}
+@media(max-width:760px){
+  .case-sheet > .case-meta:not(.all) > div:nth-child(n+5){display:none}
+  .meta-more{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;grid-column:1 / -1;justify-self:start;min-height:44px;margin-top:-24px;cursor:pointer;font-size:12px;text-transform:uppercase;color:var(--ai-t,var(--ai,var(--blue)))}
+  .meta-more > span + span,.case-meta.all + .meta-more > span:first-child{display:none}
+  .case-meta.all + .meta-more > span + span{display:inline}
+  .meta-more:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+}
+/* Film buttons on touch screens: a bit more padding and an invisible touch strip below, about 44px in all (Dec 21 2026) */
+@media (hover:none),(max-width:760px){
+  .vctl button{position:relative;padding:10px 12px}
+  .vctl button::before{content:"";position:absolute;inset:0 0 -10px 0}
+}

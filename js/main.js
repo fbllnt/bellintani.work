@@ -1,5 +1,6 @@
 (() => {
   const S = window.SITE;
+  if (!S.soundtrack) document.documentElement.classList.add("no-music");
 
   const SITE_URL = "https://bellintani.work";
   const $ = id => document.getElementById(id);
@@ -312,6 +313,8 @@
     isRow(r) ? `<li class="ab-row"><b>${cell(r.name, r.url)}</b><span class="mono">${esc(L(r.role))}</span><span class="mono muted">${r.years ? esc(L(r.years)) : ""}</span></li>`
       : `<li class="ab-row solo">${cell(r)}</li>`).join("")}</ul></div>`).join("")
     + `<p class="ab-end mono"><span>©20${esc(S.year)} ${esc(S.name)}</span><span class="ab-clock">São Paulo · <time></time></span><span class="muted">${esc(L(A.end))}</span></p>`;
+  // "Replay intro" lives at the end of the About, beside the clock (Felipe, Dec 21 2026: it sat by Services, where it meant nothing)
+  { const rp = $("replay"), end = document.querySelector(".ab-end .ab-clock"); if (rp && end) end.after(rp); }
   // Local time in São Paulo, ticking each minute (Felipe, Oct 29 2026, from the minimal-sites research)
   const clockEl = document.querySelector(".ab-clock time");
   const tick = () => {
@@ -1631,6 +1634,7 @@
         : Array.isArray(v) ? v.map(t => t[0] === "*" ? `<span class="ai-tool">${esc(t.slice(1))}<sup>${esc(T("aiMark"))}</sup></span>` : esc(t)).join(", ") : esc(v)}</dd></div>`).join("")}${
         (p.credits || []).map(c => `<div><dt>${esc(L(c.role))}</dt><dd>${c.url ? `<a class="swap" href="${esc(c.url)}" target="_blank" rel="noopener"><span>${esc(c.name)} ${diagonalArrow}</span><span aria-hidden="true">${esc(c.name)} ${diagonalArrow}</span></a>` : esc(c.name)}</dd></div>`).join("")}${
         p.link ? `<div class="live"><dt>${esc(T("live"))}</dt><dd><a class="swap" href="${esc(p.link.url)}" target="_blank" rel="noopener"><span>${esc(p.link.label)} ${diagonalArrow}</span><span aria-hidden="true">${esc(p.link.label)} ${diagonalArrow}</span></a></dd></div>` : ""}</dl>
+        ${meta.length + (p.credits || []).length + (p.link ? 1 : 0) > 4 ? `<button class="meta-more mono" type="button" aria-expanded="false"><span>${esc(T("fullSheet"))}</span><span>${esc(T("lessSheet"))}</span></button>` : ""}
         <div class="case-sheet-main">
           <p class="body case-summary">${p.summary === "?" ? `<span class="todo-chip mono">${esc(T("missing"))}</span>` : esc(L(p.summary) || (p.cases ? "" : T("placeholderText")))}${tagFor(p)}</p>
           ${p.stats ? `<ul class="case-stats">${p.stats.map(([n, label]) => `<li><b>${esc(L(n))}</b><span class="mono">${esc(L(label))}</span></li>`).join("")}</ul>` : ""}
@@ -2382,6 +2386,9 @@
     capQueue(); syncMusic();
   };
   const navigate = url => { history.pushState(null, "", url); route(); };
+  // Phones show the first four facts of a project sheet; "+ Full sheet" opens the rest (Felipe, Dec 21 2026: more room)
+  document.addEventListener("click", e => { const b = e.target.closest(".meta-more"); if (!b) return;
+    const dl = b.previousElementSibling, on = !dl.classList.contains("all"); dl.classList.toggle("all", on); b.setAttribute("aria-expanded", String(on)); });
   // Everything that opens over the site closes with a ✕ at the top right and with Esc (Felipe, Dec 5 2026). On a project
   // page the ✕ (.c-x) and Esc go back to the work list, landing on the project's row; a dialog, the full-screen film,
   // the music panel or an open brand case close first, one per key press.
@@ -2391,6 +2398,19 @@
     if (e.key !== "Escape" || e.defaultPrevented || !document.body.classList.contains("in-case")) return;
     if (fsEl() || document.querySelector("dialog[open]") || !music.hidden || document.body.classList.contains("sub-layer")) return;
     e.preventDefault(); navigate("/#work");
+  });
+  // ← → on the keyboard step to the previous / next project (inside a brand page: the previous / next case), one more way
+  // to move through the work (Felipe, Dec 21 2026: "cada um tem seu jeito de navegar"). Rolls, viewers and dialogs that
+  // use the arrows themselves keep them (they stop the key first); typing in a field never moves.
+  addEventListener("keydown", e => {
+    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!document.body.classList.contains("in-case") || fsEl() || document.querySelector("dialog[open]")) return;
+    if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable],[role=slider],video,.roll,.rooms,.spin")) return;
+    const side = e.key === "ArrowLeft" ? "previous" : "next";
+    const btn = document.body.classList.contains("sub-layer")
+      ? document.querySelector(`.sub.open .case-neighbors.sl-end .${side}`)
+      : document.querySelector(`#case .case-neighbors:not(.sl-end) .${side}`);
+    if (btn) { e.preventDefault(); btn.click(); }
   });
   addEventListener("popstate", route);
   addEventListener("hashchange", route);
@@ -2708,6 +2728,7 @@
   };
   // `focus`: opening moves the keyboard to the close button, closing (× or Esc) returns it to ♪; a click outside leaves it be
   const openMusic = (on, focus) => {
+    if (on && !S.soundtrack) return;
     if (on && !loaded && suggested()) loadSong(suggested());
     music.hidden = !on; musicBtn.setAttribute("aria-expanded", String(on));
     const invite = $("work-music-invite");
