@@ -25,12 +25,13 @@
   const homeTitle = `Felipe Bellintani — ${lang === "pt" ? "Designer de marca e visual sênior" : "Senior Brand & Visual Designer"}`;
   const L = v => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "pt" in v)) ? (v[lang] ?? v.en) : v;
   // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
-  // "auto" lets the browser use the laid-out width (lazy images); others assume the full screen width.
+  // sizes="100vw", never "auto": Chrome gives a sizes=auto image `contain: size` at 300x150 unless its height is set,
+  // which squashed every cover (height:auto) to 150 px (Dec 21 2026; same fix as Dec 5, a1f05bd).
   const SRCSET = src => { const k = String(src || "").split("?")[0], w = window.SITE_SIZES && window.SITE_SIZES[k];
-    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="auto, 100vw"` : ""; };
+    return w ? ` srcset="${esc(k.replace(/(\.[a-z]+)$/i, "-1200w$1"))} 1200w, ${esc(src)} ${w}w" sizes="100vw"` : ""; };
   // Swap an <img> to another file, keeping its srcset in step (a stale srcset would keep showing the old picture)
   const setSrc = (img, src) => { const m = SRCSET(src).match(/srcset="([^"]*)"/);
-    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "auto, 100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    if (m) { img.setAttribute("srcset", m[1].replace(/&amp;/g, "&")); img.setAttribute("sizes", "100vw"); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
     img.src = src; };
   // Small copy for thumbnails (the 1200 px file when there is one)
   const SMALL = src => { const k = String(src || "").split("?")[0]; return window.SITE_SIZES && window.SITE_SIZES[k] ? k.replace(/(\.[a-z]+)$/i, "-1200w$1") : src; };
