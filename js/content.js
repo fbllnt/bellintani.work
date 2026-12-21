@@ -58,7 +58,7 @@ window.SITE = {
         { role: "Interactive Art Director", name: "Wunderman Thompson", years: "2007 — 2009" },
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
-        "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Meta", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
+        "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
         "Land Rover", "Nokia", "Philips", "FIAT", "TIM", "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
         "Housecall Pro", "The Home Depot", "ANTI Creative Finance", "SCRV.ag",
       ] },
