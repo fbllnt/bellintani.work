@@ -52,6 +52,13 @@ push to main (no preview needed), then download each PDF from the live site thro
 `carreira/`. Data in `cv` / `workPdf` of content.js. Tailored per-job CVs (e.g. Resume_Clara) and the superseded
 Senior_Brand_Visual_Designer_Resume stay off the site. The PDFs sit behind the password like everything else (/2027_ opens them).
 
+## Result and AI lines (Felipe, Dec 21 2026)
+
+A case (or sub-case) may end with `result: { en, pt }` (role · what shipped · a number) and `aiNote: { en, pt }` (what the
+AI did), rendered by `outro()` in main.js as `.case-outro` after the gallery. Only cases with a real number get a result
+line; the rest have none on purpose (Felipe: "o visual/design é o mais relevante"). AI tools (`*`) only where he used AI:
+Ramón, SCRV, DMA, CoreHi and Logofolio used none (Dec 21 2026), so they are out of the AI filter. Never list Meta as a client.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by
