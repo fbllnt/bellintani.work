@@ -239,6 +239,8 @@ each letter one block on smooth-noise timing, blue with a short blue stream (tex
 landed, clipped to the footer. The splitting code ("dividir algo em várias partes menores", Felipe asked to keep it for
 other moments) lives in js/v2/blocks.js (`window.BWBlocks`: fromText, fromImage, sample, pour, noise); not loaded by
 index.html until a page needs it.
+The same letter pour on the work list titles was tried the same day (branch rascunho/lista-cascata, preview only) and
+rejected (Felipe: "não publicar a lista, não gostei"): keep the list's own entrance; don't bring it back unless he asks.
 
 ## v2 motion and media tools (Nov 16 2026; references buck.co, santalarch.com, dennypratama.com)
 
