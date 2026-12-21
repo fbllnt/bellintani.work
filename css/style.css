@@ -1526,9 +1526,12 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .identity-links a{padding:10px 0;text-underline-offset:4px}
 .identity-links a:is(:hover,:focus-visible){color:var(--blue)}
 
-/* Footer: no closing rule under Let's talk (Felipe, Dec 20 2026). The letters rise one by one, each on its own slightly
-   different timing, tied to the scroll (setupFootLetters in main.js); words never break inside, still with reduced motion */
+/* Footer: no closing rule under Let's talk (Felipe, Dec 20 2026). Let's talk pours in as a typographic waterfall of blocks
+   on a canvas over the word (Dec 21 2026; setup in main.js after the contact links); words never break inside */
+.foot{position:relative}
 .foot .ft-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .foot .ft-w{display:inline-block;white-space:nowrap}
-.foot .ft-l{display:inline-block;transform-origin:50% 100%}
-.foot.ft-on .ft-l,.foot.ft-on #mail-big .arr svg,.foot.ft-on > .mono.muted,.foot.ft-on #contact-links{will-change:transform,opacity}
+.foot .ft-l{display:inline-block}
+.foot .ft-vis{transition:opacity .2s linear}
+.foot .ft-fall{position:absolute;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.foot.ft-on #mail-big .arr svg,.foot.ft-on > .mono.muted,.foot.ft-on #contact-links{will-change:transform,opacity}

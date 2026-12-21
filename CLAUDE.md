@@ -209,6 +209,16 @@ now but uses the same values:
 - Text lines (`{ text }`) are display sub-headlines of 4-8 words, not paragraphs.
 - Between chapters: the standard gap and the 1px rule.
 
+## Motion reference: typographic waterfall (Felipe, Dec 21 2026)
+
+Felipe's reference for type motion on the site ("algo mais notável, mas elegante", "serve como referência para outros
+movimentos do tipo no site"): Nahuel Gerth's "Typographic waterfall" (instagram.com/p/DJ1Se1yMGME, p5.js): text drawn off
+screen, a grid sampled by brightness, each cell with ink becomes a block, blocks move by time-based noise and pour in.
+First use: the footer's LET'S TALK (Dec 21 2026): blocks pour down column by column (smooth noise timing), site blue while
+falling, white once landed, then the real letters take over; tied to the scroll, only inside the footer (never over the
+About), still with reduced motion. Code: the "typographic waterfall" block after the contact links in main.js, `.ft-*` in
+style.css. The Dec 20 letter-by-letter rise it replaced was judged not notable enough. Reuse this language for other big type moves.
+
 ## v2 motion and media tools (Nov 16 2026; references buck.co, santalarch.com, dennypratama.com)
 
 v1 is saved as tag `v1-2026-11-16` (preview branch `rascunho/v1-arquivo`). Each tool is its own file in js/v2/ and
