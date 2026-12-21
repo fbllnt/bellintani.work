@@ -744,7 +744,7 @@ window.SITE = {
       "tools": [
         "*Flora.AI"
       ],
-      "image": "images/ramon/cover-bubble.jpg", // Felipe, Dec 21 2026: the bubble-gum portrait is the cover (the B&W fence photo was tried first)
+      "image": "images/ramon/cover-bubble-hd.jpg", // Felipe, Dec 21 2026: the bubble-gum portrait is the cover (the B&W fence photo was tried first); rebuilt from photo-01 and upscaled 2x with EDSR to 2500 px
       "layout": "ramon",
       "gallery": [],
       "summary": {
@@ -3146,7 +3146,7 @@ window.SITE.carbono = {
 // Image descriptions for screen readers and search (alt text), by file (Felipe, Dec 5 2026: "resolva como fizer mais sentido"
 // for the 96 suggestions of Nov 1 2026). Images without an entry use their caption, else the project title.
 window.SITE.alts = {
-  "images/ramon/cover-bubble.jpg": { en: "Portrait of a woman with short platinum hair blowing a pink bubble gum bubble against a pink backdrop", pt: "Retrato de uma mulher de cabelo platinado curto fazendo uma bola de chiclete rosa contra um fundo rosa" },
+  "images/ramon/cover-bubble-hd.jpg": { en: "Portrait of a woman with short platinum hair blowing a pink bubble gum bubble against a pink backdrop", pt: "Retrato de uma mulher de cabelo platinado curto fazendo uma bola de chiclete rosa contra um fundo rosa" },
   "images/anti/skeletons.jpg": { en: "Four skeletons in streetwear with neon accessories pose on a stage with a lime-green backdrop", pt: "Quatro esqueletos com roupas streetwear e acessórios em neon posam num palco com fundo verde-limão" },
   "images/anti/poster-skeleton.jpg": { en: "Black poster with a skeleton in a suit and the line “Não espere uma vida para receber” in lime green", pt: "Pôster preto com um esqueleto de terno e a frase “Não espere uma vida para receber” em verde-limão" },
   "images/anti/poster-anti.jpg": { en: "Black poster reading “Receba antes, seja ANTI” in lime green, with the brand symbol", pt: "Pôster preto com “Receba antes, seja ANTI” em verde-limão e o símbolo da marca" },
