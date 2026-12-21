@@ -146,12 +146,19 @@
   };
   document.querySelectorAll("[data-bind]").forEach(el => { el.textContent = binds[el.dataset.bind] ?? ""; });
   $("subline").innerHTML = L(S.subline).map(esc).join("<br>");
+  // Résumé downloads (Felipe, Dec 21 2026): on the home under the intro, in the footer and in the About contact block.
+  // `download` saves the PDF under its own name; the files are copies of the CVs in the project's carreira/ folder.
+  const dlIcon = `<svg class="dl-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>`;
+  const cvLink = (c, text) => `<a href="${esc(c.file)}" download type="application/pdf" hreflang="${esc(c.lang || "en")}">${esc(text)}${dlIcon}</a>`;
+  const cvHome = () => `<span class="cv-k">${esc(T("cvTitle"))}</span>${(S.cv || []).map(c => cvLink(c, L(c.label))).join("")}${S.workPdf ? cvLink(S.workPdf, L(S.workPdf.label)) : ""}`;
+  if ($("cv-home")) $("cv-home").innerHTML = cvHome();
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
   const contacts = () => `<div class="contact-actions mono">
     <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
     ${navigator.clipboard?.writeText ? `<button type="button" data-copy-email aria-live="polite">${esc(T("copyEmail"))}</button>` : ""}
     ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${diagonalArrow}</a>` : ""}
+    ${(S.cv || []).map(c => cvLink(c, `${T("cvShort")} ${c.short}`)).join("")}
   </div>`;
   $("contact-links").innerHTML = contacts();
   // Let's talk as a waterfall of letters (Felipe, Dec 21 2026: "vamos fazer a animação usando cada letra como um bloco";
@@ -296,7 +303,7 @@
   // About: each block is a ruled row of the 12-column grid, label and count left, list right
   const A = S.about;
   $("credits-intro").textContent = L(A.intro);
-  const cell = (v, url) => url ? `<a class="swap" href="${esc(url)}"${/^https?:/.test(url) ? ` target="_blank" rel="noopener"` : ""}><span>${esc(L(v))}</span><span aria-hidden="true">${esc(L(v))}</span></a>` : esc(L(v));
+  const cell = (v, url) => url ? `<a class="swap" href="${esc(url)}"${/^https?:/.test(url) ? ` target="_blank" rel="noopener"` : ""}${/\.pdf$/.test(url) ? " download" : ""}><span>${esc(L(v))}</span><span aria-hidden="true">${esc(L(v))}</span></a>` : esc(L(v));
   const isRow = r => r && typeof r === "object" && "name" in r;
   const pad = n => String(n).padStart(2, "0");
   $("credits").innerHTML = A.credits.map(b => `<div class="ab"><h3 class="ab-k mono">${esc(L(b.head))}<span class="muted">(${pad(b.rows.length)})</span>${tagFor(b)}</h3><ul class="ab-list${b.flow ? " flow" : ""}">${b.rows.map(r =>
