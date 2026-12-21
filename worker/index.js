@@ -155,7 +155,9 @@ async function handle(request, env) {
 
 // 3. Visit log around everything (worker/visits.js): pages, password screen, logins, in-page moves, ?ref= link codes.
 export default {
-  fetch(request, env, ctx) {
-    return track(request, env, ctx, handle);
+  // If the visit log fails (it did on preview links, Dec 21 2026), the page is still served, just not logged
+  async fetch(request, env, ctx) {
+    try { return await track(request, env, ctx, handle); }
+    catch (e) { console.error("visit log failed", e && e.stack || e); return handle(request, env); }
   }
 };
