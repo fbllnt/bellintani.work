@@ -9,8 +9,8 @@ window.SITE = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/fbellintani/" },
   ],
   tagline: {
-    en: "Felipe Bellintani · Senior Brand & Visual Designer",
-    pt: "Felipe Bellintani · Designer de marca e visual sênior",
+    en: "Senior Brand & Visual Designer", // name removed (Felipe, Dec 20 2026)
+    pt: "Designer de marca e visual sênior",
   },
   subline: {
     en: ["I design brand identities and campaigns for screens, print and motion.", "20+ years in design and art direction. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
@@ -1320,6 +1320,7 @@ window.SITE = {
         {
           // Next film (Felipe, Dec 5 2026): a high-energy rock song, Pearl Jam or Nirvana. Locked row until it is made.
           slug: "next-rock",
+          hidden: true, // Felipe, Dec 20 2026: "esconder do portfolio"
           title: { en: "Next — rock", pt: "Próximo — rock" },
           comingSoon: true,
           type: "motion",

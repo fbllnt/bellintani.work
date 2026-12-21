@@ -97,6 +97,8 @@
   // review it before it goes live (CLAUDE.md, new projects stay draft until approved).
   const previewHost = /\.workers\.dev$|^localhost$|^127\./.test(location.hostname);
   S.projects = S.projects.filter(p => !p.hidden || (p.draft && previewHost));
+  // A case inside a brand with `hidden: true` stays off the site too (Felipe, Dec 20 2026: FIO "Next — rock" row).
+  S.projects.forEach(p => { if (p.cases) p.cases = p.cases.filter(c => !c.hidden || (c.draft && previewHost)); });
   // A finished case waiting for its release date (`comingSoon` on a brand's case; Felipe, Nov 19 2026, Black Friday &
   // the Holidays): the public site shows only its row, locked, tagged "Coming soon". `comingSoon: true` locks it until the
   // line is deleted; a date string ("2026-11-26T00:00:00-03:00") unlocks it by itself at that moment, no deploy needed.
