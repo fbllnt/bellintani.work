@@ -28,6 +28,20 @@ Open door (Felipe, Dec 20 2026): bellintani.work/2027_ lets anyone in without th
 `bw_pass` and redirects to the site; /2027_/p/<slug>/ lands on that project). bellintani.work itself still asks for
 the password. `DOOR` in worker/index.js; tested in tools/check-worker.mjs.
 
+## Visits (Felipe, Dec 20 2026: "sim" to visit analytics; match visits to the jobs he applies to)
+
+The Worker logs every page it serves to the D1 database `bellintani-visitas` (id 1114310d-69b7-4790-8a97-390cc0a79fad,
+binding `VISITS`; worker/visits.js wraps worker/index.js): password screen, wrong password, login, /2027_ door, pages,
+404s and in-page moves between projects (a small script the Worker adds to each page posts to `/__v`). Per row: time,
+path, `ref` link code, referring host, country/region/city, network organisation (`cf.asOrganization`), device,
+browser, OS, language, a daily visitor hash (IP + browser + day, never the IP). Not logged: Felipe's remembered browser
+(`bw_keep`), *.workers.dev previews, bots, files. Job links: `bellintani.work/2027_?ref=<company>-<role>` (lowercase,
+a-z 0-9 . _ -); the code is kept 30 days in the cookie `bw_ref`, so every later page carries it. Report:
+bellintani.work/__visitas in Felipe's remembered browser only. Claude can query it with the Cloudflare MCP
+(`d1_database_query`). Cloudflare Web Analytics is the second view: its beacon is added by the Worker (`BEACON` in
+worker/visits.js, same skip rules, so Felipe's own browser is never counted); the dashboard setting for the site must stay
+on "Enable with JS Snippet installation" (automatic injection would count him again and drop EU visitors).
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by

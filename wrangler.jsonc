@@ -13,6 +13,10 @@
     { "pattern": "bellintani.work", "custom_domain": true },
     { "pattern": "www.bellintani.work", "custom_domain": true }
   ],
+  // Visit log (worker/visits.js; Felipe, Dec 20 2026). Report at /__visitas in Felipe's remembered browser.
+  "d1_databases": [
+    { "binding": "VISITS", "database_name": "bellintani-visitas", "database_id": "1114310d-69b7-4790-8a97-390cc0a79fad" }
+  ],
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page",
