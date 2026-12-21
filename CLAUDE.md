@@ -42,6 +42,16 @@ bellintani.work/__visitas in Felipe's remembered browser only. Claude can query 
 worker/visits.js, same skip rules, so Felipe's own browser is never counted); the dashboard setting for the site must stay
 on "Enable with JS Snippet installation" (automatic injection would count him again and drop EU visitors).
 
+## Résumé downloads (Felipe, Dec 21 2026: "um link para baixar o meu currículo nas versões disponíveis e mantenha eles sempre atualizados")
+
+The home (a quiet line under the intro), the footer contact row and the About "Contact" block link the PDFs in `cv/`:
+`Felipe_Bellintani_Resume_EN.pdf`, `Felipe_Bellintani_Curriculo_PT.pdf` and `Felipe_Bellintani_Selected_Work.pdf` (home only).
+They are byte-for-byte copies of the files in the project files folder `carreira/` (the career hub uses the same ones).
+Names never change, so the links never change. WHENEVER a CV in `carreira/` is updated: `sh tools/sync-cv.sh`, commit,
+push to main (no preview needed), then download each PDF from the live site through /2027_ and compare its sha256 with
+`carreira/`. Data in `cv` / `workPdf` of content.js. Tailored per-job CVs (e.g. Resume_Clara) and the superseded
+Senior_Brand_Visual_Designer_Resume stay off the site. The PDFs sit behind the password like everything else (/2027_ opens them).
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by

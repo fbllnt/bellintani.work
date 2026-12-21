@@ -1565,3 +1565,13 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .foot .big{font-size:min(26vw,380px)}
 @media (min-width:561px){ :lang(pt) .foot .big{font-size:min(14.5vw,300px,calc((100vw - var(--side-l) - var(--side-r) - 5vw) / 6.7))} }
 @media (max-width:560px){ .foot .big{font-size:20vw} :lang(pt) .foot .big{font-size:19vw} }
+
+/* Résumé downloads (Felipe, Dec 21 2026): one quiet line under the home intro, plus the footer and the About contact block.
+   Site blue = clickable, a thin download arrow, no box. */
+.cv-dl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(16px,1.6vw,26px);margin-top:clamp(14px,2.2vh,24px)}
+.cv-dl:empty{display:none}
+.cv-dl .cv-k{color:var(--mute)}
+.cv-dl a{color:var(--blue);text-decoration:none;white-space:nowrap;text-underline-offset:4px}
+.cv-dl a:is(:hover,:focus-visible){text-decoration:underline}
+.dl-i{display:inline-block;width:.95em;height:.95em;margin-left:.35em;vertical-align:-.12em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:square}
+.contact-actions a[download]{white-space:nowrap}

@@ -8,6 +8,14 @@ window.SITE = {
     { label: "Instagram", url: "https://www.instagram.com/bllnt_/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/fbellintani/" },
   ],
+  // Résumé downloads (Felipe, Dec 21 2026: "um link para baixar o meu currículo nas versões disponíveis").
+  // The files in cv/ are byte-for-byte copies of /mnt/project-files/carreira/ (same names): when a CV changes there,
+  // copy it here with the same name and publish (see CLAUDE.md "Résumé downloads"). Fixed names = the links never change.
+  cv: [
+    { file: "cv/Felipe_Bellintani_Resume_EN.pdf", short: "EN", label: { en: "English", pt: "Inglês" }, lang: "en" },
+    { file: "cv/Felipe_Bellintani_Curriculo_PT.pdf", short: "PT", label: { en: "Portuguese", pt: "Português" }, lang: "pt-BR" },
+  ],
+  workPdf: { file: "cv/Felipe_Bellintani_Selected_Work.pdf", label: { en: "Selected work", pt: "Trabalhos selecionados" } },
   tagline: {
     en: "Senior Brand & Visual Designer", // name removed (Felipe, Dec 20 2026)
     pt: "Designer de marca e visual sênior",
@@ -82,6 +90,8 @@ window.SITE = {
         { role: "Email", name: "felipe@bellintani.work", url: "mailto:felipe@bellintani.work" },
         { role: "Instagram", name: "@bllnt_", url: "https://www.instagram.com/bllnt_/" },
         { role: "LinkedIn", name: "in/fbellintani", url: "https://www.linkedin.com/in/fbellintani/" },
+        { role: { en: "Résumé · PDF", pt: "Currículo · PDF" }, name: { en: "English", pt: "Inglês" }, url: "cv/Felipe_Bellintani_Resume_EN.pdf" },
+        { role: { en: "Résumé · PDF", pt: "Currículo · PDF" }, name: { en: "Portuguese", pt: "Português" }, url: "cv/Felipe_Bellintani_Curriculo_PT.pdf" },
       ] },
     ],
     end: { en: "No pixels were harmed in the making of this portfolio.", pt: "Nenhum pixel foi ferido durante a produção deste portfólio." },
@@ -102,7 +112,7 @@ window.SITE = {
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
-      copyEmail: "Copy email", copied: "Copied",
+      copyEmail: "Copy email", copied: "Copied", cvTitle: "Résumé · PDF", cvShort: "Résumé", workPdfShort: "Selected work · PDF",
       description: "Felipe Bellintani — Senior Brand & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
     },
     pt: {
@@ -118,7 +128,7 @@ window.SITE = {
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
-      copyEmail: "Copiar e-mail", copied: "Copiado",
+      copyEmail: "Copiar e-mail", copied: "Copiado", cvTitle: "Currículo · PDF", cvShort: "Currículo", workPdfShort: "Trabalhos selecionados · PDF",
       description: "Felipe Bellintani — Designer de marca e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
     },
   },
