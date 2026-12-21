@@ -2397,6 +2397,57 @@
     const cio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { index.classList.add("in"); cio.disconnect(); } }, { threshold: .12 });
     cio.observe(index);
   } else index.classList.add("in");
+  // 1b. Waterfall of letters on the titles (Felipe, Dec 21 2026: "todo o menu use este efeito tb", the footer's LET'S
+  // TALK pour): as each row comes up from the bottom of the screen its title pours in letter by letter, each letter one
+  // block on smooth-noise timing, site blue with a short blue stream while it falls, page ink once it lands. Tied to the
+  // scroll both ways. A title is split into letter spans only while it moves; once every letter has landed the plain
+  // text comes back, so the hover strike, selection and screen readers see the title exactly as before.
+  if (fxOn) {
+    works.classList.add("fx-pour");
+    const hash = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i) * (1 - u) + hash(i + 1) * u; };
+    const ease = t => 1 - (1 - t) ** 3, clamp = t => Math.min(1, Math.max(0, t));
+    const blue = getComputedStyle(document.documentElement).getPropertyValue("--blue").trim() || "#1a2bff";
+    const [br, bg, bb] = (blue.match(/[0-9a-f]{2}/gi) || ["1a", "2b", "ff"]).map(h => parseInt(h, 16));
+    const rgba = a => `rgba(${br},${bg},${bb},${a.toFixed(3)})`;
+    const split = ti => {
+      const text = ti.dataset.pour ??= ti.textContent;
+      ti.setAttribute("aria-label", text);
+      ti.innerHTML = text.split(/(\s+)/).map(w => /^\s+$/.test(w) ? " " :
+        `<span class="lp-w" aria-hidden="true">${[...w].map(ch => `<span class="lp-l">${esc(ch)}</span>`).join("")}</span>`).join("");
+      ti.classList.add("lp-on");
+    };
+    const unsplit = ti => { ti.textContent = ti.dataset.pour; ti.removeAttribute("aria-label"); ti.classList.remove("lp-on"); };
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const H = innerHeight;
+      index.querySelectorAll(":scope > li:not([hidden]) .ti").forEach((ti, row) => {
+        const a = ti.closest("a"), r = a.getBoundingClientRect();
+        // 0 as the row's top meets the bottom of the screen; 1 once it has climbed 40% of the screen
+        const t = clamp((H - r.top) / (H * .4));
+        if (t >= 1 || r.bottom < 0) { if (ti.classList.contains("lp-on")) unsplit(ti); return; }
+        if (!ti.classList.contains("lp-on")) split(ti);
+        const fall = r.height * 1.1, seed = row * 13.7;
+        ti.querySelectorAll(".lp-l").forEach((l, i) => {
+          const d = noise(seed + i * .55) * .4 + hash(seed + i + 7) * .1;
+          const p = ease(clamp((t - d) / .45)), left = 1 - p;
+          if (left < .004) { if (l.style.cssText) l.style.cssText = ""; return; }
+          const y = -left * fall * (1 + noise(seed + i * .9 + 3) * .2), s = Math.min(fall * .1, left * fall * .12);
+          l.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+          // fades in on the way down, so a letter shows only over the row just above its own, never over the filters
+          l.style.opacity = Math.min(clamp(p * 2.2), clamp((fall + y) / (fall * .45))).toFixed(3);
+          l.style.color = left > .03 ? blue : "";
+          l.style.textShadow = s > .5 ? `0 ${(-s).toFixed(1)}px 0 ${rgba(.45)},0 ${(-2 * s).toFixed(1)}px 0 ${rgba(.22)},0 ${(-3 * s).toFixed(1)}px 0 ${rgba(.09)}` : "";
+        });
+      });
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    new MutationObserver(queue).observe(index, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    queue();
+  }
   // Running caption under the work list (Felipe, Nov 1 2026, from the minimal-sites research): while the list is on screen a
   // thin mono line at the foot shows where the visitor is: "(03) / 16 · Title" and type · year. It follows the hovered row,
   // else the row nearest the middle of the screen (phones), and takes the place of the bottom corners while it shows.

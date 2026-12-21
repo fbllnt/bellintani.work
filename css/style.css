@@ -185,6 +185,12 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .fx-cascade .index a{transition:padding .5s var(--ease)}
 .fx-cascade .index.in .ti{transform:none}
 .fx-cascade .index.in a > .mono,.fx-cascade .index.in .k{opacity:1}
+/* 1b. Waterfall of letters (Felipe, Dec 21 2026): the titles pour in letter by letter instead of rising from a mask (main.js) */
+.fx-pour .index .t{clip-path:none}
+.fx-pour .index{clip-path:inset(0 -100vw -100vh)} /* nothing falls above the list's top rule (filters, Work title) */
+.fx-pour .index .ti,.fx-pour .index.in .ti{transform:none;transition:text-decoration-color .3s}
+.fx-pour .index .lp-w{display:inline-block;white-space:nowrap}
+.fx-pour .index .lp-l{display:inline-block;will-change:transform,opacity}
 /* 2. Hover: the title slides further on a spring; number and tags stay put */
 @media (hover:hover) and (pointer:fine){
   .fx-hover .index .t{transition:transform .7s var(--spring)}
