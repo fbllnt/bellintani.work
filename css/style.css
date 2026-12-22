@@ -1689,3 +1689,11 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 }
 /* Phones: "+ Full sheet" lost its mono face to all:unset; it now matches the sheet labels on every case */
 @media (max-width:760px){ .meta-more{font-family:var(--mono);font-weight:300} }
+
+/* Fewer lines (Felipe, Dec 22 2026: "uso excessivo de linhas", chose "enxugar os três pontos"):
+   case end keeps only the previous / next rules; the About keeps only its opening rule; the band behind the
+   returning header has no rule under it. The cover rule above the fact sheet was removed the same day. */
+.case-outro{border-top:0;padding-top:0}
+.project-footer{border-top:0}
+#credits > .ab ~ .ab, .ab-end{border-top:0}
+.case-band{border-bottom-color:transparent}
