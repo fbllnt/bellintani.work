@@ -1733,7 +1733,7 @@ window.SITE = {
           type: "poster",
           client: "Queremos!",
           year: "2017",
-          role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" }, // ASK Felipe: same role as Dirty Projectors?
+          role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" }, // Felipe confirmed Dec 22 2026
           scope: { en: "Gig poster // Lettering // Illustration", pt: "Pôster de show // Lettering // Ilustração" },
           sector: { en: "Concerts, Rio de Janeiro", pt: "Shows, Rio de Janeiro" },
           deliverables: { en: "Poster, lettering and a second, type-only route", pt: "Pôster, lettering e uma segunda rota, só tipográfica" },
