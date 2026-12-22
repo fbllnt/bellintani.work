@@ -78,7 +78,7 @@
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners > :not(.c-bl),.v3 body.in-case.v3-on-hero:has(.ink-dark) .corners a,.v3 body.in-case.v3-on-hero:has(.ink-dark) .corners button{color:#000}
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners .langs{border-color:#000;--knob-ink:#fff}
 /* Card loops: preloaded, they show the moment they play (their first frame is the still) */
-.v3 .grid .card .ph video.card-film{transition:opacity .1s linear}
+.v3 .grid .card .ph video.card-film{transition:opacity .1s linear;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)} /* 1px overscan: the still under it never peeks at a fractional edge */
 .v3 .grid .card[hidden]{display:none}
 /* ---------- View list (draft B): a quiet switch on the right opens the list as a sheet from the right ---------- */
 .v3 .work-view{display:flex;margin-left:auto}

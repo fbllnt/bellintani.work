@@ -2096,6 +2096,9 @@ window.SITE = {
       // Felipe, Nov 13 2026: done alone; the academy launched and became the base for all of JBS's digital initiatives (incl. Seara Minha Receita, a case still to come). Photo scenes are Flora mockups; Felipe, Nov 15 2026: never say "mockup" in site text.
       tools: ["Adobe CC"],
       image: "images/dma/mockup-mural.jpg",
+      // Card (Felipe, Dec 22 2026: "recriar esse GIF inteiro, agora nesse novo tamanho ... quadradinhos com qualidade melhor"): wide 3:1 like its bento slot; pattern shots rendered from the vector brandbook page 27, photo shots from the Flora originals
+      cardImage: "images/v3/dma-card.jpg",
+      cardVideo: { mp4: "images/v3/dma-card.mp4", webm: "images/v3/dma-card.webm" },
       hero: "bleed",
       heroAr: "2500/1061",
       theme: { bg: "#f2efe1", fg: "#111111", mute: "#5c5a55", line: "#d4d2c6", panel: "#e8e4d2", accent: "#ff0068", accentText: "#c40055" },
@@ -2141,7 +2144,7 @@ window.SITE = {
         { chapter: { en: "07 · Pattern", pt: "07 · Padrão" }, kicker: { en: "Square grids are very welcome", pt: "Grades de quadrados são muito bem-vindas" },
           head: { en: "Type *inside the box.*", pt: "Tipo *dentro da caixa.*" },
           text: { en: "The same pixels that build the monogram break apart into a pattern that dresses every surface. Words go inside boxes too: set in Gotham on off-white blocks, they pile up like pixels and turn text into image.", pt: "Os mesmos pixels que formam o monograma se desmancham num padrão que veste todas as superfícies. As palavras também entram em caixas: em Gotham, sobre blocos off-white, elas se empilham como pixels e o texto vira imagem." } },
-        { src: "images/dma/pattern-wide-2.jpg", ar: "2000/887", col: 1, span: 12, caption: { en: "The pixel pattern", pt: "O padrão de pixels" } },
+        { src: "images/v3/4k/dma-pattern.jpg", ar: "3840/1703", col: 1, span: 12, caption: { en: "The pixel pattern", pt: "O padrão de pixels" } },
         { src: "images/dma/teaser-scatter.jpg", ar: "2000/987", col: 1, span: 12, caption: { en: "Type in boxes, scattered over the pattern", pt: "Tipo em caixas, espalhado sobre o padrão" } },
         { chapter: { en: "08 · Attitude", pt: "08 · Atitude" }, kicker: { en: "Experiment · Explore · Create", pt: "Experimentar · Explorar · Criar" },
           head: { en: "Don't be *afraid.*", pt: "Sem *medo.*" },
