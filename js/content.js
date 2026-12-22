@@ -1764,11 +1764,16 @@ window.SITE = {
             { src: "images/two-door/detail-face.jpg", ar: "2000/1333", col: 1, span: 12 },
             { chapter: { en: "04 · The night", pt: "04 · A noite" }, kicker: { en: "Circo Voador · Tuesday, 28.03.17", pt: "Circo Voador · terça, 28.03.17" }, grid: "fluxo", fullWidthIntro: true,
               head: { en: "Handed out at the door, *signed backstage.*", pt: "Distribuído na porta, *autografado no camarim.*" },
-              text: { en: "Stacks of the poster at the venue, fans taking theirs home, and the band holding signed copies before the show.", pt: "Pilhas do pôster na casa, fãs levando o seu pra casa e a banda segurando as cópias autografadas antes do show." } },
+              text: { en: "Stacks of the poster at the venue, fans taking theirs home, the band holding signed copies before the show, and the show itself.", pt: "Pilhas do pôster na casa, fãs levando o seu pra casa, a banda segurando as cópias autografadas antes do show e o próprio show." } },
             { src: "images/two-door/signed-hd.jpg", ar: "1600/1600", caption: { en: "Signed by the band · via @queremos", pt: "Autografado pela banda · via @queremos" } },
             { src: "images/two-door/fans-hd.jpg", ar: "1500/2000" },
             { src: "images/two-door/show-tdcc.jpg", ar: "2000/1335", col: 1, caption: { en: "Two Door Cinema Club · photo: Louder", pt: "Two Door Cinema Club · foto: Louder" } },
             { src: "images/two-door/show-jew.jpg", ar: "2000/1335", caption: { en: "Jimmy Eat World · photo: Louder", pt: "Jimmy Eat World · foto: Louder" } },
+            // Show films (Felipe, Dec 22 2026: "fotos do show, gravação, enfim, vídeos"), downloaded on his Mac; 30 s cuts except the Queremos! TV film
+            { video: "images/ao-vivo/HW8fqw2skyo.mp4", webm: "images/ao-vivo/HW8fqw2skyo.webm", poster: "images/ao-vivo/HW8fqw2skyo.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "The night at Circo Voador · video: Queremos! TV / YouTube", pt: "A noite no Circo Voador · vídeo: Queremos! TV / YouTube" } },
+            { video: "images/ao-vivo/dZeFHhZHCh4.mp4", webm: "images/ao-vivo/dZeFHhZHCh4.webm", poster: "images/ao-vivo/dZeFHhZHCh4.jpg", ar: "16/9", col: 1, span: 4, caption: { en: "“Lavender”, live · video: maya flint / YouTube", pt: "“Lavender”, ao vivo · vídeo: maya flint / YouTube" } },
+            { video: "images/ao-vivo/r1xYm77EoWc.mp4", webm: "images/ao-vivo/r1xYm77EoWc.webm", poster: "images/ao-vivo/r1xYm77EoWc.jpg", ar: "16/9", span: 4, caption: { en: "“Undercover Martyn”, live · video: Vicente Barbosa / YouTube", pt: "“Undercover Martyn”, ao vivo · vídeo: Vicente Barbosa / YouTube" } },
+            { video: "images/ao-vivo/NH1WVlyONKw.mp4", webm: "images/ao-vivo/NH1WVlyONKw.webm", poster: "images/ao-vivo/NH1WVlyONKw.jpg", ar: "16/9", span: 4, caption: { en: "Jimmy Eat World, “23”, live · video: Bruno Santiago / YouTube", pt: "Jimmy Eat World, “23”, ao vivo · vídeo: Bruno Santiago / YouTube" } },
           ],
         },
         {
