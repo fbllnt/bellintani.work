@@ -377,7 +377,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   const grid = $("grid");
   // Card covers (Felipe, Nov 16 2026): the still (cardImage, the cover, or Logofolio's six marks) always shows; every card also
   // has a silent loop (cardVideo, else images/cards/<slug>.mp4/.webm) stacked on top, invisible until the mouse is over it
-  const CARDV = "?v=202612222159"; // bump when the card loops or stills are rebuilt (images are cached for a day)
+  const CARDV = "?v=202612222212"; // bump when the card loops or stills are rebuilt (images are cached for a day)
   // the still is the loop's own first frame (images/cards/<slug>.jpg, no logos or text) unless a project sets cardImage
   const cardStill = p => p.cardImage || !(p.logos || p.pieces) ? `<img src="${esc(p.cardImage || `images/cards/${p.slug}.jpg${CARDV}`)}" alt="" loading="lazy" decoding="async">`
     : `<span class="card-word" aria-hidden="true">${esc(L(p.title))}</span>`; // Logofolio (Felipe, Nov 17 2026): its name, set like the section headings; the marks roll on hover
