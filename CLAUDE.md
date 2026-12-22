@@ -2,6 +2,16 @@
 
 Felipe pediu remover as disciplinas dos cases. Foram removidas também do Sobre para evitar repetição. Manter serviços na homepage, filtros de trabalhos, hashtags, ficha técnica, introdução, números e materiais. Não restaurar `.case-disc` nem os antigos arrays `disciplines`; esta decisão substitui as referências anteriores abaixo. A navegação agora usa `/p/<slug>/` com History API e aceita os antigos links `#p-`. Executar `node tools/check-site.mjs` antes de publicar.
 
+## V3 is the live site (Felipe, Dec 22 2026: "a gente vai com essa V3 agora, ela é a definitiva")
+
+`<html class="v3">` + css/v3/v3.css + the `V3` consts in main.js (reference: fob.wearemotto.com). The home opens on a
+full-screen showreel (images/v3/showreel-N.*, ~2s shots, rename on every rebuild), the bento replaces the work list
+(stills, loop only on mouse over, loops preloaded near the screen), every case opens on a full-screen cover with the title
+over it (crop allowed ONLY on this cover), fixed Résumé button bottom left. Covers and showreel shots carry NO text or logo
+of their own (centred symbols like Globo, SCRV*, DISORD/AIR are fine); a cover film's poster is its own first frame.
+Cover picks: `V3IMG` (stills) and `V3COVER` (film + poster) in main.js. Felipe will regenerate cover films later.
+The previous live site (v1) is kept on branch `rascunho/v1-backup` (preview v1-backup-bellintani-work...). V4 draft unused.
+
 ## FIO (Felipe, Dec 5 2026; live; 7th in the work order, after CoreHi, since Dec 22 2026)
 
 Felipe's own engine: a song + a script + drawings become a film drawn by one line of ink (code in his estudio-fio
