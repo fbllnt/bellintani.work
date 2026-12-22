@@ -439,6 +439,17 @@
   // V3: the bento replaces the list (Felipe, Dec 22 2026: "substitui a lista na home"). Cards are stills; their loop plays
   // on mouse over, as everywhere (Felipe, Dec 22 2026: only the showreel moves by itself)
   if (V3) queueMicrotask(() => setView(true)); // after the whole script has run (setView touches the list caption set up below)
+  // V3 draft B: "View list" opens the list as a sheet sliding in from the right, over the bento (Felipe, Dec 22 2026: "voltar com um ver lista")
+  if (V3) {
+    vList.textContent = L({ en: "View list", pt: "Ver lista" });
+    const idx = $("index"), shade = document.createElement("div"), x = document.createElement("button");
+    shade.className = "v3-shade"; x.type = "button"; x.className = "v3-list-x mono"; x.textContent = "✕"; x.setAttribute("aria-label", L({ en: "Close list", pt: "Fechar lista" }));
+    works.append(shade); idx.before(x);
+    const openList = on => { works.classList.toggle("list-panel", on); document.documentElement.classList.toggle("list-lock", on); if (on) idx.scrollTop = 0; };
+    vList.onclick = () => openList(true); x.onclick = shade.onclick = () => openList(false);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && works.classList.contains("list-panel")) { e.stopPropagation(); openList(false); } }, true);
+    idx.addEventListener("click", e => { if (e.target.closest("a")) openList(false); });
+  }
 
   try { localStorage.removeItem("view"); } catch (e) {} // drop the old remembered choice (until Nov 19 2026)
 

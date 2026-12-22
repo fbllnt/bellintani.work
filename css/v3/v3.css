@@ -80,3 +80,21 @@
 /* Card loops: preloaded, they show the moment they play (their first frame is the still) */
 .v3 .grid .card .ph video.card-film{transition:opacity .1s linear}
 .v3 .grid .card[hidden]{display:none}
+/* ---------- View list (draft B): a quiet switch on the right opens the list as a sheet from the right ---------- */
+.v3 .work-view{display:flex;margin-left:auto}
+.v3 .work-view #view-grid{display:none}
+.v3 .work-view .work-filter{border:0;background:none;padding:6px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.v3 .work-view .work-filter:hover{color:var(--blue)}
+.v3 .work-filter-results{margin-left:auto;margin-right:20px}
+.v3 .works .index{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);z-index:90;display:block!important;margin:0;padding:72px clamp(16px,2.2vw,32px) 40px;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;border-top:0;border-left:1px solid var(--fg);transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+.v3 .works.list-panel .index{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.v3 .works .index a{grid-template-columns:2.4em minmax(0,1fr) auto;padding:12px 0 10px;gap:12px}
+.v3 .works .index .t{font-size:clamp(24px,2.2vw,34px);line-height:1}
+.v3 .works .index .k-scope{display:none}
+.v3 .works .index .k-year{font-size:13px}
+.v3 .v3-shade{position:fixed;inset:0;z-index:89;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+.v3 .works.list-panel .v3-shade{opacity:1;pointer-events:auto}
+.v3 .v3-list-x{position:fixed;top:18px;right:clamp(16px,2.2vw,32px);z-index:91;background:none;border:0;font-size:20px;line-height:1;padding:8px;color:var(--fg);opacity:0;pointer-events:none;transition:opacity .2s}
+.v3 .works.list-panel .v3-list-x{opacity:1;pointer-events:auto}
+html.list-lock{overflow:hidden}
+html.list-lock .v3-cv{opacity:0;pointer-events:none}
