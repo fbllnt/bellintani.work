@@ -19,8 +19,11 @@ Cases: 01 Dirty Projectors (moved in whole; /p/dirty-projectors/ redirects to /p
 Cinema Club (Circo Voador, Rio, 28.03.17, Queremos! night; ONE poster for the double bill with Jimmy Eat World, so Jimmy Eat World
 is inside that case, not a case of its own). Same day (Felipe: "o Explosions in the Sky pode entrar também ... e o DJ Shadow pode voltar e entrar também"):
 03 Explosions in the Sky and 04 DJ Shadow (no longer hidden) moved inside too; their /p/<slug>/ addresses redirect. Two Door material: Google Drive "TWO DOOR CINEMA CLUB" (FINAL vector PDF rendered at
-300 dpi, type-only .ai, the type-only route `two_door_fb.pdf`, FOTOS: Louder show photos, WhatsApp prints, @queremos screenshots).
-V3 cover = the face crop `images/v3/4k/gig-posters-face.jpg` (no lettering). Draft branch rascunho/gig-posters.
+300 dpi, type-only .ai, FOTOS: Louder show photos, WhatsApp prints, @queremos screenshots). The old type-only route
+(`two_door_fb.pdf`) stays OFF the page (Felipe: keep only the new one, the melting hand). Role = Graphic Designer / Illustrator,
+show photos credited "photo: Louder" (Felipe, Dec 22 2026). COVER / HIGHLIGHT RULE (Felipe: "sempre que um post tiver que ser
+escolhido para capa ou destaque, usa o Dirty Projectors"): the brand cover, V3 cover and bento still are Dirty Projectors
+(`images/v3/4k/dirty-print-detail.jpg`); the bento loop cycles DP, Two Door, Explosions, DJ Shadow. Draft branch rascunho/gig-posters.
 
 ## FIO (Felipe, Dec 5 2026; live; 7th in the work order, after CoreHi, since Dec 22 2026)
 

@@ -9,7 +9,7 @@
   // V3 covers with a light film get black type and no veil (Carbono: the cream window study)
   const V3DARK = [];
   // V3 covers carry no text or logo of their own (Felipe, Dec 22 2026: the title is already over them); a film's poster is its own first frame
-  const V3IMG = { "CoreHi": "images/v3/4k/corehi-window-core.jpg", "XP Inc.": "images/v3/4k/xp-design-01.jpg", "Gig Posters": "images/v3/4k/gig-posters-face.jpg", "Explosions in the Sky": "images/v3/4k/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg", "Carbono": "images/v3/4k/carbono-clean-02.jpg" };
+  const V3IMG = { "CoreHi": "images/v3/4k/corehi-window-core.jpg", "XP Inc.": "images/v3/4k/xp-design-01.jpg", "Gig Posters": "images/v3/4k/dirty-print-detail.jpg", "Explosions in the Sky": "images/v3/4k/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg", "Carbono": "images/v3/4k/carbono-clean-02.jpg" };
 // 4K pass (Dec 22 2026, FLORA Magnific/Topaz upscales): projects whose own coverVideo gets an upscaled copy on the V3 cover
 const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   const V3COVER = { "Housecall Pro": ["images/v3/hd/hcp.mp4", "images/v3/hd/hcp.jpg"], "Seja ANTI": ["images/v3/anti-cover.mp4", "images/v3/anti-cover.jpg"], "SCRV*": ["images/scriva/asterisk.mp4", "images/v3/scrv-cover.jpg"], "Adidas 60": ["images/v3/hd/adidas.mp4", "images/v3/hd/adidas.jpg"], "DISORD/AIR": ["images/v3/hd/disord.mp4", "images/v3/hd/disord.jpg"] };
