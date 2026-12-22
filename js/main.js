@@ -5,9 +5,11 @@
   const V3 = document.documentElement.classList.contains("v3");
   // V3 cover films: the projects that have a film but no coverVideo borrow one of their own films (Felipe, Dec 22 2026:
   // "coloca lá uma imagem ou GIF que tiver, se tiver vídeo"; he will regenerate the cover films later)
-  // V3 cover stills where the case cover is the wordmark the title already says (Carbono: Felipe's card pick, the green sofa)
-  const V3IMG = { "Carbono": "images/carbono/card-green.jpg" };
-  const V3COVER = { "Seja ANTI": "images/anti/film-umavida", "SCRV*": "images/scriva/kinetic", "Housecall Pro": "images/top50/everything-stopmotion", "Adidas 60": "images/warriors/film", "DISORD/AIR": "images/disorder/grid-loop" };
+  // V3 cover stills (the film's poster) where the case cover is the wordmark the title already says (Carbono: its window-opening motion study)
+  // V3 covers with a light film get black type and no veil (Carbono: the cream window study)
+  const V3DARK = ["Carbono"];
+  const V3IMG = { "Carbono": "images/v3/carbono-janela.jpg" };
+  const V3COVER = { "Seja ANTI": "images/anti/film-umavida", "SCRV*": "images/scriva/asterisk", "Carbono": "images/v3/carbono-janela", "Housecall Pro": "images/top50/everything-stopmotion", "Adidas 60": "images/warriors/film", "DISORD/AIR": "images/disorder/grid-loop" };
   if (!S.soundtrack) document.documentElement.classList.add("no-music");
 
   const SITE_URL = "https://bellintani.work";
@@ -1853,7 +1855,7 @@
     caseEl.classList.toggle("v3-case", !!v3Hero);
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
-      ${v3Hero ? `<header class="v3-hero"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, v3Film ? { ...p, coverVideo: v3Film } : V3IMG[L(p.title)] ? { ...p, image: V3IMG[L(p.title)] } : p)}</div></figure>
+      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: V3IMG[L(p.title)] || p.image, ...(v3Film ? { coverVideo: v3Film } : {}) })}</div></figure>
         <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>` : titleHTML}
       ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}
