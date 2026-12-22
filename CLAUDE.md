@@ -23,7 +23,7 @@ is inside that case, not a case of its own). Same day (Felipe: "o Explosions in 
 (`two_door_fb.pdf`) stays OFF the page (Felipe: keep only the new one, the melting hand). Role = Graphic Designer / Illustrator,
 show photos credited "photo: Louder" (Felipe, Dec 22 2026). COVER / HIGHLIGHT RULE (Felipe: "sempre que um post tiver que ser
 escolhido para capa ou destaque, usa o Dirty Projectors"): the brand cover, V3 cover and bento still are Dirty Projectors
-(`images/v3/4k/dirty-print-detail.jpg`); the bento loop cycles DP, Two Door, Explosions, DJ Shadow. Approved ("Aprovado") and LIVE Dec 22 2026.
+(`images/v3/4k/dirty-print-detail.jpg`); the bento loop (Felipe picked option C, Dec 22 2026: "use só fotos dos shows + público") = short crossfaded clips from the show films (DP Cine Joia first, Two Door, Jimmy Eat World, Queremos! TV crowd, DJ Shadow), no posters or text. Approved ("Aprovado") and LIVE Dec 22 2026.
 
 ## FIO (Felipe, Dec 5 2026; live; 7th in the work order, after CoreHi, since Dec 22 2026)
 
