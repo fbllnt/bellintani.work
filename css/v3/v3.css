@@ -118,3 +118,6 @@ html.list-lock .v3-cv{opacity:0;pointer-events:none}
 .v3 body.v3-on-reel:not(.in-case) .corners .lang[aria-current]{color:var(--knob-ink)}
 /* Same fix over a case cover: the white-menu rule painted the EN/PT knob label white on the white knob */
 .v3 body.in-case.v3-on-hero .corners .lang[aria-current]{color:var(--knob-ink)}
+/* Résumé button steps aside with the corners while reading (scrolling down) and comes back on scroll up (Felipe, Dec 22 2026: it was covering the left column) */
+.v3-cv{transition:background var(--t-small,.2s),color var(--t-small,.2s),opacity .3s,translate .3s}
+body:has(#corners.calm) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;pointer-events:none}
