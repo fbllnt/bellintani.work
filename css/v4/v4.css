@@ -1,0 +1,31 @@
+/* V4 draft (Felipe, Dec 22 2026): the current site plus the best of fob.wearemotto.com, nothing cropped.
+   1. The case opens on its cover (a film when the project has one), full width at its own proportion; the cover stays
+      still and the page (title, sheet, chapters) slides up over it. A cover taller than the screen stays in the flow.
+   2. Card loops (Selected work, Grid) play while on screen, phones included (main.js).
+   3. A fixed résumé button bottom left. */
+
+/* ---------- 1. Cover first, page slides over it ---------- */
+.v4 .v4-hero{--v4ar:16 / 9;position:relative;aspect-ratio:var(--v4ar);margin:0 calc(-1 * var(--side-r,var(--side))) 0 calc(-1 * var(--side-l,var(--side)));clip-path:inset(0);background:var(--panel,#eee)}
+.v4 .v4-hero .v4-cover{position:fixed;left:0;right:0;top:0;margin:0}
+.v4 .v4-hero .v4-cover .ph{aspect-ratio:var(--v4ar);background:transparent}
+.v4 .v4-hero .v4-cover .ph > img,.v4 .v4-hero .v4-cover .ph > video{width:100%;height:100%;object-fit:contain;display:block}
+.v4 .v4-hero.flow{aspect-ratio:auto;clip-path:none}
+.v4 .v4-hero.flow .v4-cover{position:relative}
+.v4 .v4-hero.flow .v4-cover .ph{aspect-ratio:auto}
+.v4 .v4-hero.flow .v4-cover .ph > img,.v4 .v4-hero.flow .v4-cover .ph > video{height:auto}
+/* everything after the cover sits on the page colour, above it */
+.v4 #case > :not(.v4-hero){position:relative;z-index:1}
+.v4 #case > .v4-hero + .case-title{margin-top:0;padding-top:clamp(28px,4vw,56px);background:var(--bg)}
+.v4 #case > .v4-hero ~ *{background-color:var(--bg)}
+.v4 #case.ramon-case > .v4-hero ~ *{background-color:transparent}
+
+/* ---------- 3. Fixed résumé button ---------- */
+.v3-cv{position:fixed;z-index:60;left:var(--side-l,var(--side));bottom:calc(var(--side-l,var(--side)) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:28px;padding:10px 12px;background:#fff;color:#000;border:1px solid #000;text-decoration:none;font-size:11px;text-transform:uppercase;transition:background var(--t-small,.2s),color var(--t-small,.2s)}
+.v3-cv:hover,.v3-cv:focus-visible{background:var(--blue,#1a2bff);border-color:var(--blue,#1a2bff);color:#fff}
+.v4 .corners .c-bl{display:none}
+@media (max-width:560px){ .v4-cv,.v3-cv{gap:14px;padding:9px 10px} }
+/* the card loops show on touch screens too (they play while on screen) */
+@media (hover:none){ .v4 .grid .card .ph video.card-film,.v4 #picks .card .ph video.card-film{display:block} }
+@media (prefers-reduced-motion:reduce){ .v4 .grid .card .ph video.card-film,.v4 #picks .card .ph video.card-film{display:none} }
+/* the cover film's Pause / Play tag hangs from the bottom edge here, clear of the top menu */
+.v4 .v4-hero .cover-ctl{top:auto;bottom:0}

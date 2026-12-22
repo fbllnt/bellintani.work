@@ -3,6 +3,10 @@
   // V3 draft (Dec 22 2026, after fob.wearemotto.com): `<html class="v3">` turns on the showreel home, the bento work
   // view (replaces the list) and the full-screen motion covers. Without the class the site is the current one.
   const V3 = document.documentElement.classList.contains("v3");
+  // V4 draft (Dec 22 2026): the current site plus what works best on Motto, without cropping anything: the case opens on its
+  // cover (moving when the project has a film), full width at its own proportion, and the page slides up over it; the
+  // card loops play while on screen on phones too; one fixed résumé button.
+  const V4 = document.documentElement.classList.contains("v4");
   // V3 cover films: the projects that have a film but no coverVideo borrow one of their own films (Felipe, Dec 22 2026:
   // "coloca lá uma imagem ou GIF que tiver, se tiver vídeo"; he will regenerate the cover films later)
   const V3COVER = { "Seja ANTI": "images/anti/film-umavida", "SCRV*": "images/scriva/kinetic", "Housecall Pro": "images/top50/everything-stopmotion", "Adidas 60": "images/warriors/film", "DISORD/AIR": "images/disorder/grid-loop" };
@@ -169,7 +173,7 @@
   // V3: one fixed résumé button in the bottom-left corner, always at hand (Motto keeps "Get the full report" fixed; Felipe,
   // Dec 22 2026: résumé or contact, "o que você achar melhor": the résumé, since recruiters are who this site is for now)
   if (V3) document.querySelectorAll('.stage a[href="#selected"]').forEach(a => a.setAttribute("href", "#work")); // the picks are inside the bento
-  if (V3 && cvMine[0]) { const b = document.createElement("a"); b.className = "v3-cv mono"; b.href = cvMine[0].file; b.download = ""; b.type = "application/pdf";
+  if ((V3 || V4) && cvMine[0]) { const b = document.createElement("a"); b.className = "v3-cv mono"; b.href = cvMine[0].file; b.download = ""; b.type = "application/pdf";
     b.innerHTML = `<span>${esc(T("cvShort"))}</span><span class="v3-cv-ar">↓</span>`; document.body.append(b); }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
@@ -376,7 +380,7 @@
     : `<span class="card-word" aria-hidden="true">${esc(L(p.title))}</span>`; // Logofolio (Felipe, Nov 17 2026): its name, set like the section headings; the marks roll on hover
   const cardFilm = p => { if (p.pieces && !p.cardVideo) return ""; // Concepts & KVs: no loop until its pieces arrive
     const v = p.cardVideo || { mp4: `images/cards/${p.slug}.mp4${CARDV}`, webm: `images/cards/${p.slug}.webm${CARDV}` };
-    if (!V3 && !matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
+    if (!V3 && !V4 && !matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
@@ -427,12 +431,12 @@
   vList.onclick = () => setView(false); vGrid.onclick = () => setView(true);
   // V3: the bento replaces the list (Felipe, Dec 22 2026: "substitui a lista na home"). Every card's loop plays while
   // the card is on screen, on phones too; reduced motion keeps the stills.
-  if (V3) queueMicrotask(() => { // after the whole script has run (setView touches the list caption set up below)
-    setView(true);
+  if (V3 || V4) queueMicrotask(() => { // after the whole script has run (setView touches the list caption set up below)
+    if (V3) setView(true);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const seen = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video.card-film"); if (!v) return;
         if (e.isIntersecting) { v.onplaying = () => e.target.classList.add("moving"); v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 });
-      grid.querySelectorAll(".card").forEach(c => seen.observe(c));
+      document.querySelectorAll(V3 ? "#grid .card" : "#grid .card, #picks .card").forEach(c => seen.observe(c));
     }
   });
   try { localStorage.removeItem("view"); } catch (e) {} // drop the old remembered choice (until Nov 19 2026)
@@ -1852,14 +1856,16 @@
       ${p.tags ? `<ul class="case-tags mono">${L(p.tags).map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}`;
     // V3: the cover fills the first screen (cropped to fill, Felipe's OK Dec 22 2026: only this motion cover is cropped;
     // every piece stays whole in the gallery), title and tags over it, and the page slides up over the still cover
-    const v3Film = V3 && !p.coverVideo && V3COVER[L(p.title)] ? { mp4: V3COVER[L(p.title)] + ".mp4" } : null;
+    const v3Film = (V3 || V4) && !p.coverVideo && V3COVER[L(p.title)] ? { mp4: V3COVER[L(p.title)] + ".mp4" } : null;
     const v3Hero = V3 && !["logos", "concepts", "disorder", "ramon"].includes(p.layout) && (p.image || p.coverVideo);
     caseEl.classList.toggle("v3-case", !!v3Hero);
+    const v4Hero = V4 && !["logos", "concepts", "disorder"].includes(p.layout) && (p.image || p.coverVideo);
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
       ${v3Hero ? `<header class="v3-hero"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, v3Film ? { ...p, coverVideo: v3Film } : p)}</div></figure>
-        <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>` : titleHTML}
-      ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
+        <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>`
+      : v4Hero ? `<div class="v4-hero"><figure class="fig full cover-fig v4-cover"><div class="ph">${cover(i, v3Film ? { ...p, coverVideo: v3Film } : p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure></div>${titleHTML}` : titleHTML}
+      ${v3Hero || v4Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}
       <div class="case-gallery">${gallery(i, p)}</div>
       ${outro(p)}
@@ -1877,6 +1883,13 @@
       ${projectFooter()}`;
     syncPageMeta(p);
     observe();
+    caseEl.querySelectorAll(".v4-hero").forEach(h => {
+      const m = h.querySelector(".ph > video, .ph > img, .ph img");
+      const fit = () => { const w = m.videoWidth || m.naturalWidth, hh = m.videoHeight || m.naturalHeight; if (!w || !hh) return;
+        h.style.setProperty("--v4ar", `${w} / ${hh}`); h.classList.toggle("flow", reduced || innerWidth * hh / w > innerHeight); };
+      if (!m) { h.classList.add("flow"); return; }
+      fit(); caseListen(m, "load", fit); caseListen(m, "loadedmetadata", fit); caseListen(window, "resize", fit);
+    });
     setupVideos();
     caseEl.querySelectorAll("video.cover-vid").forEach(v => {
       const ph = v.closest(".ph") || v.parentElement; if (!ph || ph.querySelector(".cover-ctl")) return;
