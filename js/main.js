@@ -2586,6 +2586,39 @@
     ball.className = "ball"; trail.className = "trail"; tag.className = "ball-tag mono";
     ball.setAttribute("aria-hidden", "true"); trail.setAttribute("aria-hidden", "true"); tag.setAttribute("aria-hidden", "true");
     tag.textContent = T("viewProject");
+    // Action icons (Felipe, Dec 22 2026): over something clickable that does more than open a page, the ball turns into a
+    // small line symbol for what the click does. ◐ switches the look (Ramón's logo, CoreHi light/dark, colour swatches),
+    // outward arrows open bigger / full screen, inward arrows shrink back, play/pause on films, → / ← step to the next
+    // still, ↗ leaves the site, ↔ drag. The trail folds away while a symbol shows. First match wins.
+    const ICO = {
+      invert: '<circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" class="fill"/>',
+      expand: '<path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/>',
+      shrink: '<path d="M16 9h-5V4M11 9l6-6M4 11h5v5M9 11l-6 6"/>',
+      play: '<path d="M6 3.5 16 10 6 16.5z"/>',
+      pause: '<path d="M7 4v12M13 4v12"/>',
+      next: '<path d="M3 10h14M12 5l5 5-5 5"/>',
+      prev: '<path d="M17 10H3M8 5l-5 5 5 5"/>',
+      external: '<path d="M5 15 15 5M7 5h8v8"/>',
+      drag: '<path d="M2 10h16M6 6l-4 4 4 4M14 6l4 4-4 4"/>'
+    };
+    ball.innerHTML = `<svg class="ball-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"></svg>`;
+    const icoSvg = ball.firstChild;
+    const iconFor = (t, x) => {
+      if (!t.closest) return "";
+      if (t.closest("[data-rv-invert], .corehi-interactive .ph, .go-bar, [data-cb-colour]")) return "invert";
+      if (t.closest(".lv-mark")) return "shrink";
+      if (t.closest(".logo, .piece-tile, [data-rv-photo], [data-rv-board]")) return "expand";
+      const v = t.closest(".fig video"); if (v) return v.paused ? "play" : "pause";
+      if (t.closest(".cover-play:not(.playing)")) return "play";
+      const room = t.closest(".rooms-stage .ph"); if (room) { const r = room.getBoundingClientRect(); return x - r.left < r.width / 3 ? "prev" : "next"; }
+      if (t.closest(".flip .fig .ph, .cover-cycle")) return "next";
+      if (t.closest(".fig-link")) return "external";
+      if (t.closest(".spin canvas, .roll-track")) return "drag";
+      return "";
+    };
+    let icoNow = "";
+    const setIcon = name => { if (name === icoNow) return; icoNow = name; if (name) icoSvg.innerHTML = ICO[name];
+      ball.classList.toggle("ico", !!name); cursorLayer.classList.toggle("ico", !!name); };
     document.documentElement.classList.add("has-ball");
     cursorTo(document.body);
     const ctx = trail.getContext("2d"), N = 40, EASE = .72, W = 11;
@@ -2621,7 +2654,7 @@
       tiles = tiles.filter((t, i) => t === hover || floods[i]);
       const zones = onBlue ? [{ x: 0, y: 0, w: innerWidth, h: innerHeight, done: true }] : [...floods.filter(Boolean), dark()].filter(Boolean);
       ball.classList.toggle("white", zones.some(z => ptr.x >= z.x && ptr.x <= z.x + z.w && ptr.y >= z.y && ptr.y <= z.y + z.h));
-      ctx.strokeStyle = tag.style.background = getComputedStyle(ball).backgroundColor;
+      ctx.strokeStyle = tag.style.background = getComputedStyle(ball).color;
       ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y);
       chain.forEach(p => ctx.lineTo(p.x, p.y));
       ctx.stroke();
@@ -2645,7 +2678,8 @@
       // Over a row of the work list a small "view" label rides beside the ball; the ball itself keeps its size (Felipe, Oct 29 2026)
       // Over a brand's case row the chip reads "View" to open it, "Close" once it is open
       const sub = !onBlue && e.target.closest(".sub-open"), subOpen = sub && sub.closest(".sub.open");
-      const label = drag ? `← ${T("drag")} →` : subOpen ? T("close") : T("viewProject");
+      const label = drag ? T("drag") : subOpen ? T("close") : T("viewProject");
+      setIcon(iconFor(e.target, e.clientX));
       if (tag.textContent !== label) tag.textContent = label;
       tag.classList.toggle("on", drag || !!sub || !onBlue && !!e.target.closest(".index a, .piece-tile"));
       if (hover && tiles[0] !== hover) tiles = [hover, ...tiles.filter(t => t !== hover)];
@@ -2654,6 +2688,7 @@
     // Scrolling under a still mouse can carry the ball onto the black About, so recheck its colour
     addEventListener("scroll", () => { if (ball.classList.contains("on") && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
     document.addEventListener("pointerleave", () => { ball.classList.remove("on"); tag.classList.remove("on"); ctx.clearRect(0, 0, innerWidth, innerHeight); });
+    addEventListener("click", e => { if (ball.classList.contains("on")) requestAnimationFrame(() => setIcon(iconFor(e.target, e.clientX))); }, true);
     addEventListener("pointerdown", () => ball.classList.add("press"));
     addEventListener("pointerup", () => ball.classList.remove("press"));
   }
