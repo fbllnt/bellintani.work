@@ -1420,6 +1420,102 @@ window.SITE = {
       ],
     },
     {
+      "title": "Carbono",
+      "slug": "carbono",
+      "type": "branding",
+      "client": "Carbono",
+      "year": "2025",
+      "track": { "id": "2ctvdKmETyOzPb2GiJJT53", "name": "Breathe (In the Air)", "by": "Pink Floyd" }, // Felipe, Dec 5 2026
+      "tools": ["Adobe CC"], // Felipe, Dec 5 2026: no AI
+      "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Conceito criativo / Designer visual / Brand strategist / Criador de conteúdo social" },
+      "scope": {
+        "en": "Rebrand // Social // Promotion",
+        "pt": "Rebrand // Social // Promoção"
+      },
+      "sector": {
+        "en": "Furniture & design",
+        "pt": "Mobiliário & design"
+      },
+      "deliverables": {
+        "en": "Visual system, social layouts and promotional identity",
+        "pt": "Sistema visual, layouts para social e identidade promocional"
+      },
+      "tags": {
+        "en": [
+          "Branding",
+          "Rebrand",
+          "Social",
+          "Promo"
+        ],
+        "pt": [
+          "Branding",
+          "Rebrand",
+          "Social",
+          "Promoção"
+        ]
+      },
+      "image": "images/carbono/clean-01.jpg",
+      "hero": "bleed",
+      "heroAr": "16/9",
+      "hue": [
+        24,
+        80,
+        45
+      ],
+      "theme": {
+        "bg": "#eeecdf",
+        "fg": "#000000",
+        "mute": "#59574d",
+        "line": "#ccc9bc",
+        "panel": "#eeecdf",
+        "accent": "#d96415",
+        "accentText": "#9b4407"
+      },
+      "summary": {
+        "en": "A new breath for Carbono’s social and promotional communication. “Reoxigenar” connects the cut-corner Carbono Box, earthy colors, product photography and typography that opens up, repeats and breaks apart. The system extends to feeds, carousels and the “Quebra Tudo” promotion.",
+        "pt": "Um novo respiro para a comunicação da Carbono em social e promoção. “Reoxigenar” conecta o Carbono Box, as cores terrosas, a fotografia de produto e uma tipografia que se abre, se repete e se desmonta. O sistema se desdobra em feeds, carrosséis e na promoção “Quebra Tudo”."
+      },
+      "layout": "loose",
+      "fold": 3,
+      "grid": "fluxo",
+      "gallery": [ // v2 (Nov 16 2026): Carbono on the site's standard case system; all 29 original boards in the flow
+        {"chapter":{"en":"01 · Reoxigenar","pt":"01 · Reoxigenar"},"head":{"en":"Rescue. Revitalize. *Give new meaning.*","pt":"Resgatar. Revitalizar. *Ressignificar.*"},"text":{"en":"“Reoxigenar” is the starting point: bring Carbono’s own character back into its communication. The window opens. Typography echoes. There is room for what comes next.","pt":"“Reoxigenar” é o ponto de partida: trazer a cara da Carbono de volta à comunicação. A janela se abre. A tipografia se repete. Tem espaço para o que vem a seguir."}},
+        {"src":"images/carbono/clean-03.jpg","ar":"2000/1125","caption":{"en":"Reoxigenar · typographic rhythm","pt":"Reoxigenar · ritmo tipográfico"},"col":1,"span":12},
+        {"src":"images/carbono/clean-04.jpg","ar":"2000/1125","caption":{"en":"The concept: renewal and new energy","pt":"O conceito: renovação e novo ânimo"},"col":1,"span":6},
+        {"src":"images/carbono/clean-05.jpg","ar":"2000/1125","caption":{"en":"Shall we open the window?","pt":"Vamos abrir a janela?"},"span":6},
+        {"src":"images/carbono/clean-02.jpg","ar":"2000/1125","caption":{"en":"Carbono Box · negative mark","pt":"Carbono Box · marca negativa"},"col":1,"span":12},
+        {"chapter":{"en":"02 · The system","pt":"02 · O sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimenta a paleta."}},
+        {"cbPalette":true},
+        {"loop":{"frames":["images/carbono/clean-06.jpg","images/carbono/clean-07.jpg","images/carbono/clean-08.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Motion study · the first window opens","pt":"Estudo de movimento · a primeira janela se abre"},"col":1,"span":12},
+        {"src":"images/carbono/clean-09.jpg","ar":"2000/1125","caption":{"en":"The frame meets typography","pt":"A moldura encontra a tipografia"},"col":1,"span":12},
+        {"src":"images/carbono/clean-10.jpg","ar":"2000/1125","caption":{"en":"Color studies","pt":"Estudos de cor"},"col":1,"span":4},
+        {"src":"images/carbono/clean-11.jpg","ar":"2000/1125","caption":{"en":"Earthy color palette","pt":"Paleta de tons terrosos"},"span":4},
+        {"src":"images/carbono/clean-12.jpg","ar":"2000/1125","caption":{"en":"A palette drawn from the product","pt":"Uma paleta que vem do produto"},"span":4},
+        {"chapter":{"en":"03 · Social","pt":"03 · Social"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterna a visualização para comparar o feed original e os dois caminhos visuais."}},
+        {"cbFeed":true},
+        {"src":"images/carbono/clean-14-new.jpg","ar":"2000/1125","caption":{"en":"Instagram · communication direction","pt":"Instagram · direção da comunicação"},"col":1,"span":12},
+        {"src":"images/carbono/clean-15.jpg","ar":"2000/1125","caption":{"en":"Feed 01 · before and after","pt":"Feed 01 · antes e depois"},"col":1,"span":6},
+        {"src":"images/carbono/clean-21.jpg","ar":"2000/1125","caption":{"en":"Feed 02 · before and after","pt":"Feed 02 · antes e depois"},"span":6},
+        {"src":"images/carbono/clean-16.jpg","ar":"2000/1125","caption":{"en":"Feed 01 · paired posts","pt":"Feed 01 · posts casados"},"col":1,"span":6},
+        {"src":"images/carbono/clean-22.jpg","ar":"2000/1125","caption":{"en":"Feed 02 · grid and paired posts","pt":"Feed 02 · grid e posts casados"},"span":6},
+        {"text":{"en":"One image. More than one post.","pt":"Uma imagem. Mais de um post."},"col":1,"span":12},
+        {"src":"images/carbono/clean-23.jpg","ar":"2000/1125","caption":{"en":"Product and invitation across three posts. The furniture continues from one tile to the next. Graphic elements make the connection; the product keeps the leading role.","pt":"Produto e convite em três posts. O móvel continua de um quadro para o outro. Os elementos gráficos fazem a conexão; o produto segue como protagonista."},"col":1,"span":12},
+        {"chapter":{"en":"04 · Beyond the frame","pt":"04 · Além da moldura."},"head":{"en":"Beyond *the frame.*","pt":"Além da *moldura.*"},"text":{"en":"The plus sign opens into corners. A new space appears. The carousel takes the product beyond the phone.","pt":"O sinal de mais se abre em cantos. Um novo espaço aparece. O carrossel leva o produto para além do celular."},"grid":"cartaz"},
+        {"loop":{"frames":["images/carbono/clean-18.jpg","images/carbono/clean-19.jpg"],"fps":1,"ar":"2000/1125"},"caption":{"en":"Plus sign · transition study","pt":"Sinal de mais · estudo de transição"},"col":1,"span":12},
+        {"src":"images/carbono/carousel-clean.jpg","ar":"2000/1125","caption":{"en":"Carousel · original artwork","pt":"Carrossel · arte original"},"col":1,"span":12},
+        {"chapter":{"en":"05 · Quebra Tudo","pt":"05 · Quebra Tudo"},"head":{"en":"Break the type. *Keep the identity.*","pt":"Desmontar a tipografia. *Manter a identidade.*"},"text":{"en":"“Quebra Tudo” turns the promotional line into a graphic identity. Letters, rules and the asterisk break apart and come together in posts, tags and the original reel.","pt":"“Quebra Tudo” transforma a chamada promocional em identidade gráfica. Letras, fios e asterisco se desmontam e se reorganizam em posts, tags e no reel original."},"grid":"fluxo"},
+        {"src":"images/carbono/clean-24.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · campaign line","pt":"Quebra Tudo · chamada da campanha"},"col":1,"span":12},
+        {"device":"iphone","video":"images/carbono/qt-reel.mp4","webm":"images/carbono/qt-reel.webm","poster":"images/carbono/qt-reel-poster.jpg","ar":"720/1280","caption":{"en":"Original promotional reel","pt":"Reel promocional original"},"col":1,"span":4},
+        {"src":"images/carbono/clean-25.jpg","ar":"2000/1125","caption":{"en":"Promotional identity · main composition","pt":"Identidade promocional · composição principal"},"span":8},
+        {"loop":{"frames":["images/carbono/clean-26.jpg","images/carbono/clean-27.jpg","images/carbono/clean-28.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Type in motion · composition studies","pt":"Tipografia em movimento · estudos de composição"},"col":1,"span":12},
+        {"src":"images/carbono/clean-29.jpg","ar":"2000/1125","caption":{"en":"Logo variations and promotional tags","pt":"Variações de marca e tags promocionais"},"col":1,"span":12},
+        {"src":"images/carbono/clean-17.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · paired posts","pt":"Quebra Tudo · posts casados"},"col":1,"span":6},
+        {"src":"images/carbono/clean-30.jpg","ar":"2000/1125","caption":{"en":"Post sequence · typographic states","pt":"Sequência de posts · estados da tipografia"},"span":6},
+        {"src":"images/carbono/clean-31.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · reel storyboard","pt":"Quebra Tudo · storyboard do reel"},"col":1,"span":12},
+      ]
+    },
+    // Logofolio, then Concepts & KVs (Felipe, Dec 5 2026: the new area goes right after the Logofolio).
+    {
       title: "THURA",
       hidden: true, // Felipe, Oct 28 2026: off the site, everything kept (remove this line to bring it back)
       track: { id: "6aBUnkXuCEQQHAlTokv9or", name: "This Must Be the Place", by: "Talking Heads" },
@@ -1592,56 +1688,6 @@ window.SITE = {
       ],
     },
     {
-      title: "Adidas 60",
-      hidden: true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
-      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-      aiNote: { en: "Studies, storyboards and tests made with AI, towards a finished film", pt: "Estudos, storyboards e testes feitos com IA, a caminho de um filme finalizado" },
-      track: { id: "04HOx7AhRXimqJETzRRAS9", name: "Filho Maravilha (Fio Maravilha)", by: "Jorge Ben Jor" },
-      type: "motion",
-      client: "Adidas",
-      year: "2009 / 2026",
-      role: { en: "Creative Director / Art Director / Motion Designer / AI Creator", pt: "Diretor de Criação / Diretor de Arte / Motion Designer / AI Creator" },
-      scope: { en: "Work in progress · Key Visual // Film", pt: "Em desenvolvimento · Key Visual // Filme" },
-      sector: { en: "Sportswear · Football", pt: "Esporte · Futebol" },
-      deliverables: { en: "Studies, storyboards, tests and key visuals, towards a film", pt: "Estudos, storyboards, testes e key visuals, rumo a um filme" },
-      tags: { en: ["WorkInProgress", "KeyVisual", "Film", "Football"], pt: ["WorkInProgress", "KeyVisual", "Filme", "Futebol"] },
-      theme: { bg: "#000000", fg: "#ffffff", mute: "#8e8e8e", line: "#2a2a2a", panel: "#111111", accent: "#ffffff" },
-      tools: ["Adobe CC", "*Claude Code", "*Flora.AI", "*ElevenLabs"],
-      image: "images/warriors/key-visual.jpg",
-      summary: {
-        en: "An idea from around 2009, back in 2026: Adidas has made the official World Cup ball for 56 years and reaches 60 at the next Cup. A work in progress: studies, storyboards and tests made with AI, towards a finished film.",
-        pt: "Uma ideia de lá por 2009 que volta em 2026: a Adidas faz a bola oficial da Copa há 56 anos e chega aos 60 na próxima. Um work in progress: estudos, storyboards e testes feitos com IA, a caminho de um filme pronto.",
-      },
-      // Told in storyboard order: duel films, the finale, the second key visual with the end line, then the storyboard as process
-      hero: "bleed",
-      layout: "loose", grid: "fluxo",
-      gallery: [
-        // The story Felipe told (Oct 27 2026): a print idea from about 2009 at AGE (Adidas account), carried to Lew'Lara\\TBWA in 2012, picked up again in 2026
-        { chapter: { en: "01 · Idea", pt: "01 · Ideia" }, kicker: { en: "2009 · 2012 · print ads", pt: "2009 · 2012 · anúncios impressos" },
-          head: { en: "From Beckenbauer to Messi. *The official World Cup ball for 40 years.*", pt: "De Beckenbauer a Messi. *A bola oficial da Copa há 40 anos.*" },
-          text: { en: "Around 2009, at AGE, the first agency that let me think about this game, we had the Adidas account and I found out the World Cup ball had been Adidas for 40 years. The joke became print-ad headlines, and came with me to Lew'Lara\\TBWA in 2012, also an Adidas agency.", pt: "Lá por 2009, na AGE, a primeira agência que me deixou pensar nesse jogo, a gente atendia a Adidas e eu descobri que a bola da Copa era Adidas fazia 40 anos. A piada virou título de anúncio impresso e veio comigo pra Lew'Lara\\TBWA em 2012, outra agência da Adidas." } },
-        { chapter: { en: "02 · Film", pt: "02 · Filme" }, kicker: { en: "Work in progress · 56 → 60 years", pt: "Work in progress · 56 → 60 anos" },
-          head: { en: "Today, 56 years. At the next Cup, *60.*", pt: "Hoje são 56 anos. Na próxima Copa, *60.*" },
-          text: { en: "In 2026 I picked the idea up again as a film: legends from different eras on the same pitch. Studies, storyboards and tests, all made with AI, on the way to a finished film.", pt: "Em 2026 retomei a ideia como filme: lendas de épocas diferentes no mesmo gramado. Estudos, storyboards e testes, tudo feito com IA, a caminho de um filme pronto." } },
-        // Film 02 (The breakaway) removed (Felipe, Oct 26 2026); files kept in images/warriors/
-        { video: "images/warriors/film.mp4?v=2", webm: "images/warriors/film.webm?v=2", poster: "images/warriors/film-poster.jpg?v=2", ar: "16/9", col: 1, span: 12, caption: { en: "Test 01 — Messi vs Beckenbauer", pt: "Teste 01 — Messi vs Beckenbauer" } },
-        { video: "images/warriors/film-04.mp4", webm: "images/warriors/film-04.webm", poster: "images/warriors/film-04-poster.jpg", ar: "1280/714", col: 1, span: 12, caption: { en: "Test 02 — Maradona vs Pelé", pt: "Teste 02 — Maradona vs Pelé" } },
-
-        { chapter: { en: "03 · Visual studies", pt: "03 · Estudos visuais" }, kicker: { en: "Frames · Characters", pt: "Frames · Personagens" },
-          head: { en: "Legends from different eras. *One pitch.*", pt: "Lendas de épocas diferentes. *Um só campo.*" } },
-        { src: "images/warriors/portrait-01.jpg", ar: "1376/768", col: 1, span: 6 },
-        { src: "images/warriors/portrait-02.jpg", ar: "1920/1024", col: 7, span: 6 },
-        { src: "images/warriors/frame-01.jpg", ar: "1920/1024", col: 1, span: 6 },
-        { src: "images/warriors/frame-02.jpg", ar: "1920/1024", col: 7, span: 6 },
-        { chapter: { en: "04 · Key visual", pt: "04 · Key visual" }, kicker: { en: "Yamal vs Higuita", pt: "Yamal vs Higuita" },
-          head: { en: "Higuita, *final boss.*", pt: "Higuita, o *chefão final.*" } },
-        { src: "images/warriors/key-visual-02.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Key visual 02 — Yamal vs Higuita", pt: "Key visual 02 — Yamal vs Higuita" } },
-        { chapter: { en: "05 · Final showdown", pt: "05 · Confronto final" }, kicker: { en: "Yamal vs Higuita", pt: "Yamal vs Higuita" },
-          head: { en: "One last match. *One final boss.*", pt: "O último confronto. *O chefão final.*" } },
-        { video: "images/warriors/film-03.mp4", webm: "images/warriors/film-03.webm", poster: "images/warriors/film-03-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Yamal vs Higuita — final film test", pt: "Yamal vs Higuita — teste do filme final" } },
-      ],
-    },
-    {
       title: "DJ Shadow",
       hidden: true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
       fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
@@ -1730,8 +1776,90 @@ window.SITE = {
       ],
     },
     {
+      title: "Lomography",
+      hidden: true, // Felipe, Oct 27 2026: kept here but off the site (remove this line to bring it back)
+      track: { id: "3f0U5NaD1bCk8nmKpn2ZJY", name: "Kodachrome", by: "Paul Simon" },
+      scope: { en: "Analogue photography", pt: "Fotografia analógica" },
+      image: "images/lomography/supersampler-losangeles-01.jpg",
+      summary: {
+        en: "Film photography shot on three Lomography cameras: the LC-A, the Fisheye and the Super Sampler. Flares, double exposures and whatever the street gives.",
+        pt: "Fotografia em filme feita com três câmeras Lomography: a LC-A, a Fisheye e a Super Sampler. Flares, dupla exposição e o que a rua der.",
+      },
+      // Film rolls: one horizontal strip per camera, in the order the cameras first appear below. Two or three photos show at a time;
+      // arrows, drag and swipe move along the roll. No full-screen view. Each photo: { src, ar: "w/h", camera, caption }.
+      layout: "lomo",
+      photos: [
+        { src: "images/lomography/fisheye-cet.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/fisheye-mx.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/fisheye-sassasushi.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/fisheye-bronx.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/fisheye-rochavera.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/fisheye-retrovisor.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/fisheye-poste.jpg", ar: "2000/1326", camera: "Fisheye" },
+        { src: "images/lomography/supersampler-coachella-01.jpg", ar: "2000/1326", camera: "Super Sampler" },
+        { src: "images/lomography/supersampler-coachella-02.jpg", ar: "1326/2000", camera: "Super Sampler" },
+        { src: "images/lomography/supersampler-losangeles-01.jpg", ar: "2000/1340", camera: "Super Sampler" },
+        { src: "images/lomography/supersampler-coachella-03.jpg", ar: "1326/2000", camera: "Super Sampler" },
+        { src: "images/lomography/supersampler-santamonica.jpg", ar: "2000/1340", camera: "Super Sampler" },
+        { src: "images/lomography/supersampler-losangeles-02.jpg", ar: "2000/1340", camera: "Super Sampler" },
+        { src: "images/lomography/lca-saopaulo.jpg", ar: "2000/1326", camera: "LC-A" },
+        { src: "images/lomography/lca-chouchin.jpg", ar: "2000/1326", camera: "LC-A" },
+        { src: "images/lomography/lca-dancingshoes.jpg", ar: "2000/1326", camera: "LC-A" },
+        { src: "images/lomography/lca-redlight.jpg", ar: "2000/1326", camera: "LC-A" },
+        { src: "images/lomography/lca-loveclub.jpg", ar: "2000/1326", camera: "LC-A" },
+      ],
+    },
+    {
+      title: "Adidas 60",
+      // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
+      aiNote: { en: "Studies, storyboards and tests made with AI, towards a finished film", pt: "Estudos, storyboards e testes feitos com IA, a caminho de um filme finalizado" },
+      track: { id: "04HOx7AhRXimqJETzRRAS9", name: "Filho Maravilha (Fio Maravilha)", by: "Jorge Ben Jor" },
+      type: "motion",
+      client: "Adidas",
+      year: "2009 / 2026",
+      role: { en: "Creative Director / Art Director / Motion Designer / AI Creator", pt: "Diretor de Criação / Diretor de Arte / Motion Designer / AI Creator" },
+      scope: { en: "Work in progress · Key Visual // Film", pt: "Em desenvolvimento · Key Visual // Filme" },
+      sector: { en: "Sportswear · Football", pt: "Esporte · Futebol" },
+      deliverables: { en: "Studies, storyboards, tests and key visuals, towards a film", pt: "Estudos, storyboards, testes e key visuals, rumo a um filme" },
+      tags: { en: ["WorkInProgress", "KeyVisual", "Film", "Football"], pt: ["WorkInProgress", "KeyVisual", "Filme", "Futebol"] },
+      theme: { bg: "#000000", fg: "#ffffff", mute: "#8e8e8e", line: "#2a2a2a", panel: "#111111", accent: "#ffffff" },
+      tools: ["Adobe CC", "*Claude Code", "*Flora.AI", "*ElevenLabs"],
+      image: "images/warriors/key-visual.jpg",
+      summary: {
+        en: "An idea from around 2009, back in 2026: Adidas has made the official World Cup ball for 56 years and reaches 60 at the next Cup. A work in progress: studies, storyboards and tests made with AI, towards a finished film.",
+        pt: "Uma ideia de lá por 2009 que volta em 2026: a Adidas faz a bola oficial da Copa há 56 anos e chega aos 60 na próxima. Um work in progress: estudos, storyboards e testes feitos com IA, a caminho de um filme pronto.",
+      },
+      // Told in storyboard order: duel films, the finale, the second key visual with the end line, then the storyboard as process
+      hero: "bleed",
+      layout: "loose", grid: "fluxo",
+      gallery: [
+        // The story Felipe told (Oct 27 2026): a print idea from about 2009 at AGE (Adidas account), carried to Lew'Lara\\TBWA in 2012, picked up again in 2026
+        { chapter: { en: "01 · Idea", pt: "01 · Ideia" }, kicker: { en: "2009 · 2012 · print ads", pt: "2009 · 2012 · anúncios impressos" },
+          head: { en: "From Beckenbauer to Messi. *The official World Cup ball for 40 years.*", pt: "De Beckenbauer a Messi. *A bola oficial da Copa há 40 anos.*" },
+          text: { en: "Around 2009, at AGE, the first agency that let me think about this game, we had the Adidas account and I found out the World Cup ball had been Adidas for 40 years. The joke became print-ad headlines, and came with me to Lew'Lara\\TBWA in 2012, also an Adidas agency.", pt: "Lá por 2009, na AGE, a primeira agência que me deixou pensar nesse jogo, a gente atendia a Adidas e eu descobri que a bola da Copa era Adidas fazia 40 anos. A piada virou título de anúncio impresso e veio comigo pra Lew'Lara\\TBWA em 2012, outra agência da Adidas." } },
+        { chapter: { en: "02 · Film", pt: "02 · Filme" }, kicker: { en: "Work in progress · 56 → 60 years", pt: "Work in progress · 56 → 60 anos" },
+          head: { en: "Today, 56 years. At the next Cup, *60.*", pt: "Hoje são 56 anos. Na próxima Copa, *60.*" },
+          text: { en: "In 2026 I picked the idea up again as a film: legends from different eras on the same pitch. Studies, storyboards and tests, all made with AI, on the way to a finished film.", pt: "Em 2026 retomei a ideia como filme: lendas de épocas diferentes no mesmo gramado. Estudos, storyboards e testes, tudo feito com IA, a caminho de um filme pronto." } },
+        // Film 02 (The breakaway) removed (Felipe, Oct 26 2026); files kept in images/warriors/
+        { video: "images/warriors/film.mp4?v=2", webm: "images/warriors/film.webm?v=2", poster: "images/warriors/film-poster.jpg?v=2", ar: "16/9", col: 1, span: 12, caption: { en: "Test 01 — Messi vs Beckenbauer", pt: "Teste 01 — Messi vs Beckenbauer" } },
+        { video: "images/warriors/film-04.mp4", webm: "images/warriors/film-04.webm", poster: "images/warriors/film-04-poster.jpg", ar: "1280/714", col: 1, span: 12, caption: { en: "Test 02 — Maradona vs Pelé", pt: "Teste 02 — Maradona vs Pelé" } },
+
+        { chapter: { en: "03 · Visual studies", pt: "03 · Estudos visuais" }, kicker: { en: "Frames · Characters", pt: "Frames · Personagens" },
+          head: { en: "Legends from different eras. *One pitch.*", pt: "Lendas de épocas diferentes. *Um só campo.*" } },
+        { src: "images/warriors/portrait-01.jpg", ar: "1376/768", col: 1, span: 6 },
+        { src: "images/warriors/portrait-02.jpg", ar: "1920/1024", col: 7, span: 6 },
+        { src: "images/warriors/frame-01.jpg", ar: "1920/1024", col: 1, span: 6 },
+        { src: "images/warriors/frame-02.jpg", ar: "1920/1024", col: 7, span: 6 },
+        { chapter: { en: "04 · Key visual", pt: "04 · Key visual" }, kicker: { en: "Yamal vs Higuita", pt: "Yamal vs Higuita" },
+          head: { en: "Higuita, *final boss.*", pt: "Higuita, o *chefão final.*" } },
+        { src: "images/warriors/key-visual-02.jpg", ar: "2000/1116", col: 1, span: 12, caption: { en: "Key visual 02 — Yamal vs Higuita", pt: "Key visual 02 — Yamal vs Higuita" } },
+        { chapter: { en: "05 · Final showdown", pt: "05 · Confronto final" }, kicker: { en: "Yamal vs Higuita", pt: "Yamal vs Higuita" },
+          head: { en: "One last match. *One final boss.*", pt: "O último confronto. *O chefão final.*" } },
+        { video: "images/warriors/film-03.mp4", webm: "images/warriors/film-03.webm", poster: "images/warriors/film-03-poster.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "Yamal vs Higuita — final film test", pt: "Yamal vs Higuita — teste do filme final" } },
+      ],
+    },
+    {
   "title": "DISORD/AIR",
-  "hidden": true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
   "slug": "disorder",
   "track": {"id":"3SKH53SPQbEnZR4cJPVaz2", "name":"Messy", "by":"Lola Young"},
   "type": "branding",
@@ -1784,40 +1912,6 @@ window.SITE = {
   "layout": "disorder",
   "gallery": []
 },
-    {
-      title: "Lomography",
-      hidden: true, // Felipe, Oct 27 2026: kept here but off the site (remove this line to bring it back)
-      track: { id: "3f0U5NaD1bCk8nmKpn2ZJY", name: "Kodachrome", by: "Paul Simon" },
-      scope: { en: "Analogue photography", pt: "Fotografia analógica" },
-      image: "images/lomography/supersampler-losangeles-01.jpg",
-      summary: {
-        en: "Film photography shot on three Lomography cameras: the LC-A, the Fisheye and the Super Sampler. Flares, double exposures and whatever the street gives.",
-        pt: "Fotografia em filme feita com três câmeras Lomography: a LC-A, a Fisheye e a Super Sampler. Flares, dupla exposição e o que a rua der.",
-      },
-      // Film rolls: one horizontal strip per camera, in the order the cameras first appear below. Two or three photos show at a time;
-      // arrows, drag and swipe move along the roll. No full-screen view. Each photo: { src, ar: "w/h", camera, caption }.
-      layout: "lomo",
-      photos: [
-        { src: "images/lomography/fisheye-cet.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/fisheye-mx.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/fisheye-sassasushi.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/fisheye-bronx.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/fisheye-rochavera.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/fisheye-retrovisor.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/fisheye-poste.jpg", ar: "2000/1326", camera: "Fisheye" },
-        { src: "images/lomography/supersampler-coachella-01.jpg", ar: "2000/1326", camera: "Super Sampler" },
-        { src: "images/lomography/supersampler-coachella-02.jpg", ar: "1326/2000", camera: "Super Sampler" },
-        { src: "images/lomography/supersampler-losangeles-01.jpg", ar: "2000/1340", camera: "Super Sampler" },
-        { src: "images/lomography/supersampler-coachella-03.jpg", ar: "1326/2000", camera: "Super Sampler" },
-        { src: "images/lomography/supersampler-santamonica.jpg", ar: "2000/1340", camera: "Super Sampler" },
-        { src: "images/lomography/supersampler-losangeles-02.jpg", ar: "2000/1340", camera: "Super Sampler" },
-        { src: "images/lomography/lca-saopaulo.jpg", ar: "2000/1326", camera: "LC-A" },
-        { src: "images/lomography/lca-chouchin.jpg", ar: "2000/1326", camera: "LC-A" },
-        { src: "images/lomography/lca-dancingshoes.jpg", ar: "2000/1326", camera: "LC-A" },
-        { src: "images/lomography/lca-redlight.jpg", ar: "2000/1326", camera: "LC-A" },
-        { src: "images/lomography/lca-loveclub.jpg", ar: "2000/1326", camera: "LC-A" },
-      ],
-    },
     {
       title: "Explosions in the Sky",
       // Approved by Felipe on the preview and published (Oct 29 2026)
@@ -1991,102 +2085,6 @@ window.SITE = {
         { src: "images/dma/mockup-bottle.jpg", ar: "1600/1986", col: 7, span: 6, caption: { en: "Bottle", pt: "Garrafa" } },
       ],
     },
-    {
-      "title": "Carbono",
-      "slug": "carbono",
-      "type": "branding",
-      "client": "Carbono",
-      "year": "2025",
-      "track": { "id": "2ctvdKmETyOzPb2GiJJT53", "name": "Breathe (In the Air)", "by": "Pink Floyd" }, // Felipe, Dec 5 2026
-      "tools": ["Adobe CC"], // Felipe, Dec 5 2026: no AI
-      "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Conceito criativo / Designer visual / Brand strategist / Criador de conteúdo social" },
-      "scope": {
-        "en": "Rebrand // Social // Promotion",
-        "pt": "Rebrand // Social // Promoção"
-      },
-      "sector": {
-        "en": "Furniture & design",
-        "pt": "Mobiliário & design"
-      },
-      "deliverables": {
-        "en": "Visual system, social layouts and promotional identity",
-        "pt": "Sistema visual, layouts para social e identidade promocional"
-      },
-      "tags": {
-        "en": [
-          "Branding",
-          "Rebrand",
-          "Social",
-          "Promo"
-        ],
-        "pt": [
-          "Branding",
-          "Rebrand",
-          "Social",
-          "Promoção"
-        ]
-      },
-      "image": "images/carbono/clean-01.jpg",
-      "hero": "bleed",
-      "heroAr": "16/9",
-      "hue": [
-        24,
-        80,
-        45
-      ],
-      "theme": {
-        "bg": "#eeecdf",
-        "fg": "#000000",
-        "mute": "#59574d",
-        "line": "#ccc9bc",
-        "panel": "#eeecdf",
-        "accent": "#d96415",
-        "accentText": "#9b4407"
-      },
-      "summary": {
-        "en": "A new breath for Carbono’s social and promotional communication. “Reoxigenar” connects the cut-corner Carbono Box, earthy colors, product photography and typography that opens up, repeats and breaks apart. The system extends to feeds, carousels and the “Quebra Tudo” promotion.",
-        "pt": "Um novo respiro para a comunicação da Carbono em social e promoção. “Reoxigenar” conecta o Carbono Box, as cores terrosas, a fotografia de produto e uma tipografia que se abre, se repete e se desmonta. O sistema se desdobra em feeds, carrosséis e na promoção “Quebra Tudo”."
-      },
-      "layout": "loose",
-      "fold": 3,
-      "grid": "fluxo",
-      "gallery": [ // v2 (Nov 16 2026): Carbono on the site's standard case system; all 29 original boards in the flow
-        {"chapter":{"en":"01 · Reoxigenar","pt":"01 · Reoxigenar"},"head":{"en":"Rescue. Revitalize. *Give new meaning.*","pt":"Resgatar. Revitalizar. *Ressignificar.*"},"text":{"en":"“Reoxigenar” is the starting point: bring Carbono’s own character back into its communication. The window opens. Typography echoes. There is room for what comes next.","pt":"“Reoxigenar” é o ponto de partida: trazer a cara da Carbono de volta à comunicação. A janela se abre. A tipografia se repete. Tem espaço para o que vem a seguir."}},
-        {"src":"images/carbono/clean-03.jpg","ar":"2000/1125","caption":{"en":"Reoxigenar · typographic rhythm","pt":"Reoxigenar · ritmo tipográfico"},"col":1,"span":12},
-        {"src":"images/carbono/clean-04.jpg","ar":"2000/1125","caption":{"en":"The concept: renewal and new energy","pt":"O conceito: renovação e novo ânimo"},"col":1,"span":6},
-        {"src":"images/carbono/clean-05.jpg","ar":"2000/1125","caption":{"en":"Shall we open the window?","pt":"Vamos abrir a janela?"},"span":6},
-        {"src":"images/carbono/clean-02.jpg","ar":"2000/1125","caption":{"en":"Carbono Box · negative mark","pt":"Carbono Box · marca negativa"},"col":1,"span":12},
-        {"chapter":{"en":"02 · The system","pt":"02 · O sistema"},"head":{"en":"One corner. *A whole system.*","pt":"Um canto. *Um sistema inteiro.*"},"text":{"en":"The cut corner of the Carbono Box becomes a frame, a color field and an invitation. Earthy colors connect the graphics to the furniture. Try the palette.","pt":"O canto cortado do Carbono Box vira moldura, campo de cor e convite. Os tons terrosos aproximam o grafismo do mobiliário. Experimenta a paleta."}},
-        {"cbPalette":true},
-        {"loop":{"frames":["images/carbono/clean-06.jpg","images/carbono/clean-07.jpg","images/carbono/clean-08.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Motion study · the first window opens","pt":"Estudo de movimento · a primeira janela se abre"},"col":1,"span":12},
-        {"src":"images/carbono/clean-09.jpg","ar":"2000/1125","caption":{"en":"The frame meets typography","pt":"A moldura encontra a tipografia"},"col":1,"span":12},
-        {"src":"images/carbono/clean-10.jpg","ar":"2000/1125","caption":{"en":"Color studies","pt":"Estudos de cor"},"col":1,"span":4},
-        {"src":"images/carbono/clean-11.jpg","ar":"2000/1125","caption":{"en":"Earthy color palette","pt":"Paleta de tons terrosos"},"span":4},
-        {"src":"images/carbono/clean-12.jpg","ar":"2000/1125","caption":{"en":"A palette drawn from the product","pt":"Uma paleta que vem do produto"},"span":4},
-        {"chapter":{"en":"03 · Social","pt":"03 · Social"},"head":{"en":"A grid with *room to breathe.*","pt":"Um grid com *espaço para respirar.*"},"text":{"en":"Products, people and typography share the same language. Change the view to compare the original feed and the two visual directions.","pt":"Produtos, pessoas e tipografia passam a falar a mesma língua. Alterna a visualização para comparar o feed original e os dois caminhos visuais."}},
-        {"cbFeed":true},
-        {"src":"images/carbono/clean-14-new.jpg","ar":"2000/1125","caption":{"en":"Instagram · communication direction","pt":"Instagram · direção da comunicação"},"col":1,"span":12},
-        {"src":"images/carbono/clean-15.jpg","ar":"2000/1125","caption":{"en":"Feed 01 · before and after","pt":"Feed 01 · antes e depois"},"col":1,"span":6},
-        {"src":"images/carbono/clean-21.jpg","ar":"2000/1125","caption":{"en":"Feed 02 · before and after","pt":"Feed 02 · antes e depois"},"span":6},
-        {"src":"images/carbono/clean-16.jpg","ar":"2000/1125","caption":{"en":"Feed 01 · paired posts","pt":"Feed 01 · posts casados"},"col":1,"span":6},
-        {"src":"images/carbono/clean-22.jpg","ar":"2000/1125","caption":{"en":"Feed 02 · grid and paired posts","pt":"Feed 02 · grid e posts casados"},"span":6},
-        {"text":{"en":"One image. More than one post.","pt":"Uma imagem. Mais de um post."},"col":1,"span":12},
-        {"src":"images/carbono/clean-23.jpg","ar":"2000/1125","caption":{"en":"Product and invitation across three posts. The furniture continues from one tile to the next. Graphic elements make the connection; the product keeps the leading role.","pt":"Produto e convite em três posts. O móvel continua de um quadro para o outro. Os elementos gráficos fazem a conexão; o produto segue como protagonista."},"col":1,"span":12},
-        {"chapter":{"en":"04 · Beyond the frame","pt":"04 · Além da moldura."},"head":{"en":"Beyond *the frame.*","pt":"Além da *moldura.*"},"text":{"en":"The plus sign opens into corners. A new space appears. The carousel takes the product beyond the phone.","pt":"O sinal de mais se abre em cantos. Um novo espaço aparece. O carrossel leva o produto para além do celular."},"grid":"cartaz"},
-        {"loop":{"frames":["images/carbono/clean-18.jpg","images/carbono/clean-19.jpg"],"fps":1,"ar":"2000/1125"},"caption":{"en":"Plus sign · transition study","pt":"Sinal de mais · estudo de transição"},"col":1,"span":12},
-        {"src":"images/carbono/carousel-clean.jpg","ar":"2000/1125","caption":{"en":"Carousel · original artwork","pt":"Carrossel · arte original"},"col":1,"span":12},
-        {"chapter":{"en":"05 · Quebra Tudo","pt":"05 · Quebra Tudo"},"head":{"en":"Break the type. *Keep the identity.*","pt":"Desmontar a tipografia. *Manter a identidade.*"},"text":{"en":"“Quebra Tudo” turns the promotional line into a graphic identity. Letters, rules and the asterisk break apart and come together in posts, tags and the original reel.","pt":"“Quebra Tudo” transforma a chamada promocional em identidade gráfica. Letras, fios e asterisco se desmontam e se reorganizam em posts, tags e no reel original."},"grid":"fluxo"},
-        {"src":"images/carbono/clean-24.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · campaign line","pt":"Quebra Tudo · chamada da campanha"},"col":1,"span":12},
-        {"device":"iphone","video":"images/carbono/qt-reel.mp4","webm":"images/carbono/qt-reel.webm","poster":"images/carbono/qt-reel-poster.jpg","ar":"720/1280","caption":{"en":"Original promotional reel","pt":"Reel promocional original"},"col":1,"span":4},
-        {"src":"images/carbono/clean-25.jpg","ar":"2000/1125","caption":{"en":"Promotional identity · main composition","pt":"Identidade promocional · composição principal"},"span":8},
-        {"loop":{"frames":["images/carbono/clean-26.jpg","images/carbono/clean-27.jpg","images/carbono/clean-28.jpg"],"fps":1.5,"ar":"2000/1125"},"caption":{"en":"Type in motion · composition studies","pt":"Tipografia em movimento · estudos de composição"},"col":1,"span":12},
-        {"src":"images/carbono/clean-29.jpg","ar":"2000/1125","caption":{"en":"Logo variations and promotional tags","pt":"Variações de marca e tags promocionais"},"col":1,"span":12},
-        {"src":"images/carbono/clean-17.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · paired posts","pt":"Quebra Tudo · posts casados"},"col":1,"span":6},
-        {"src":"images/carbono/clean-30.jpg","ar":"2000/1125","caption":{"en":"Post sequence · typographic states","pt":"Sequência de posts · estados da tipografia"},"span":6},
-        {"src":"images/carbono/clean-31.jpg","ar":"2000/1125","caption":{"en":"Quebra Tudo · reel storyboard","pt":"Quebra Tudo · storyboard do reel"},"col":1,"span":12},
-      ]
-    },
-    // Logofolio, then Concepts & KVs (Felipe, Dec 5 2026: the new area goes right after the Logofolio).
     {
       title: "Logofolio",
       track: { id: "6hHc7Pks7wtBIW8Z6A0iFq", name: "Blue Monday", by: "New Order" },
