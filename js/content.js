@@ -1639,11 +1639,12 @@ window.SITE = {
     },
     {
       // Gig Posters (Felipe, Dec 22 2026: "O Dirty Projectors vai virar um sub-item ... de um novo projeto que vai chamar Gig Posters";
-      // Two Door Cinema Club joins it). A brand page with cases, like Globo and Housecall Pro. Takes Dirty Projectors' place in the order.
+      // Two Door Cinema Club joins it; then "o Explosions in the Sky pode entrar também ... e o DJ Shadow pode voltar e entrar também").
+      // A brand page with cases, like Globo and Housecall Pro. Takes Dirty Projectors' place in the order.
       title: "Gig Posters",
       track: { id: "0uX0CZRfsZlFPihkuIMMFp", name: "Gun Has No Trigger", by: "Dirty Projectors" },
       type: "poster",
-      client: "Cine Joia · Queremos!",
+      client: "Cine Joia · Sesc Belenzinho · Queremos!",
       year: "2012 / 2017",
       role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" },
       scope: { en: "Gig posters // Lettering // Illustration", pt: "Pôsteres de show // Lettering // Ilustração" },
@@ -1655,15 +1656,17 @@ window.SITE = {
       hero: "bleed",
       heroAr: "2500/1406",
       summary: {
-        en: "Posters for one-night shows in São Paulo and Rio de Janeiro: hand-drawn lettering and illustration, printed for the night and handed out at the door. Both bands signed theirs.",
-        pt: "Pôsteres para shows de uma noite em São Paulo e no Rio de Janeiro: lettering e ilustração desenhados à mão, impressos pra noite e distribuídos na porta. As duas bandas autografaram os seus.",
+        en: "Four posters for one-night shows in São Paulo and Rio de Janeiro, 2012 to 2017: hand-drawn lettering, illustration and screen print, made for the night and handed out at the door. Three of the bands signed theirs.",
+        pt: "Quatro pôsteres para shows de uma noite em São Paulo e no Rio de Janeiro, de 2012 a 2017: lettering, ilustração e serigrafia feitos à mão pra noite e distribuídos na porta. Três das bandas autografaram os seus.",
       },
       layout: "loose", grid: "fluxo",
       gallery: [
-        { chapter: { en: "01 · Two nights", pt: "01 · Duas noites" }, kicker: { en: "São Paulo 2012 · Rio de Janeiro 2017", pt: "São Paulo 2012 · Rio de Janeiro 2017" },
+        { chapter: { en: "01 · Four nights", pt: "01 · Quatro noites" }, kicker: { en: "São Paulo 2012–2013 · Rio de Janeiro 2017", pt: "São Paulo 2012–2013 · Rio de Janeiro 2017" },
           head: { en: "One night, *one poster.*", pt: "Uma noite, *um pôster.*" } },
         { src: "images/dirty-projectors/poster.jpg", ar: "1337/1964", col: 1, span: 6, caption: { en: "Dirty Projectors · Cine Joia, São Paulo", pt: "Dirty Projectors · Cine Joia, São Paulo" } },
         { src: "images/two-door/poster.jpg", ar: "2000/2756", col: 7, span: 6, caption: { en: "Two Door Cinema Club + Jimmy Eat World · Circo Voador, Rio", pt: "Two Door Cinema Club + Jimmy Eat World · Circo Voador, Rio" } },
+        { src: "images/explosions-in-the-sky/poster-hanging.jpg", ar: "1856/2304", col: 1, span: 6, caption: { en: "Explosions in the Sky · Sesc Belenzinho, São Paulo", pt: "Explosions in the Sky · Sesc Belenzinho, São Paulo" } },
+        { src: "images/dj-shadow/poster-bw.jpg", ar: "1428/2000", col: 7, span: 6, caption: { en: "DJ Shadow · Cine Joia, São Paulo", pt: "DJ Shadow · Cine Joia, São Paulo" } },
       ],
       cases: [
         {
@@ -1772,94 +1775,178 @@ window.SITE = {
             { src: "images/two-door/show-jew.jpg", ar: "2000/1335", caption: { en: "Jimmy Eat World · photo: Louder", pt: "Jimmy Eat World · foto: Louder" } },
           ],
         },
-      ],
-    },
-    {
-      title: "DJ Shadow",
-      hidden: true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
-      fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
-      // Approved by Felipe on the preview and published (Oct 29 2026). The hands poster was rejected at the time
-      // (Felipe): only the silhouette line is shown, the black & white one first.
-      track: { id: "1a9maLxqpx3cxjY1lTj62B", name: "Midnight In A Perfect World", by: "DJ Shadow" },
-      type: "poster",
-      client: "Cine Joia",
-      year: "2012",
-      role: { en: "Graphic Designer", pt: "Designer gráfico" },
-      scope: { en: "Gig poster // Black & white", pt: "Pôster de show // Preto e branco" },
-      sector: { en: "Concert venue, São Paulo", pt: "Casa de shows, São Paulo" },
-      deliverables: { en: "Poster and digital pieces", pt: "Pôster e peças digitais" },
-      tags: { en: ["GigPoster", "Halftone", "Music"], pt: ["PôsterDeShow", "Retícula", "Música"] },
-      // Felipe (Oct 29 2026): cream page, main type in black. The favourite version is black and white, so highlights
-      // follow the colour rule for black/white projects and use the site blue.
-      theme: { bg: "#f0efe8", fg: "#111111", mute: "#6c6b66", line: "#dcdbd2", panel: "#e6e5dd", accent: "#1a2bff" },
-      tools: ["Adobe CC"],
-      // Black-and-white applications, revised November 4, 2026.
-      image: "images/dj-shadow/mockup-wall-muted-v3.jpg",
-      hero: "bleed",
-      heroAr: "3/2",
-      summary: {
-        en: "Poster for DJ Shadow at Cine Joia, São Paulo, 19.10.12, the night of the Chocolate party's 10th anniversary. A figure pressed against frosted glass, in halftone, with the name cut across a circle. In black and white.",
-        pt: "Pôster do DJ Shadow no Cine Joia, São Paulo, 19.10.12, na noite dos 10 anos da festa Chocolate. Uma figura colada num vidro fosco, em retícula, com o nome cortado num círculo. Em preto e branco.",
-      },
-      layout: "loose", grid: "trilho",
-      gallery: [
-        // The black & white version, Felipe's favourite, large and centred right under the cover
-        { fullWidthIntro: true, grid: "fluxo", chapter: { en: "01 · The poster", pt: "01 · O pôster" }, kicker: { en: "Cine Joia presents · 19.10.12", pt: "Cine Joia apresenta · 19.10.12" },
-          head: { en: "A shadow *behind the glass.*", pt: "Uma sombra *atrás do vidro.*" },
-          text: { en: "A figure pressed against frosted glass, one hand raised, drawn only with halftone dots. The name is cut along the diagonal of a circle.", pt: "Uma figura colada num vidro fosco, com uma mão levantada, desenhada só com pontos de retícula. O nome é cortado na diagonal de um círculo." } },
-        { src: "images/dj-shadow/poster-bw.jpg", ar: "1428/2000", col: 1, span: 12 },
-        { chapter: { en: "02 · Negative", pt: "02 · Negativo" }, kicker: { en: "Black · white", pt: "Preto · branco" }, grid: "fluxo", fullWidthIntro: true,
-          head: { en: "The same shadow, *in reverse.*", pt: "A mesma sombra, *ao contrário.*" },
-          text: { en: "The inverted version brings the figure forward in white against a black ground.", pt: "Na versão invertida, a figura aparece em branco sobre o fundo preto." } },
-        { src: "images/dj-shadow/version-black.jpg", ar: "999/1400", col: 1, span: 12 },
-        { chapter: { en: "03 · Up close", pt: "03 · De perto" }, kicker: { en: "Halftone · type", pt: "Retícula · tipografia" }, grid: "fluxo", fullWidthIntro: true,
-          head: { en: "The dot *does the blur.*", pt: "O ponto *faz o desfoque.*" },
-          text: { en: "Close up, the shadow is only halftone dots getting bigger and smaller. The name breaks along the diagonal that splits the circle.", pt: "De perto, a sombra é só ponto de retícula aumentando e diminuindo. O nome quebra na diagonal que corta o círculo." } },
-        { src: "images/dj-shadow/detail-x.jpg", ar: "1000/664", col: 1, span: 4 },
-        { src: "images/dj-shadow/detail-x2.jpg", ar: "1000/664", col: 5, span: 4 },
-        { src: "images/dj-shadow/detail-z.jpg", ar: "1000/664", col: 9, span: 4 },
-        // Proposed applications (Felipe, Nov 15 2026: no "mockup" label in site text).
-        { chapter: { en: "04 · Applications", pt: "04 · Aplicações" }, kicker: { en: "T-shirt · vinyl", pt: "Camiseta · vinil" }, grid: "fluxo", fullWidthIntro: true,
-          head: { en: "Beyond *the poster.*", pt: "Além *do pôster.*" },
-          text: { en: "Two proposed applications of the black-and-white artwork: a concert T-shirt and a vinyl sleeve.", pt: "Duas propostas de aplicação da arte em preto e branco: camiseta de show e capa de vinil." } },
-        { src: "images/dj-shadow/mockup-shirt-bw-v2.jpg", ar: "3/2", col: 1, span: 6, caption: { en: "T-shirt · concept", pt: "Camiseta · conceitual" } },
-        { src: "images/dj-shadow/mockup-vinyl-bw-v2.jpg", ar: "3/2", col: 7, span: 6, caption: { en: "Vinyl · concept", pt: "Vinil · conceitual" } },
-        { chapter: { en: "05 · Stickers", pt: "05 · Adesivos" }, kicker: { en: "Wear", pt: "Desgaste" }, grid: "fluxo", fullWidthIntro: true,
-          head: { en: "Just *the circle.*", pt: "Só *o círculo.*" },
-          text: { en: "The circle as a black-and-white sticker on a worn club bathroom door. Layers of paper, torn edges and traces of glue.", pt: "O círculo em adesivos preto e branco na porta gasta de um banheiro de casa noturna. Camadas de papel, bordas rasgadas e marcas de cola." } },
-        { src: "images/dj-shadow/mockup-sticker-torn-v2.jpg", ar: "1/1", col: 1, span: 5, caption: { en: "Torn sticker", pt: "Adesivo rasgado" } },
-        { src: "images/dj-shadow/mockup-stickers-bathroom-v2.jpg", ar: "3/2", col: 6, span: 7, caption: { en: "Club bathroom · concept", pt: "Banheiro de casa noturna · conceitual" } },
-        // The night: facts from Cine Joia's own film (YouTube description) and Popload's announcement (Aug 2012; its
-        // picture is a different flyer, so it is not shown). Photos: Serjão Carvalho on Flickr, all rights reserved,
-        // credited and linked; Felipe to ask him (Oct 29 2026).
-        { grid: "trilho", chapter: { en: "06 · The night", pt: "06 · A noite" }, kicker: { en: "Friday, 19.10.12", pt: "Sexta, 19.10.12" },
-          head: { en: "Chocolate *turns ten.*", pt: "A Chocolate *faz dez anos.*" },
-          text: { en: "The first night of the 10th anniversary of Chocolate, one of São Paulo's main hip hop parties. Its founders, Guigo Lima and Kadu Mattar, brought DJ Shadow to Cine Joia, with Dubstrong, Nuts and Tamenpi on the decks the same night, the eve of Planeta Terra.", pt: "A primeira noite do aniversário de 10 anos da Chocolate, uma das festas de hip hop mais importantes de São Paulo. Os criadores, Guigo Lima e Kadu Mattar, trouxeram o DJ Shadow pro Cine Joia, e na mesma noite ainda tinha Dubstrong, Nuts e Tamenpi nas pick-ups, na véspera do Planeta Terra." } },
-        { roomsAuto: true, rooms: [
-          { name: { en: "DJ Shadow at Cine Joia", pt: "DJ Shadow no Cine Joia" }, items: [
-            { src: "images/dj-shadow/show/show-04.jpg", ar: "1024/591", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
-            { src: "images/dj-shadow/show/show-03.jpg", ar: "1024/679", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
-            { src: "images/dj-shadow/show/show-05.jpg", ar: "1024/726", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
-            { src: "images/dj-shadow/show/show-02.jpg", ar: "1024/607", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
-            { src: "images/dj-shadow/show/show-01.jpg", ar: "1024/639", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } }
-          ] },
-        ], ar: "3/2", col: 1, span: 12 },
-        { video: "images/ao-vivo/YYq4k9wMJfs.mp4", webm: "images/ao-vivo/YYq4k9wMJfs.webm", poster: "images/ao-vivo/YYq4k9wMJfs.jpg", ar: "16/9", caption: { en: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · video: Cine Joia / YouTube (camera Henrique EDMX Montanari, edit Abner Palma)", pt: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · vídeo: Cine Joia / YouTube (câmera Henrique EDMX Montanari, montagem Abner Palma)" } },
-        { video: "images/ao-vivo/j-TbaO_Bxik.mp4", webm: "images/ao-vivo/j-TbaO_Bxik.webm", poster: "images/ao-vivo/j-TbaO_Bxik.jpg", ar: "16/9", caption: { en: "The night, by the party · video: GuigoChocolate / YouTube", pt: "A noite, pelo olhar da festa · vídeo: GuigoChocolate / YouTube" } },
-        { video: "images/ao-vivo/JTAPlO8-QeQ.mp4", webm: "images/ao-vivo/JTAPlO8-QeQ.webm", poster: "images/ao-vivo/JTAPlO8-QeQ.jpg", ar: "16/9", caption: { en: "“Organ Donor”, from the crowd · video: MarcosB79 / YouTube", pt: "“Organ Donor”, da pista · vídeo: MarcosB79 / YouTube" } },
-        { episodeLink: { url: "https://www.flickr.com/photos/serjaocarvalho/albums/72157631839299293", title: { en: "More photos by Serjão Carvalho", pt: "Mais fotos de Serjão Carvalho" }, detail: { en: "Photos: Serjão Carvalho · Flickr", pt: "Fotos: Serjão Carvalho · Flickr" } } },
-        { episodeLink: { url: "https://www.popload.com.br/dj-shadow-tem-show-confirmado-no-cine-joia-em-sp", title: { en: "Read the announcement", pt: "Ler o anúncio" }, detail: { en: "Popload · August 2012", pt: "Popload · agosto de 2012" } } },
-        // Dec 3 2026: chapter 07 "Dubstrong live" hidden: the SoundCloud set was deleted (404), so the player came up empty.
-        // To bring it back with a new link from Felipe, uncomment it and renumber "Listen" to 08.
-        // // Dubstrong's own recording of his set that night (SoundCloud), which Felipe loves
-        // { chapter: { en: "07 · Dubstrong live", pt: "07 · Dubstrong ao vivo" }, kicker: { en: "Same night · SoundCloud", pt: "Na mesma noite · SoundCloud" }, grid: "trilho",
-        //   head: { en: "Before *the Shadow.*", pt: "Antes *do Shadow.*" },
-        //   text: { en: "DJ Dubstrong recorded his set that night at Cine Joia, and put it online.", pt: "O DJ Dubstrong gravou o set daquela noite no Cine Joia e soltou na internet." } },
-        // { soundcloud: "https://soundcloud.com/dubstrong/djdubstrong-live-chocolate10anos", h: 166, caption: { en: "DJ Dubstrong live @ Cine Joia, Chocolate 10 anos · SoundCloud", pt: "DJ Dubstrong ao vivo no Cine Joia, Chocolate 10 anos · SoundCloud" } },
-        { chapter: { en: "07 · Listen", pt: "07 · Pra ouvir" }, kicker: { en: "Sample-based", pt: "Tudo sampleado" }, grid: "trilho",
-          head: { en: "Built from *other records.*", pt: "Feito de *outros discos.*" },
-          text: { en: "DJ Shadow builds his music from samples. Start with Endtroducing..... (1996) and “Midnight in a Perfect World”.", pt: "O DJ Shadow monta as músicas dele com samples. Pra começar: Endtroducing..... (1996) e “Midnight in a Perfect World”." } },
-        { spotify: "artist/5CE2IfdYZEQGIDsfiRm8SI", h: 452, caption: { en: "DJ Shadow on Spotify", pt: "DJ Shadow no Spotify" } },
+        {
+          slug: "explosions-in-the-sky", // was its own project until Dec 22 2026 (Felipe: moved inside Gig Posters); /p/explosions-in-the-sky/ redirects here
+          title: "Explosions in the Sky",
+          // Approved by Felipe on the preview and published (Oct 29 2026)
+          track: { id: "3HBcQ5GenzAlBhCIgDGL3x", name: "Your Hand in Mine", by: "Explosions in the Sky" },
+          type: "poster",
+          client: "Sesc Belenzinho",
+          year: "2013",
+          role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" },
+          scope: { en: "Gig poster // Illustration // Screen print", pt: "Pôster de show // Ilustração // Serigrafia" },
+          sector: { en: "Cultural center, São Paulo", pt: "Centro cultural, São Paulo" },
+          deliverables: { en: "Poster, skyline illustration, signed limited screen print", pt: "Pôster, ilustração da cidade, serigrafia limitada e assinada" },
+          tags: { en: ["GigPoster", "Illustration", "ScreenPrint", "Music"], pt: ["PôsterDeShow", "Ilustração", "Serigrafia", "Música"] },
+          // The poster's own colours: dark slate ink, white, the pink of the windows (Felipe, Oct 29 2026)
+          theme: { bg: "#26353a", fg: "#f1f1f3", mute: "#93a1a6", line: "#3c4c52", panel: "#2e3e44", accent: "#e01563", accentText: "#ff6699" },
+          tools: ["Adobe CC"],
+          // Cover: Felipe's night sky with the band's logo, slate matched to the page (#253231 -> #273639 ~ #26353a), a little shorter
+          image: "images/explosions-in-the-sky/cover-night.jpg",
+          hero: "bleed",
+          heroAr: "2500/1250",
+          summary: {
+            en: "Poster for Explosions in the Sky at Sesc Belenzinho, São Paulo, 22 and 23 May 2013. A city of lit windows with the band's logo across it. A small screen-printed run, signed by me and by the band.",
+            pt: "Pôster do show do Explosions in the Sky no Sesc Belenzinho, São Paulo, 22 e 23 de maio de 2013. Uma cidade de janelas acesas com o logo da banda atravessando. Uma tiragem pequena em serigrafia, assinada por mim e pela banda.",
+          },
+          layout: "loose", grid: "trilho",
+          gallery: [
+            // The poster right under the cover, large and centred (Felipe: a poster loses its weight small at the side).
+            // Mockup: the real artwork composited on a Flora scene, so every text is the original.
+            { fullWidthIntro: true, grid: "fluxo", chapter: { en: "01 · The poster", pt: "01 · O pôster" }, kicker: { en: "Sesc Belenzinho · 22–23.05.13", pt: "Sesc Belenzinho · 22–23.05.13" },
+              head: { en: "A city that *lights up.*", pt: "Uma cidade que *se acende.*" },
+              text: { en: "Buildings drawn as lit windows in pink and white, the band's logo across the skyline, and the lights running down like rain.", pt: "Prédios desenhados como janelas acesas, em rosa e branco, o logo da banda cruzando a cidade e as luzes escorrendo feito chuva." } },
+            { src: "images/explosions-in-the-sky/poster-hanging.jpg", ar: "1856/2304", col: 1, span: 12, caption: { en: "The poster", pt: "O pôster" } },
+            { grid: "trilho", chapter: { en: "02 · The invitation", pt: "02 · O convite" }, kicker: { en: "One of my favorite bands", pt: "Uma das minhas bandas favoritas" },
+              head: { en: "A small show, *a deep sound.*", pt: "Um show pequeno, *um som profundo.*" },
+              text: { en: "A small show at Sesc Belenzinho. A friend was producing it and invited me to make the poster. Music, and anything made for it, is one of the things I love most: drawing this one and then watching the band live was deeply moving.", pt: "Um show pequeno no Sesc Belenzinho. Uma amiga estava produzindo e me chamou pra fazer o pôster. Música, e tudo que se faz pra ela, é uma das coisas que eu mais amo: desenhar esse pôster e depois ver a banda ao vivo foi muito emocionante." } },
+            // The band's own handwritten logo (not Felipe's lettering: Oct 29 2026), as a transparent PNG over the page's slate
+            { src: "images/explosions-in-the-sky/band-logo.png", ar: "2000/346", col: 1, span: 12 },
+            // The three print photos as one row of equal height (Felipe, Oct 29 2026: "destaque" left a big void beside the text)
+            { fullWidthIntro: true, chapter: { en: "03 · Screen print", pt: "03 · Serigrafia" }, kicker: { en: "Limited and signed", pt: "Limitada e assinada" }, grid: "fluxo",
+              head: { en: "A rare, *signed run.*", pt: "Uma tiragem *rara e assinada.*" },
+              text: { en: "Screen printed in a small limited series, signed by me and by the band. Very few copies were made.", pt: "Serigrafia numa série pequena e limitada, assinada por mim e pela banda. Saíram pouquíssimas cópias." } },
+            { src: "images/explosions-in-the-sky/print-01.jpg", ar: "2000/1500", col: 1, span: 4 },
+            { src: "images/explosions-in-the-sky/print-03.jpg", ar: "1500/2000", col: 5, span: 4 },
+            { src: "images/explosions-in-the-sky/print-02.jpg", ar: "2000/1500", col: 9, span: 4 },
+            { chapter: { en: "04 · Out in the city", pt: "04 · Na cidade" }, grid: "destaque",
+              head: { en: "The city *on the street.*", pt: "A cidade *na rua.*" },
+              text: { en: "The skyline taken off the paper: pasted on a São Paulo wall, on a tote bag and on a t-shirt.", pt: "A cidade saindo do papel: colada num muro de São Paulo, numa ecobag e numa camiseta." } },
+            { src: "images/explosions-in-the-sky/mockup-wall-paste.jpg", ar: "2000/1342", caption: { en: "Wheat-pasted", pt: "Lambe-lambe" } },
+            { src: "images/explosions-in-the-sky/mockup-tote-canvas.jpg", ar: "1856/2304", caption: { en: "Tote bag", pt: "Ecobag" } },
+            { src: "images/explosions-in-the-sky/mockup-tshirt.jpg", ar: "1856/2304", caption: { en: "T-shirt", pt: "Camiseta" } },
+            // The second night, photographed by edi fortini (Flickr efortini, all rights reserved; Felipe knows her and
+            // is asking her personally, Oct 29 2026). Her signature stays on the photos; credit and link below the carousel.
+            { grid: "trilho", chapter: { en: "05 · The night", pt: "05 · A noite" }, kicker: { en: "Thursday, 23.05.13", pt: "Quinta, 23.05.13" },
+              head: { en: "Two nights, *sold out.*", pt: "Duas noites, *esgotadas.*" },
+              text: { en: "Explosions in the Sky played Sesc Belenzinho on 22 and 23 May 2013, both nights sold out. The photos and the film are from the second night.", pt: "O Explosions in the Sky tocou no Sesc Belenzinho nos dias 22 e 23 de maio de 2013, com as duas noites esgotadas. As fotos e o vídeo são da segunda noite." } },
+            { roomsAuto: true, rooms: [
+              { name: { en: "Live at Sesc Belenzinho", pt: "Ao vivo no Sesc Belenzinho" }, items: [
+                { src: "images/explosions-in-the-sky/show/show-01.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-02.jpg", ar: "698/1024", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-03.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-04.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-05.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-06.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-07.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-08.jpg", ar: "1600/1193", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-09.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-10.jpg", ar: "678/1023", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-11.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
+                { src: "images/explosions-in-the-sky/show/show-12.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } }
+              ] },
+            ], ar: "3/2", col: 1, span: 12 },
+            // The same night on film: "First Breath After Coma", 23.05.2013 (YouTube, Hominis Canidae)
+            { video: "images/ao-vivo/GNbmcK3z4J8.mp4", webm: "images/ao-vivo/GNbmcK3z4J8.webm", poster: "images/ao-vivo/GNbmcK3z4J8.jpg", ar: "4/3", caption: { en: "“First Breath After Coma”, live at Sesc Belenzinho, 23.05.13 · video: Hominis Canidae / YouTube", pt: "“First Breath After Coma”, ao vivo no Sesc Belenzinho, 23.05.13 · vídeo: Hominis Canidae / YouTube" } },
+            { episodeLink: { url: "https://www.flickr.com/photos/efortini/", title: { en: "More by edi fortini", pt: "Mais fotos de edi fortini" }, detail: { en: "Photos: edi fortini · Flickr", pt: "Fotos: edi fortini · Flickr" } } },
+            { chapter: { en: "06 · Listen", pt: "06 · Pra ouvir" }, kicker: { en: "Instrumental · post-rock", pt: "Instrumental · post-rock" }, grid: "trilho",
+              head: { en: "If you don't know them, *you should.*", pt: "Quem não conhece *devia conhecer.*" },
+              text: { en: "Instrumental, long songs, post-rock, the real thing. Start with “Your Hand in Mine” and “First Breath After Coma”.", pt: "Instrumental, músicas longas, post-rock de verdade. Pra começar: “Your Hand in Mine” e “First Breath After Coma”." } },
+            { spotify: "artist/1uQWmt1OhuHGRKmZ2ZcL6p", h: 452, caption: { en: "Explosions in the Sky on Spotify", pt: "Explosions in the Sky no Spotify" } },
+            // The night itself: the Rolling Stone Brasil review (its photo is Rodrigo Lacal's, so it is linked, not copied) and the setlist
+            { episodeLink: { url: "https://rollingstone.com.br/noticia/explosions-sky-propoe-viagens-sonoras-e-instrumentais-em-sao-paulo/", title: { en: "Read the review of the night", pt: "Ler a crítica da noite" }, detail: { en: "Rolling Stone Brasil · 23 May 2013 · photo: Rodrigo Lacal", pt: "Rolling Stone Brasil · 23 de maio de 2013 · foto: Rodrigo Lacal" } } },
+            { episodeLink: { url: "https://screamyell.com.br/site/2013/05/31/explosions-in-the-sky-em-sp-e-no-rio/", title: { en: "Another review of the night", pt: "Outra crítica da noite" }, detail: { en: "Scream & Yell · 31 May 2013 · Leonardo Vinhas", pt: "Scream & Yell · 31 de maio de 2013 · Leonardo Vinhas" } } },
+            { episodeLink: { url: "https://www.setlist.fm/setlist/explosions-in-the-sky/2013/sesc-belenzinho-sao-paulo-brazil-73d84299.html", title: { en: "See what they played", pt: "Ver o que eles tocaram" }, detail: { en: "Setlist · Sesc Belenzinho, 22 May 2013", pt: "Setlist · Sesc Belenzinho, 22 de maio de 2013" } } },
+          ],
+        },
+        {
+          slug: "dj-shadow", // was its own project until Dec 22 2026 (Felipe: back from hidden, moved inside Gig Posters); /p/dj-shadow/ redirects here
+          title: "DJ Shadow",
+          fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
+          // Approved by Felipe on the preview and published (Oct 29 2026). The hands poster was rejected at the time
+          // (Felipe): only the silhouette line is shown, the black & white one first.
+          track: { id: "1a9maLxqpx3cxjY1lTj62B", name: "Midnight In A Perfect World", by: "DJ Shadow" },
+          type: "poster",
+          client: "Cine Joia",
+          year: "2012",
+          role: { en: "Graphic Designer", pt: "Designer gráfico" },
+          scope: { en: "Gig poster // Black & white", pt: "Pôster de show // Preto e branco" },
+          sector: { en: "Concert venue, São Paulo", pt: "Casa de shows, São Paulo" },
+          deliverables: { en: "Poster and digital pieces", pt: "Pôster e peças digitais" },
+          tags: { en: ["GigPoster", "Halftone", "Music"], pt: ["PôsterDeShow", "Retícula", "Música"] },
+          // Felipe (Oct 29 2026): cream page, main type in black. The favourite version is black and white, so highlights
+          // follow the colour rule for black/white projects and use the site blue.
+          theme: { bg: "#f0efe8", fg: "#111111", mute: "#6c6b66", line: "#dcdbd2", panel: "#e6e5dd", accent: "#1a2bff" },
+          tools: ["Adobe CC"],
+          // Black-and-white applications, revised November 4, 2026.
+          image: "images/dj-shadow/mockup-wall-muted-v3.jpg",
+          hero: "bleed",
+          heroAr: "3/2",
+          summary: {
+            en: "Poster for DJ Shadow at Cine Joia, São Paulo, 19.10.12, the night of the Chocolate party's 10th anniversary. A figure pressed against frosted glass, in halftone, with the name cut across a circle. In black and white.",
+            pt: "Pôster do DJ Shadow no Cine Joia, São Paulo, 19.10.12, na noite dos 10 anos da festa Chocolate. Uma figura colada num vidro fosco, em retícula, com o nome cortado num círculo. Em preto e branco.",
+          },
+          layout: "loose", grid: "trilho",
+          gallery: [
+            // The black & white version, Felipe's favourite, large and centred right under the cover
+            { fullWidthIntro: true, grid: "fluxo", chapter: { en: "01 · The poster", pt: "01 · O pôster" }, kicker: { en: "Cine Joia presents · 19.10.12", pt: "Cine Joia apresenta · 19.10.12" },
+              head: { en: "A shadow *behind the glass.*", pt: "Uma sombra *atrás do vidro.*" },
+              text: { en: "A figure pressed against frosted glass, one hand raised, drawn only with halftone dots. The name is cut along the diagonal of a circle.", pt: "Uma figura colada num vidro fosco, com uma mão levantada, desenhada só com pontos de retícula. O nome é cortado na diagonal de um círculo." } },
+            { src: "images/dj-shadow/poster-bw.jpg", ar: "1428/2000", col: 1, span: 12 },
+            { chapter: { en: "02 · Negative", pt: "02 · Negativo" }, kicker: { en: "Black · white", pt: "Preto · branco" }, grid: "fluxo", fullWidthIntro: true,
+              head: { en: "The same shadow, *in reverse.*", pt: "A mesma sombra, *ao contrário.*" },
+              text: { en: "The inverted version brings the figure forward in white against a black ground.", pt: "Na versão invertida, a figura aparece em branco sobre o fundo preto." } },
+            { src: "images/dj-shadow/version-black.jpg", ar: "999/1400", col: 1, span: 12 },
+            { chapter: { en: "03 · Up close", pt: "03 · De perto" }, kicker: { en: "Halftone · type", pt: "Retícula · tipografia" }, grid: "fluxo", fullWidthIntro: true,
+              head: { en: "The dot *does the blur.*", pt: "O ponto *faz o desfoque.*" },
+              text: { en: "Close up, the shadow is only halftone dots getting bigger and smaller. The name breaks along the diagonal that splits the circle.", pt: "De perto, a sombra é só ponto de retícula aumentando e diminuindo. O nome quebra na diagonal que corta o círculo." } },
+            { src: "images/dj-shadow/detail-x.jpg", ar: "1000/664", col: 1, span: 4 },
+            { src: "images/dj-shadow/detail-x2.jpg", ar: "1000/664", col: 5, span: 4 },
+            { src: "images/dj-shadow/detail-z.jpg", ar: "1000/664", col: 9, span: 4 },
+            // Proposed applications (Felipe, Nov 15 2026: no "mockup" label in site text).
+            { chapter: { en: "04 · Applications", pt: "04 · Aplicações" }, kicker: { en: "T-shirt · vinyl", pt: "Camiseta · vinil" }, grid: "fluxo", fullWidthIntro: true,
+              head: { en: "Beyond *the poster.*", pt: "Além *do pôster.*" },
+              text: { en: "Two proposed applications of the black-and-white artwork: a concert T-shirt and a vinyl sleeve.", pt: "Duas propostas de aplicação da arte em preto e branco: camiseta de show e capa de vinil." } },
+            { src: "images/dj-shadow/mockup-shirt-bw-v2.jpg", ar: "3/2", col: 1, span: 6, caption: { en: "T-shirt · concept", pt: "Camiseta · conceitual" } },
+            { src: "images/dj-shadow/mockup-vinyl-bw-v2.jpg", ar: "3/2", col: 7, span: 6, caption: { en: "Vinyl · concept", pt: "Vinil · conceitual" } },
+            { chapter: { en: "05 · Stickers", pt: "05 · Adesivos" }, kicker: { en: "Wear", pt: "Desgaste" }, grid: "fluxo", fullWidthIntro: true,
+              head: { en: "Just *the circle.*", pt: "Só *o círculo.*" },
+              text: { en: "The circle as a black-and-white sticker on a worn club bathroom door. Layers of paper, torn edges and traces of glue.", pt: "O círculo em adesivos preto e branco na porta gasta de um banheiro de casa noturna. Camadas de papel, bordas rasgadas e marcas de cola." } },
+            { src: "images/dj-shadow/mockup-sticker-torn-v2.jpg", ar: "1/1", col: 1, span: 5, caption: { en: "Torn sticker", pt: "Adesivo rasgado" } },
+            { src: "images/dj-shadow/mockup-stickers-bathroom-v2.jpg", ar: "3/2", col: 6, span: 7, caption: { en: "Club bathroom · concept", pt: "Banheiro de casa noturna · conceitual" } },
+            // The night: facts from Cine Joia's own film (YouTube description) and Popload's announcement (Aug 2012; its
+            // picture is a different flyer, so it is not shown). Photos: Serjão Carvalho on Flickr, all rights reserved,
+            // credited and linked; Felipe to ask him (Oct 29 2026).
+            { grid: "trilho", chapter: { en: "06 · The night", pt: "06 · A noite" }, kicker: { en: "Friday, 19.10.12", pt: "Sexta, 19.10.12" },
+              head: { en: "Chocolate *turns ten.*", pt: "A Chocolate *faz dez anos.*" },
+              text: { en: "The first night of the 10th anniversary of Chocolate, one of São Paulo's main hip hop parties. Its founders, Guigo Lima and Kadu Mattar, brought DJ Shadow to Cine Joia, with Dubstrong, Nuts and Tamenpi on the decks the same night, the eve of Planeta Terra.", pt: "A primeira noite do aniversário de 10 anos da Chocolate, uma das festas de hip hop mais importantes de São Paulo. Os criadores, Guigo Lima e Kadu Mattar, trouxeram o DJ Shadow pro Cine Joia, e na mesma noite ainda tinha Dubstrong, Nuts e Tamenpi nas pick-ups, na véspera do Planeta Terra." } },
+            { roomsAuto: true, rooms: [
+              { name: { en: "DJ Shadow at Cine Joia", pt: "DJ Shadow no Cine Joia" }, items: [
+                { src: "images/dj-shadow/show/show-04.jpg", ar: "1024/591", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
+                { src: "images/dj-shadow/show/show-03.jpg", ar: "1024/679", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
+                { src: "images/dj-shadow/show/show-05.jpg", ar: "1024/726", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
+                { src: "images/dj-shadow/show/show-02.jpg", ar: "1024/607", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } },
+                { src: "images/dj-shadow/show/show-01.jpg", ar: "1024/639", caption: { en: "Cine Joia, 19.10.12 · photo: Serjão Carvalho", pt: "Cine Joia, 19.10.12 · foto: Serjão Carvalho" } }
+              ] },
+            ], ar: "3/2", col: 1, span: 12 },
+            { video: "images/ao-vivo/YYq4k9wMJfs.mp4", webm: "images/ao-vivo/YYq4k9wMJfs.webm", poster: "images/ao-vivo/YYq4k9wMJfs.jpg", ar: "16/9", caption: { en: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · video: Cine Joia / YouTube (camera Henrique EDMX Montanari, edit Abner Palma)", pt: "“Chocolate 10 anos @ Cine Joia – DJ Shadow” · vídeo: Cine Joia / YouTube (câmera Henrique EDMX Montanari, montagem Abner Palma)" } },
+            { video: "images/ao-vivo/j-TbaO_Bxik.mp4", webm: "images/ao-vivo/j-TbaO_Bxik.webm", poster: "images/ao-vivo/j-TbaO_Bxik.jpg", ar: "16/9", caption: { en: "The night, by the party · video: GuigoChocolate / YouTube", pt: "A noite, pelo olhar da festa · vídeo: GuigoChocolate / YouTube" } },
+            { video: "images/ao-vivo/JTAPlO8-QeQ.mp4", webm: "images/ao-vivo/JTAPlO8-QeQ.webm", poster: "images/ao-vivo/JTAPlO8-QeQ.jpg", ar: "16/9", caption: { en: "“Organ Donor”, from the crowd · video: MarcosB79 / YouTube", pt: "“Organ Donor”, da pista · vídeo: MarcosB79 / YouTube" } },
+            { episodeLink: { url: "https://www.flickr.com/photos/serjaocarvalho/albums/72157631839299293", title: { en: "More photos by Serjão Carvalho", pt: "Mais fotos de Serjão Carvalho" }, detail: { en: "Photos: Serjão Carvalho · Flickr", pt: "Fotos: Serjão Carvalho · Flickr" } } },
+            { episodeLink: { url: "https://www.popload.com.br/dj-shadow-tem-show-confirmado-no-cine-joia-em-sp", title: { en: "Read the announcement", pt: "Ler o anúncio" }, detail: { en: "Popload · August 2012", pt: "Popload · agosto de 2012" } } },
+            // Dec 3 2026: chapter 07 "Dubstrong live" hidden: the SoundCloud set was deleted (404), so the player came up empty.
+            // To bring it back with a new link from Felipe, uncomment it and renumber "Listen" to 08.
+            // // Dubstrong's own recording of his set that night (SoundCloud), which Felipe loves
+            // { chapter: { en: "07 · Dubstrong live", pt: "07 · Dubstrong ao vivo" }, kicker: { en: "Same night · SoundCloud", pt: "Na mesma noite · SoundCloud" }, grid: "trilho",
+            //   head: { en: "Before *the Shadow.*", pt: "Antes *do Shadow.*" },
+            //   text: { en: "DJ Dubstrong recorded his set that night at Cine Joia, and put it online.", pt: "O DJ Dubstrong gravou o set daquela noite no Cine Joia e soltou na internet." } },
+            // { soundcloud: "https://soundcloud.com/dubstrong/djdubstrong-live-chocolate10anos", h: 166, caption: { en: "DJ Dubstrong live @ Cine Joia, Chocolate 10 anos · SoundCloud", pt: "DJ Dubstrong ao vivo no Cine Joia, Chocolate 10 anos · SoundCloud" } },
+            { chapter: { en: "07 · Listen", pt: "07 · Pra ouvir" }, kicker: { en: "Sample-based", pt: "Tudo sampleado" }, grid: "trilho",
+              head: { en: "Built from *other records.*", pt: "Feito de *outros discos.*" },
+              text: { en: "DJ Shadow builds his music from samples. Start with Endtroducing..... (1996) and “Midnight in a Perfect World”.", pt: "O DJ Shadow monta as músicas dele com samples. Pra começar: Endtroducing..... (1996) e “Midnight in a Perfect World”." } },
+            { spotify: "artist/5CE2IfdYZEQGIDsfiRm8SI", h: 452, caption: { en: "DJ Shadow on Spotify", pt: "DJ Shadow no Spotify" } },
+          ],
+        },
       ],
     },
     {
@@ -2000,89 +2087,6 @@ window.SITE = {
   "layout": "disorder",
   "gallery": []
 },
-    {
-      title: "Explosions in the Sky",
-      // Approved by Felipe on the preview and published (Oct 29 2026)
-      track: { id: "3HBcQ5GenzAlBhCIgDGL3x", name: "Your Hand in Mine", by: "Explosions in the Sky" },
-      type: "poster",
-      client: "Sesc Belenzinho",
-      year: "2013",
-      role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" },
-      scope: { en: "Gig poster // Illustration // Screen print", pt: "Pôster de show // Ilustração // Serigrafia" },
-      sector: { en: "Cultural center, São Paulo", pt: "Centro cultural, São Paulo" },
-      deliverables: { en: "Poster, skyline illustration, signed limited screen print", pt: "Pôster, ilustração da cidade, serigrafia limitada e assinada" },
-      tags: { en: ["GigPoster", "Illustration", "ScreenPrint", "Music"], pt: ["PôsterDeShow", "Ilustração", "Serigrafia", "Música"] },
-      // The poster's own colours: dark slate ink, white, the pink of the windows (Felipe, Oct 29 2026)
-      theme: { bg: "#26353a", fg: "#f1f1f3", mute: "#93a1a6", line: "#3c4c52", panel: "#2e3e44", accent: "#e01563", accentText: "#ff6699" },
-      tools: ["Adobe CC"],
-      // Cover: Felipe's night sky with the band's logo, slate matched to the page (#253231 -> #273639 ~ #26353a), a little shorter
-      image: "images/explosions-in-the-sky/cover-night.jpg",
-      hero: "bleed",
-      heroAr: "2500/1250",
-      summary: {
-        en: "Poster for Explosions in the Sky at Sesc Belenzinho, São Paulo, 22 and 23 May 2013. A city of lit windows with the band's logo across it. A small screen-printed run, signed by me and by the band.",
-        pt: "Pôster do show do Explosions in the Sky no Sesc Belenzinho, São Paulo, 22 e 23 de maio de 2013. Uma cidade de janelas acesas com o logo da banda atravessando. Uma tiragem pequena em serigrafia, assinada por mim e pela banda.",
-      },
-      layout: "loose", grid: "trilho",
-      gallery: [
-        // The poster right under the cover, large and centred (Felipe: a poster loses its weight small at the side).
-        // Mockup: the real artwork composited on a Flora scene, so every text is the original.
-        { fullWidthIntro: true, grid: "fluxo", chapter: { en: "01 · The poster", pt: "01 · O pôster" }, kicker: { en: "Sesc Belenzinho · 22–23.05.13", pt: "Sesc Belenzinho · 22–23.05.13" },
-          head: { en: "A city that *lights up.*", pt: "Uma cidade que *se acende.*" },
-          text: { en: "Buildings drawn as lit windows in pink and white, the band's logo across the skyline, and the lights running down like rain.", pt: "Prédios desenhados como janelas acesas, em rosa e branco, o logo da banda cruzando a cidade e as luzes escorrendo feito chuva." } },
-        { src: "images/explosions-in-the-sky/poster-hanging.jpg", ar: "1856/2304", col: 1, span: 12, caption: { en: "The poster", pt: "O pôster" } },
-        { grid: "trilho", chapter: { en: "02 · The invitation", pt: "02 · O convite" }, kicker: { en: "One of my favorite bands", pt: "Uma das minhas bandas favoritas" },
-          head: { en: "A small show, *a deep sound.*", pt: "Um show pequeno, *um som profundo.*" },
-          text: { en: "A small show at Sesc Belenzinho. A friend was producing it and invited me to make the poster. Music, and anything made for it, is one of the things I love most: drawing this one and then watching the band live was deeply moving.", pt: "Um show pequeno no Sesc Belenzinho. Uma amiga estava produzindo e me chamou pra fazer o pôster. Música, e tudo que se faz pra ela, é uma das coisas que eu mais amo: desenhar esse pôster e depois ver a banda ao vivo foi muito emocionante." } },
-        // The band's own handwritten logo (not Felipe's lettering: Oct 29 2026), as a transparent PNG over the page's slate
-        { src: "images/explosions-in-the-sky/band-logo.png", ar: "2000/346", col: 1, span: 12 },
-        // The three print photos as one row of equal height (Felipe, Oct 29 2026: "destaque" left a big void beside the text)
-        { fullWidthIntro: true, chapter: { en: "03 · Screen print", pt: "03 · Serigrafia" }, kicker: { en: "Limited and signed", pt: "Limitada e assinada" }, grid: "fluxo",
-          head: { en: "A rare, *signed run.*", pt: "Uma tiragem *rara e assinada.*" },
-          text: { en: "Screen printed in a small limited series, signed by me and by the band. Very few copies were made.", pt: "Serigrafia numa série pequena e limitada, assinada por mim e pela banda. Saíram pouquíssimas cópias." } },
-        { src: "images/explosions-in-the-sky/print-01.jpg", ar: "2000/1500", col: 1, span: 4 },
-        { src: "images/explosions-in-the-sky/print-03.jpg", ar: "1500/2000", col: 5, span: 4 },
-        { src: "images/explosions-in-the-sky/print-02.jpg", ar: "2000/1500", col: 9, span: 4 },
-        { chapter: { en: "04 · Out in the city", pt: "04 · Na cidade" }, grid: "destaque",
-          head: { en: "The city *on the street.*", pt: "A cidade *na rua.*" },
-          text: { en: "The skyline taken off the paper: pasted on a São Paulo wall, on a tote bag and on a t-shirt.", pt: "A cidade saindo do papel: colada num muro de São Paulo, numa ecobag e numa camiseta." } },
-        { src: "images/explosions-in-the-sky/mockup-wall-paste.jpg", ar: "2000/1342", caption: { en: "Wheat-pasted", pt: "Lambe-lambe" } },
-        { src: "images/explosions-in-the-sky/mockup-tote-canvas.jpg", ar: "1856/2304", caption: { en: "Tote bag", pt: "Ecobag" } },
-        { src: "images/explosions-in-the-sky/mockup-tshirt.jpg", ar: "1856/2304", caption: { en: "T-shirt", pt: "Camiseta" } },
-        // The second night, photographed by edi fortini (Flickr efortini, all rights reserved; Felipe knows her and
-        // is asking her personally, Oct 29 2026). Her signature stays on the photos; credit and link below the carousel.
-        { grid: "trilho", chapter: { en: "05 · The night", pt: "05 · A noite" }, kicker: { en: "Thursday, 23.05.13", pt: "Quinta, 23.05.13" },
-          head: { en: "Two nights, *sold out.*", pt: "Duas noites, *esgotadas.*" },
-          text: { en: "Explosions in the Sky played Sesc Belenzinho on 22 and 23 May 2013, both nights sold out. The photos and the film are from the second night.", pt: "O Explosions in the Sky tocou no Sesc Belenzinho nos dias 22 e 23 de maio de 2013, com as duas noites esgotadas. As fotos e o vídeo são da segunda noite." } },
-        { roomsAuto: true, rooms: [
-          { name: { en: "Live at Sesc Belenzinho", pt: "Ao vivo no Sesc Belenzinho" }, items: [
-            { src: "images/explosions-in-the-sky/show/show-01.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-02.jpg", ar: "698/1024", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-03.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-04.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-05.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-06.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-07.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-08.jpg", ar: "1600/1193", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-09.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-10.jpg", ar: "678/1023", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-11.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } },
-            { src: "images/explosions-in-the-sky/show/show-12.jpg", ar: "1600/1060", caption: { en: "Sesc Belenzinho, 23.05.13 · photo: edi fortini", pt: "Sesc Belenzinho, 23.05.13 · foto: edi fortini" } }
-          ] },
-        ], ar: "3/2", col: 1, span: 12 },
-        // The same night on film: "First Breath After Coma", 23.05.2013 (YouTube, Hominis Canidae)
-        { video: "images/ao-vivo/GNbmcK3z4J8.mp4", webm: "images/ao-vivo/GNbmcK3z4J8.webm", poster: "images/ao-vivo/GNbmcK3z4J8.jpg", ar: "4/3", caption: { en: "“First Breath After Coma”, live at Sesc Belenzinho, 23.05.13 · video: Hominis Canidae / YouTube", pt: "“First Breath After Coma”, ao vivo no Sesc Belenzinho, 23.05.13 · vídeo: Hominis Canidae / YouTube" } },
-        { episodeLink: { url: "https://www.flickr.com/photos/efortini/", title: { en: "More by edi fortini", pt: "Mais fotos de edi fortini" }, detail: { en: "Photos: edi fortini · Flickr", pt: "Fotos: edi fortini · Flickr" } } },
-        { chapter: { en: "06 · Listen", pt: "06 · Pra ouvir" }, kicker: { en: "Instrumental · post-rock", pt: "Instrumental · post-rock" }, grid: "trilho",
-          head: { en: "If you don't know them, *you should.*", pt: "Quem não conhece *devia conhecer.*" },
-          text: { en: "Instrumental, long songs, post-rock, the real thing. Start with “Your Hand in Mine” and “First Breath After Coma”.", pt: "Instrumental, músicas longas, post-rock de verdade. Pra começar: “Your Hand in Mine” e “First Breath After Coma”." } },
-        { spotify: "artist/1uQWmt1OhuHGRKmZ2ZcL6p", h: 452, caption: { en: "Explosions in the Sky on Spotify", pt: "Explosions in the Sky no Spotify" } },
-        // The night itself: the Rolling Stone Brasil review (its photo is Rodrigo Lacal's, so it is linked, not copied) and the setlist
-        { episodeLink: { url: "https://rollingstone.com.br/noticia/explosions-sky-propoe-viagens-sonoras-e-instrumentais-em-sao-paulo/", title: { en: "Read the review of the night", pt: "Ler a crítica da noite" }, detail: { en: "Rolling Stone Brasil · 23 May 2013 · photo: Rodrigo Lacal", pt: "Rolling Stone Brasil · 23 de maio de 2013 · foto: Rodrigo Lacal" } } },
-        { episodeLink: { url: "https://screamyell.com.br/site/2013/05/31/explosions-in-the-sky-em-sp-e-no-rio/", title: { en: "Another review of the night", pt: "Outra crítica da noite" }, detail: { en: "Scream & Yell · 31 May 2013 · Leonardo Vinhas", pt: "Scream & Yell · 31 de maio de 2013 · Leonardo Vinhas" } } },
-        { episodeLink: { url: "https://www.setlist.fm/setlist/explosions-in-the-sky/2013/sesc-belenzinho-sao-paulo-brazil-73d84299.html", title: { en: "See what they played", pt: "Ver o que eles tocaram" }, detail: { en: "Setlist · Sesc Belenzinho, 22 May 2013", pt: "Setlist · Sesc Belenzinho, 22 de maio de 2013" } } },
-      ],
-    },
     // Carbono: year confirmed by Felipe. Live since Nov 16 2026 (Felipe: "Publish both"), placed before Logofolio.
     {
       title: "DMA",
