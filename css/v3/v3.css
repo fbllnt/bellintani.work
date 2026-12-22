@@ -7,7 +7,7 @@
 
 /* ---------- 1. Showreel home ---------- */
 .v3 .stage{background:#000}
-.v3 .v3-reel{inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.v3 .v3-reel{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 /* a soft veil over the whole film and a deeper one at the bottom keep the name and intro readable on bright shots */
 .v3 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.12) 30%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.78) 100%);pointer-events:none}
 .v3 .stage .loader,.v3 .stage .panel,.v3 .stage .skip{display:none}
