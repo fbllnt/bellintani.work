@@ -1697,3 +1697,6 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .project-footer{border-top:0}
 #credits > .ab ~ .ab, .ab-end{border-top:0}
 .case-band{border-bottom-color:transparent}
+
+/* Ramón headlines: the italic accent word keeps the section ink (black on white, white on the black photography chapter) */
+.rv-case .chap-h em{color:inherit}
