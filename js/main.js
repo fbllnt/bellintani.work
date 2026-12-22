@@ -9,8 +9,10 @@
   // V3 covers with a light film get black type and no veil (Carbono: the cream window study)
   const V3DARK = [];
   // V3 covers carry no text or logo of their own (Felipe, Dec 22 2026: the title is already over them); a film's poster is its own first frame
-  const V3IMG = { "CoreHi": "images/corehi/window-core.jpg", "XP Inc.": "images/xp/design-01.jpg", "Dirty Projectors": "images/dirty-projectors/print-detail.jpg", "Explosions in the Sky": "images/v3/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg", "Carbono": "images/carbono/clean-02.jpg" };
-  const V3COVER = { "Housecall Pro": ["images/top50/everything-stopmotion.mp4", "images/v3/hcp-cover.jpg"], "Seja ANTI": ["images/v3/anti-cover.mp4", "images/v3/anti-cover.jpg"], "SCRV*": ["images/scriva/asterisk.mp4", "images/v3/scrv-cover.jpg"], "Adidas 60": ["images/warriors/film.mp4", "images/v3/adidas-cover.jpg"], "DISORD/AIR": ["images/disorder/grid-loop.mp4", "images/v3/disord-cover.jpg"] };
+  const V3IMG = { "CoreHi": "images/v3/4k/corehi-window-core.jpg", "XP Inc.": "images/v3/4k/xp-design-01.jpg", "Dirty Projectors": "images/v3/4k/dirty-print-detail.jpg", "Explosions in the Sky": "images/v3/4k/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg", "Carbono": "images/v3/4k/carbono-clean-02.jpg" };
+// 4K pass (Dec 22 2026, FLORA Magnific/Topaz upscales): projects whose own coverVideo gets an upscaled copy on the V3 cover
+const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
+  const V3COVER = { "Housecall Pro": ["images/v3/hd/hcp.mp4", "images/v3/hd/hcp.jpg"], "Seja ANTI": ["images/v3/anti-cover.mp4", "images/v3/anti-cover.jpg"], "SCRV*": ["images/scriva/asterisk.mp4", "images/v3/scrv-cover.jpg"], "Adidas 60": ["images/v3/hd/adidas.mp4", "images/v3/hd/adidas.jpg"], "DISORD/AIR": ["images/v3/hd/disord.mp4", "images/v3/hd/disord.jpg"] };
   if (!S.soundtrack) document.documentElement.classList.add("no-music");
 
   const SITE_URL = "https://bellintani.work";
@@ -1873,7 +1875,7 @@
     caseEl.classList.toggle("v3-case", !!v3Hero);
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
-      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: (v3C && v3C[1]) || V3IMG[L(p.title)] || p.image, coverPlay: null, ...(v3Film ? { coverVideo: v3Film } : {}) })}</div></figure>
+      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: (v3C && v3C[1]) || V3IMG[L(p.title)] || p.image, coverPlay: null, ...(v3Film ? { coverVideo: v3Film } : V3HD[L(p.title)] ? { coverVideo: { mp4: V3HD[L(p.title)] } } : {}) })}</div></figure>
         <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>` : titleHTML}
       ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}
