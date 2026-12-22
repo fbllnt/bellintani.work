@@ -104,3 +104,14 @@ html.list-lock .v3-cv{opacity:0;pointer-events:none}
 .v3 body.v3-on-reel:not(.in-case) .corners{mix-blend-mode:normal}
 .v3 body.v3-on-reel:not(.in-case) .corners > :not(.c-bl),.v3 body.v3-on-reel:not(.in-case) .corners a,.v3 body.v3-on-reel:not(.in-case) .corners button{color:#fff}
 .v3 body.v3-on-reel:not(.in-case) .corners .langs{border-color:#fff;--knob-ink:#000}
+
+/* No film (reduced motion, Low Power Mode): white first screen, black type, normal menu (Felipe, Dec 22 2026) */
+.v3.v3-noreel .stage{background:var(--bg,#fff)}
+.v3.v3-noreel .stage::after,.v3.v3-noreel .v3-reel{display:none}
+.v3.v3-noreel .stage .name,.v3.v3-noreel .stage .name .reg,.v3.v3-noreel .stage .tag,.v3.v3-noreel .stage .tag a,.v3.v3-noreel .stage .tag b,.v3.v3-noreel .stage .cue{color:var(--fg,#000)}
+.v3.v3-noreel .stage .cue svg{stroke:var(--fg,#000)}
+.v3.v3-noreel body.v3-on-reel:not(.in-case) .corners{mix-blend-mode:difference}
+.v3.v3-noreel body.v3-on-reel:not(.in-case) .corners > :not(.c-bl),.v3.v3-noreel body.v3-on-reel:not(.in-case) .corners a,.v3.v3-noreel body.v3-on-reel:not(.in-case) .corners button{color:inherit}
+.v3.v3-noreel body.v3-on-reel:not(.in-case) .corners .langs{border-color:currentColor}
+/* the language knob label stays readable over the reel (the white-menu rule above was painting it white on the white knob) */
+.v3 body.v3-on-reel:not(.in-case) .corners .lang[aria-current]{color:var(--knob-ink)}
