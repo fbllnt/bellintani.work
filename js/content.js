@@ -2613,10 +2613,8 @@ window.SITE.ramon = {
     // Felipe, Dec 22 2026: more elaborate scenes made in FLORA (Nano Banana 3) from the real marks and Ramón's own photos
     "scenes": [
       { "src": "images/ramon/scene-studio.jpg", "ar": "3/2", "wide": true, "cap": { "en": "Studio wall", "pt": "Parede do estúdio" } },
-      { "src": "images/ramon/scene-camera.jpg", "ar": "3/2", "cap": { "en": "Strap & lens cap", "pt": "Alça e tampa da lente" } },
-      { "src": "images/ramon/scene-prints.jpg", "ar": "3/2", "cap": { "en": "Stamp on the back of the prints", "pt": "Carimbo no verso das fotos" } },
-      { "src": "images/ramon/scene-tote.jpg", "ar": "4/5", "cap": { "en": "Tote bag", "pt": "Sacola" } },
-      { "src": "images/ramon/scene-phone.jpg", "ar": "4/5", "cap": { "en": "Portfolio on the phone", "pt": "Portfólio no celular" } },
+      { "src": "images/ramon/scene-prints.jpg", "ar": "3/2", "span": 8, "cap": { "en": "Stamp on the back of the prints", "pt": "Carimbo no verso das fotos" } },
+      { "src": "images/ramon/scene-phone.jpg", "ar": "4/5", "span": 4, "cap": { "en": "Portfolio on the phone", "pt": "Portfólio no celular" } },
       { "src": "images/ramon/scene-laptop.jpg", "ar": "3/2", "wide": true, "cap": { "en": "Portfolio website", "pt": "Site do portfólio" } }
     ]
   },
@@ -2733,8 +2731,8 @@ window.SITE.ramon = {
       "pt": "A identidade no *papel*."
     },
     "appText": {
-      "en": "The identity moves onto paper: business cards, envelopes, letterhead and a print folio, in white ink on grey stock and textured paper. Then it leaves the desk for the studio wall, the camera, the back of each print, the bag and the screens.",
-      "pt": "A identidade vai para o papel: cartões, envelopes, papel timbrado e pasta para fotografias, em tinta branca sobre papel cinza e texturas. Depois sai da mesa para a parede do estúdio, a câmera, o verso de cada foto, a sacola e as telas."
+      "en": "The identity moves onto paper: business cards, envelopes, letterhead and a print folio, in white ink on grey stock and textured paper. Then it leaves the desk for the studio wall, the back of each print and the screens.",
+      "pt": "A identidade vai para o papel: cartões, envelopes, papel timbrado e pasta para fotografias, em tinta branca sobre papel cinza e texturas. Depois sai da mesa para a parede do estúdio, o verso de cada foto e as telas."
     },
     "mockupNote": {
       "en": "New application studies · made with FLORA",
