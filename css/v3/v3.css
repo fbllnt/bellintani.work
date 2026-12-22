@@ -116,3 +116,5 @@ html.list-lock .v3-cv{opacity:0;pointer-events:none}
 .v3.v3-noreel body.v3-on-reel:not(.in-case) .corners .langs{border-color:currentColor}
 /* the language knob label stays readable over the reel (the white-menu rule above was painting it white on the white knob) */
 .v3 body.v3-on-reel:not(.in-case) .corners .lang[aria-current]{color:var(--knob-ink)}
+/* Same fix over a case cover: the white-menu rule painted the EN/PT knob label white on the white knob */
+.v3 body.in-case.v3-on-hero .corners .lang[aria-current]{color:var(--knob-ink)}
