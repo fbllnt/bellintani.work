@@ -57,8 +57,8 @@ Senior_Brand_Visual_Designer_Resume stay off the site. The PDFs sit behind the p
 A case (or sub-case) may end with `result: { en, pt }` (role · what shipped · a number) and `aiNote: { en, pt }` (what the
 AI did), rendered by `outro()` in main.js as `.case-outro` after the gallery. Only cases with a real number get a result
 line; the rest have none on purpose (Felipe: "o visual/design é o mais relevante"). AI tools (`*`) only where he used AI:
-Ramón, SCRV, DMA, CoreHi and Logofolio used none (Dec 21 2026), so they are out of the AI filter. Never list Meta as a client.
-AI pill on the work list (Felipe, Dec 22 2026: "traga de volta a tag/pílula de uso de AI na home"): the blue outlined "AI"/"IA" pill (`.index .k-ai`) beside the year shows only on projects with `aiTag: true` in content.js: Seja ANTI, Housecall Pro, CoreHi, FIO, Adidas 60 (his list; CoreHi included by him although its tools list no AI). It was removed Dec 20 2026.
+Ramón, SCRV, DMA and Logofolio used none (Dec 21 2026), so they are out of the AI filter. CoreHi has *Flora.AI since Dec 22 2026 (Felipe: yes, he used FLORA there; the mockup scenes), so it is in the AI filter. Never list Meta as a client.
+AI pill on the work list (Felipe, Dec 22 2026: "traga de volta a tag/pílula de uso de AI na home"): the blue outlined "AI"/"IA" pill (`.index .k-ai`) beside the year shows only on projects with `aiTag: true` in content.js: Seja ANTI, Housecall Pro, CoreHi, FIO, Adidas 60 (his list). It was removed Dec 20 2026.
 
 ## UX pass (Felipe, Dec 21 2026: "aplique o sistema do ESC, melhore menu, vamos remover soundtrack completamente ... aproveite melhor o espaço e respiros, elimine redundância ... é sempre bom ter mais de uma opção")
 

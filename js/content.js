@@ -1207,7 +1207,7 @@ window.SITE = {
       tags: { en: ["BrandIdentity", "Logo", "Brandbook"], pt: ["IdentidadeDeMarca", "Logo", "Brandbook"] },
       // White page; the core red is the only accent
       theme: { accent: "#ea1e2a", accentText: "#d01436" },
-      tools: ["Adobe CC"],
+      tools: ["Adobe CC", "*Flora.AI"],
       image: "images/corehi/tote.jpg",
       hero: "bleed",
       heroAr: "16/9",
