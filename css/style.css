@@ -1010,7 +1010,7 @@ button.arw.close .arw-i{width:14px;height:14px}
 /* Editorial introduction: description and project numbers share one aligned block. */
 /* Project sheet (Felipe, Oct 29 2026, after Studio Up and tacto): the facts stay pinned in cols 1-4 while the summary,
    numbers read in cols 6-12 */
-.case-sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,56px) var(--gap);align-items:start;margin:clamp(28px,4vw,56px) 0 clamp(44px,6vw,88px);padding-top:14px;border-top:var(--rule-w) solid var(--fg)}
+.case-sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,56px) var(--gap);align-items:start;margin:clamp(28px,4vw,56px) 0 clamp(44px,6vw,88px);padding-top:0;border-top:0}
 .case-sheet > .case-meta{grid-column:1 / 5;position:sticky;top:calc(var(--side) + 48px);display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);margin:0;padding:0;border:0}
 .case-sheet-main{grid-column:6 / 13;display:flex;flex-direction:column;gap:clamp(40px,5vw,80px);min-width:0}
 .case-summary{font-size:clamp(16px,1.35vw,20px);max-width:none}
