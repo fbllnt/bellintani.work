@@ -651,6 +651,7 @@ window.SITE = {
     // Curated work order (Oct 28 2026): brand and campaign work first, alternating disciplines; Logofolio last. Navigation follows this list.
     {
       title: "Seja ANTI",
+      aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
       aiNote: { en: "Concept explored in Midjourney; the main material and every hero made in FLORA with Claude Code, and the whole rollout built in Claude Code", pt: "Conceito explorado no Midjourney; o material principal e todos os heroes feitos no FLORA com Claude Code, e todo o desdobramento em Claude Code" },
       result: { en: "Lead Designer & Art Director · activation, films, posters, social and landing page · 23 posters, 117 social statics, 4 films", pt: "Lead Designer e Diretor de Arte · ativação, filmes, pôsteres, social e landing page · 23 pôsteres, 117 posts estáticos, 4 filmes" },
@@ -832,6 +833,7 @@ window.SITE = {
     },
     {
       title: "Housecall Pro",
+      aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       track: { id: "4w3tQBXhn5345eUXDGBWZG", name: "9 to 5", by: "Dolly Parton" },
       type: "campaign",
       client: "Housecall Pro",
@@ -1191,6 +1193,7 @@ window.SITE = {
     },
     {
       title: "CoreHi",
+      aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
       result: { en: "Research, strategy and design · 3 lockups, 2 typefaces, 8 colors", pt: "Pesquisa, estratégia e design · 3 assinaturas, 2 tipografias, 8 cores" },
       track: { id: "5BXBi5pLeJhblMVH2ltjpl", name: "Computer Love", by: "Kraftwerk" },
@@ -1296,6 +1299,7 @@ window.SITE = {
       // FIO (Felipe, Dec 5 2026): his own engine that turns drawings + a script + a song into a film drawn by one line.
       // Approved and live Dec 5 2026. Brand page = the engine (intro + how it works); each song is a case below it.
       title: "FIO",
+      aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
       type: "motion",
       client: { en: "Personal project", pt: "Projeto pessoal" },
@@ -1811,6 +1815,7 @@ window.SITE = {
     },
     {
       title: "Adidas 60",
+      aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
       aiNote: { en: "Studies, storyboards and tests made with AI, towards a finished film", pt: "Estudos, storyboards e testes feitos com IA, a caminho de um filme finalizado" },
       track: { id: "04HOx7AhRXimqJETzRRAS9", name: "Filho Maravilha (Fio Maravilha)", by: "Jorge Ben Jor" },

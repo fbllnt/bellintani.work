@@ -351,7 +351,7 @@
   // ---------- Work: index (the List, always the first view on arrival; Felipe, Nov 19 2026) ----------
   const index = $("index");
   index.innerHTML = S.projects.map((p, i) => `<li><a href="${href(p)}" data-i="${i}">
-    <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span><span class="mobile-scope mono">${esc(L(p.scope) || "")}</span></a></li>`).join("");
+    <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}${p.aiTag ? `<span class="k-ai" aria-label="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}" title="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}">${esc(T("aiMark"))}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span><span class="mobile-scope mono">${esc(L(p.scope) || "")}</span></a></li>`).join("");
 
   // Grid view (Felipe, Nov 16 2026: "bring back the grid option for the home, 16:9 medium size"; removed Oct 28 2026):
   // medium 16:9 cards, 3 per row, cover contained on the panel colour (never cropped), title and year. Every visit opens
