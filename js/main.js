@@ -8,8 +8,9 @@
   // V3 cover stills (the film's poster) where the case cover is the wordmark the title already says (Carbono: its window-opening motion study)
   // V3 covers with a light film get black type and no veil (Carbono: the cream window study)
   const V3DARK = ["Carbono"];
-  const V3IMG = { "Carbono": "images/v3/carbono-janela.jpg" };
-  const V3COVER = { "Seja ANTI": "images/anti/film-umavida", "SCRV*": "images/scriva/asterisk", "Carbono": "images/v3/carbono-janela", "Housecall Pro": "images/top50/everything-stopmotion", "Adidas 60": "images/warriors/film", "DISORD/AIR": "images/disorder/grid-loop" };
+  // V3 covers carry no text or logo of their own (Felipe, Dec 22 2026: the title is already over them); a film's poster is its own first frame
+  const V3IMG = { "Housecall Pro": "images/hcp-thd/craft-2.jpg", "CoreHi": "images/corehi/window-core.jpg", "XP Inc.": "images/xp/design-01.jpg", "Dirty Projectors": "images/dirty-projectors/print-detail.jpg", "Explosions in the Sky": "images/v3/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg" };
+  const V3COVER = { "Seja ANTI": ["images/v3/anti-cover.mp4", "images/v3/anti-cover.jpg"], "SCRV*": ["images/scriva/asterisk.mp4", "images/v3/scrv-cover.jpg"], "Carbono": ["images/v3/carbono-plus.mp4", "images/v3/carbono-plus.jpg"], "Adidas 60": ["images/warriors/film.mp4", "images/v3/adidas-cover.jpg"], "DISORD/AIR": ["images/disorder/grid-loop.mp4", "images/v3/disord-cover.jpg"] };
   if (!S.soundtrack) document.documentElement.classList.add("no-music");
 
   const SITE_URL = "https://bellintani.work";
@@ -407,8 +408,14 @@
       const video = card?.querySelector("video.card-film");
       if (!video || !video.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       video.onplaying = () => card.classList.add("moving");
+      // V3: the loop's first frame is the still, so once it is loaded it can show at once (no wait, nothing fading in over it)
+      if (V3 && video.readyState >= 2) card.classList.add("moving");
       video.play().catch(() => {});
     };
+    // V3: load the loops of the cards near the screen ahead of the hover, so the first hover starts at once (Felipe, Dec 22 2026: hovers lagged)
+    if (V3) { const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pre.unobserve(e.target);
+      const v = e.target.querySelector("video.card-film"); if (v && v.preload === "none") { v.preload = "auto"; v.load(); } }), { rootMargin: "600px 0px" });
+      grid.querySelectorAll(".card").forEach(c => pre.observe(c)); }
     [grid, picks].forEach(box => {
       box.addEventListener("pointerover", e => playCard(e.target.closest(".card")));
       box.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
@@ -1850,12 +1857,12 @@
       ${p.tags ? `<ul class="case-tags mono">${L(p.tags).map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}`;
     // V3: the cover fills the first screen (cropped to fill, Felipe's OK Dec 22 2026: only this motion cover is cropped;
     // every piece stays whole in the gallery), title and tags over it, and the page slides up over the still cover
-    const v3Film = V3 && !p.coverVideo && V3COVER[L(p.title)] ? { mp4: V3COVER[L(p.title)] + ".mp4" } : null;
+    const v3C = V3 && !p.coverVideo && V3COVER[L(p.title)], v3Film = v3C ? { mp4: v3C[0] } : null;
     const v3Hero = V3 && !["logos", "concepts"].includes(p.layout) && (p.image || p.coverVideo);
     caseEl.classList.toggle("v3-case", !!v3Hero);
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
-      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: V3IMG[L(p.title)] || p.image, ...(v3Film ? { coverVideo: v3Film } : {}) })}</div></figure>
+      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: (v3C && v3C[1]) || V3IMG[L(p.title)] || p.image, coverPlay: null, ...(v3Film ? { coverVideo: v3Film } : {}) })}</div></figure>
         <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>` : titleHTML}
       ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}

@@ -77,3 +77,5 @@
 .v3 .v3-hero.ink-dark .case-tags li{border-color:#000}
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners > :not(.c-bl),.v3 body.in-case.v3-on-hero:has(.ink-dark) .corners a,.v3 body.in-case.v3-on-hero:has(.ink-dark) .corners button{color:#000}
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners .langs{border-color:#000;--knob-ink:#fff}
+/* Card loops: preloaded, they show the moment they play (their first frame is the still) */
+.v3 .grid .card .ph video.card-film{transition:opacity .1s linear}
