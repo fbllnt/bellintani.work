@@ -2904,6 +2904,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   // V3 showreel: plays only while the home's first screen is in view
   { const reel = $("v3-reel"); if (reel) { if (!V3 || reduced) reel.remove();
     else new IntersectionObserver(([e]) => { e.isIntersecting && !document.body.classList.contains("in-case") ? reel.play().catch(() => {}) : reel.pause(); }, { threshold: .05 }).observe(reel); } }
+  // V3: the top menu stays solid white while the showreel is under it (Felipe, Dec 22 2026: no inverting with every shot)
+  { const st = $("top"); if (V3 && st) new IntersectionObserver(([e]) => document.body.classList.toggle("v3-on-reel", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(st); }
   if (resumeY !== null) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     // back at once (no top-then-jump after a language switch), and again once images have loaded, in case the page grew
