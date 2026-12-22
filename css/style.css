@@ -1667,3 +1667,25 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s;animation-timing-function:ease-out}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* Ramón typography on the case system (Felipe, Dec 22 2026: "veja se a tipografia está padronizada"): its body copy,
+   chapter labels and small labels use the same values as every other case (body = mono 15-18px / 1.6, label = the
+   .chap-k size, small labels mono 300 uppercase). Figtree is left only on the phone menu icon inside the mockup. */
+.rv-idea-copy,.rv-photo-invite{font:400 clamp(15px,1.25vw,18px)/1.6 var(--mono);letter-spacing:-.01em;max-width:62ch}
+.rv-idea-copy{padding-top:6px}
+.rv-photo-invite{margin:18px 0 30px;max-width:42ch}
+.rv-section-heading > p{font-size:clamp(10px,.78vw,12px)}
+.rv-sequence-bar{font-weight:300;text-transform:uppercase}
+.rv-sequence-bar button{text-transform:inherit;letter-spacing:inherit}
+@media (max-width:760px){
+  .rv-idea-copy{font-size:15px}
+  .rv-sequence-bar{font-size:10px}
+  .rv-phone-figure{margin-bottom:48px}
+  .rv-colour-sequence{grid-column:1/13}
+}
+@media (min-width:1920px){
+  .rv-section-heading > p{font-size:var(--wide-small)}
+  .rv-section-note,.rv-idea-copy,.rv-photo-invite{font-size:clamp(18px,.938vw,28px)}
+}
+/* Phones: "+ Full sheet" lost its mono face to all:unset; it now matches the sheet labels on every case */
+@media (max-width:760px){ .meta-more{font-family:var(--mono);font-weight:300} }
