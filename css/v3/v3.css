@@ -79,3 +79,4 @@
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners .langs{border-color:#000;--knob-ink:#fff}
 /* Card loops: preloaded, they show the moment they play (their first frame is the still) */
 .v3 .grid .card .ph video.card-film{transition:opacity .1s linear}
+.v3 .grid .card[hidden]{display:none}
