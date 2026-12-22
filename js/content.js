@@ -1682,6 +1682,7 @@ window.SITE = {
     },
     {
       title: "Adidas 60",
+      hidden: true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
       // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
       aiNote: { en: "Studies, storyboards and tests made with AI, towards a finished film", pt: "Estudos, storyboards e testes feitos com IA, a caminho de um filme finalizado" },
       track: { id: "04HOx7AhRXimqJETzRRAS9", name: "Filho Maravilha (Fio Maravilha)", by: "Jorge Ben Jor" },
@@ -1731,6 +1732,7 @@ window.SITE = {
     },
     {
       title: "DJ Shadow",
+      hidden: true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
       fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
       // Approved by Felipe on the preview and published (Oct 29 2026). The hands poster was rejected at the time
       // (Felipe): only the silhouette line is shown, the black & white one first.
@@ -1818,6 +1820,7 @@ window.SITE = {
     },
     {
   "title": "DISORD/AIR",
+  "hidden": true, // Felipe, Dec 22 2026: hidden for now ("temporariamente esconder"); remove this line to bring it back
   "slug": "disorder",
   "track": {"id":"3SKH53SPQbEnZR4cJPVaz2", "name":"Messy", "by":"Lola Young"},
   "type": "branding",
