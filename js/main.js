@@ -7,10 +7,10 @@
   // "coloca lá uma imagem ou GIF que tiver, se tiver vídeo"; he will regenerate the cover films later)
   // V3 cover stills (the film's poster) where the case cover is the wordmark the title already says (Carbono: its window-opening motion study)
   // V3 covers with a light film get black type and no veil (Carbono: the cream window study)
-  const V3DARK = ["Carbono"];
+  const V3DARK = [];
   // V3 covers carry no text or logo of their own (Felipe, Dec 22 2026: the title is already over them); a film's poster is its own first frame
-  const V3IMG = { "Housecall Pro": "images/hcp-thd/craft-2.jpg", "CoreHi": "images/corehi/window-core.jpg", "XP Inc.": "images/xp/design-01.jpg", "Dirty Projectors": "images/dirty-projectors/print-detail.jpg", "Explosions in the Sky": "images/v3/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg" };
-  const V3COVER = { "Seja ANTI": ["images/v3/anti-cover.mp4", "images/v3/anti-cover.jpg"], "SCRV*": ["images/scriva/asterisk.mp4", "images/v3/scrv-cover.jpg"], "Carbono": ["images/v3/carbono-plus.mp4", "images/v3/carbono-plus.jpg"], "Adidas 60": ["images/warriors/film.mp4", "images/v3/adidas-cover.jpg"], "DISORD/AIR": ["images/disorder/grid-loop.mp4", "images/v3/disord-cover.jpg"] };
+  const V3IMG = { "CoreHi": "images/corehi/window-core.jpg", "XP Inc.": "images/xp/design-01.jpg", "Dirty Projectors": "images/dirty-projectors/print-detail.jpg", "Explosions in the Sky": "images/v3/eits-cover.jpg", "DMA": "images/dma/pattern-wide.jpg", "Carbono": "images/carbono/clean-02.jpg" };
+  const V3COVER = { "Housecall Pro": ["images/top50/everything-stopmotion.mp4", "images/v3/hcp-cover.jpg"], "Seja ANTI": ["images/v3/anti-cover.mp4", "images/v3/anti-cover.jpg"], "SCRV*": ["images/scriva/asterisk.mp4", "images/v3/scrv-cover.jpg"], "Adidas 60": ["images/warriors/film.mp4", "images/v3/adidas-cover.jpg"], "DISORD/AIR": ["images/disorder/grid-loop.mp4", "images/v3/disord-cover.jpg"] };
   if (!S.soundtrack) document.documentElement.classList.add("no-music");
 
   const SITE_URL = "https://bellintani.work";
