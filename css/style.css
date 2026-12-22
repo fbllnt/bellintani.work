@@ -515,6 +515,18 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 /* Over a 360° viewer (e.g. the ANTI skeleton) the handle is the project accent (--blue under a theme), its label in the page colour */
 .ball.accent{background:var(--blue)}
 .ball.accent::after{color:var(--bg)}
+/* Action icons (Felipe, Dec 22 2026): the ball turns into an 18px line symbol for what a click does; same colour as the
+   ball (color mirrors its background), trail folded away while it shows */
+.ball{color:var(--cur,var(--blue))}
+.ball.white{color:#fff}
+.ball.accent{color:var(--blue)}
+.ball-ico{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;overflow:visible;opacity:0;scale:.4;transition:opacity .15s,scale .2s var(--spring)}
+.ball-ico .fill{fill:currentColor;stroke:none}
+.ball.ico{background:transparent!important}
+.ball.ico .ball-ico{opacity:1;scale:1}
+.cursor-layer .trail{transition:opacity .15s}
+.cursor-layer.ico .trail{opacity:0}
+.ball.ico ~ .ball-tag,.cursor-layer.ico ~ .ball-tag{margin-left:16px}
 
 /* ---------- About ---------- */
 /* Same system as the project chapters: a 1px rule in the ink colour opens each block, label and count in cols 1–4,
@@ -1349,7 +1361,8 @@ body.in-case:has(.rv-case) .langs{--knob-ink:#000}
    always the inverse of what is under it (white on black, black on white). Everywhere else the cursor keeps its own colour. */
 .cursor-layer{position:fixed;inset:0;z-index:81;pointer-events:none}
 body.in-case:has(#case.ramon-case) .cursor-layer{mix-blend-mode:difference}
-body.in-case:has(#case.ramon-case) .ball,body.in-case:has(#case.ramon-case) .ball.white{background:#fff!important}
+body.in-case:has(#case.ramon-case) .ball,body.in-case:has(#case.ramon-case) .ball.white{background:#fff!important;color:#fff!important}
+body.in-case:has(#case.ramon-case) .ball.ico{background:transparent!important}
 body.in-case:has(#case.ramon-case) .ball-tag{background:#fff!important;color:#000!important;mix-blend-mode:difference}
 
 /* Grid check (Nov 16 2026): word specimens split their own width in whole columns (--wc, --ws set by main.js), and a
