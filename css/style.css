@@ -1696,8 +1696,8 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .case-outro{border-top:0;padding-top:0}
 .project-footer{border-top:0}
 /* About lines back between the blocks in a soft grey (Felipe, Dec 22 2026: "ao invés de 100% brancas, deixe com um tom
-   de cinza para que fiquem mais suaves"); the opening rule keeps the white ink. */
-#credits > .ab ~ .ab, .ab-end{border-top-color:#444}
+   de cinza para que fiquem mais suaves"); the opening rule above Experience too ("deve ter o mesmo tratamento"). */
+#credits > .ab, .ab-end{border-top-color:#444}
 .case-band{border-bottom-color:transparent}
 
 /* Ramón headlines: the italic accent word keeps the section ink (black on white, white on the black photography chapter) */

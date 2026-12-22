@@ -70,6 +70,10 @@ AI pill on the work list (Felipe, Dec 22 2026: "traga de volta a tag/pílula de 
 - Phones: Selected work = one swipeable row (next card peeks); count + List / Grid share one line; the project sheet shows
   4 facts and "+ Full sheet" (`.meta-more`) opens the rest. "Replay intro" sits on the About end line beside the clock.
 
+## About lines (Felipe, Dec 22 2026)
+
+The About (black) has a rule above every block and above the end line, all in a soft grey `#444` instead of white ("deixe com um tom de cinza para que fiquem mais suaves"), the opening rule above Experience included. Replaces the PR 46 "About keeps only its opening rule".
+
 ## Smoothness pass (Felipe, Dec 21 2026: "muito suave ... focar só no conteúdo"; Revisão 2, "Pode fazer todas as melhorias sugeridas")
 
 - Gallery entrance is calm: a 24px rise + fade that ends once the piece has climbed 20% of the screen (no tilt, turn or
