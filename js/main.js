@@ -439,6 +439,8 @@
   // V3: the bento replaces the list (Felipe, Dec 22 2026: "substitui a lista na home"). Cards are stills; their loop plays
   // on mouse over, as everywhere (Felipe, Dec 22 2026: only the showreel moves by itself)
   if (V3) queueMicrotask(() => setView(true)); // after the whole script has run (setView touches the list caption set up below)
+  // V3: one quiet text switch on the right of the filter row, "View list" / "View grid" (Felipe, Dec 22 2026: "voltar com um ver lista")
+  if (V3) { vList.textContent = L({ en: "View list", pt: "Ver lista" }); vGrid.textContent = L({ en: "View grid", pt: "Ver grade" }); }
 
   try { localStorage.removeItem("view"); } catch (e) {} // drop the old remembered choice (until Nov 19 2026)
 

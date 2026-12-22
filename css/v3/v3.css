@@ -80,3 +80,14 @@
 /* Card loops: preloaded, they show the moment they play (their first frame is the still) */
 .v3 .grid .card .ph video.card-film{transition:opacity .1s linear}
 .v3 .grid .card[hidden]{display:none}
+/* ---------- View list (draft A): a quiet switch on the right; the list is compact, one line per project ---------- */
+.v3 .work-filter-area{align-items:center}
+.v3 .work-view{display:flex;margin-left:auto}
+.v3 .work-view .work-filter{border:0;background:none;padding:6px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.v3 .work-view .work-filter:hover{color:var(--blue)}
+.v3 .work-view .work-filter[aria-pressed="true"]{display:none}
+.v3 .work-filter-results{margin-left:auto;margin-right:20px}
+.v3 .works:not(.as-grid) .index a{padding:12px 0 10px;gap:12px}
+.v3 .works:not(.as-grid) .index .t{font-size:clamp(24px,2.6vw,40px);line-height:1}
+.v3 .works:not(.as-grid) .index .k-year{font-size:13px}
+.v3 .works:not(.as-grid) .index .k{gap:4px}
