@@ -98,3 +98,5 @@
 .v3 .works.list-panel .v3-list-x{opacity:1;pointer-events:auto}
 html.list-lock{overflow:hidden}
 html.list-lock .v3-cv{opacity:0;pointer-events:none}
+/* Home intro is all caps: Housecall Pro follows it there (Felipe, Dec 22 2026: "aqui pode usar ALL CAPS") */
+.v3 .tag .keep-case{text-transform:inherit}
