@@ -100,3 +100,7 @@ html.list-lock{overflow:hidden}
 html.list-lock .v3-cv{opacity:0;pointer-events:none}
 /* Home intro is all caps: Housecall Pro follows it there (Felipe, Dec 22 2026: "aqui pode usar ALL CAPS") */
 .v3 .tag .keep-case{text-transform:inherit}
+/* Still covers drift slowly so nothing sits 100% still (Felipe, Dec 22 2026: "a deriva um pouquinho"); films are untouched */
+@keyframes v3drift{from{transform:scale(1.06) translateX(-2%)}to{transform:scale(1.06) translateX(2%)}}
+.v3 .v3-hero .v3-cover .ph > img{animation:v3drift 22s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){.v3 .v3-hero .v3-cover .ph > img{animation:none}}
