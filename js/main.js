@@ -2589,7 +2589,7 @@
     // Action icons (Felipe, Dec 22 2026): over something clickable that does more than open a page, the ball turns into a
     // small line symbol for what the click does. ◐ switches the look (Ramón's logo, CoreHi light/dark, colour swatches),
     // outward arrows open bigger / full screen, inward arrows shrink back, play/pause on films, → / ← step to the next
-    // still, ↗ leaves the site, ↔ drag. The trail folds away while a symbol shows. First match wins.
+    // still, ↗ leaves the site, ↔ drag, a speaker turns the film's sound on / off (Felipe: "adicione um de LIGAR SOM"). The trail folds away while a symbol shows. First match wins.
     const ICO = {
       invert: '<circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" class="fill"/>',
       expand: '<path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/>',
@@ -2599,13 +2599,18 @@
       next: '<path d="M3 10h14M12 5l5 5-5 5"/>',
       prev: '<path d="M17 10H3M8 5l-5 5 5 5"/>',
       external: '<path d="M5 15 15 5M7 5h8v8"/>',
-      drag: '<path d="M2 10h16M6 6l-4 4 4 4M14 6l4 4-4 4"/>'
+      drag: '<path d="M2 10h16M6 6l-4 4 4 4M14 6l4 4-4 4"/>',
+      soundOn: '<path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/>',
+      soundOff: '<path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13 8l4 4M17 8l-4 4"/>'
     };
     ball.innerHTML = `<svg class="ball-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"></svg>`;
     const icoSvg = ball.firstChild;
     const iconFor = (t, x) => {
       if (!t.closest) return "";
       if (t.closest("[data-rv-invert], .corehi-interactive .ph, .go-bar, [data-cb-colour]")) return "invert";
+      const snd = t.closest(".vctl .sound"); if (snd) return snd.getAttribute("aria-pressed") === "true" ? "soundOff" : "soundOn";
+      const pp = t.closest(".vctl .playpause"); if (pp) { const pv = pp.closest(".fig")?.querySelector("video"); return pv && !pv.paused ? "pause" : "play"; }
+      if (t.closest(".vctl .fsbtn")) return "expand";
       if (t.closest(".lv-mark")) return "shrink";
       if (t.closest(".logo, .piece-tile, [data-rv-photo], [data-rv-board]")) return "expand";
       const v = t.closest(".fig video"); if (v) return v.paused ? "play" : "pause";
