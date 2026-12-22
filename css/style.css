@@ -1692,3 +1692,7 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 
 /* Ramón headlines: the italic accent word keeps the section ink (black on white, white on the black photography chapter) */
 .rv-case .chap-h em{color:inherit}
+/* Ramón's application scenes (Felipe, Dec 22 2026): pairs of 6 columns, the studio wall and the website across the 12 */
+.rv-scene{grid-column:span 6}
+.rv-scene-wide{grid-column:1 / 13}
+@media (max-width:760px){ .rv-scene{grid-column:1 / 13} }
