@@ -758,8 +758,10 @@ window.SITE = {
         ]
       },
       "tools": [
-        "Adobe CC"
-      ],
+        "Adobe CC",
+        "*Claude Code",
+        "*Flora.AI"
+      ], // Felipe, Dec 22 2026: Claude Code + Flora.AI (the application mockups and the 2x board upscale)
       "image": "images/ramon/cover-bubble-hd.jpg", // Felipe, Dec 21 2026: the bubble-gum portrait is the cover (the B&W fence photo was tried first); rebuilt from photo-01 and upscaled 2x with EDSR to 2500 px
       "layout": "ramon",
       "gallery": [],
@@ -2638,8 +2640,8 @@ window.SITE.ramon = {
       "pt": "Aplicações"
     },
     "ideaHead": {
-      "en": "The name becomes a camera.",
-      "pt": "O nome vira câmera."
+      "en": "The name becomes a *camera*.",
+      "pt": "O nome vira *câmera*."
     },
     "ideaText": {
       "en": "Ramón’s accent becomes the element over the camera. Below it, the O becomes the lens. Name, shutter and photograph meet in one sign.",
@@ -2662,8 +2664,8 @@ window.SITE.ramon = {
       "pt": "Alternar preto / branco"
     },
     "systemHead": {
-      "en": "Black. White. Ramón.",
-      "pt": "Preto. Branco. Ramón."
+      "en": "Black. White. *Ramón*.",
+      "pt": "Preto. Branco. *Ramón*."
     },
     "systemText": {
       "en": "The circle and the accent work alone or with the name. Black and white give the identity a consistent presence, without competing with the photographs.",
@@ -2682,8 +2684,8 @@ window.SITE.ramon = {
       "pt": "Assinatura completa"
     },
     "photoHead": {
-      "en": "The photographs bring the color.",
-      "pt": "A cor vem das fotografias."
+      "en": "The photographs bring the *color*.",
+      "pt": "A cor vem das *fotografias*."
     },
     "photoText": {
       "en": "His portraits, food and architecture photographs bring the color. A quick sequence puts the quiet signature beside the range of his work.",
@@ -2718,12 +2720,12 @@ window.SITE.ramon = {
       "pt": "Explora a fotografia do Ramón"
     },
     "appHead": {
-      "en": "The identity on paper.",
-      "pt": "A identidade no papel."
+      "en": "The identity on *paper*.",
+      "pt": "A identidade no *papel*."
     },
     "appText": {
-      "en": "The identity moves onto paper: business cards, envelopes, letterhead and a print folio. Three new material studies explore the contrast of white ink, black stock and textured paper.",
-      "pt": "A identidade vai para o papel: cartões, envelopes, papel timbrado e pasta para fotografias. Três novos estudos de aplicação exploram o contraste da tinta branca, do papel preto e das texturas."
+      "en": "The identity moves onto paper: business cards, envelopes, letterhead and a print folio. Three new material studies explore the contrast of white ink, grey stock and textured paper.",
+      "pt": "A identidade vai para o papel: cartões, envelopes, papel timbrado e pasta para fotografias. Três novos estudos de aplicação exploram o contraste da tinta branca, do papel cinza e das texturas."
     },
     "mockupNote": {
       "en": "New application studies · made with FLORA",
@@ -2742,8 +2744,8 @@ window.SITE.ramon = {
       "pt": "Pasta para fotografias"
     },
     "originals": {
-      "en": "Original identity boards",
-      "pt": "Pranchas originais da identidade"
+      "en": "Original identity *boards*",
+      "pt": "*Pranchas* originais da identidade"
     },
     "originalNote": {
       "en": "2018 source artwork · 2× upscaled in FLORA",
