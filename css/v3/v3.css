@@ -1,0 +1,68 @@
+/* V3 draft (Felipe, Dec 22 2026, after fob.wearemotto.com). Everything here applies only under <html class="v3">.
+   1. Home opens on a full-screen showreel, the name in white over it (no intro).
+   2. The bento replaces the work list: one big card (8 columns, 2 rows) + two small (4 columns), alternating sides.
+   3. Case pages open on a full-screen motion cover (cropped to fill: the one exception, Felipe's OK), title over it;
+      the page then slides up over the still cover.
+   4. A fixed résumé button bottom left. */
+
+/* ---------- 1. Showreel home ---------- */
+.v3 .stage{background:#000}
+.v3 .v3-reel{inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.v3 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.v3 .stage .loader,.v3 .stage .panel,.v3 .stage .skip{display:none}
+.v3 .stage .head{z-index:1;top:auto;bottom:calc(clamp(28px,5vh,64px) + 40px)}
+.v3 .stage .name,.v3 .stage .name .reg,.v3 .stage .tag,.v3 .stage .tag a{color:#fff}
+.v3 .stage .name .word > span,.v3 .stage .tag{opacity:1;animation:none!important}
+.v3 .stage .tag b{color:#fff}
+.v3 .stage .cue{z-index:1;color:#fff}
+.v3 .stage .cue svg{stroke:#fff}
+/* Selected work (the 3 picks) is part of the bento now; Replay intro has no intro to replay */
+.v3 #selected,.v3 #replay{display:none}
+
+/* ---------- 2. Bento ---------- */
+.v3 .work-view,.v3 .work-music-invite{display:none}
+.v3 .works .grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;gap:var(--gap)}
+.v3 .grid .card{grid-column:span 4;display:flex;flex-direction:column;gap:8px}
+.v3 .grid .card .ph{aspect-ratio:auto;flex:1;min-height:0}
+.v3 .grid .card[data-b="small"] .ph{aspect-ratio:16/9;flex:none}
+.v3 .grid .card[data-b^="big"]{grid-column:span 8;grid-row:span 2}
+.v3 .grid .card[data-b="big-l"]{grid-column:1 / span 8}
+.v3 .grid .card[data-b="big-r"]{grid-column:5 / span 8}
+.v3 .grid .card .ph video.card-film{display:block}
+.v3 .grid .card .row{align-items:baseline}
+.v3 .grid .card[data-b^="big"] .row b{font-size:clamp(22px,2.4vw,40px)}
+@media (prefers-reduced-motion:reduce){ .v3 .grid .card .ph video.card-film{display:none} }
+/* Tablets: big cards full width, small ones two per row */
+@media (max-width:900px){
+  .v3 .grid .card,.v3 .grid .card[data-b="small"]{grid-column:span 6}
+  .v3 .grid .card[data-b^="big"]{grid-column:1 / -1;grid-row:auto}
+  .v3 .grid .card[data-b^="big"] .ph{aspect-ratio:16/9;flex:none}
+}
+@media (max-width:560px){
+  .v3 .grid .card,.v3 .grid .card[data-b="small"]{grid-column:1 / -1}
+  .v3 .works .grid{row-gap:calc(var(--gap) * 3)}
+}
+
+/* ---------- 3. Full-screen motion cover ---------- */
+/* The hero clips a fixed cover: the cover stays still while the page (sheet, chapters) rises over it */
+.v3 .case.v3-case{padding-top:0}
+.v3 .v3-hero{position:relative;height:100svh;min-height:480px;margin:0 calc(-1 * var(--side-r,var(--side))) 0 calc(-1 * var(--side-l,var(--side)));clip-path:inset(0);color:#fff;background:#000}
+.v3 .v3-hero .v3-cover{position:fixed;inset:0;margin:0;z-index:0}
+.v3 .v3-hero .v3-cover .ph{position:absolute;inset:0;height:100%;aspect-ratio:auto;background:#000}
+.v3 .v3-hero .v3-cover .ph > img,.v3 .v3-hero .v3-cover .ph > video,.v3 .v3-hero .v3-cover .ph > .cover-play img,.v3 .v3-hero .v3-cover .ph > .cover-cycle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none}
+.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6) 100%)}
+.v3 .v3-hero-txt{position:absolute;z-index:2;left:var(--side-l,var(--side));right:var(--side-r,var(--side));bottom:calc(clamp(24px,4vh,56px) + 40px)}
+.v3 .v3-hero .case-title{margin:0;color:#fff}
+.v3 .v3-hero .case-tags{color:#fff}
+.v3 .v3-hero .case-tags li{border-color:rgba(255,255,255,.7)}
+.v3 .v3-scroll{position:absolute;right:0;bottom:0;font-size:11px;text-transform:uppercase;color:#fff}
+.v3 .v3-hero .cover-ctl{top:auto;bottom:0;left:auto;right:var(--side-r,var(--side));z-index:3;position:fixed}
+/* The rest of the case sits on the page colour above the fixed cover */
+.v3 .v3-case > :not(.v3-hero){position:relative;z-index:1}
+.v3 .v3-case > .v3-hero + *{margin-top:0;padding-top:clamp(32px,4vw,56px)}
+
+/* ---------- 4. Fixed résumé button ---------- */
+.v3-cv{position:fixed;z-index:60;left:var(--side-l,var(--side));bottom:calc(var(--side-l,var(--side)) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:28px;padding:10px 12px;background:#fff;color:#000;border:1px solid #000;text-decoration:none;font-size:11px;text-transform:uppercase;transition:background var(--t-small,.2s),color var(--t-small,.2s)}
+.v3-cv:hover,.v3-cv:focus-visible{background:var(--blue,#1a2bff);border-color:var(--blue,#1a2bff);color:#fff}
+.v3 .corners .c-bl{display:none}
+@media (max-width:560px){ .v3-cv{gap:14px;padding:9px 10px} }

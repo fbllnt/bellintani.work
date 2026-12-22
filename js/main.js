@@ -1,5 +1,11 @@
 (() => {
   const S = window.SITE;
+  // V3 draft (Dec 22 2026, after fob.wearemotto.com): `<html class="v3">` turns on the showreel home, the bento work
+  // view (replaces the list) and the full-screen motion covers. Without the class the site is the current one.
+  const V3 = document.documentElement.classList.contains("v3");
+  // V3 cover films: the projects that have a film but no coverVideo borrow one of their own films (Felipe, Dec 22 2026:
+  // "coloca lá uma imagem ou GIF que tiver, se tiver vídeo"; he will regenerate the cover films later)
+  const V3COVER = { "Seja ANTI": "images/anti/film-umavida", "SCRV*": "images/scriva/kinetic", "Housecall Pro": "images/top50/everything-stopmotion", "Adidas 60": "images/warriors/film", "DISORD/AIR": "images/disorder/grid-loop" };
   if (!S.soundtrack) document.documentElement.classList.add("no-music");
 
   const SITE_URL = "https://bellintani.work";
@@ -160,6 +166,11 @@
   const cvMine = (S.cv || []).filter(c => (c.lang || "en").slice(0, 2) === lang).concat((S.cv || []).filter(c => (c.lang || "en") === "en")).slice(0, 1);
   const cvHome = () => `${cvMine.map(c => cvLink(c, T("cvDownload"))).join("")}${S.workPdf ? cvLink(S.workPdf, T("workPdfShort")) : ""}`;
   if ($("cv-home")) $("cv-home").innerHTML = cvHome();
+  // V3: one fixed résumé button in the bottom-left corner, always at hand (Motto keeps "Get the full report" fixed; Felipe,
+  // Dec 22 2026: résumé or contact, "o que você achar melhor": the résumé, since recruiters are who this site is for now)
+  if (V3) document.querySelectorAll('.stage a[href="#selected"]').forEach(a => a.setAttribute("href", "#work")); // the picks are inside the bento
+  if (V3 && cvMine[0]) { const b = document.createElement("a"); b.className = "v3-cv mono"; b.href = cvMine[0].file; b.download = ""; b.type = "application/pdf";
+    b.innerHTML = `<span>${esc(T("cvShort"))}</span><span class="v3-cv-ar">↓</span>`; document.body.append(b); }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
   const contacts = () => `<div class="contact-actions mono">
@@ -365,7 +376,7 @@
     : `<span class="card-word" aria-hidden="true">${esc(L(p.title))}</span>`; // Logofolio (Felipe, Nov 17 2026): its name, set like the section headings; the marks roll on hover
   const cardFilm = p => { if (p.pieces && !p.cardVideo) return ""; // Concepts & KVs: no loop until its pieces arrive
     const v = p.cardVideo || { mp4: `images/cards/${p.slug}.mp4${CARDV}`, webm: `images/cards/${p.slug}.webm${CARDV}` };
-    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
+    if (!V3 && !matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
@@ -414,6 +425,16 @@
     vList.setAttribute("aria-pressed", String(!asGrid)); vGrid.setAttribute("aria-pressed", String(asGrid));
   };
   vList.onclick = () => setView(false); vGrid.onclick = () => setView(true);
+  // V3: the bento replaces the list (Felipe, Dec 22 2026: "substitui a lista na home"). Every card's loop plays while
+  // the card is on screen, on phones too; reduced motion keeps the stills.
+  if (V3) queueMicrotask(() => { // after the whole script has run (setView touches the list caption set up below)
+    setView(true);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const seen = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video.card-film"); if (!v) return;
+        if (e.isIntersecting) { v.onplaying = () => e.target.classList.add("moving"); v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 });
+      grid.querySelectorAll(".card").forEach(c => seen.observe(c));
+    }
+  });
   try { localStorage.removeItem("view"); } catch (e) {} // drop the old remembered choice (until Nov 19 2026)
 
   // Curated, multi-discipline work filters. AI is based on the explicit *tool
@@ -483,6 +504,7 @@
     filterBar.querySelectorAll("button[data-filter]").forEach(btn => {
       btn.setAttribute("aria-pressed", String(btn.dataset.filter === id));
     });
+    if (V3) { let n = 0; [...grid.children].forEach(c => { if (c.hidden) return; const k = n % 6; c.dataset.b = k === 0 ? "big-l" : k === 3 ? "big-r" : "small"; n++; }); }
     filterResults.textContent = `${String(visible).padStart(2, "0")} / ${String(S.projects.length).padStart(2, "0")}`;
     filterResults.setAttribute("aria-label", L({ en: `${visible} of ${S.projects.length} projects shown`, pt: `${visible} de ${S.projects.length} projetos visíveis` }));
   };
@@ -1826,11 +1848,18 @@
     caseEl.classList.toggle("ramon-case", p.layout === "ramon");
     let n = 0;
     const title = L(p.title).split(" ").map(w => `<span class="w">${[...w].map(ch => `<span style="--y:${60 * ++n}px">${esc(ch)}</span>`).join("")}</span>`).join(`<span class="sp"></span>`);
+    const titleHTML = `<h1 class="case-title" tabindex="-1" style="--longest:${Math.max(...L(p.title).split(" ").map(w => [...w].length))}" aria-label="${esc(L(p.title))}"><span class="letters" aria-hidden="true">${title}</span></h1>
+      ${p.tags ? `<ul class="case-tags mono">${L(p.tags).map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}`;
+    // V3: the cover fills the first screen (cropped to fill, Felipe's OK Dec 22 2026: only this motion cover is cropped;
+    // every piece stays whole in the gallery), title and tags over it, and the page slides up over the still cover
+    const v3Film = V3 && !p.coverVideo && V3COVER[L(p.title)] ? { mp4: V3COVER[L(p.title)] + ".mp4" } : null;
+    const v3Hero = V3 && !["logos", "concepts", "disorder", "ramon"].includes(p.layout) && (p.image || p.coverVideo);
+    caseEl.classList.toggle("v3-case", !!v3Hero);
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
-      ${`<h1 class="case-title" tabindex="-1" style="--longest:${Math.max(...L(p.title).split(" ").map(w => [...w].length))}" aria-label="${esc(L(p.title))}"><span class="letters" aria-hidden="true">${title}</span></h1>
-      ${p.tags ? `<ul class="case-tags mono">${L(p.tags).map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}`}
-      ${["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
+      ${v3Hero ? `<header class="v3-hero"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, v3Film ? { ...p, coverVideo: v3Film } : p)}</div></figure>
+        <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>` : titleHTML}
+      ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}
       <div class="case-gallery">${gallery(i, p)}</div>
       ${outro(p)}
@@ -2849,8 +2878,11 @@
   if (first >= 0 && location.hash.startsWith("#p-")) history.replaceState(null, "", href(S.projects[first]));
   if (first < 0) syncPageMeta(null);
   if (first >= 0) { finish(); openCase(first, false); }
-  else if (reduced || resumeY !== null) finish();
+  else if (V3 || reduced || resumeY !== null) finish(); // V3: the showreel is the opening, no intro
   else quick();
+  // V3 showreel: plays only while the home's first screen is in view
+  { const reel = $("v3-reel"); if (reel) { if (!V3 || reduced) reel.remove();
+    else new IntersectionObserver(([e]) => { e.isIntersecting && !document.body.classList.contains("in-case") ? reel.play().catch(() => {}) : reel.pause(); }, { threshold: .05 }).observe(reel); } }
   if (resumeY !== null) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     // back at once (no top-then-jump after a language switch), and again once images have loaded, in case the page grew
