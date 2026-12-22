@@ -234,7 +234,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .case-title .w{display:inline-flex;white-space:nowrap}
 .case-title .w > span{display:inline-block;animation:rise .6s var(--over) both .12s}
 .case-title .sp{width:.22em}
-.case-meta{font-size:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.2vw,32px) var(--gap);margin:clamp(28px,4vw,56px) 0 0;padding-top:14px;border-top:var(--rule-w) solid var(--fg)}
+.case-meta{font-size:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.2vw,32px) var(--gap);margin:clamp(28px,4vw,56px) 0 0;padding-top:16px;border-top:var(--rule-w) solid var(--fg)}
 .case-meta div{min-width:0;grid-column:span 2}
 .case-meta .live,.case-meta .wide{grid-column:span 4}
 @media (max-width:1000px){ .case-meta div{grid-column:span 3} .case-meta .live,.case-meta .wide{grid-column:span 6} }
@@ -301,7 +301,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .loose .fig figcaption{margin:6px 0 0}
 .loose .spin-ui{top:10px;bottom:auto;left:var(--tag-x)}
 /* Chapter: numbered opener for a part of the story (label line, headline, short text) */
-.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px var(--gap);padding-top:14px;border-top:var(--rule-w) solid var(--fg);margin-top:clamp(64px,8vw,136px);margin-bottom:var(--gap)}
+.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px var(--gap);padding-top:16px;border-top:var(--rule-w) solid var(--fg);margin-top:clamp(64px,8vw,136px);margin-bottom:var(--gap)}
 .chap-k{grid-column:1 / 5;grid-row:1 / span 2;margin:0;display:flex;flex-direction:column;gap:4px}
 .chap-h{grid-column:5 / 13;margin:0;font:900 clamp(30px,4.4vw,72px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
 .chap .body{grid-column:5 / 13}
@@ -337,7 +337,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .pills li.on{border-color:var(--control-line,var(--ai,var(--blue)));color:var(--control-text,var(--ai-t,var(--ai-ink,var(--ai,var(--blue)))))}
 .pills.all li.on{border-color:color-mix(in srgb,currentColor 45%,transparent);color:var(--mute)}
 /* Before → after (a rename): the old name struck through, the new one in the accent colour */
-.swap-ba{display:grid;gap:10px;padding-top:14px;border-top:var(--rule-w) solid var(--fg)}
+.swap-ba{display:grid;gap:10px;padding-top:16px;border-top:var(--rule-w) solid var(--fg)}
 .swap-ba p{margin:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gap);align-items:baseline}
 .swap-ba b{font:900 clamp(30px,4.4vw,72px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase;overflow-wrap:anywhere}
 .swap-ba .old{opacity:.45;text-decoration:line-through;text-decoration-thickness:.08em}
@@ -520,7 +520,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 /* Same system as the project chapters: a 1px rule in the ink colour opens each block, label and count in cols 1–4,
    the list in cols 5–12 with hairlines between items. Everything left-aligned. */
 .ab-intro{font:500 clamp(24px,3vw,46px)/1.12 var(--sans);letter-spacing:-.035em;max-width:30ch;margin:clamp(28px,4vw,56px) 0 clamp(64px,10vw,140px);text-wrap:pretty}
-.ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px var(--gap);border-top:var(--rule-w) solid var(--fg);padding-top:14px;margin-bottom:clamp(48px,7vw,104px)}
+.ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px var(--gap);border-top:var(--rule-w) solid var(--fg);padding-top:16px;margin-bottom:clamp(48px,7vw,104px)}
 .ab-k{grid-column:1 / 5;margin:0;display:flex;gap:8px;align-items:baseline;font-weight:300}
 .ab-k .placeholder{color:var(--mute)}
 .ab-list{grid-column:5 / 13;margin:0;padding:0;list-style:none}
@@ -533,7 +533,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 /* Short items (clients, disciplines, languages) run in columns; rows have no hairlines, only the section rule on top (Felipe, Nov 9 2026) */
 .ab-list.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
 .ab-list.flow .ab-row.solo:nth-child(-n+3){padding-top:0}
-.ab-end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:var(--rule-w) solid var(--fg);padding-top:14px;margin:0}
+.ab-end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:var(--rule-w) solid var(--fg);padding-top:16px;margin:0}
 .ab-clock time{font-variant-numeric:tabular-nums}
 @media (max-width:760px){
   .ab-k,.ab-list{grid-column:1 / -1}
@@ -770,7 +770,7 @@ button.arw.close .arw-i{width:14px;height:14px}
 
 
 /* Globo / living gradients. Original printed design-system assets remain untouched. */
-.globo-palette{width:100%;margin:clamp(24px,3.5vw,56px) 0 0;border-top:var(--rule-w) solid var(--fg);padding-top:14px}
+.globo-palette{width:100%;margin:clamp(24px,3.5vw,56px) 0 0;border-top:var(--rule-w) solid var(--fg);padding-top:16px}
 .globo-palette-head{display:flex;justify-content:space-between;gap:16px;color:var(--mute);font-size:clamp(10px,.8vw,13px);letter-spacing:.07em;margin-bottom:16px;text-transform:uppercase}
 .globo-palette-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .globo-palette-card{min-width:0;outline-offset:5px}
@@ -1588,7 +1588,7 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .contact-actions a[download]{white-space:nowrap}
 
 /* Closing lines of a case (Felipe, Dec 21 2026): result and what the AI did, small, on the 12-column grid */
-.case-outro{margin:clamp(48px,6vw,96px) 0 clamp(32px,4vw,48px);padding-top:14px;border-top:var(--rule-w) solid var(--fg)}
+.case-outro{margin:clamp(48px,6vw,96px) 0 clamp(32px,4vw,48px);padding-top:16px;border-top:var(--rule-w) solid var(--fg)}
 .case-outro div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:6px 0}
 .case-outro dt{grid-column:1 / 5;font-weight:300;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:3px}
 .case-outro dd{grid-column:5 / 13;margin:0;text-transform:none;font-size:13px;line-height:1.5}
@@ -1700,3 +1700,23 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 
 /* Ramón headlines: the italic accent word keeps the section ink (black on white, white on the black photography chapter) */
 .rv-case .chap-h em{color:inherit}
+
+/* Columns pass (Felipe, Dec 22 2026: "corrigir tudo"): every text block starts and ends on the 12-column grid.
+   - Fact sheet: the summary and numbers start on column 5, like the chapter headline and text below them
+     (label/facts 1-4, text 5-12); the numbers sit on columns 5, 7, 9, 11 (four equal tracks of two columns).
+   - Chapter text ends exactly on column 10 (cols 5-10, about 60 characters a line) instead of a 62ch cap.
+   - Work list: number in column 1, title from column 2, year/tags in columns 10-12.
+   - About intro ends on column 7.
+   - The space under every 1px rule is 16px (8pt scale; was 14px). */
+@media(min-width:761px){
+  .case-sheet-main{grid-column:5 / 13}
+  .case-sheet .case-stats,.case-sheet .case-stats:has(> li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);row-gap:clamp(24px,3vw,40px)}
+  .case-sheet .case-stats b{font-size:clamp(40px,4.4vw,80px);overflow-wrap:anywhere}
+  .chap .body{grid-column:5 / 11;max-width:none}
+  .rv-section-note{max-width:none}
+  .index a{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .index a > .mono{grid-column:1}
+  .index a > .t{grid-column:2 / 10}
+  .index a > .k{grid-column:10 / 13}
+  .ab-intro{max-width:calc((100% - 11 * var(--gap)) / 12 * 7 + 6 * var(--gap))}
+}
