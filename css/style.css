@@ -1689,3 +1689,6 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 }
 /* Phones: "+ Full sheet" lost its mono face to all:unset; it now matches the sheet labels on every case */
 @media (max-width:760px){ .meta-more{font-family:var(--mono);font-weight:300} }
+
+/* Ramón headlines: the italic accent word keeps the section ink (black on white, white on the black photography chapter) */
+.rv-case .chap-h em{color:inherit}
