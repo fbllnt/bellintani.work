@@ -2572,6 +2572,8 @@
   // home row's bar) it turns white. The trail is always drawn in the ball's own colour, read from the ball,
   // so it also follows a project's accent colour.
   const ball = document.createElement("div"), trail = document.createElement("canvas"), tag = document.createElement("span");
+  const icoSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icoSvg.setAttribute("class", "ball-ico"); icoSvg.setAttribute("viewBox", "0 0 20 20"); icoSvg.setAttribute("aria-hidden", "true");
   const cursorOn = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced;
   let onBlue = false;
   // The dot and its trail live in one layer, so any blend (Ramón's inverted cursor) treats them as one shape: they are
@@ -2581,7 +2583,7 @@
   // view is white by default: a white ball there vanished (Felipe, Dec 5 2026), so a dialog is read for its real colour.
   const darkBg = el => { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return false;
     const [r, g, b] = m.map(Number); return .2126 * r + .7152 * g + .0722 * b < 140; };
-  const cursorTo = (host, light = host !== document.body && darkBg(host)) => { if (cursorOn) { cursorLayer.append(trail, ball); host.append(cursorLayer, tag); onBlue = light; } };
+  const cursorTo = (host, light = host !== document.body && darkBg(host)) => { if (cursorOn) { cursorLayer.append(trail, ball, icoSvg); host.append(cursorLayer, tag); onBlue = light; } };
   if (cursorOn) {
     ball.className = "ball"; trail.className = "trail"; tag.className = "ball-tag mono";
     ball.setAttribute("aria-hidden", "true"); trail.setAttribute("aria-hidden", "true"); tag.setAttribute("aria-hidden", "true");
@@ -2591,20 +2593,22 @@
     // outward arrows open bigger / full screen, inward arrows shrink back, play/pause on films, → / ← step to the next
     // still, ↗ leaves the site, ↔ drag, a speaker turns the film's sound on / off (Felipe: "adicione um de LIGAR SOM"). The trail folds away while a symbol shows. First match wins.
     const ICO = {
-      invert: '<circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" class="fill"/>',
+      invert: '<circle cx="10" cy="10" r="7"/><path d="M9.75 3a7 7 0 0 0 0 14z" class="fill"/>',
       expand: '<path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/>',
       shrink: '<path d="M16 9h-5V4M11 9l6-6M4 11h5v5M9 11l-6 6"/>',
-      play: '<path d="M6 3.5 16 10 6 16.5z"/>',
+      play: '<path d="M6 4l10 6-10 6z"/>',
       pause: '<path d="M7 4v12M13 4v12"/>',
       next: '<path d="M3 10h14M12 5l5 5-5 5"/>',
       prev: '<path d="M17 10H3M8 5l-5 5 5 5"/>',
       external: '<path d="M5 15 15 5M7 5h8v8"/>',
       drag: '<path d="M2 10h16M6 6l-4 4 4 4M14 6l4 4-4 4"/>',
-      soundOn: '<path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/>',
-      soundOff: '<path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13 8l4 4M17 8l-4 4"/>'
+      soundOn: '<path d="M3 8h3l4-4v12l-4-4H3z"/><path d="M13 7a4 4 0 0 1 0 6M15 5a7 7 0 0 1 0 10"/>',
+      soundOff: '<path d="M3 8h3l4-4v12l-4-4H3z"/><path d="M13 8l4 4M17 8l-4 4"/>'
     };
-    ball.innerHTML = `<svg class="ball-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"></svg>`;
-    const icoSvg = ball.firstChild;
+    // Pixel-sharp (Felipe, Dec 22 2026: "pixel perfect, sharp, no shadow"): drawn 1:1 on a 20px grid with whole-number
+    // coordinates, its own element placed on whole pixels (never inside the ball, whose centre sits on a half pixel), no
+    // scale or filter. The 0.25px nudge puts every 1.5px line edge on a device pixel on 2x screens.
+    const placeIco = () => { icoSvg.style.translate = `${Math.round(ptr.x)}px ${Math.round(ptr.y)}px`; };
     const iconFor = (t, x) => {
       if (!t.closest) return "";
       if (t.closest("[data-rv-invert], .corehi-interactive .ph, .go-bar, [data-cb-colour]")) return "invert";
@@ -2622,7 +2626,12 @@
       return "";
     };
     let icoNow = "";
-    const setIcon = name => { if (name === icoNow) return; icoNow = name; if (name) icoSvg.innerHTML = ICO[name];
+    // Over a film button the symbol would sit on the button's own lettering: a crisp knockout in the button's colour
+    // (no blur) clears the letters right under it, and the symbol takes the button's lettering colour
+    let icoBtn = null;
+    const knock = t => { const b = t.closest && t.closest(".vctl button"); if (b === icoBtn) return; icoBtn = b;
+      cursorLayer.classList.toggle("on-btn", !!b); if (b) { const cs = getComputedStyle(b); icoSvg.style.setProperty("--ko", cs.backgroundColor); icoSvg.style.setProperty("--kc", cs.color); } };
+    const setIcon = name => { if (name === icoNow) return; icoNow = name; if (name) icoSvg.innerHTML = `<g class="ko">${ICO[name]}</g>${ICO[name]}`;
       ball.classList.toggle("ico", !!name); cursorLayer.classList.toggle("ico", !!name); };
     document.documentElement.classList.add("has-ball");
     cursorTo(document.body);
@@ -2659,7 +2668,7 @@
       tiles = tiles.filter((t, i) => t === hover || floods[i]);
       const zones = onBlue ? [{ x: 0, y: 0, w: innerWidth, h: innerHeight, done: true }] : [...floods.filter(Boolean), dark()].filter(Boolean);
       ball.classList.toggle("white", zones.some(z => ptr.x >= z.x && ptr.x <= z.x + z.w && ptr.y >= z.y && ptr.y <= z.y + z.h));
-      ctx.strokeStyle = tag.style.background = getComputedStyle(ball).color;
+      ctx.strokeStyle = tag.style.background = icoSvg.style.color = getComputedStyle(ball).color;
       ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y);
       chain.forEach(p => ctx.lineTo(p.x, p.y));
       ctx.stroke();
@@ -2671,7 +2680,7 @@
       if (e.pointerType !== "mouse") return;
       if (!ball.classList.contains("on")) chain.forEach(p => { p.x = e.clientX; p.y = e.clientY; });
       ptr.x = e.clientX; ptr.y = e.clientY;
-      ball.style.translate = tag.style.translate = `${ptr.x}px ${ptr.y}px`;
+      ball.style.translate = tag.style.translate = `${ptr.x}px ${ptr.y}px`; placeIco();
       ball.classList.add("on");
       hover = onBlue ? null : e.target.closest(".logo");
       // Over a film roll or a 360° viewer the ball keeps its 11px and the chip beside it reads "← Drag →" (Felipe, Nov 1 2026:
@@ -2684,7 +2693,7 @@
       // Over a brand's case row the chip reads "View" to open it, "Close" once it is open
       const sub = !onBlue && e.target.closest(".sub-open"), subOpen = sub && sub.closest(".sub.open");
       const label = drag ? T("drag") : subOpen ? T("close") : T("viewProject");
-      setIcon(iconFor(e.target, e.clientX));
+      setIcon(iconFor(e.target, e.clientX)); knock(e.target);
       if (tag.textContent !== label) tag.textContent = label;
       tag.classList.toggle("on", drag || !!sub || !onBlue && !!e.target.closest(".index a, .piece-tile"));
       if (hover && tiles[0] !== hover) tiles = [hover, ...tiles.filter(t => t !== hover)];

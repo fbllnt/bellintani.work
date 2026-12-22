@@ -520,11 +520,14 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 .ball{color:var(--cur,var(--blue))}
 .ball.white{color:#fff}
 .ball.accent{color:var(--blue)}
-.ball-ico{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;overflow:visible;opacity:0;scale:.4;transition:opacity .15s,scale .2s var(--spring)}
+.ball-ico{position:fixed;left:0;top:0;z-index:81;pointer-events:none;width:20px;height:20px;margin:-9.75px 0 0 -9.75px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;overflow:visible;opacity:0;transition:opacity .12s}
 .ball-ico .fill{fill:currentColor;stroke:none}
-.ball.ico .ball-ico{filter:drop-shadow(0 0 1.5px var(--bg,#fff)) drop-shadow(0 0 1px var(--bg,#fff))}
+.ball-ico .ko{display:none;stroke:var(--ko);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.ball-ico .ko .fill{fill:var(--ko);stroke:var(--ko)}
+.cursor-layer.on-btn .ball-ico .ko{display:inline}
+.cursor-layer.on-btn .ball-ico{color:var(--kc)!important}
 .ball.ico{background:transparent!important}
-.ball.ico .ball-ico{opacity:1;scale:1}
+.cursor-layer.ico .ball-ico{opacity:1}
 .cursor-layer .trail{transition:opacity .15s}
 .cursor-layer.ico .trail{opacity:0}
 .ball.ico ~ .ball-tag,.cursor-layer.ico ~ .ball-tag{margin-left:16px}
