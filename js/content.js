@@ -2101,9 +2101,10 @@ window.SITE = {
       // Felipe, Nov 13 2026: done alone; the academy launched and became the base for all of JBS's digital initiatives (incl. Seara Minha Receita, a case still to come). Photo scenes are Flora mockups; Felipe, Nov 15 2026: never say "mockup" in site text.
       tools: ["Adobe CC"],
       image: "images/dma/mockup-mural.jpg",
-      // Card (Felipe, Dec 22 2026: "recriar esse GIF inteiro, agora nesse novo tamanho ... quadradinhos com qualidade melhor"): wide 3:1 like its bento slot; pattern shots rendered from the vector brandbook page 27, photo shots from the Flora originals
-      cardImage: "images/v3/dma-card.jpg",
-      cardVideo: { mp4: "images/v3/dma-card.mp4", webm: "images/v3/dma-card.webm" },
+      // Home card (Felipe, Dec 22 2026, evening: "só mockups", from the lower half of the case): street posters, desk mat, training-room wall,
+      // cropped 3.5:1 (its bento slot) from the 2.7K Flora originals (sharp at 100%, no upscale needed); hard cuts, 1s each
+      cardImage: "images/v3/dma-mockups.jpg",
+      cardVideo: { mp4: "images/v3/dma-mockups.mp4", webm: "images/v3/dma-mockups.webm" },
       hero: "bleed",
       heroAr: "2500/1061",
       theme: { bg: "#f2efe1", fg: "#111111", mute: "#5c5a55", line: "#d4d2c6", panel: "#e8e4d2", accent: "#ff0068", accentText: "#c40055" },
