@@ -1724,3 +1724,8 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
   .index a > .k{grid-column:10 / 13}
   .ab-intro{max-width:calc((100% - 11 * var(--gap)) / 12 * 7 + 6 * var(--gap))}
 }
+/* Ramón (Felipe, Dec 22 2026: "tudo batendo em cima e embaixo"): scene rows share one height; the photo reel no longer staggers */
+.rv-scene-row{grid-column:1/13;display:flex;gap:var(--gap);align-items:flex-start}
+.rv-scene-row .rv-scene{flex:var(--rv-ar,1.5) 1 0;min-width:0}
+.rv-reel-photos .rv-open-photo:nth-child(n){translate:none}
+@media (max-width:760px){ .rv-scene-row{flex-direction:column} .rv-scene-row .rv-scene{flex:none;width:100%} }

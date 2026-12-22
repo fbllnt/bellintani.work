@@ -2607,16 +2607,15 @@ window.SITE.ramon = {
     "signature": "images/ramon/signature.png",
     "mockups": [
       "images/ramon/mockup-1.jpg",
-      "images/ramon/mockup-2.jpg",
-      "images/ramon/mockup-3.jpg"
+      "images/ramon/mockup-2.jpg"
     ],
     // Felipe, Dec 22 2026: more elaborate scenes made in FLORA (Nano Banana 3) from the real marks and Ramón's own photos
     "scenes": [
-      { "src": "images/ramon/scene-shoot.jpg", "ar": "3/2", "wide": true, "cap": { "en": "On set", "pt": "No set" } },
+      { "src": "images/ramon/scene-shoot-v2.jpg", "ar": "3/2", "wide": true, "cap": { "en": "On set", "pt": "No set" } },
       { "src": "images/ramon/scene-tape.jpg", "ar": "3/2", "span": 8, "cap": { "en": "Gaffer tape, grey card and light meter", "pt": "Fita gaffer, cartão cinza e fotômetro" } },
       { "src": "images/ramon/scene-boxes.jpg", "ar": "4/5", "span": 4, "cap": { "en": "Apple boxes", "pt": "Apple boxes" } },
       { "src": "images/ramon/scene-studio.jpg", "ar": "3/2", "wide": true, "cap": { "en": "Studio wall", "pt": "Parede do estúdio" } },
-      { "src": "images/ramon/scene-prints.jpg", "ar": "3/2", "span": 8, "cap": { "en": "Stamp on the back of the prints", "pt": "Carimbo no verso das fotos" } },
+      { "src": "images/ramon/scene-prints-v2.jpg", "ar": "3/2", "span": 8, "cap": { "en": "Stamp on the back of the prints", "pt": "Carimbo no verso das fotos" } },
       { "src": "images/ramon/scene-phone.jpg", "ar": "4/5", "span": 4, "cap": { "en": "Portfolio on the phone", "pt": "Portfólio no celular" } },
       { "src": "images/ramon/scene-tether.jpg", "ar": "3/2", "span": 6, "cap": { "en": "Tethered shoot", "pt": "Ensaio com a foto direto no notebook" } },
       { "src": "images/ramon/scene-laptop.jpg", "ar": "3/2", "span": 6, "cap": { "en": "Portfolio website", "pt": "Site do portfólio" } }
