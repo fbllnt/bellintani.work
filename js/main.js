@@ -1131,18 +1131,15 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     const brands = [...new Set(p.pieces.map(pc => pc.brand).filter(Boolean))];
     const filter = brands.length > 1 ? `<div class="seg mono logo-filter" role="group" aria-label="${esc(T("filterBrand"))}">${["", ...brands].map(t =>
       `<button type="button" data-tag="${esc(t)}" aria-pressed="${!t}">${esc(t || T("all"))}</button>`).join("")}</div>` : "";
-    // Agency pages (Felipe, Dec 23 2026: "uns bento grids ... sem o canto arredondado ... navegar a agência pro lado"):
-    // the same tiles as a horizontal bento of two rows; each tile's shape follows its picture (wide, tall, big or small).
-    // Like the home Grid cards, a bento tile fills its cell (the picture may be trimmed at the edges there); a click opens
-    // the whole piece, uncropped, full screen.
-    const shape = (pc, k) => { const r = String(pc.ar || "1").split("/").reduce((x, y) => x / y);
-      return r < .8 ? "tall" : k === 0 || (r >= 1.2 && k % 4 === 0) ? "big" : r >= 1.45 ? "wide" : "small"; };
-    if (p.agency) return `${filter}<div class="bento-box"><div class="bento-wrap" data-lenis-prevent><ul class="logos pieces bento">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" data-shape="${shape(pc, k)}" style="--k:${k}">
+    // Agency pages (Felipe, Dec 23 2026): the bento of the home's Selected Work, for coherence ("um estilo mais ou menos como
+    // é na home"): groups of three, one big piece (8 columns, 2 rows) beside two small ones (4 columns, 16:9), sides
+    // alternating; a lone last piece spans the width, a last pair splits it. Sideways scrolling and a 6-column mosaic were
+    // tried and dropped the same day. Like the home cards, a tile fills its frame (trimmed at the edges there); a click
+    // opens the whole piece, uncropped, full screen. `bentoLay()` in setupLogos re-deals the shapes after a filter.
+    if (p.agency) return `${filter}<ul class="logos pieces bento">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" style="--k:${k}">
       <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
-        <span class="pc-box">${pieceArt(pc)}</span><span class="pc-by mono">${esc(pc.brand || "")}${pc.year ? ` <span>${esc(pc.year)}</span>` : ""}</span>
-      </button></li>`).join("")}</ul></div>
-      ${arw("prev", "bento-side bento-prev", T("prev"))}${arw("next", "bento-side bento-next", T("nextItem"))}</div>
-      <div class="bento-nav mono"><span class="bento-hint">${esc(L({ en: "← Scroll sideways · click a piece to open it full screen →", pt: "← Role para o lado · clique numa peça para abrir em tela cheia →" }))}</span><span class="bento-pos"></span></div>
+        <span class="pc-box">${pieceArt(pc)}</span><span class="pc-cap"><b>${esc(L(pc.title))}</b><span class="mono">${esc(pc.brand || "")}${pc.year ? ` · ${esc(pc.year)}` : ""}</span></span>
+      </button></li>`).join("")}</ul>
       <dialog class="logo-view piece-view ag-view" aria-label="${esc(L(p.title))}">
         <div class="lv-top mono"><span class="lv-count"></span>${arw("close", "lv-close", "", T("close"))}</div>
         <div class="lv-mark"></div>
@@ -1225,21 +1222,15 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const list = shown(); show(list[(list.indexOf(cur) + d + list.length) % list.length]);
       if (!reduced) dlg.querySelector(".lv-mark > *").animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.11,.82,.39,.92)" });
     };
-    // Horizontal bento: the wheel scrolls it sideways while there is room, the arrows move it by most of a screen
-    const bw = wall.closest(".bento-wrap");
-    if (bw) {
-      bw.addEventListener("wheel", e => {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        const max = bw.scrollWidth - bw.clientWidth, atEnd = e.deltaY > 0 ? bw.scrollLeft >= max - 1 : bw.scrollLeft <= 0;
-        if (atEnd) return; e.preventDefault(); bw.scrollLeft += e.deltaY;
-      }, { passive: false });
-      const by = d => bw.scrollBy({ left: d * bw.clientWidth * .8, behavior: reduced ? "auto" : "smooth" });
-      const pv = caseEl.querySelector(".bento-prev"), nx = caseEl.querySelector(".bento-next"), pos = caseEl.querySelector(".bento-pos");
-      const ends = () => { const max = bw.scrollWidth - bw.clientWidth; pv.classList.toggle("off", bw.scrollLeft <= 2); nx.classList.toggle("off", bw.scrollLeft >= max - 2);
-        if (pos) pos.textContent = max > 0 ? `${Math.round(bw.scrollLeft / max * 100)}%` : ""; };
-      bw.addEventListener("scroll", perFrame(ends), { passive: true }); ends(); new ResizeObserver(perFrame(ends)).observe(wall);
-      caseEl.querySelector(".bento-prev")?.addEventListener("click", () => by(-1));
-      caseEl.querySelector(".bento-next")?.addEventListener("click", () => by(1));
+    // Agency bento: deal big / small shapes over the pieces in view (again after every filter)
+    if (wall.classList.contains("bento")) {
+      const bentoLay = () => {
+        const on = items.filter(li => !li.hidden), n = on.length;
+        on.forEach((li, i) => { const g = Math.floor(i / 3), left = n - g * 3;
+          li.dataset.b = left === 1 ? "full" : left === 2 ? (i % 3 ? "half-r" : "half-l") : i % 3 ? (g % 2 ? "small-l" : "small-r") : g % 2 ? "big-r" : "big-l"; });
+      };
+      bentoLay();
+      caseEl.querySelectorAll(".logo-filter button").forEach(b => b.addEventListener("click", () => requestAnimationFrame(bentoLay)));
     }
     wall.addEventListener("click", e => {
       const b = e.target.closest(TILE);
