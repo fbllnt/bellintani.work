@@ -1131,6 +1131,23 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     const brands = [...new Set(p.pieces.map(pc => pc.brand).filter(Boolean))];
     const filter = brands.length > 1 ? `<div class="seg mono logo-filter" role="group" aria-label="${esc(T("filterBrand"))}">${["", ...brands].map(t =>
       `<button type="button" data-tag="${esc(t)}" aria-pressed="${!t}">${esc(t || T("all"))}</button>`).join("")}</div>` : "";
+    // Agency pages (Felipe, Dec 23 2026: "uns bento grids ... sem o canto arredondado ... navegar a agência pro lado"):
+    // the same tiles as a horizontal bento of two rows; each tile's shape follows its picture (wide, tall, big or small).
+    // Like the home Grid cards, a bento tile fills its cell (the picture may be trimmed at the edges there); a click opens
+    // the whole piece, uncropped, full screen.
+    const shape = (pc, k) => { const r = String(pc.ar || "1").split("/").reduce((x, y) => x / y);
+      return r < .8 ? "tall" : k === 0 || (r >= 1.2 && k % 4 === 0) ? "big" : r >= 1.45 ? "wide" : "small"; };
+    if (p.agency) return `${filter}<div class="bento-wrap" data-lenis-prevent><ul class="logos pieces bento">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" data-shape="${shape(pc, k)}" style="--k:${k}">
+      <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
+        <span class="pc-box">${pieceArt(pc)}</span><span class="pc-by mono">${esc(pc.brand || "")}${pc.year ? ` <span>${esc(pc.year)}</span>` : ""}</span>
+      </button></li>`).join("")}</ul></div>
+      <div class="bento-nav mono">${arw("prev", "bento-prev", "", T("prev"))}<span class="bento-hint">${esc(L({ en: "Scroll sideways · click to open", pt: "Role para o lado · clique para abrir" }))}</span>${arw("next", "bento-next", "", T("nextItem"))}</div>
+      <dialog class="logo-view piece-view" aria-label="${esc(L(p.title))}">
+        <div class="lv-top mono"><span class="lv-count"></span>${arw("close", "lv-close", "", T("close"))}</div>
+        <div class="lv-mark"></div>
+        <div class="lv-info"><p class="mono lv-meta"></p><p class="lv-note"></p></div>
+        <div class="lv-nav mono">${arw("prev", "lv-prev", "", T("prev"))}<span class="lv-hint">${esc(T(matchMedia("(hover: hover) and (pointer: fine)").matches ? "pieceHint" : "pieceHintTouch"))}</span>${arw("next", "lv-next", "", T("nextItem"))}</div>
+      </dialog>`;
     return `${filter}<ul class="logos pieces">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" style="--k:${k}">
       <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
         <span class="n mono">${pad(k + 1)}</span><span class="pc-box">${pieceArt(pc)}</span><span class="pc-by mono">${esc(pc.brand || "")}${pc.year ? ` <span>${esc(pc.year)}</span>` : ""}</span>
@@ -1204,6 +1221,18 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const list = shown(); show(list[(list.indexOf(cur) + d + list.length) % list.length]);
       if (!reduced) dlg.querySelector(".lv-mark > *").animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.11,.82,.39,.92)" });
     };
+    // Horizontal bento: the wheel scrolls it sideways while there is room, the arrows move it by most of a screen
+    const bw = wall.closest(".bento-wrap");
+    if (bw) {
+      bw.addEventListener("wheel", e => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const max = bw.scrollWidth - bw.clientWidth, atEnd = e.deltaY > 0 ? bw.scrollLeft >= max - 1 : bw.scrollLeft <= 0;
+        if (atEnd) return; e.preventDefault(); bw.scrollLeft += e.deltaY;
+      }, { passive: false });
+      const by = d => bw.scrollBy({ left: d * bw.clientWidth * .8, behavior: reduced ? "auto" : "smooth" });
+      caseEl.querySelector(".bento-prev")?.addEventListener("click", () => by(-1));
+      caseEl.querySelector(".bento-next")?.addEventListener("click", () => by(1));
+    }
     wall.addEventListener("click", e => {
       const b = e.target.closest(TILE);
       if (b) open(+b.dataset.k);
