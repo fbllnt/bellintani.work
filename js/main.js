@@ -1131,11 +1131,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     const brands = [...new Set(p.pieces.map(pc => pc.brand).filter(Boolean))];
     const filter = brands.length > 1 ? `<div class="seg mono logo-filter" role="group" aria-label="${esc(T("filterBrand"))}">${["", ...brands].map(t =>
       `<button type="button" data-tag="${esc(t)}" aria-pressed="${!t}">${esc(t || T("all"))}</button>`).join("")}</div>` : "";
-    // Agency pages (Felipe, Dec 23 2026): the bento of the home's Selected Work, for coherence ("um estilo mais ou menos como
-    // é na home"): groups of three, one big piece (8 columns, 2 rows) beside two small ones (4 columns, 16:9), sides
-    // alternating; a lone last piece spans the width, a last pair splits it. Sideways scrolling and a 6-column mosaic were
-    // tried and dropped the same day. Like the home cards, a tile fills its frame (trimmed at the edges there); a click
-    // opens the whole piece, uncropped, full screen. `bentoLay()` in setupLogos re-deals the shapes after a filter.
+    // Agency pages (Felipe, Dec 23 2026): a vertical bento in the spirit of the home's Selected Work, every piece whole
+    // (laid out by `bentoLay()` in setupLogos). Sideways scrolling, a 6-column mosaic and cropped tiles were tried and dropped.
     if (p.agency) return `${filter}<ul class="logos pieces bento">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" style="--k:${k}">
       <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
         <span class="pc-box">${pieceArt(pc)}</span><span class="pc-cap"><b>${esc(L(pc.title))}</b><span class="mono">${esc(pc.brand || "")}${pc.year ? ` · ${esc(pc.year)}` : ""}</span></span>
@@ -1222,14 +1219,37 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const list = shown(); show(list[(list.indexOf(cur) + d + list.length) % list.length]);
       if (!reduced) dlg.querySelector(".lv-mark > *").animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.11,.82,.39,.92)" });
     };
-    // Agency bento: deal big / small shapes over the pieces in view (again after every filter)
+    // Agency bento, no crop (Felipe, Dec 23 2026: "sem cropar images, tente encaixar mexendo apenas nas proporções, bento
+    // VERTICAL"): every tile keeps its piece's own ratio; only sizes change. Per group of three, one big piece beside the
+    // other two stacked, sides alternating, sized so both columns end level; when that leaves a column too thin or too
+    // wide, the group becomes one justified row. A last pair is a justified row, a last single piece sits alone. No row
+    // grows past 85% of the screen height (it narrows and centres). Phones: one piece per row. Re-laid on resize and filter.
     if (wall.classList.contains("bento")) {
+      const CAP = 40, ratio = li => { const [a, b] = String(all[+li.querySelector(TILE).dataset.k].ar || "1").split("/").map(Number); return a / (b || a); };
       const bentoLay = () => {
-        const on = items.filter(li => !li.hidden), n = on.length;
-        on.forEach((li, i) => { const g = Math.floor(i / 3), left = n - g * 3;
-          li.dataset.b = left === 1 ? "full" : left === 2 ? (i % 3 ? "half-r" : "half-l") : i % 3 ? (g % 2 ? "small-l" : "small-r") : g % 2 ? "big-r" : "big-l"; });
+        const T = wall.clientWidth; if (!T) return;
+        const g = parseFloat(getComputedStyle(wall).columnGap) || 12, g2 = g * 2, maxH = innerHeight * .85, on = items.filter(li => !li.hidden);
+        let y = 0;
+        const put = (li, x, top, w) => { const h = w / ratio(li); Object.assign(li.style, { left: `${x}px`, top: `${top}px`, width: `${w}px` }); li.querySelector(".pc-box").style.height = `${h}px`; return h + CAP; };
+        const row = list => { // justified row, capped in height
+          const sum = list.reduce((t, li) => t + ratio(li), 0); let h = (T - g * (list.length - 1)) / sum;
+          if (h > maxH) h = maxH; let x = (T - (h * sum + g * (list.length - 1))) / 2;
+          list.forEach(li => { const w = h * ratio(li); put(li, x, y, w); x += w + g; }); y += h + CAP + g2;
+        };
+        if (T < 560) { on.forEach(li => row([li])); }
+        else for (let i = 0, grp = 0; i < on.length; i += 3, grp++) {
+          const set = on.slice(i, i + 3);
+          if (set.length < 3) { row(set); continue; }
+          const [B, s1, s2] = set, rB = ratio(B), r1 = ratio(s1), r2 = ratio(s2);
+          const w = ((T - g) / rB - CAP - g2) / (1 / rB + 1 / r1 + 1 / r2), WB = T - g - w, hB = WB / rB;
+          if (w < T * .26 || w > T * .5 || hB > maxH * 1.15) { row(set); continue; }
+          const right = grp % 2, xB = right ? w + g : 0, xS = right ? 0 : WB + g;
+          put(B, xB, y, WB); const h1 = put(s1, xS, y, w); put(s2, xS, y + h1 + g2, w);
+          y += hB + CAP + g2;
+        }
+        wall.style.height = `${Math.max(0, y - g2)}px`;
       };
-      bentoLay();
+      bentoLay(); new ResizeObserver(perFrame(bentoLay)).observe(wall);
       caseEl.querySelectorAll(".logo-filter button").forEach(b => b.addEventListener("click", () => requestAnimationFrame(bentoLay)));
     }
     wall.addEventListener("click", e => {

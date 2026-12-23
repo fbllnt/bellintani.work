@@ -148,40 +148,21 @@ body:has(#corners.calm) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;po
   .ag-strip{grid-column:1 / 3;grid-row:5;height:72px}
 }
 
-/* Agency pages: the home bento (Felipe, Dec 23 2026: "como é na home, o bento box principal ... para dar uma coerência"):
-   12 columns; per group of three, one big piece (8 columns, 2 rows) beside two small 16:9 ones, sides alternating; title and
-   brand · year under each, like the home cards. Square corners. A tile fills its frame; the full piece opens whole. */
-.logos.bento{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;gap:calc(var(--gap) * 2) var(--gap);border:0}
-.logos.bento li{border:0;background:none;grid-column:span 4;min-width:0;display:flex}
-.logos.bento li[data-b^="big"]{grid-column:span 8;grid-row:span 2}
-.logos.bento li[data-b="big-l"]{grid-column:1 / span 8}
-.logos.bento li[data-b="big-r"]{grid-column:5 / span 8}
-.logos.bento li[data-b="small-l"]{grid-column:1 / span 4}
-.logos.bento li[data-b="small-r"]{grid-column:9 / span 4}
-.logos.bento li[data-b="half-l"]{grid-column:1 / span 6}
-.logos.bento li[data-b="half-r"]{grid-column:7 / span 6}
-.logos.bento li[data-b="full"]{grid-column:1 / -1}
-.logos.bento .piece-tile{aspect-ratio:auto;height:auto;flex:1;display:flex;flex-direction:column;gap:8px;background:none}
-.logos.bento .pc-box{position:relative;inset:auto;display:block;container-type:normal;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
-.logos.bento li[data-b^="big"] .pc-box{aspect-ratio:auto;flex:1;min-height:0}
-.logos.bento li[data-b="full"] .pc-box{aspect-ratio:21/9}
-.logos.bento .pc-box > .pc-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 0;aspect-ratio:auto!important;
-  transition:opacity .5s calc(var(--k) * 40ms),translate .7s var(--ease) calc(var(--k) * 40ms),scale .9s var(--ease)}
-.logos.bento .pc-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.logos.bento .pc-cap b{font-family:var(--serif);font-weight:350;font-size:clamp(16px,1.3vw,22px);line-height:1.15;letter-spacing:-.01em}
-.logos.bento li[data-b^="big"] .pc-cap b,.logos.bento li[data-b="full"] .pc-cap b{font-size:clamp(22px,2.4vw,40px)}
+/* Agency pages: vertical bento, every piece whole (Felipe, Dec 23 2026: "sem cropar"). bentoLay() in main.js gives each tile
+   its place, width and picture height from the piece's own ratio; title and brand · year sit in a 40px line under it. */
+.logos.bento{grid-column:1/-1;position:relative;display:block;gap:var(--gap);border:0}
+.logos.bento li{position:absolute;border:0;background:none;min-width:0}
+.logos.bento .piece-tile{aspect-ratio:auto;height:auto;display:block;background:none}
+.logos.bento .pc-box{position:relative;inset:auto;display:block;container-type:normal;background:var(--panel)}
+.logos.bento .pc-box > .pc-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;aspect-ratio:auto!important;
+  transition:opacity .5s calc(var(--k) * 40ms),translate .7s var(--ease) calc(var(--k) * 40ms)}
+.logos.bento .pc-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;height:40px;padding-top:8px;box-sizing:border-box;overflow:hidden}
+.logos.bento .pc-cap b{font-family:var(--serif);font-weight:350;font-size:clamp(15px,1.15vw,19px);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .logos.bento .pc-cap .mono{flex:none;font-size:11px;text-transform:uppercase;color:var(--mute)}
 @media (hover:hover) and (pointer:fine){
   .logos.bento.in .piece-tile:hover .pc-box > *{translate:none}
   .logos.bento .piece-tile:hover .pc-cap b{text-decoration:line-through;text-decoration-color:var(--ai,var(--blue));text-decoration-thickness:2px}
 }
-@media (max-width:1000px){
-  .logos.bento li,.logos.bento li[data-b^="small"],.logos.bento li[data-b^="half"]{grid-column:span 6}
-  .logos.bento li[data-b^="big"]{grid-column:1 / -1;grid-row:auto}
-  .logos.bento{grid-auto-flow:row}
-  .logos.bento li[data-b^="big"] .pc-box{aspect-ratio:16/9;flex:none}
-}
-@media (max-width:560px){ .logos.bento li,.logos.bento li[data-b]{grid-column:1 / -1} }
 
 /* Full bleed in the full-screen view: the picture fills the screen edge to edge on its long side, never cut (contain);
    the count, caption and arrows sit over it on small bands of the view colour */
