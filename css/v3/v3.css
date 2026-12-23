@@ -51,12 +51,14 @@
 .v3 .v3-hero .v3-cover .ph{position:absolute;inset:0;height:100%;aspect-ratio:auto;background:#000}
 .v3 .v3-hero .v3-cover .ph > img,.v3 .v3-hero .v3-cover .ph > video,.v3 .v3-hero .v3-cover .ph > .cover-play img,.v3 .v3-hero .v3-cover .ph > .cover-cycle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none}
 .v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6) 100%)}
-.v3 .v3-hero-txt{position:absolute;z-index:2;left:var(--side-l,var(--side));right:var(--side-r,var(--side));bottom:calc(clamp(24px,4vh,56px) + 40px)}
+.v3 .v3-hero-txt{position:absolute;z-index:2;left:var(--side-l,var(--side));right:var(--side-r,var(--side));bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .v3 .v3-hero .case-title{margin:0;color:#fff}
 .v3 .v3-hero .case-tags{color:#fff}
 .v3 .v3-hero .case-tags li{border-color:rgba(255,255,255,.7)}
-.v3 .v3-scroll{position:absolute;right:0;bottom:-28px;font-size:11px;text-transform:uppercase;color:#fff}
-.v3 .v3-hero .cover-ctl{top:auto;bottom:calc(clamp(24px,4vh,56px) + 40px);left:auto;right:var(--side-r,var(--side));z-index:3;position:fixed}
+/* Cover pattern = the home's first screen (Felipe, Dec 23 2026: "assim a gente tem um padrão de CAPA, para home e para os projetos"):
+   title block 96px from the bottom, the small arrow at the bottom centre, the key guide bottom right */
+.v3 .v3-hero .cue{position:absolute;opacity:1;color:#fff;z-index:3}
+.v3 .v3-hero .cover-ctl{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:auto;right:var(--side-r,var(--side));z-index:3;position:fixed}
 /* The rest of the case sits on the page colour above the fixed cover */
 .v3 .v3-case > :not(.v3-hero){position:relative;z-index:1}
 .v3 .v3-case > .v3-hero + *{margin-top:0;padding-top:clamp(32px,4vw,56px)}
@@ -67,11 +69,10 @@
 .v3 body.in-case.v3-on-hero .corners{mix-blend-mode:normal}
 .v3 body.in-case.v3-on-hero .corners > :not(.c-bl),.v3 body.in-case.v3-on-hero .corners a,.v3 body.in-case.v3-on-hero .corners button{color:#fff}
 .v3 body.in-case.v3-on-hero .corners .langs{border-color:#fff}
-@media (max-width:560px){ .v3 .v3-scroll{display:none} }
 .v3 body.in-case.v3-on-hero .langs{--knob-ink:#000}
 /* Light cover films: black type, no veil */
 .v3 .v3-hero.ink-dark::after{display:none}
-.v3 .v3-hero.ink-dark .case-title,.v3 .v3-hero.ink-dark .case-tags,.v3 .v3-hero.ink-dark .v3-scroll{color:#000}
+.v3 .v3-hero.ink-dark .case-title,.v3 .v3-hero.ink-dark .case-tags,.v3 .v3-hero.ink-dark .cue{color:#000}
 .v3 .v3-hero.ink-dark .case-tags li{border-color:#000}
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners > :not(.c-bl),.v3 body.in-case.v3-on-hero:has(.ink-dark) .corners a,.v3 body.in-case.v3-on-hero:has(.ink-dark) .corners button{color:#000}
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .corners .langs{border-color:#000;--knob-ink:#fff}
@@ -178,7 +179,7 @@ html.list-lock /* Home intro is all caps: Housecall Pro follows it there (Felipe
 .v3-keys p{margin:0;display:flex;align-items:center;gap:5px}
 .v3-keys span{margin-left:6px}
 .v3-keys kbd{font:inherit;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;display:inline-grid;place-items:center;border:1px solid currentColor;line-height:1}
-body:not(.v3-on-reel) .v3-keys,body.in-case .v3-keys,html.list-lock .v3-keys,body:has(#corners.calm) .v3-keys,body:has(dialog[open]) .v3-keys{opacity:0;translate:0 10px}
+body:not(.in-case):not(.v3-on-reel) .v3-keys,body.in-case:not(.v3-on-hero) .v3-keys,html.list-lock .v3-keys,body:has(#corners.calm) .v3-keys,body:has(dialog[open]) .v3-keys{opacity:0;translate:0 10px}
 /* Home cleanup (Felipe, Dec 23 2026): the Let's talk corner leaves the V3 pages (the footer keeps it); the résumé lives in the menu */
 .v3 .corners .c-br{display:none}
 .v3 .tag .cv-dl:empty{display:none}
@@ -207,3 +208,8 @@ body:not(.v3-on-reel) .v3-keys,body.in-case .v3-keys,html.list-lock .v3-keys,bod
 .v3 body.v3-on-reel:not(.in-case) .corners .langs{border-color:currentColor}
 .v3 .v3-grain{display:none}
 }
+/* Case covers: the key guide in the cover's own ink (white, black on light films), not the blend that faded on grey covers */
+.v3 body.in-case.v3-on-hero .v3-keys{mix-blend-mode:normal;color:#fff}
+.v3 body.in-case.v3-on-hero:has(.ink-dark) .v3-keys{color:#000}
+/* Case pages: the corner name keeps its 14px touch padding, so it starts 14px higher to sit on the menu line */
+.v3 .in-case .corners .c-tl{top:calc(16px - 14px + env(safe-area-inset-top,0px))}

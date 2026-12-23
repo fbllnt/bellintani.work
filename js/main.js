@@ -1953,7 +1953,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
       ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: (v3C && v3C[1]) || V3IMG[L(p.title)] || p.image, coverPlay: null, ...(v3Film ? { coverVideo: v3Film } : V3HD[L(p.title)] ? { coverVideo: { mp4: V3HD[L(p.title)] } } : {}) })}</div></figure>
-        <div class="v3-hero-txt">${titleHTML}<span class="v3-scroll mono" aria-hidden="true">(${esc(L({ en: "Scroll", pt: "Rolar" }))})</span></div></header>` : titleHTML}
+        <div class="v3-hero-txt">${titleHTML}</div><a class="cue v3-cue" href="#" aria-label="${esc(L({ en: "Scroll down", pt: "Rolar para baixo" }))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></header>` : titleHTML}
       ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}
       <div class="case-gallery">${gallery(i, p)}</div>
@@ -1975,6 +1975,9 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     document.body.classList.remove("v3-on-hero");
     caseEl.querySelectorAll(".v3-hero").forEach(h => ownObserver(new IntersectionObserver(([e]) =>
       document.body.classList.toggle("v3-on-hero", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" })).observe(h));
+    // The cover's small arrow scrolls to what follows the cover
+    caseEl.querySelectorAll(".v3-cue").forEach(a => a.addEventListener("click", e => { e.preventDefault();
+      const h = a.closest(".v3-hero"); scrollTo({ top: scrollY + h.getBoundingClientRect().bottom, behavior: reduced ? "auto" : "smooth" }); }));
     setupVideos();
     caseEl.querySelectorAll("video.cover-vid").forEach(v => {
       const ph = v.closest(".ph") || v.parentElement; if (!ph || ph.querySelector(".cover-ctl")) return;
