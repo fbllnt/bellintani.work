@@ -656,10 +656,12 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     if (size < 64) size = 100 * avail / Math.max(...kids.filter(k => k.classList.contains("word")).map(k => k.offsetWidth)) * .98;
     // Fit wide displays without pushing the introduction into the bottom navigation.
     if (avail > 1856) {
-      const head = nameEl.parentElement;
-      const remaining = head.parentElement.clientHeight - head.offsetTop
-        - head.querySelector(".tag").offsetHeight - parseFloat(getComputedStyle(head).rowGap) - 88;
-      size = Math.min(size, Math.max(64, remaining / .86));
+      // Height left for the name = stage minus the space above it (menu row), the rest of the head and the head's bottom offset.
+      // Measured from the head's own size, so it doesn't depend on where the head sits (Felipe, Dec 23 2026: the name had shrunk).
+      const head = nameEl.parentElement, stageH = head.parentElement.clientHeight;
+      const below = stageH - (head.offsetTop + head.offsetHeight), rest = head.offsetHeight - nameEl.offsetHeight;
+      const remaining = stageH - below - rest - 120;
+      size = Math.min(size, Math.max(64, remaining / .9));
     } else size = Math.min(size, 360);
     nameEl.style.setProperty("--name-size", size + "px");
   };
