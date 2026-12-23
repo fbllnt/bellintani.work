@@ -1141,7 +1141,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
         <div class="lv-top mono"><span class="lv-count"></span>${arw("close", "lv-close", "", T("close"))}</div>
         <div class="lv-mark"></div>
         <div class="lv-info"><p class="mono lv-meta"></p><p class="lv-note"></p></div>
-        <div class="lv-nav mono">${arw("prev", "lv-prev", "", T("prev"))}<span class="lv-hint">${esc(T(matchMedia("(hover: hover) and (pointer: fine)").matches ? "pieceHint" : "pieceHintTouch"))}</span>${arw("next", "lv-next", "", T("nextItem"))}</div>
+        <div class="lv-nav mono">${arw("prev", "lv-prev", "", T("prev"))}<span class="lv-hint">${esc(T(matchMedia("(hover: hover) and (pointer: fine)").matches ? "agHint" : "agHintTouch"))}</span>${arw("next", "lv-next", "", T("nextItem"))}</div>
       </dialog>`;
     return `${filter}<ul class="logos pieces">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" style="--k:${k}">
       <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
@@ -1184,6 +1184,9 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       dlg.querySelector(".lv-meta").textContent = (isPieces ? [l.brand, l.year] : [l.year, L(l.tag)]).filter(Boolean).join(" — ");
       dlg.querySelector(".lv-note").textContent = isPieces ? [L(l.title), L(l.note)].filter(Boolean).join(". ") : L(l.note) || "";
       if (dlg.open) cursorTo(dlg);
+      // The pieces either side are fetched now, so stepping shows them at once
+      if (isPieces) { const list = shown(), i = list.indexOf(k);
+        [list[(i + 1) % list.length], list[(i - 1 + list.length) % list.length]].forEach(n => { const src = all[n]?.src; if (src) { const im = new Image(); im.src = src; } }); }
     };
     // The view grows out of the clicked tile and the logo flies from its tile to the middle; closing reverses it
     const tileOf = k => wall.querySelector(`${TILE}[data-k="${k}"]`);
@@ -1271,7 +1274,12 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     dlg.addEventListener("pointerdown", e => { swiped = false; if (e.pointerType !== "mouse") x0 = e.clientX; });
     dlg.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) { swiped = true; step(e.clientX < x0 ? 1 : -1); } x0 = null; });
     // A second click on the big logo (anywhere in the middle band) sends it back to its tile; a swipe doesn't count
-    dlg.querySelector(".lv-mark").addEventListener("click", () => { if (!swiped) shut(); });
+    // Agency pages (Felipe, Dec 23 2026: "foco na facilidade de navegação"): the piece fills the screen, so a click on it
+    // steps instead of closing: left third = previous, the rest = next (the cursor shows the arrow). ✕ and Esc close.
+    const agv = dlg.classList.contains("ag-view");
+    dlg.querySelector(".lv-mark").addEventListener("click", e => { if (swiped) return;
+      if (!agv) return shut();
+      step(e.clientX < innerWidth / 3 ? -1 : 1); });
     caseEl.querySelectorAll(".logo-filter button").forEach(b => b.addEventListener("click", () => {
       caseEl.querySelectorAll(".logo-filter button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
       items.forEach(li => { li.hidden = !!b.dataset.tag && li.dataset.tag !== b.dataset.tag; });
@@ -2736,6 +2744,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const snd = t.closest(".vctl .sound"); if (snd) return snd.getAttribute("aria-pressed") === "true" ? "soundOff" : "soundOn";
       const pp = t.closest(".vctl .playpause"); if (pp) { const pv = pp.closest(".fig")?.querySelector("video"); return pv && !pv.paused ? "pause" : "play"; }
       if (t.closest(".vctl .fsbtn")) return "expand";
+      if (t.closest(".ag-view .lv-mark")) return x < innerWidth / 3 ? "prev" : "next";
       if (t.closest(".lv-mark")) return "shrink";
       if (t.closest(".logo, .piece-tile, [data-rv-photo], [data-rv-board]")) return "expand";
       const v = t.closest(".fig video"); if (v) return v.paused ? "play" : "pause";
