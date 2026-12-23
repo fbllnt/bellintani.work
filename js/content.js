@@ -70,7 +70,10 @@ window.SITE = {
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
         "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
-        "Land Rover", "Nokia", "Natura", "Philips", "FIAT", "TIM", "Reckitt Benckiser", "Hershey's", "Kraft Foods", "KLM", "Telecine", "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
+        "Land Rover", "Nokia", "Natura", "TAM", "Colgate", "Telefônica", "Getty Images", "Philips", "Bradesco", "FIAT", "TIM",
+        "Reckitt Benckiser", "Hershey's", "Telecine", "Kraft Foods", "Nutella", "KLM", "Nova Schin", "Pizza Hut", "Chivas",
+        "MSC Cruzeiros", "Sanofi", "Valor Econômico", "Paris Filmes",
+        "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
         "Housecall Pro", "The Home Depot", "ANTI Creative Finance", "SCRV.ag",
       ] },
       // Tools (from the CV, Nov 22 2026)
@@ -2290,7 +2293,7 @@ window.SITE = {
       agency: true,
       year: "2007 — 2009",
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
-      client: "Nokia, Natura, Land Rover, Diageo",
+      client: "Nokia, Natura, Diageo, Land Rover, TAM, Colgate, Telefônica, Getty Images",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
       summary: {
         en: "Interactive Art Director at Wunderman, São Paulo, from the Latin American hub that brought global campaigns to the region. Nokia was the main account, with Nokia Trends 2008 among its projects; Natura, Land Rover and Diageo too.",
@@ -2313,7 +2316,7 @@ window.SITE = {
       agency: true,
       year: "2009 — 2010",
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
-      client: "Philips, TIM, FIAT",
+      client: "Philips, Walita, Adidas, Bradesco, TIM, FIAT",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
       summary: {
         en: "Interactive Art Director at AgênciaClick (Isobar), São Paulo, on Philips, TIM and FIAT. For Philips TVs, the Ambilight Channel: a player where you pick the TV model and the film's colours spill past the screen, as Ambilight does.",
@@ -2334,7 +2337,7 @@ window.SITE = {
       agency: true,
       year: "2011 — 2012",
       role: { en: "Head of Art", pt: "Head de Arte" },
-      client: "Reckitt Benckiser, Hershey's, Telecine, KLM, Belvita, Nutella",
+      client: "Reckitt Benckiser, Hershey's, Telecine, Nova Schin, Pizza Hut, Chivas, Kraft Foods, Nutella, KLM, MSC Cruzeiros, Sanofi, Valor Econômico, Paris Filmes",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
       summary: {
         en: "Head of Art at Euro RSCG 4D (today BETC Havas), São Paulo. I led a digital team of eight and bridged it with the film and print team. Reckitt Benckiser was the main account (Veja, SBP, Vanish, Air Wick), with Hershey's, Telecine, KLM, Belvita and Nutella.",
