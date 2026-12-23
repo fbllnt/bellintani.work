@@ -652,7 +652,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     nameEl.style.setProperty("--name-size", "100px");
     const kids = [...nameEl.children];
     const total = kids.reduce((s, k) => s + k.offsetWidth, 0), avail = nameEl.clientWidth;
-    let size = 100 * avail / total * .98;
+    // Landscape screens (desktops, tablets or phones turned sideways): the name spans 40% of the width; portrait: the full width (Felipe, Dec 23 2026)
+    let size = 100 * (V3 && innerWidth > innerHeight ? Math.min(avail, innerWidth * .4) : avail) / total * .98;
     if (size < 64) size = 100 * avail / Math.max(...kids.filter(k => k.classList.contains("word")).map(k => k.offsetWidth)) * .98;
     // Fit wide displays without pushing the introduction into the bottom navigation.
     if (avail > 1856) {
