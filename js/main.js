@@ -1177,7 +1177,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       dlg.style.setProperty("--lb", l.bg || (isPieces ? "var(--bg)" : "var(--blue)")); dlg.style.setProperty("--li", l.ink || (isPieces ? "var(--fg)" : "#fff"));
       // Agency pages: a wide piece with resolution to spare (1800px+) bleeds to the screen edges, whole (Felipe, Dec 23 2026)
       const [aw, ah] = String(l.ar || "1").split("/").map(Number);
-      dlg.classList.toggle("bleed", wall.classList.contains("bento") && aw >= 1800 && aw / (ah || aw) >= 1.3);
+      // Every piece opens as big as the screen allows (Felipe, Dec 23 2026: "mostrar a peça diretamente no maior tamanho possível"): contained, never cut.
+      dlg.classList.toggle("bleed", wall.classList.contains("bento"));
       dlg.querySelector(".lv-mark").innerHTML = isPieces ? pieceArt(l, true) : l.color ? `<img src="${esc(l.color)}" alt="${esc(l.name)}">` : mark(l, true);
       dlg.querySelector(".lv-count").textContent = `${pad(list.indexOf(k) + 1)} / ${pad(list.length)}`;
       dlg.querySelector(".lv-meta").textContent = (isPieces ? [l.brand, l.year] : [l.year, L(l.tag)]).filter(Boolean).join(" — ");
