@@ -1598,7 +1598,6 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
    Site blue = clickable, a thin download arrow, no box. */
 .cv-dl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(16px,1.6vw,26px);margin-top:clamp(14px,2.2vh,24px)}
 .cv-dl:empty{display:none}
-.cv-dl .cv-k{color:var(--mute)}
 .cv-dl a{color:var(--blue);text-decoration:none;white-space:nowrap;text-underline-offset:4px}
 .cv-dl a:is(:hover,:focus-visible){text-decoration:underline}
 .dl-i{display:inline-block;width:.95em;height:.95em;margin-left:.35em;vertical-align:-.12em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:square}
@@ -1721,7 +1720,6 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
 .rv-case .chap-h em{color:inherit}
 /* Ramón's application scenes (Felipe, Dec 22 2026: 4 approved): studio wall and website across the 12; prints (8) + phone (4) share one height */
 .rv-scene{grid-column:span var(--rv-span,6)}
-.rv-scene-wide{grid-column:1 / 13}
 @media (max-width:760px){ .rv-scene{grid-column:1 / 13} }
 
 /* Columns pass (Felipe, Dec 22 2026: "corrigir tudo"): every text block starts and ends on the 12-column grid.

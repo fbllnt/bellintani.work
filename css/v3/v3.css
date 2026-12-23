@@ -60,11 +60,8 @@
 .v3 .v3-case > :not(.v3-hero){position:relative;z-index:1}
 .v3 .v3-case > .v3-hero + *{margin-top:0;padding-top:clamp(32px,4vw,56px)}
 
-/* ---------- 4. Fixed résumé button ---------- */
-.v3-cv{position:fixed;z-index:60;left:var(--side-l,var(--side));bottom:calc(var(--side-l,var(--side)) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:28px;padding:10px 12px;background:#fff;color:#000;border:1px solid #000;text-decoration:none;font-size:11px;text-transform:uppercase;transition:background var(--t-small,.2s),color var(--t-small,.2s)}
-.v3-cv:hover,.v3-cv:focus-visible{background:var(--blue,#1a2bff);border-color:var(--blue,#1a2bff);color:#fff}
+/* ---------- 4. Corners: no bottom-left links on V3 (the résumé is in the top menu since Dec 23 2026) ---------- */
 .v3 .corners .c-bl{display:none}
-@media (max-width:560px){ .v3-cv{gap:14px;padding:9px 10px} }
 /* The top menu is white while the cover is under it (themed cases paint it in their own ink, which vanished on dark covers) */
 .v3 body.in-case.v3-on-hero .corners{mix-blend-mode:normal}
 .v3 body.in-case.v3-on-hero .corners > :not(.c-bl),.v3 body.in-case.v3-on-hero .corners a,.v3 body.in-case.v3-on-hero .corners button{color:#fff}
@@ -97,8 +94,7 @@
 .v3 .v3-list-x{position:fixed;top:18px;right:clamp(16px,2.2vw,32px);z-index:91;background:none;border:0;font-size:20px;line-height:1;padding:8px;color:var(--fg);opacity:0;pointer-events:none;transition:opacity .2s}
 .v3 .works.list-panel .v3-list-x{opacity:1;pointer-events:auto}
 html.list-lock{overflow:hidden}
-html.list-lock .v3-cv{opacity:0;pointer-events:none}
-/* Home intro is all caps: Housecall Pro follows it there (Felipe, Dec 22 2026: "aqui pode usar ALL CAPS") */
+html.list-lock /* Home intro is all caps: Housecall Pro follows it there (Felipe, Dec 22 2026: "aqui pode usar ALL CAPS") */
 .v3 .tag .keep-case{text-transform:inherit}
 .v3 .grid .card .row b .keep-case{text-transform:inherit} /* home cards: HOUSECALL PRO in caps like the other titles (Felipe, Dec 22 2026); the case pages keep "Housecall Pro" */
 /* Home: solid white menu over the showreel, no difference blend (Felipe, Dec 22 2026: "branco sólido, sem negativar a cada mudança de imagem") */
@@ -118,10 +114,6 @@ html.list-lock .v3-cv{opacity:0;pointer-events:none}
 .v3 body.v3-on-reel:not(.in-case) .corners .lang[aria-current]{color:var(--knob-ink)}
 /* Same fix over a case cover: the white-menu rule painted the EN/PT knob label white on the white knob */
 .v3 body.in-case.v3-on-hero .corners .lang[aria-current]{color:var(--knob-ink)}
-/* Résumé button steps aside with the corners while reading (scrolling down) and comes back on scroll up (Felipe, Dec 22 2026: it was covering the left column) */
-.v3-cv{transition:background var(--t-small,.2s),color var(--t-small,.2s),opacity .3s,translate .3s}
-body:has(#corners.calm) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;pointer-events:none}
-
 /* Agency years (Felipe, Dec 23 2026): the advertising phase, one row per agency below the work; each row opens its wall */
 .agencies .sec-head{align-items:baseline}
 .ag-list{list-style:none;margin:0;padding:0;border-top:var(--rule-w,1px) solid var(--fg)}
@@ -157,7 +149,7 @@ body:has(#corners.calm) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;po
 .logos.bento .pc-box > .pc-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;aspect-ratio:auto!important;
   transition:opacity .5s calc(var(--k) * 40ms),translate .7s var(--ease) calc(var(--k) * 40ms)}
 .logos.bento .pc-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;height:40px;padding-top:8px;box-sizing:border-box;overflow:hidden}
-.logos.bento .pc-cap b{font-family:var(--serif);font-weight:350;font-size:clamp(15px,1.15vw,19px);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.logos.bento .pc-cap b{font:900 clamp(15px,1.25vw,20px)/1.1 var(--sans);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .logos.bento .pc-cap .mono{flex:none;font-size:11px;text-transform:uppercase;color:var(--mute)}
 @media (hover:hover) and (pointer:fine){
   .logos.bento.in .piece-tile:hover .pc-box > *{translate:none}
