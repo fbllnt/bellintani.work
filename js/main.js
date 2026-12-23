@@ -182,6 +182,11 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   if (V3) document.querySelectorAll('.stage a[href="#selected"]').forEach(a => a.setAttribute("href", "#work")); // the picks are inside the bento
   if (V3 && cvMine[0]) { const b = document.createElement("a"); b.className = "v3-cv mono"; b.href = cvMine[0].file; b.download = ""; b.type = "application/pdf";
     b.innerHTML = `<span>${esc(T("cvShort"))}</span><span class="v3-cv-ar">↓</span>`; document.body.append(b); }
+  // Keyboard guide (Felipe, Dec 23 2026: "no canto inferior direito da home ... instruções das navegações, que você pode
+  // sempre ir voltando só apertando o ESC, e aí tem a questão das setas"): a small key legend above Let's talk, on the
+  // home's first screen, desktop only (a mouse and a keyboard), steps aside with the corners while reading.
+  if (V3 && matchMedia("(hover: hover) and (pointer: fine)").matches) { const k = document.createElement("div"); k.className = "v3-keys mono"; k.setAttribute("aria-hidden", "true");
+    k.innerHTML = `<p><kbd>Esc</kbd><span>${esc(T("keyEsc"))}</span></p><p><kbd>←</kbd><kbd>→</kbd><span>${esc(T("keyArrows"))}</span></p>`; document.body.append(k); }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
   const contacts = () => `<div class="contact-actions mono">

@@ -117,7 +117,7 @@ window.SITE = {
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       agenciesTitle: "Agency years", agenciesLead: "2007 — 2014 · the advertising years, agency by agency", selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
-      copyEmail: "Copy email", copied: "Copied", cvDownload: "Download résumé · PDF", cvShort: "Résumé", workPdfShort: "Selected work · PDF",
+      copyEmail: "Copy email", copied: "Copied", cvDownload: "Download résumé · PDF", cvShort: "Résumé", keyEsc: "Back, from anywhere", keyArrows: "Previous / next project", workPdfShort: "Selected work · PDF",
       description: "Felipe Bellintani — Senior Brand & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
     },
     pt: {
@@ -133,7 +133,7 @@ window.SITE = {
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       agenciesTitle: "Anos de agência", agenciesLead: "2007 — 2014 · a fase da publicidade, agência por agência", selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
-      copyEmail: "Copiar e-mail", copied: "Copiado", cvDownload: "Baixar currículo · PDF", cvShort: "Currículo", workPdfShort: "Trabalhos selecionados · PDF",
+      copyEmail: "Copiar e-mail", copied: "Copiado", cvDownload: "Baixar currículo · PDF", cvShort: "Currículo", keyEsc: "Volta, de qualquer lugar", keyArrows: "Projeto anterior / próximo", workPdfShort: "Trabalhos selecionados · PDF",
       description: "Felipe Bellintani — Designer de marca e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
     },
   },
