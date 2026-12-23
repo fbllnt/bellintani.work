@@ -2349,6 +2349,8 @@ window.SITE = {
         { brand: "Belvita", year: "2011", src: "images/agencias/euro-belvita-02.jpg", ar: "1400/850", title: { en: "Belvita, the morning page", pt: "Belvita, a página da manhã" } },
         { brand: "Belvita", year: "2011", src: "images/agencias/euro-belvita-03.jpg", ar: "1400/850", title: { en: "Belvita, the same page on a rainy day", pt: "Belvita, a mesma página num dia de chuva" } },
         { brand: "Belvita", year: "2011", src: "images/agencias/euro-belvita-ipad.jpg", ar: "1680/1050", title: { en: "Belvita, on iPad", pt: "Belvita, no iPad" } },
+        { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-telas.jpg", ar: "2000/1246", title: { en: "Vanish site for Reckitt Benckiser: How Vanish Works and the Stain Library", pt: "Site da Vanish para a Reckitt Benckiser: How Vanish Works e a Stain Library" } },
+        { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-home.jpg", ar: "1680/2033", title: { en: "Vanish site for Reckitt Benckiser, home", pt: "Site da Vanish para a Reckitt Benckiser, home" } },
         { brand: "Belvita", year: "2011", src: "images/agencias/euro-belvita-01.jpg", ar: "1400/850", title: { en: "Belvita, opening", pt: "Belvita, abertura" } },
       ],
     },
