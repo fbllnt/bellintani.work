@@ -70,7 +70,10 @@ window.SITE = {
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
         "Adidas", "PepsiCo", "Unilever", "General Mills", "Globo", "Pernod Ricard", "Diageo", "Absolut", "Gatorade", "Nissan",
-        "Land Rover", "Nokia", "Philips", "FIAT", "TIM", "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
+        "Land Rover", "Nokia", "Natura", "TAM", "Colgate", "Telefônica", "Getty Images", "Philips", "Bradesco", "FIAT", "TIM",
+        "Reckitt Benckiser", "Hershey's", "Telecine", "Kraft Foods", "Nutella", "KLM", "Nova Schin", "Pizza Hut", "Chivas",
+        "MSC Cruzeiros", "Sanofi", "Valor Econômico", "Paris Filmes",
+        "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
         "Housecall Pro", "The Home Depot", "ANTI Creative Finance", "SCRV.ag",
       ] },
       // Tools (from the CV, Nov 22 2026)
