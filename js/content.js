@@ -2291,6 +2291,7 @@ window.SITE = {
       title: "Wunderman",
       slug: "wunderman",
       agency: true,
+      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2007 — 2009",
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
       client: "Nokia, Natura, Diageo, Land Rover, TAM, Colgate, Telefônica, Getty Images",
@@ -2314,6 +2315,7 @@ window.SITE = {
       title: "AgênciaClick",
       slug: "agenciaclick",
       agency: true,
+      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2009 — 2010",
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
       client: "Philips, Walita, Adidas, Bradesco, TIM, FIAT",
@@ -2335,6 +2337,7 @@ window.SITE = {
       title: "Euro RSCG 4D",
       slug: "euro-rscg-4d",
       agency: true,
+      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2011 — 2012",
       role: { en: "Head of Art", pt: "Head de Arte" },
       client: "Reckitt Benckiser, Hershey's, Telecine, Nova Schin, Pizza Hut, Chivas, Kraft Foods, Nutella, KLM, MSC Cruzeiros, Sanofi, Valor Econômico, Paris Filmes",
@@ -2371,6 +2374,7 @@ window.SITE = {
       title: "Lew'Lara\\TBWA",
       slug: "lew-lara-tbwa",
       agency: true,
+      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2012 — 2014",
       role: { en: "Senior Art Director", pt: "Diretor de Arte Sênior" },
       client: "Gatorade, Nissan, Adidas, Lew'Lara\\TBWA",
@@ -2392,6 +2396,21 @@ window.SITE = {
         { brand: "Lew'Lara\\TBWA", year: "2013", src: "images/agencias/lewlara-camarote-banner.jpg", ar: "2000/2671", title: { en: "Camarote Lew'Lara, banner", pt: "Camarote Lew'Lara, banner" } },
         { brand: "Lew'Lara\\TBWA", year: "2013", src: "images/agencias/lewlara-camarote-marca.jpg", ar: "2000/1471", title: { en: "Camarote Lew'Lara, the mark", pt: "Camarote Lew'Lara, a marca" } },
       ],
+    },
+    {
+      // Felipe, Dec 23 2026: "já adicionar mais uma: Unilever (U-Studio)". He sends the selection of pieces; years, role,
+      // clients and text come from him (never invent them).
+      title: "Unilever (U-Studio)",
+      slug: "unilever-u-studio",
+      agency: true,
+      hidden: true, draft: true,
+      year: "?",
+      role: "?",
+      client: "Unilever",
+      scope: { en: "Advertising", pt: "Publicidade" },
+      hue: [230, 90, 55],
+      layout: "concepts",
+      pieces: [],
     },
   ],
 };
