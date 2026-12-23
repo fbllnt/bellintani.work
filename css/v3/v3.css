@@ -213,3 +213,5 @@ body:not(.in-case):not(.v3-on-reel) .v3-keys,body.in-case:not(.v3-on-hero) .v3-k
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .v3-keys{color:#000}
 /* Case pages: the corner name keeps its 14px touch padding, so it starts 14px higher to sit on the menu line */
 .v3 .in-case .corners .c-tl{top:calc(16px - 14px + env(safe-area-inset-top,0px))}
+/* No pause button on case cover films (Felipe, Dec 23 2026: "o botão de pause não precisa aparecer") */
+.v3 .v3-hero .cover-ctl{display:none}

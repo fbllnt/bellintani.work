@@ -2750,7 +2750,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       if (t.closest(".ag-view .lv-mark")) return x < innerWidth / 3 ? "prev" : "next";
       if (t.closest(".lv-mark")) return "shrink";
       if (t.closest(".logo, .piece-tile, [data-rv-photo], [data-rv-board]")) return "expand";
-      const v = t.closest(".fig video"); if (v) return v.paused ? "play" : "pause";
+      // Case cover films keep the plain ball and trail, no play/pause (Felipe, Dec 23 2026)
+      const v = t.closest(".fig video"); if (v && !v.closest(".v3-hero")) return v.paused ? "play" : "pause";
       if (t.closest(".cover-play:not(.playing)")) return "play";
       const room = t.closest(".rooms-stage .ph"); if (room) { const r = room.getBoundingClientRect(); return x - r.left < r.width / 3 ? "prev" : "next"; }
       if (t.closest(".flip .fig .ph, .cover-cycle")) return "next";
