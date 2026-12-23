@@ -123,5 +123,5 @@ html.list-lock .v3-cv{opacity:0;pointer-events:none}
 body:has(#corners.calm) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;pointer-events:none}
 /* Film grain over the showreel (Felipe, Dec 23 2026: "um pouquinho de noise em multiply ... deixar tudo um pouco mais uniforme").
    One tiled noise tile, multiplied over the film; static (Felipe: moving grain looked like shaking). */
-.v3 .v3-grain{position:absolute;inset:0;background:url(../../images/v3/grain.png) repeat;background-size:256px;mix-blend-mode:multiply;opacity:.2;pointer-events:none}
+.v3 .v3-grain{position:absolute;inset:0;background:url(../../images/v3/grain.png) repeat;background-size:256px;mix-blend-mode:multiply;opacity:.25;pointer-events:none}
 .v3.v3-noreel .v3-grain{display:none}
