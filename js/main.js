@@ -2992,7 +2992,16 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     if (reel) { if (!V3 || reduced) { reel.remove(); V3 && noReel(true); }
     else { reel.addEventListener("playing", () => noReel(false));
       // no timer: a slow phone connection used to fall to the white screen before the film arrived; only a refused play() does
-      new IntersectionObserver(([e]) => { e.isIntersecting && !document.body.classList.contains("in-case") ? reel.play().catch(err => { if (err && err.name === "NotAllowedError") noReel(true); }) : reel.pause(); }, { threshold: .05 }).observe(reel); } } }
+      // Portrait (phone upright): no film at all; landscape: the film (Felipe, Dec 23 2026). Turning the phone switches it live.
+      const upright = matchMedia("(orientation: portrait)");
+      let seen = false;
+      let byTurn = false;
+      const run = () => { if (upright.matches) { reel.pause(); noReel(true); byTurn = true; return; }
+        if (byTurn) { byTurn = false; noReel(false); }
+        if (seen && !document.body.classList.contains("in-case")) { if (reel.preload === "none") { reel.preload = "auto"; reel.load(); }
+          reel.play().catch(err => { if (err && err.name === "NotAllowedError") noReel(true); }); } else reel.pause(); };
+      upright.addEventListener("change", run);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .05 }).observe(reel); } } }
   // V3: the top menu stays solid white while the showreel is under it (Felipe, Dec 22 2026: no inverting with every shot)
   { const st = $("top"); if (V3 && st) new IntersectionObserver(([e]) => document.body.classList.toggle("v3-on-reel", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(st); }
   if (resumeY !== null) {
