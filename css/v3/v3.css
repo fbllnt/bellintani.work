@@ -121,3 +121,29 @@ html.list-lock .v3-cv{opacity:0;pointer-events:none}
 /* Résumé button steps aside with the corners while reading (scrolling down) and comes back on scroll up (Felipe, Dec 22 2026: it was covering the left column) */
 .v3-cv{transition:background var(--t-small,.2s),color var(--t-small,.2s),opacity .3s,translate .3s}
 body:has(#corners.calm) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;pointer-events:none}
+
+/* Agency years (Felipe, Dec 23 2026): the advertising phase, one row per agency below the work; each row opens its wall */
+.agencies .sec-head{align-items:baseline}
+.ag-list{list-style:none;margin:0;padding:0;border-top:var(--rule-w,1px) solid var(--fg)}
+.ag-list li{border-bottom:var(--rule-w,1px) solid var(--fg)}
+.ag-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:6px;align-items:center;
+  padding:clamp(16px,1.8vw,28px) 0;color:inherit;text-decoration:none}
+.ag-years{grid-column:1 / 3;font-size:12px;color:var(--mute)}
+.ag-name{grid-column:3 / 7;font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.6vw,60px);line-height:1;letter-spacing:-.02em;
+  text-decoration:line-through;text-decoration-thickness:max(2px,.035em);text-decoration-color:transparent;transition:text-decoration-color var(--t-big,.3s)}
+.ag-role{grid-column:7 / 9;font-size:12px;text-transform:uppercase}
+.ag-clients{grid-column:7 / 9;grid-row:2;font-size:12px;color:var(--mute);line-height:1.5}
+.ag-strip{grid-column:9 / 12;grid-row:1 / 3;display:flex;gap:6px;height:clamp(56px,5.6vw,96px)}
+.ag-strip img{flex:1 1 0;min-width:0;height:100%;object-fit:contain;background:var(--panel)}
+.ag-count{grid-column:12 / 13;grid-row:1 / 3;justify-self:end;font-size:11px;text-transform:uppercase;color:var(--blue);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.ag-count svg{width:10px;height:10px}
+.ag-row:hover .ag-name,.ag-row:focus-visible .ag-name{text-decoration-color:var(--blue)}
+@media (max-width:760px){
+  .ag-row{grid-template-columns:1fr auto;row-gap:8px}
+  .ag-years{grid-column:1;grid-row:1}
+  .ag-count{grid-column:2;grid-row:1}
+  .ag-name{grid-column:1 / 3;grid-row:2;font-size:clamp(30px,9vw,44px)}
+  .ag-role{grid-column:1 / 3;grid-row:3}
+  .ag-clients{grid-column:1 / 3;grid-row:4}
+  .ag-strip{grid-column:1 / 3;grid-row:5;height:72px}
+}

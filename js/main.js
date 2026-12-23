@@ -119,6 +119,10 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   S.projects = S.projects.filter(p => !p.hidden || (p.draft && previewHost));
   // A case inside a brand with `hidden: true` stays off the site too (Felipe, Dec 20 2026: FIO "Next — rock" row).
   S.projects.forEach(p => { if (p.cases) p.cases = p.cases.filter(c => !c.hidden || (c.draft && previewHost)); });
+  // Agency years (Felipe, Dec 23 2026): pages with `agency: true` sit after the work, off the work list, the Grid and the
+  // filters; the home lists them in their own section (#agencies) and ← → step only between agencies.
+  S.projects = [...S.projects.filter(p => !p.agency), ...S.projects.filter(p => p.agency)];
+  const WORK = S.projects.filter(p => !p.agency), AGENCIES = S.projects.filter(p => p.agency);
   // A finished case waiting for its release date (`comingSoon` on a brand's case; Felipe, Nov 19 2026, Black Friday &
   // the Holidays): the public site shows only its row, locked, tagged "Coming soon". `comingSoon: true` locks it until the
   // line is deleted; a date string ("2026-11-26T00:00:00-03:00") unlocks it by itself at that moment, no deploy needed.
@@ -159,7 +163,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     name: S.name,
     nameYear: `${S.name} — ${S.year}`,
     copyright: `©Copyright 20${S.year}`,
-    workCount: `(${S.projects.length})`,
+    workCount: `(${WORK.length})`,
     tagline: L(S.tagline),
     email: S.email,
   };
@@ -368,7 +372,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
 
   // ---------- Work: index (the List, always the first view on arrival; Felipe, Nov 19 2026) ----------
   const index = $("index");
-  index.innerHTML = S.projects.map((p, i) => `<li><a href="${href(p)}" data-i="${i}">
+  index.innerHTML = WORK.map((p, i) => `<li><a href="${href(p)}" data-i="${i}">
     <span class="bar" aria-hidden="true"></span><span class="mono">(${i + 1})</span><span class="t"><span class="ti">${esc(L(p.title))}</span></span><span class="k mono"><span class="k-top">${p.year ? `<span class="k-year">${esc(p.year)}</span>` : ""}${p.aiTag ? `<span class="k-ai" aria-label="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}" title="${esc(L({ en: "AI-assisted project", pt: "Projeto feito com IA" }))}">${esc(T("aiMark"))}</span>` : ""}</span><span class="k-scope">${esc(L(p.scope))}</span>${tagFor(p)}</span><span class="mobile-scope mono">${esc(L(p.scope) || "")}</span></a></li>`).join("");
 
   // Grid view (Felipe, Nov 16 2026: "bring back the grid option for the home, 16:9 medium size"; removed Oct 28 2026):
@@ -385,8 +389,22 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     const v = p.cardVideo || { mp4: `images/cards/${p.slug}.mp4${CARDV}`, webm: `images/cards/${p.slug}.webm${CARDV}` };
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return "";
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
-  grid.innerHTML = S.projects.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
+  grid.innerHTML = WORK.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
+  // Agency years (Felipe, Dec 23 2026): one row per agency, oldest first: name, role, years, clients, number of pieces,
+  // and a strip of its first pieces; the row opens the agency's wall (/p/<slug>/, layout "concepts").
+  const agBox = $("agencies-list");
+  if (agBox) {
+    if (!AGENCIES.length) $("agencies").hidden = true;
+    agBox.innerHTML = AGENCIES.map(p => `<li><a class="ag-row" href="${href(p)}">
+      <span class="ag-years mono">${esc(p.year || "")}</span>
+      <span class="ag-name">${esc(L(p.title))}</span>
+      <span class="ag-role mono">${esc(L(p.role) || "")}</span>
+      <span class="ag-clients mono">${esc(L(p.client) || "")}</span>
+      <span class="ag-strip" aria-hidden="true">${(p.pieces || []).filter(pc => pc.src).slice(0, 3).map(pc => `<img src="${esc(SMALL(pc.src))}" alt="" loading="lazy" decoding="async">`).join("")}</span>
+      <span class="ag-count mono">${pad((p.pieces || []).length)} ${esc(L({ en: "pieces", pt: "peças" }))} ${diagonalArrow}</span>
+    </a></li>`).join("");
+  }
   // Selected work (the three picks above the list) share the Grid cards' still + hover loop (Felipe, Dec 21 2026)
   const picks = $("picks");
   picks.innerHTML = S.selected.map(pick => {
@@ -499,7 +517,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   const filterBar = $("work-filters");
   const filterResults = $("work-filter-results");
   const filterButtons = filterCategories.map(({ id, label }) => {
-    const count = id === "all" ? S.projects.length : S.projects.filter(p => categoryFor(p).includes(id)).length;
+    const count = id === "all" ? WORK.length : WORK.filter(p => categoryFor(p).includes(id)).length;
     return `<button class="work-filter mono" type="button" data-filter="${id}" aria-pressed="${id === "all"}"><span>${esc(label)}</span><sup>${String(count).padStart(2, "0")}</sup></button>`;
   }).join("");
   filterBar.innerHTML = filterButtons;
@@ -523,8 +541,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       btn.setAttribute("aria-pressed", String(btn.dataset.filter === id));
     });
     if (V3) { let n = 0; [...grid.children].forEach(c => { if (c.hidden) return; const k = n % 6; c.dataset.b = k === 0 ? "big-l" : k === 3 ? "big-r" : "small"; n++; }); }
-    filterResults.textContent = `${String(visible).padStart(2, "0")} / ${String(S.projects.length).padStart(2, "0")}`;
-    filterResults.setAttribute("aria-label", L({ en: `${visible} of ${S.projects.length} projects shown`, pt: `${visible} de ${S.projects.length} projetos visíveis` }));
+    filterResults.textContent = `${String(visible).padStart(2, "0")} / ${String(WORK.length).padStart(2, "0")}`;
+    filterResults.setAttribute("aria-label", L({ en: `${visible} of ${WORK.length} projects shown`, pt: `${visible} de ${WORK.length} projetos visíveis` }));
   };
   filterBar.addEventListener("click", e => {
     const btn = e.target.closest("button[data-filter]");
@@ -1861,7 +1879,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   const accentOf = p => { const a = (p.theme && p.theme.accent) || ""; return !a || /^#(fff(fff)?|000(000)?)$/i.test(a) ? "#1a2bff" : a; };
   function renderCase(i) {
     clearCase();
-    const p = S.projects[i], next = S.projects[(i + 1) % S.projects.length], prev = S.projects[(i - 1 + S.projects.length) % S.projects.length];
+    const p = S.projects[i], grp = p.agency ? AGENCIES : WORK, gi = grp.indexOf(p), gn = grp.length;
+    const next = grp[(gi + 1) % gn], prev = grp[(gi - 1 + gn) % gn];
     applyTheme(p.theme);
     caseEl.classList.toggle("ramon-case", p.layout === "ramon");
     let n = 0;
@@ -1884,11 +1903,11 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       ${p.cases ? subCases(i, p) : ""}
       <nav class="case-neighbors" aria-label="${esc(T("projectNav"))}">
         <a class="case-neighbor previous" href="${href(prev)}">
-          <span class="cn-k mono muted">${arwSvg("prev")}${esc(T("prev"))} · ${String((i - 1 + S.projects.length) % S.projects.length + 1).padStart(2,"0")}</span>
+          <span class="cn-k mono muted">${arwSvg("prev")}${esc(T("prev"))} · ${String((gi - 1 + gn) % gn + 1).padStart(2,"0")}</span>
           <span class="case-neighbor-title">${esc(L(prev.title))}</span>
         </a>
         <a class="case-neighbor next" href="${href(next)}">
-          <span class="cn-k mono muted">${esc(T("nextItem"))} · ${String((i + 1) % S.projects.length + 1).padStart(2,"0")}${arwSvg("next")}</span>
+          <span class="cn-k mono muted">${esc(T("nextItem"))} · ${String((gi + 1) % gn + 1).padStart(2,"0")}${arwSvg("next")}</span>
           <span class="case-neighbor-title">${esc(L(next.title))}</span>
         </a>
       </nav>
@@ -2432,6 +2451,9 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // Grid view: land on the card of the project just left
     const card = (!target || target === "work") && i0 >= 0 ? grid.querySelector(`.card[data-i="${i0}"]`) : null;
     if (card && card.offsetParent) { card.scrollIntoView({ behavior: "instant", block: "center" }); lenisSync(); card.focus({ preventScroll: true }); return; }
+    // An agency page: land on its row in the agency section
+    const agRow = (!target || target === "work") && i0 >= 0 && S.projects[i0].agency ? document.querySelector(`#agencies a[href="${href(S.projects[i0])}"]`) : null;
+    if (agRow) { agRow.scrollIntoView({ behavior: "instant", block: "center" }); lenisSync(); agRow.focus({ preventScroll: true }); return; }
     ($(target) || $("work")).scrollIntoView({ behavior: "instant" }); lenisSync();
   });
   const route = () => {
@@ -2485,7 +2507,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     const url = new URL(a.href);
     if (url.origin !== location.origin) return;
     const project = S.projects.some(p => url.pathname === href(p));
-    const home = ["#top", "#selected", "#work", "#about", "#contact"].includes(url.hash);
+    const home = ["#top", "#selected", "#work", "#agencies", "#about", "#contact"].includes(url.hash);
     if (!project && !home) return;
     e.preventDefault(); navigate(project ? url.pathname + url.hash : "/" + url.hash);
   });
@@ -2515,7 +2537,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   const capSet = a => {
     const i = +a.dataset.i; if (i === capI) return; capI = i;
     const p = S.projects[i];
-    cap.firstChild.textContent = `(${String(i + 1).padStart(2, "0")}) / ${S.projects.length} · ${L(p.title)}`;
+    cap.firstChild.textContent = `(${String(i + 1).padStart(2, "0")}) / ${WORK.length} · ${L(p.title)}`;
     cap.lastChild.textContent = [S.types && p.type && S.types[p.type] ? L(S.types[p.type]) : "", p.year || ""].filter(Boolean).join(" · ");
   };
   const capCheck = () => {
