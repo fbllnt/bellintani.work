@@ -1460,7 +1460,6 @@ body:not(.in-case) .case-band{border:0}
 /* Scrolling up past the first screen brings back only the top bar (Felipe, Dec 23 2026: "só precisamos da barra superior");
    the bottom band and the bottom corners stay away until the page is back at its first screen. */
 body:has(.case-band.show) .corners :is(.c-bl,.c-br):not(:focus-within){opacity:0;translate:0 10px;pointer-events:none}
-body:has(.case-band.show) .v3-cv:not(:focus-visible){opacity:0;translate:0 10px;pointer-events:none}
 @media(max-width:560px){body.in-case::after{display:none}}
 @media(max-width:380px){
   .corners .c-br.talk{font-size:13px!important}

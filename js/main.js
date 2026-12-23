@@ -188,12 +188,11 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     document.querySelector('.c-tr a[href="#about"]')?.after(b); }
   // Keyboard guide (Felipe, Dec 23 2026: "no canto inferior direito da home ... instruções das navegações, que você pode
   // sempre ir voltando só apertando o ESC, e aí tem a questão das setas"): a small key legend above Let's talk, on the
-  // home's first screen, desktop only (a mouse and a keyboard), steps aside with the corners while reading.
+  // home's first screen and on every case cover, desktop only (a mouse and a keyboard), steps aside with the corners while reading.
   if (V3 && matchMedia("(hover: hover) and (pointer: fine)").matches) { const k = document.createElement("div"); k.className = "v3-keys mono"; k.setAttribute("aria-hidden", "true");
     k.innerHTML = `<p><kbd>Esc</kbd><span>${esc(T("keyEsc"))}</span></p><p><kbd>←</kbd><kbd>→</kbd><span>${esc(T("keyArrows"))}</span></p>`; document.body.append(k);
-    // Its last line sits on the same baseline as "Explore selected work"
-    const ex = document.querySelector(".stage .explore"), line = () => {}; // the guide keeps its own corner (bottom 30px, CSS); the name block sits 75px higher (Felipe, Dec 23 2026)
-    line(); addEventListener("resize", line); addEventListener("load", line); }
+    // The guide keeps its own corner, 30px from the bottom (CSS); on case covers too (Felipe, Dec 23 2026: one cover pattern)
+  }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
   // Footer links (Felipe, Dec 23 2026): no "Copy email" button anywhere (a click on the address opens the mail app), and
