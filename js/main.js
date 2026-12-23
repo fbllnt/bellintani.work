@@ -2907,7 +2907,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   { const reel = $("v3-reel"), noReel = on => document.documentElement.classList.toggle("v3-noreel", on);
     if (reel) { if (!V3 || reduced) { reel.remove(); V3 && noReel(true); }
     else { reel.addEventListener("playing", () => noReel(false));
-      setTimeout(() => { if (reel.paused && reel.currentTime === 0 && !document.hidden && window.scrollY < innerHeight) noReel(true); }, 2500);
+      // no timer: a slow phone connection used to fall to the white screen before the film arrived; only a refused play() does
       new IntersectionObserver(([e]) => { e.isIntersecting && !document.body.classList.contains("in-case") ? reel.play().catch(err => { if (err && err.name === "NotAllowedError") noReel(true); }) : reel.pause(); }, { threshold: .05 }).observe(reel); } } }
   // V3: the top menu stays solid white while the showreel is under it (Felipe, Dec 22 2026: no inverting with every shot)
   { const st = $("top"); if (V3 && st) new IntersectionObserver(([e]) => document.body.classList.toggle("v3-on-reel", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(st); }
