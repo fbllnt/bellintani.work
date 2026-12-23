@@ -192,7 +192,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   if (V3 && matchMedia("(hover: hover) and (pointer: fine)").matches) { const k = document.createElement("div"); k.className = "v3-keys mono"; k.setAttribute("aria-hidden", "true");
     k.innerHTML = `<p><kbd>Esc</kbd><span>${esc(T("keyEsc"))}</span></p><p><kbd>←</kbd><kbd>→</kbd><span>${esc(T("keyArrows"))}</span></p>`; document.body.append(k);
     // Its last line sits on the same baseline as "Explore selected work"
-    const ex = document.querySelector(".stage .explore"), line = () => { if (ex && scrollY < 10) k.style.bottom = `${Math.max(16, innerHeight - ex.getBoundingClientRect().bottom)}px`; };
+    const ex = document.querySelector(".stage .explore"), line = () => { if (ex && scrollY < 10) { const rg = document.createRange(); rg.selectNodeContents(ex); k.style.bottom = `${Math.max(16, innerHeight - rg.getBoundingClientRect().bottom - 2)}px`; } };
     line(); addEventListener("resize", line); addEventListener("load", line); }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");

@@ -11,7 +11,8 @@
 /* a soft veil over the whole film and a deeper one at the bottom keep the name and intro readable on bright shots */
 .v3 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.12) 30%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.78) 100%);pointer-events:none}
 .v3 .stage .loader,.v3 .stage .panel,.v3 .stage .skip{display:none}
-.v3 .stage .head{z-index:1;top:auto;bottom:calc(clamp(28px,5vh,64px) + 40px)}
+/* Bottom corners sit as far from the bottom edge as logo and menu sit from the top: 20px (Felipe, Dec 23 2026); .explore has 10px padding, so its text lands on 20px */
+.v3 .stage .head{z-index:1;top:auto;bottom:calc(11px + env(safe-area-inset-bottom,0px))}
 .v3 .stage .name,.v3 .stage .name .reg,.v3 .stage .tag,.v3 .stage .tag a{color:#fff}
 .v3 .stage .name .word > span,.v3 .stage .tag{opacity:1;animation:none!important}
 .v3 .stage .tag b{color:#fff}
@@ -172,7 +173,7 @@ html.list-lock /* Home intro is all caps: Housecall Pro follows it there (Felipe
 /* Keyboard guide, bottom right above Let's talk (Felipe, Dec 23 2026): on the home's first screen only (over the work it
    collided with titles), desktop only, no box line, small keycaps.
    Difference blend keeps it legible over the showreel and on the white page. */
-.v3-keys{position:fixed;z-index:59;right:var(--side-r,var(--side));bottom:calc(20px + 48px + env(safe-area-inset-bottom,0px));display:grid;gap:7px;justify-items:end;
+.v3-keys{position:fixed;z-index:59;right:var(--side-r,var(--side));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:7px;justify-items:end;
   color:#fff;mix-blend-mode:difference;font-size:10px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;transition:opacity .3s,translate .3s}
 .v3-keys p{margin:0;display:flex;align-items:center;gap:5px}
 .v3-keys span{margin-left:6px}
