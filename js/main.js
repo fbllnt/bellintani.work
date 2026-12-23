@@ -176,17 +176,24 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   // Only the CV in the page's language (Felipe, Dec 21 2026: "o CV PT pode aparecer somente na versão em português, para o inglês a mesma coisa")
   const cvMine = (S.cv || []).filter(c => (c.lang || "en").slice(0, 2) === lang).concat((S.cv || []).filter(c => (c.lang || "en") === "en")).slice(0, 1);
   const cvHome = () => `${cvMine.map(c => cvLink(c, T("cvDownload"))).join("")}${S.workPdf ? cvLink(S.workPdf, T("workPdfShort")) : ""}`;
-  if ($("cv-home")) $("cv-home").innerHTML = cvHome();
+  // V3 home cleanup (Felipe, Dec 23 2026: "a home está ficando meio cheia de coisa"): no download lines under the intro,
+  // no fixed Résumé box, no Let's talk corner on the home. The résumé moves to the top menu (beside About); the footer and
+  // the About contact block keep both PDFs.
+  if ($("cv-home") && !V3) $("cv-home").innerHTML = cvHome();
   // V3: one fixed résumé button in the bottom-left corner, always at hand (Motto keeps "Get the full report" fixed; Felipe,
   // Dec 22 2026: résumé or contact, "o que você achar melhor": the résumé, since recruiters are who this site is for now)
   if (V3) document.querySelectorAll('.stage a[href="#selected"]').forEach(a => a.setAttribute("href", "#work")); // the picks are inside the bento
-  if (V3 && cvMine[0]) { const b = document.createElement("a"); b.className = "v3-cv mono"; b.href = cvMine[0].file; b.download = ""; b.type = "application/pdf";
-    b.innerHTML = `<span>${esc(T("cvShort"))}</span><span class="v3-cv-ar">↓</span>`; document.body.append(b); }
+  if (V3 && cvMine[0]) { const b = document.createElement("a"); b.className = "swap menu-cv"; b.href = cvMine[0].file; b.download = ""; b.type = "application/pdf";
+    b.innerHTML = `<span>${esc(T("cvShort"))} ↓</span><span aria-hidden="true">${esc(T("cvShort"))} ↓</span>`;
+    document.querySelector('.c-tr a[href="#about"]')?.after(b); }
   // Keyboard guide (Felipe, Dec 23 2026: "no canto inferior direito da home ... instruções das navegações, que você pode
   // sempre ir voltando só apertando o ESC, e aí tem a questão das setas"): a small key legend above Let's talk, on the
   // home's first screen, desktop only (a mouse and a keyboard), steps aside with the corners while reading.
   if (V3 && matchMedia("(hover: hover) and (pointer: fine)").matches) { const k = document.createElement("div"); k.className = "v3-keys mono"; k.setAttribute("aria-hidden", "true");
-    k.innerHTML = `<p><kbd>Esc</kbd><span>${esc(T("keyEsc"))}</span></p><p><kbd>←</kbd><kbd>→</kbd><span>${esc(T("keyArrows"))}</span></p>`; document.body.append(k); }
+    k.innerHTML = `<p><kbd>Esc</kbd><span>${esc(T("keyEsc"))}</span></p><p><kbd>←</kbd><kbd>→</kbd><span>${esc(T("keyArrows"))}</span></p>`; document.body.append(k);
+    // Its last line sits on the same baseline as "Explore selected work"
+    const ex = document.querySelector(".stage .explore"), line = () => { if (ex && scrollY < 10) k.style.bottom = `${Math.max(16, innerHeight - ex.getBoundingClientRect().bottom)}px`; };
+    line(); addEventListener("resize", line); addEventListener("load", line); }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
   const contacts = () => `<div class="contact-actions mono">
