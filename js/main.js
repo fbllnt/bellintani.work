@@ -1137,12 +1137,13 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // the whole piece, uncropped, full screen.
     const shape = (pc, k) => { const r = String(pc.ar || "1").split("/").reduce((x, y) => x / y);
       return r < .8 ? "tall" : k === 0 || (r >= 1.2 && k % 4 === 0) ? "big" : r >= 1.45 ? "wide" : "small"; };
-    if (p.agency) return `${filter}<div class="bento-wrap" data-lenis-prevent><ul class="logos pieces bento">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" data-shape="${shape(pc, k)}" style="--k:${k}">
+    if (p.agency) return `${filter}<div class="bento-box"><div class="bento-wrap" data-lenis-prevent><ul class="logos pieces bento">${p.pieces.map((pc, k) => `<li data-tag="${esc(pc.brand || "")}" data-shape="${shape(pc, k)}" style="--k:${k}">
       <button type="button" class="piece-tile" data-k="${k}" aria-label="${esc([pc.brand, L(pc.title), pc.year].filter(Boolean).join(", "))}">
         <span class="pc-box">${pieceArt(pc)}</span><span class="pc-by mono">${esc(pc.brand || "")}${pc.year ? ` <span>${esc(pc.year)}</span>` : ""}</span>
       </button></li>`).join("")}</ul></div>
-      <div class="bento-nav mono">${arw("prev", "bento-prev", "", T("prev"))}<span class="bento-hint">${esc(L({ en: "Scroll sideways · click to open", pt: "Role para o lado · clique para abrir" }))}</span>${arw("next", "bento-next", "", T("nextItem"))}</div>
-      <dialog class="logo-view piece-view" aria-label="${esc(L(p.title))}">
+      ${arw("prev", "bento-side bento-prev", T("prev"))}${arw("next", "bento-side bento-next", T("nextItem"))}</div>
+      <div class="bento-nav mono"><span class="bento-hint">${esc(L({ en: "← Scroll sideways · click a piece to open it full screen →", pt: "← Role para o lado · clique numa peça para abrir em tela cheia →" }))}</span><span class="bento-pos"></span></div>
+      <dialog class="logo-view piece-view ag-view" aria-label="${esc(L(p.title))}">
         <div class="lv-top mono"><span class="lv-count"></span>${arw("close", "lv-close", "", T("close"))}</div>
         <div class="lv-mark"></div>
         <div class="lv-info"><p class="mono lv-meta"></p><p class="lv-note"></p></div>
@@ -1180,6 +1181,9 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       cur = k;
       const l = all[k], list = shown();
       dlg.style.setProperty("--lb", l.bg || (isPieces ? "var(--bg)" : "var(--blue)")); dlg.style.setProperty("--li", l.ink || (isPieces ? "var(--fg)" : "#fff"));
+      // Agency pages: a wide piece with resolution to spare (1800px+) bleeds to the screen edges, whole (Felipe, Dec 23 2026)
+      const [aw, ah] = String(l.ar || "1").split("/").map(Number);
+      dlg.classList.toggle("bleed", wall.classList.contains("bento") && aw >= 1800 && aw / (ah || aw) >= 1.3);
       dlg.querySelector(".lv-mark").innerHTML = isPieces ? pieceArt(l, true) : l.color ? `<img src="${esc(l.color)}" alt="${esc(l.name)}">` : mark(l, true);
       dlg.querySelector(".lv-count").textContent = `${pad(list.indexOf(k) + 1)} / ${pad(list.length)}`;
       dlg.querySelector(".lv-meta").textContent = (isPieces ? [l.brand, l.year] : [l.year, L(l.tag)]).filter(Boolean).join(" — ");
@@ -1230,6 +1234,10 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
         if (atEnd) return; e.preventDefault(); bw.scrollLeft += e.deltaY;
       }, { passive: false });
       const by = d => bw.scrollBy({ left: d * bw.clientWidth * .8, behavior: reduced ? "auto" : "smooth" });
+      const pv = caseEl.querySelector(".bento-prev"), nx = caseEl.querySelector(".bento-next"), pos = caseEl.querySelector(".bento-pos");
+      const ends = () => { const max = bw.scrollWidth - bw.clientWidth; pv.classList.toggle("off", bw.scrollLeft <= 2); nx.classList.toggle("off", bw.scrollLeft >= max - 2);
+        if (pos) pos.textContent = max > 0 ? `${Math.round(bw.scrollLeft / max * 100)}%` : ""; };
+      bw.addEventListener("scroll", perFrame(ends), { passive: true }); ends(); new ResizeObserver(perFrame(ends)).observe(wall);
       caseEl.querySelector(".bento-prev")?.addEventListener("click", () => by(-1));
       caseEl.querySelector(".bento-next")?.addEventListener("click", () => by(1));
     }
