@@ -12,6 +12,13 @@ of their own (centred symbols like Globo, SCRV*, DISORD/AIR are fine); a cover f
 Cover picks: `V3IMG` (stills) and `V3COVER` (film + poster) in main.js. Felipe will regenerate cover films later.
 The previous live site (v1) is kept on branch `rascunho/v1-backup` (preview v1-backup-bellintani-work...). V4 draft unused.
 
+## Agency years + cover pattern (Felipe, Dec 23 2026: "aprovado", LIVE)
+
+- Home section "Agency years / Anos de agência" (#agencies, below Selected work): one row per agency (Wunderman, AgênciaClick Isobar, Euro RSCG 4D, Lew'Lara\TBWA), each a page `agency: true` with a VERTICAL bento that never crops (bentoLay() sizes tiles by the piece ratio) and a full-screen viewer that opens at max size (left third = previous, rest = next, Esc/✕). Euro RSCG 4D is the "laboratório" for layout tests. age.isobar work counts as AgênciaClick Isobar. Originals in project files advertising/pecas/<agency>/.
+- Cover pattern (home + every project): title block bottom left 96px from the bottom; small down arrow bottom centre 10px (`.v3-cue`, click scrolls past the cover); key guide (Esc, ← →) bottom right 30px (white, black on light covers); logo and menu on one line 16px from the top.
+- Home first screen: showreel only on landscape screens (white text); portrait phones get no video, a white page, black text, switching when the phone turns. BELLINTANI® = 40% of the width on landscape, full width on portrait; name→title gap = title→text gap.
+- Résumé lives in the top menu (no fixed box, no Let's talk corner, no "Copy email"); scrolling up brings back only the top bar.
+
 ## Gig Posters (Felipe, Dec 22 2026: "O Dirty Projectors vai virar um sub-item ... de um novo projeto que vai chamar Gig Posters")
 
 A brand page with cases (same system as Globo / Housecall Pro), in Dirty Projectors' old place in the work order (after XP Inc.).
