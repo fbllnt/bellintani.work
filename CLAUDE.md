@@ -5,7 +5,7 @@ Felipe pediu remover as disciplinas dos cases. Foram removidas também do Sobre 
 ## V3 is the live site (Felipe, Dec 22 2026: "a gente vai com essa V3 agora, ela é a definitiva")
 
 `<html class="v3">` + css/v3/v3.css + the `V3` consts in main.js (reference: fob.wearemotto.com). The home opens on a
-full-screen showreel (images/v3/showreel-N.*, ~2s shots, rename on every rebuild), the bento replaces the work list
+full-screen showreel (images/v3/showreel-N.* plus a 960px phone copy showreel-N-m.* picked by `<source media>`, ~1-1.5s shots, rename on every rebuild; a white first screen shows only when play() is refused, e.g. iPhone Low Power Mode), the bento replaces the work list
 (stills, loop only on mouse over, loops preloaded near the screen), every case opens on a full-screen cover with the title
 over it (crop allowed ONLY on this cover), fixed Résumé button bottom left. Covers and showreel shots carry NO text or logo
 of their own (centred symbols like Globo, SCRV*, DISORD/AIR are fine); a cover film's poster is its own first frame.
