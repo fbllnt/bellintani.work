@@ -196,11 +196,13 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     line(); addEventListener("resize", line); addEventListener("load", line); }
   $("mail-big").href = `mailto:${S.email}`;
   const linkedin = S.social.find(item => item.label === "LinkedIn");
+  // Footer links (Felipe, Dec 23 2026): no "Copy email" button anywhere (a click on the address opens the mail app), and
+  // every link turns over like the top menu (.swap).
+  const sw = (href, text, extra = "") => `<a class="swap" href="${esc(href)}"${extra}><span>${text}</span><span aria-hidden="true">${text}</span></a>`;
   const contacts = () => `<div class="contact-actions mono">
-    <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
-    ${navigator.clipboard?.writeText ? `<button type="button" data-copy-email aria-live="polite">${esc(T("copyEmail"))}</button>` : ""}
-    ${linkedin ? `<a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn ${diagonalArrow}</a>` : ""}
-    ${cvMine.map(c => cvLink(c, T("cvShort"))).join("")}
+    ${sw(`mailto:${S.email}`, esc(S.email))}
+    ${linkedin ? sw(linkedin.url, "LinkedIn ↗", ' target="_blank" rel="noopener"') : ""}
+    ${cvMine.map(c => sw(c.file, `${esc(T("cvShort"))} ↓`, ` download type="application/pdf"`)).join("")}
   </div>`;
   $("contact-links").innerHTML = contacts();
   // Let's talk as a waterfall of letters (Felipe, Dec 21 2026: "vamos fazer a animação usando cada letra como um bloco";
@@ -265,22 +267,6 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     document.fonts?.ready.then(remeasure);
     queue();
   })();
-  document.addEventListener("click", async event => {
-    const button = event.target.closest("[data-copy-email]");
-    if (!button) return;
-    try {
-      await navigator.clipboard.writeText(S.email);
-      button.textContent = T("copied");
-      setTimeout(() => { button.textContent = T("copyEmail"); }, 2000);
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(button.previousElementSibling);
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      button.textContent = L({ en: "Copy manually", pt: "Copie manualmente" });
-    }
-  });
   const socialLinks = S.social.map(s => `<a class="swap" href="${esc(s.url)}" target="_blank" rel="noopener"><span>${esc(s.label)}</span><span aria-hidden="true">${esc(s.label)}</span></a>`).join("");
   $("social-corner").innerHTML = socialLinks;
   $("services-list").innerHTML = L(S.services).map((s, i) => `<li><span>/ ${esc(s)}</span><span>${String(i + 1).padStart(2, "0")}</span></li>`).join("");
@@ -2790,7 +2776,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       return { x: r.left, y: r.bottom - r.height * f, w: r.width, h: r.height * f, done: f === 1 };
     };
     // The black About (Felipe, Oct 29 2026) + contact (Oct 29 2026 audit) at the end of the home; null while a project is open
-    const aboutEl = $("about"), contactEl = $("contact");
+    const aboutEl = $("about"), contactEl = $("contact"), bandEl = $("case-band");
     const dark = () => {
       if (!aboutEl.offsetParent) return null;
       const t = aboutEl.getBoundingClientRect().top;
@@ -2809,7 +2795,10 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const floods = tiles.map(flood), hf = floods[tiles.indexOf(hover)];
       tiles = tiles.filter((t, i) => t === hover || floods[i]);
       const zones = onBlue ? [{ x: 0, y: 0, w: innerWidth, h: innerHeight, done: true }] : [...floods.filter(Boolean), dark()].filter(Boolean);
-      ball.classList.toggle("white", zones.some(z => ptr.x >= z.x && ptr.x <= z.x + z.w && ptr.y >= z.y && ptr.y <= z.y + z.h));
+      // Over the light header band that slides down while reading the black About, the ball turns back to black
+      // (Felipe, Dec 23 2026: "quando ela vai para cima do menu, ela continua branca. Ela precisa ficar preta")
+      const cb = bandEl && bandEl.getBoundingClientRect(), onBand = cb && cb.bottom > 0 && ptr.y <= cb.bottom && !darkBg(bandEl);
+      ball.classList.toggle("white", !onBand && zones.some(z => ptr.x >= z.x && ptr.x <= z.x + z.w && ptr.y >= z.y && ptr.y <= z.y + z.h));
       ctx.strokeStyle = tag.style.background = icoSvg.style.color = getComputedStyle(ball).color;
       ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y);
       chain.forEach(p => ctx.lineTo(p.x, p.y));
