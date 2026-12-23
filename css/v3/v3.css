@@ -186,3 +186,7 @@ body:not(.v3-on-reel) .v3-keys,body.in-case .v3-keys,html.list-lock .v3-keys,bod
    One tiled noise tile, multiplied over the film; static (Felipe: moving grain looked like shaking). */
 .v3 .v3-grain{position:absolute;inset:0;background:url(../../images/v3/grain.png) repeat;background-size:256px;mix-blend-mode:multiply;opacity:.25;pointer-events:none}
 .v3.v3-noreel .v3-grain{display:none}
+/* Name in the top-left corner a bit bigger than the menu (Felipe, Dec 23 2026: "meu nome ficou meio pequeno") */
+.v3 .corners .c-tl{font-size:clamp(18px,1.5vw,22px);line-height:1;top:calc(16px + env(safe-area-inset-top,0px))}
+@media(max-width:760px){.v3 .corners .c-tl{font-size:15px}}
+@media(max-width:390px){.v3 .corners .c-tl{font-size:14px}}
