@@ -535,7 +535,7 @@ main,.case{background:var(--bg);position:relative;z-index:3}
 /* ---------- About ---------- */
 /* Same system as the project chapters: a 1px rule in the ink colour opens each block, label and count in cols 1–4,
    the list in cols 5–12 with hairlines between items. Everything left-aligned. */
-.ab-intro{font:500 clamp(24px,3vw,46px)/1.12 var(--sans);letter-spacing:-.035em;max-width:30ch;margin:clamp(28px,4vw,56px) 0 clamp(64px,10vw,140px);text-wrap:pretty}
+.ab-intro{white-space:pre-line;font:500 clamp(24px,3vw,46px)/1.12 var(--sans);letter-spacing:-.035em;max-width:30ch;margin:clamp(28px,4vw,56px) 0 clamp(64px,10vw,140px);text-wrap:pretty}
 .ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px var(--gap);border-top:var(--rule-w) solid var(--fg);padding-top:16px;margin-bottom:clamp(48px,7vw,104px)}
 .ab-k{grid-column:1 / 5;margin:0;display:flex;gap:8px;align-items:baseline;font-weight:300}
 .ab-k .placeholder{color:var(--mute)}

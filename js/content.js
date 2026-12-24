@@ -53,8 +53,8 @@ window.SITE = {
   // value; `flow: true` runs single values as one line of text. `placeholder: true` marks unfinished blocks.
   about: {
     intro: {
-      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Senior Art Director & Brand Designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Recently I designed B2B Tech/SaaS campaigns, and I build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
-      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Diretor de Arte Sênior, Designer de Marca e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Recentemente desenhei campanhas B2B de Tech/SaaS, e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
+      en: "I’m a senior art director, brand designer and Adobe Insider. I’ve helped rebrand Globo, Brazil’s largest broadcaster, led the rebranding of nine JBS companies and directed AI-assisted production for a US software company. For 20+ years I’ve built brand identities and campaigns across Latin America, Europe and North America.\n\nI’m also a dad, a music obsessive and an amateur photographer, with a hyperfocused ADHD brain.",
+      pt: "Sou diretor de arte sênior, designer de marca e Adobe Insider. Participei do rebranding da Globo, liderei o de nove empresas da JBS e dirigi produção com apoio de IA para uma empresa de software dos EUA. Há mais de 20 anos crio identidades de marca e campanhas na América Latina, na Europa e na América do Norte.\n\nTambém sou pai, viciado em música e fotógrafo amador, com um cérebro hiperfocado (valeu, TDAH).",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -64,8 +64,8 @@ window.SITE = {
         { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
         { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
         { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
-        { role: "Head of Art", name: "BETC Havas (EuroRSCG 4D)", years: "2011 — 2012" },
-        { role: "Interactive Art Director", name: "AgênciaClick", years: "2009 — 2010" },
+        { role: "Head of Art", name: { en: "Euro RSCG 4D (now BETC Havas)", pt: "Euro RSCG 4D (hoje BETC Havas)" }, years: "2011 — 2012" },
+        { role: "Interactive Art Director", name: "AgênciaClick Isobar", years: "2009 — 2010" },
         { role: "Interactive Art Director", name: "Wunderman Thompson", years: "2007 — 2009" },
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
@@ -2283,7 +2283,7 @@ window.SITE = {
     // `agency: true` keeps a page off the work list and the bento; the home lists them in #agencies (main.js).
     // DRAFT on rascunho/agencias: nothing here goes live without Felipe's "aprovado".
     {
-      title: "Wunderman",
+      title: "Wunderman Thompson",
       slug: "wunderman",
       agency: true,
       hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
@@ -2292,8 +2292,8 @@ window.SITE = {
       client: "Nokia, Natura, Diageo, Land Rover, TAM, Colgate, Telefônica, Getty Images",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
       summary: {
-        en: "Interactive Art Director at Wunderman, São Paulo, from the Latin American hub that brought global campaigns to the region. Nokia was the main account, with Nokia Trends 2008 among its projects; Natura, Land Rover and Diageo too.",
-        pt: "Diretor de arte interativo na Wunderman, em São Paulo, no hub latino-americano que trazia as campanhas globais para a região. A Nokia era a conta principal, com o Nokia Trends 2008 entre os projetos; também Natura, Land Rover e Diageo.",
+        en: "Interactive Art Director at Wunderman Thompson, São Paulo, from the Latin American hub that brought global campaigns to the region. Nokia was the main account, with Nokia Trends 2008 among its projects; Natura, Land Rover and Diageo too.",
+        pt: "Diretor de arte interativo na Wunderman Thompson, em São Paulo, no hub latino-americano que trazia as campanhas globais para a região. A Nokia era a conta principal, com o Nokia Trends 2008 entre os projetos; também Natura, Land Rover e Diageo.",
       },
       hue: [230, 90, 55],
       layout: "concepts",
