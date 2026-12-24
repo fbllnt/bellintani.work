@@ -36,7 +36,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   // English first, always (Felipe, Nov 16 2026): the country and the browser language no longer pick PT; only the visitor's own EN / PT choice is kept
   let lang = read("lang");
   if (!LANGS[lang]) lang = "en";
-  const homeTitle = `Felipe Bellintani — ${lang === "pt" ? "Designer de marca e visual sênior" : "Senior Brand & Visual Designer"}`;
+  const homeTitle = `Felipe Bellintani — ${lang === "pt" ? "Diretor de Arte Sênior e Designer de Marca" : "Senior Art Director & Brand Designer"}`;
   const L = v => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "pt" in v)) ? (v[lang] ?? v.en) : v;
   // Phone-sized copies (tools/make-sizes.py → js/sizes.js): srcset + sizes for an image that has one, "" otherwise.
   // sizes="100vw", never "auto": Chrome gives a sizes=auto image `contain: size` at 300x150 unless its height is set,

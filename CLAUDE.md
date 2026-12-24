@@ -123,6 +123,11 @@ The About (black) has a rule above every block and above the end line, all in a 
 - EN/PT switch: crossfade (cross-document view transition, only for that switch) and the scroll comes back at once.
 - Scroll handlers run once per frame (`perFrame`); `collectRules` reads all borders before writing.
 
+## Title (Felipe, Dec 24 2026: Senior Art Director & Brand Designer, "esse vira meu título/role")
+
+One title everywhere: site (home, About, page title, previews), CVs, Selected Work, LinkedIn. PT = "Diretor de Arte Sênior e
+Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (e.g. Senior Visual Designer at Housecall Pro) stay as they were.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by

@@ -17,8 +17,8 @@ window.SITE = {
   ],
   workPdf: { file: "cv/Felipe_Bellintani_Selected_Work.pdf", label: { en: "Selected work", pt: "Trabalhos selecionados" } },
   tagline: {
-    en: "Senior Art Director & Multidisciplinary Designer", // Felipe, Dec 24 2026 (was "Senior Brand & Visual Designer")
-    pt: "Diretor de Arte Sênior e Designer Multidisciplinar",
+    en: "Senior Art Director & Brand Designer", // Felipe, Dec 24 2026: one title everywhere
+    pt: "Diretor de Arte Sênior e Designer de Marca",
   },
   subline: {
     en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
@@ -53,8 +53,8 @@ window.SITE = {
   // value; `flow: true` runs single values as one line of text. `placeholder: true` marks unfinished blocks.
   about: {
     intro: {
-      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Senior Brand & Visual Designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Recently I designed B2B Tech/SaaS campaigns, and I build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
-      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Brand & Visual Designer Sênior e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Recentemente desenhei campanhas B2B de Tech/SaaS, e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
+      en: "I’m a dad, music obsessive and amateur photographer with a hyperfocused ADHD brain. I build brands, design systems and creative operations that scale. Senior Art Director & Brand Designer and Adobe Insider, with over 20 years leading branding, design and creative work across Latin America, Europe and North America. Recently I designed B2B Tech/SaaS campaigns, and I build AI-powered workflows with Claude, Flora and Higgsfield to speed up ideation and production.",
+      pt: "Sou pai, viciado em música, fotógrafo amador e criativo hiperfocado (valeu, TDAH). Crio marcas, sistemas de design e operações criativas que crescem junto com a empresa. Diretor de Arte Sênior, Designer de Marca e Adobe Insider, há mais de 20 anos lidero branding, design e criação na América Latina, na Europa e na América do Norte. Recentemente desenhei campanhas B2B de Tech/SaaS, e monto workflows com IA usando Claude, Flora e Higgsfield pra acelerar a ideação e a produção.",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -118,7 +118,7 @@ window.SITE = {
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       agenciesTitle: "Agency years", agenciesLead: "2007 — 2014 · the advertising years, agency by agency", selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
       cvDownload: "Download résumé · PDF", cvShort: "Résumé", keyEsc: "Back, from anywhere", keyArrows: "Previous / next project", workPdfShort: "Selected work · PDF",
-      description: "Felipe Bellintani — Senior Brand & Visual Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
+      description: "Felipe Bellintani — Senior Art Director & Brand Designer. Over 20 years in brand identity, campaigns and art direction. Selected work for Globo and Housecall Pro.",
     },
     pt: {
       homeNav: "Início", work: "Trabalhos", backHome: "← Início", services: "Serviços", letsTalk: "Vamos conversar",
@@ -134,7 +134,7 @@ window.SITE = {
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       agenciesTitle: "Anos de agência", agenciesLead: "2007 — 2014 · a fase da publicidade, agência por agência", selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
       cvDownload: "Baixar currículo · PDF", cvShort: "Currículo", keyEsc: "Volta, de qualquer lugar", keyArrows: "Projeto anterior / próximo", workPdfShort: "Trabalhos selecionados · PDF",
-      description: "Felipe Bellintani — Designer de marca e visual sênior. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
+      description: "Felipe Bellintani — Diretor de Arte Sênior e Designer de Marca. Mais de 20 anos em identidade visual, campanhas e direção de arte. Projetos para Globo e Housecall Pro.",
     },
   },
 
