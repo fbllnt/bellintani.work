@@ -149,7 +149,7 @@ html.list-lock /* Home intro is all caps: Housecall Pro follows it there (Felipe
 .ag-cols{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
   grid-template-rows:repeat(3,auto) 1fr;column-gap:var(--gap);row-gap:0;align-items:start}
 .ag-cols li{display:grid;grid-template-columns:minmax(0,1fr);grid-row:1 / -1;grid-template-rows:subgrid;min-width:0;align-self:stretch}
-.ag-card{display:grid;grid-template-columns:minmax(0,1fr);grid-row:1 / -1;grid-template-rows:subgrid;align-content:start;padding-top:12px;border-top:var(--rule-w,1px) solid var(--fg);color:inherit;text-decoration:none}
+.ag-card{display:grid;grid-template-columns:minmax(0,1fr);grid-row:1 / -1;grid-template-rows:subgrid;align-content:start;padding:12px 0 calc(12px + clamp(5px,.5vw,11px));border-block:var(--rule-w,1px) solid var(--fg);color:inherit;text-decoration:none}
 .ag-card > *{grid-area:auto}
 .ag-card .ag-name{font-size:clamp(26px,2.5vw,56px);line-height:1.02;overflow-wrap:break-word}
 .ag-ficha{display:grid;gap:4px;align-content:start;margin-top:14px;font-size:clamp(12px,.9vw,15px);line-height:1.45;text-transform:uppercase}
