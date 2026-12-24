@@ -61,7 +61,7 @@ window.SITE = {
         { role: "Senior Visual Designer", name: "Housecall Pro", years: { en: "Apr 2026 — Dec 2026", pt: "abr 2026 — dez 2026" } },
         { role: "Branding, Art Direction & Graphic Design", name: "Haute Rift", years: "2018 — 2025" },
         { role: "Senior Brand Designer", name: "JBS", years: "2021 — 2023" },
-        { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
+        { role: { en: "Senior Art Director · Freelance", pt: "Senior Art Director · Freelance" }, name: "VML", years: "2020 — 2022" },
         { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
         { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
         { role: "Head of Art", name: { en: "Euro RSCG 4D (now BETC Havas)", pt: "Euro RSCG 4D (hoje BETC Havas)" }, years: "2011 — 2012" },
