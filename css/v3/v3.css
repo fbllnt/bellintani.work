@@ -197,17 +197,8 @@ body:not(.in-case):not(.v3-on-reel) .v3-keys,body.in-case:not(.v3-on-hero) .v3-k
 .v3 .stage .name{margin-bottom:calc(var(--hg) * -1 + clamp(4px,.5vw,8px))}
 .v3 .stage .head .explore{margin-top:0}
 
-/* Portrait screens (phone upright): no showreel, white page, black type, from the first paint (Felipe, Dec 23 2026: "sem vídeo é só para celular em pé") */
-@media (orientation:portrait){
-.v3 .stage{background:var(--bg,#fff)}
-.v3 .stage::after,.v3 .v3-reel{display:none}
-.v3 .stage .name,.v3 .stage .name .reg,.v3 .stage .tag,.v3 .stage .tag a,.v3 .stage .tag b,.v3 .stage .cue{color:var(--fg,#000)}
-.v3 .stage .cue svg{stroke:var(--fg,#000)}
-.v3 body.v3-on-reel:not(.in-case) .corners{mix-blend-mode:difference}
-.v3 body.v3-on-reel:not(.in-case) .corners > :not(.c-bl),.v3 body.v3-on-reel:not(.in-case) .corners a,.v3 body.v3-on-reel:not(.in-case) .corners button{color:inherit}
-.v3 body.v3-on-reel:not(.in-case) .corners .langs{border-color:currentColor}
-.v3 .v3-grain{display:none}
-}
+/* Upright screens: the text block sits mid-screen, so the veil deepens earlier; text sizes stay as they were (Felipe, Dec 24 2026) */
+@media (orientation:portrait){.v3:not(.v3-noreel) .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.12) 24%,rgba(0,0,0,.2) 42%,rgba(0,0,0,.58) 64%,rgba(0,0,0,.8) 100%)}}
 /* Case covers: the key guide in the cover's own ink (white, black on light films), not the blend that faded on grey covers */
 .v3 body.in-case.v3-on-hero .v3-keys{mix-blend-mode:normal;color:#fff}
 .v3 body.in-case.v3-on-hero:has(.ink-dark) .v3-keys{color:#000}
