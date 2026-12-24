@@ -436,11 +436,11 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const { rects, height } = bentoPack(1000, list.map(ratioOf), 24, 0, 24, 1000);
       return `<span class="ag-mosaic" style="aspect-ratio:1000/${height.toFixed(1)}">${list.map((pc, k) => { const r = rects[k];
         return `<img src="${esc(SMALL(pc.src))}" alt="${esc([pc.brand, L(pc.title)].filter(Boolean).join(" · "))}" loading="lazy" decoding="async" style="left:${(r.x / 10).toFixed(3)}%;top:${(r.y / height * 100).toFixed(3)}%;width:${(r.w / 10).toFixed(3)}%;height:${(r.h / height * 100).toFixed(3)}%">`; }).join("")}</span>`; };
+    // Column head: name, a short technical sheet (role, years · city, pieces) and one short paragraph (Felipe, Dec 24 2026)
     agCols.innerHTML = AGENCIES.map(p => `<li><a class="ag-card" href="${href(p)}">
-      <span class="ag-top mono"><span>${known(p.year)}</span><span class="ag-n">${art(p).length ? `${count(p)} ${diagonalArrow}` : ""}</span></span>
       <span class="ag-name">${esc(L(p.title)).replace("\\", "\\<wbr>").replace(/(\w)-(\w)/g, "$1\u2011$2")}</span>
-      <span class="ag-role mono">${known(L(p.role))}</span>
-      <span class="ag-text mono">${art(p).length ? esc(L(p.summary)) : ""}</span>
+      <span class="ag-ficha mono">${art(p).length ? `<span>${known(L(p.role))}</span><span>${known(p.year)} · São Paulo</span><span class="ag-n">${count(p)} ${diagonalArrow}</span>` : ""}</span>
+      <span class="ag-text mono">${p.short ? esc(L(p.short)) : ""}</span>
       ${mosaic(p)}
     </a></li>`).join("");
     agBox.innerHTML = AGENCIES.map(p => `<li><a class="ag-row" href="${href(p)}">
@@ -2725,6 +2725,37 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       .catch(() => {})
       .finally(() => { layer.remove(); growing = false; grown = false; });
   };
+  const zoomColumn = (card, i) => {
+    if (growing) return;
+    growing = true;
+    const p = S.projects[i], r = card.getBoundingClientRect(), top = Math.max(r.top, 0);
+    const layer = document.createElement("div"), copy = card.cloneNode(true);
+    layer.className = "ag-zoom";
+    copy.querySelectorAll("img").forEach(img => img.loading = "eager");
+    Object.assign(copy.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px",
+      transformOrigin: `0 ${top - r.top}px` });
+    layer.append(copy);
+    document.body.append(layer);
+    layer.animate([{ backgroundColor: "rgba(255,255,255,0)" }, { backgroundColor: "#fff" }], { duration: 350, easing: "ease-out", fill: "forwards" });
+    copy.animate([{ transform: "none" }, { transform: `translate(${-r.left}px, ${-top}px) scale(${innerWidth / r.width})` }],
+      { duration: 700, easing: "cubic-bezier(.87,0,.13,1)", fill: "forwards" }).finished
+      .then(() => {
+        grown = true;
+        navigate(href(p));
+        return layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 40, easing: "ease-out", fill: "forwards" }).finished;
+      })
+      .catch(() => {})
+      .finally(() => { layer.remove(); growing = false; grown = false; });
+  };
+  $("agencies-cols")?.addEventListener("click", e => {
+    if (!fxOn || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const card = e.target.closest(".ag-card");
+    if (!card) return;
+    const i = S.projects.findIndex(p => card.getAttribute("href") === href(p));
+    if (i < 0) return;
+    e.preventDefault();
+    zoomColumn(card, i);
+  });
   works.addEventListener("click", e => {
     if (!fxOn || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     const a = e.target.closest(".index a"), card = !a && e.target.closest(".grid .card");

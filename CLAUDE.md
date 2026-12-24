@@ -145,6 +145,12 @@ Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (
 - Agency name is "Wunderman Thompson" everywhere (site, CVs, LinkedIn), never "Wunderman (now VML)".
 - Every general tools list carries Figma and Claude Code beside Adobe CC and FLORA. Project fact sheets keep only the tools really used there.
 
+## Agency years as columns (Felipe, Dec 24 2026; DRAFT on rascunho/agency-years, section still hidden on the live site)
+
+Main view = one column per agency, side by side: name, short sheet (role, years · city, pieces), one short paragraph
+(`short` in content.js) and every piece whole in a mosaic. Click = the column zooms to the whole screen, then the agency
+page. "List" shows the rows. No header/footer bits inside the columns. Don't publish until Felipe says so.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by

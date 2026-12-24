@@ -61,7 +61,7 @@ window.SITE = {
         { role: "Senior Visual Designer", name: "Housecall Pro", years: { en: "Apr 2026 — Dec 2026", pt: "abr 2026 — dez 2026" } },
         { role: "Branding, Art Direction & Graphic Design", name: "Haute Rift", years: "2018 — 2025" },
         { role: "Senior Brand Designer", name: "JBS", years: "2021 — 2023" },
-        { role: "Senior Art Director", name: "VML", years: "2020 — 2022" },
+        { role: { en: "Senior Art Director · Freelance", pt: "Senior Art Director · Freelance" }, name: "VML", years: "2020 — 2022" },
         { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
         { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
         { role: "Head of Art", name: { en: "Euro RSCG 4D (now BETC Havas)", pt: "Euro RSCG 4D (hoje BETC Havas)" }, years: "2011 — 2012" },
@@ -2291,6 +2291,7 @@ window.SITE = {
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
       client: "Nokia, Natura, Diageo, Land Rover, TAM, Colgate, Telefônica, Getty Images",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
+      short: { en: "At the Latin American hub that brought global campaigns to the region. Nokia was the main account, with Natura, Land Rover and Diageo.", pt: "No hub latino-americano que trazia as campanhas globais para a região. A Nokia era a conta principal, com Natura, Land Rover e Diageo." },
       summary: {
         en: "Interactive Art Director at Wunderman Thompson, São Paulo, from the Latin American hub that brought global campaigns to the region. Nokia was the main account, with Nokia Trends 2008 among its projects; Natura, Land Rover and Diageo too.",
         pt: "Diretor de arte interativo na Wunderman Thompson, em São Paulo, no hub latino-americano que trazia as campanhas globais para a região. A Nokia era a conta principal, com o Nokia Trends 2008 entre os projetos; também Natura, Land Rover e Diageo.",
@@ -2315,6 +2316,7 @@ window.SITE = {
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
       client: "Philips, Walita, Adidas, Bradesco, TIM, FIAT",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
+      short: { en: "Philips, TIM and FIAT. For Philips TVs, the Ambilight Channel, where the film's colours spill past the screen.", pt: "Philips, TIM e FIAT. Para as TVs Philips, o Ambilight Channel, em que as cores do filme transbordam da tela." },
       summary: {
         en: "Interactive Art Director at AgênciaClick (Isobar), São Paulo, on Philips, TIM and FIAT. For Philips TVs, the Ambilight Channel: a player where you pick the TV model and the film's colours spill past the screen, as Ambilight does.",
         pt: "Diretor de arte interativo na AgênciaClick (Isobar), em São Paulo, para Philips, TIM e FIAT. Para as TVs Philips, o Ambilight Channel: um player em que você escolhe o modelo da TV e as cores do filme transbordam da tela, como faz o Ambilight.",
@@ -2337,6 +2339,7 @@ window.SITE = {
       role: { en: "Head of Art", pt: "Head de Arte" },
       client: "Reckitt Benckiser, Hershey's, Telecine, Nova Schin, Pizza Hut, Chivas, Kraft Foods, Nutella, KLM, MSC Cruzeiros, Sanofi, Valor Econômico, Paris Filmes",
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
+      short: { en: "I led a digital team of eight. Reckitt Benckiser was the main account, with Hershey's, Telecine and KLM.", pt: "Liderei um time digital de oito pessoas. A Reckitt Benckiser era a conta principal, com Hershey's, Telecine e KLM." },
       summary: {
         en: "Head of Art at Euro RSCG 4D (today BETC Havas), São Paulo. I led a digital team of eight and bridged it with the film and print team. Reckitt Benckiser was the main account (Veja, SBP, Vanish, Air Wick), with Hershey's, Telecine, KLM, Belvita and Nutella.",
         pt: "Head de arte na Euro RSCG 4D (hoje BETC Havas), em São Paulo. Liderei um time digital de oito pessoas e fiz a ponte com o time de filme e impresso. A Reckitt Benckiser era a conta principal (Veja, SBP, Vanish, Air Wick), com Hershey's, Telecine, KLM, Belvita e Nutella.",
@@ -2374,6 +2377,7 @@ window.SITE = {
       role: { en: "Senior Art Director", pt: "Diretor de Arte Sênior" },
       client: "Gatorade, Nissan, Adidas, Lew'Lara\\TBWA",
       scope: { en: "Advertising", pt: "Publicidade" },
+      short: { en: "Gatorade's Fueled by Fans with Corinthians, the Nissan New March launch, Adidas and the agency's own brand.", pt: "O Fueled by Fans do Gatorade com o Corinthians, o lançamento do Nissan New March, Adidas e a marca da própria agência." },
       summary: {
         en: "Senior Art Director at Lew'Lara\\TBWA, São Paulo, on Gatorade, Nissan and Adidas (Adidas 60 has its own page): Gatorade's Fueled by Fans with Corinthians, the Nissan New March launch. Also the agency's own brand: its site and the Camarote Lew'Lara identity.",
         pt: "Diretor de arte sênior na Lew'Lara\\TBWA, em São Paulo, para Gatorade, Nissan e Adidas (o Adidas 60 tem página própria): o Fueled by Fans do Gatorade com o Corinthians, o lançamento do Nissan New March. Também a marca da própria agência: o site e a identidade do Camarote Lew'Lara.",
