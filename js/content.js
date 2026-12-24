@@ -848,7 +848,7 @@ window.SITE = {
       // Night-navy page from the campaign blue, cream type, the countdown orange as accent
       theme: { bg: "#0b1a33", fg: "#f3efe6", mute: "#9aa6b8", line: "#22345a", panel: "#10223f", accent: "#f7a823" },
       // Tools in use order; a leading * marks an AI tool
-      tools: ["Adobe CC", "*Flora.AI", "*Claude Code"],
+      tools: ["Adobe CC", "Figma", "*Flora.AI", "*Claude Code"], // Figma: Felipe, Dec 24 2026
       // A brand case (Felipe, Nov 13 2026): the page is about what Felipe did for Housecall Pro; its campaigns open
       // inside it from the list of `cases`. Cover = the brand line "Everything to run and grow your business".
       // The orange cover stays still; a click on it plays the stop motion (Felipe, Nov 13 2026). The film also sits small in chapter 01.
