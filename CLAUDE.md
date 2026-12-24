@@ -139,6 +139,12 @@ The About (black) has a rule above every block and above the end line, all in a 
 One title everywhere: site (home, About, page title, previews), CVs, Selected Work, LinkedIn. PT = "Diretor de Arte Sênior e
 Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (e.g. Senior Visual Designer at Housecall Pro) stay as they were.
 
+## About text, agency names and tools (Felipe, Dec 24 2026, "aprovado")
+
+- The About opens with the work and closes with the personal side (dad, music, photography, ADHD); same story as LinkedIn and the CVs.
+- Agency name is "Wunderman Thompson" everywhere (site, CVs, LinkedIn), never "Wunderman (now VML)".
+- Every general tools list carries Figma and Claude Code beside Adobe CC and FLORA. Project fact sheets keep only the tools really used there.
+
 # Bellintani portfolio — working rules
 
 Static site (HTML/CSS/JS, no build). `main` on GitHub (fbllnt/bellintani.work) is deployed automatically by
