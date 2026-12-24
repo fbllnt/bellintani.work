@@ -65,6 +65,17 @@ Open door (Felipe, Dec 20 2026): bellintani.work/2027_ lets anyone in without th
 `bw_pass` and redirects to the site; /2027_/p/<slug>/ lands on that project). bellintani.work itself still asks for
 the password. `DOOR` in worker/index.js; tested in tools/check-worker.mjs.
 
+## SEO (Felipe, Dec 24 2026: "faça tb um trabalho de SEO completo no site")
+
+- tools/build-pages.mjs writes, for the home (into index.html between `<!--ssr-->` markers, committed) and every /p/ page,
+  a block a crawler without JavaScript can read (heading, story, facts, chapters, cases, links to every project); an inline
+  script removes it at once, so visitors never see it. Rebuild after content changes (`node tools/build-pages.mjs`).
+- Titles: home "Felipe Bellintani — Senior Art Director & Brand Designer"; projects "Title · first two scope parts — Felipe
+  Bellintani" (`titleOf` in build-pages = `pageTitle` in main.js; keep both the same). Descriptions in content.js `description`.
+- JSON-LD: Person + WebSite + ProfilePage on the home; CreativeWork (+ cases as hasPart) + BreadcrumbList per project.
+- sitemap.xml with lastmod and each page's images; robots.txt allows all, blocks /__. Link preview card images/og-2612.jpg.
+- Old case addresses (/p/<case>/) are noindex redirect stubs whose canonical is the brand page.
+
 ## Visits (Felipe, Dec 20 2026: "sim" to visit analytics; match visits to the jobs he applies to)
 
 The Worker logs every page it serves to the D1 database `bellintani-visitas` (id 1114310d-69b7-4790-8a97-390cc0a79fad,

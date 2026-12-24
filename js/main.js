@@ -63,21 +63,27 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     if (!el) { el = document.createElement("meta"); el.setAttribute("property", property); document.head.append(el); }
     el.content = content;
   };
+  // Search-result title (same rule as titleOf() in tools/build-pages.mjs): "Globo · Branding, On air — Felipe Bellintani"
+  const pageTitle = (p, c) => {
+    const t = L(p.title), sc = String(L(p.scope) || "").split("//").map(x => x.trim()).filter(x => x && x.toLowerCase() !== t.toLowerCase())
+      .slice(0, 2).map((x, k) => k ? x : x.replace(/^.*·\s*/, "")).join(", ");
+    return `${c ? `${L(c.title)} · ` : ""}${t}${sc && !c ? ` · ${sc}` : ""} — Felipe Bellintani`;
+  };
   const syncPageMeta = p => {
     const url = SITE_URL + (p ? href(p) : "/");
-    document.title = p ? `${L(p.title)} — ${S.name}` : homeTitle;
+    document.title = p ? pageTitle(p) : homeTitle;
     setDesc(p ? clip(`${L(p.title)}${p.year ? ` (${p.year})` : ""}. ${L(p.summary) || L(p.scope) || ""}`.trim()) : T("description"));
     document.querySelector('link[rel="canonical"]').href = url;
     setMeta("og:url", url); setMeta("og:type", p ? "article" : "website");
     setMeta("og:title", document.title); setMeta("og:description", metaDesc.content);
     setMeta("og:locale", LANGS[lang].replace("-", "_"));
-    setMeta("og:image", `${SITE_URL}/${p?.image || "images/og-2611.jpg"}`);
+    setMeta("og:image", `${SITE_URL}/${p?.image || "images/og-2612.jpg"}`);
     setMeta("og:image:alt", p ? L(p.title) : S.name);
     let schema = document.getElementById("project-schema");
     if (!p) schema?.remove();
     else {
       if (!schema) { schema = document.createElement("script"); schema.id = "project-schema"; schema.type = "application/ld+json"; document.head.append(schema); }
-      schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CreativeWork", "@id": `${url}#work`, name: L(p.title), url, description: L(p.summary) || L(p.scope), image: `${SITE_URL}/${p.image || "images/og-2611.jpg"}`, author: { "@type": "Person", "@id": `${SITE_URL}/#felipe`, name: "Felipe Bellintani" }, isPartOf: { "@id": `${SITE_URL}/#site` } });
+      schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CreativeWork", "@id": `${url}#work`, name: L(p.title), url, description: L(p.summary) || L(p.scope), image: `${SITE_URL}/${p.image || "images/og-2612.jpg"}`, author: { "@type": "Person", "@id": `${SITE_URL}/#felipe`, name: "Felipe Bellintani" }, isPartOf: { "@id": `${SITE_URL}/#site` } });
     }
     document.querySelectorAll('meta[property="og:image:width"],meta[property="og:image:height"]').forEach(el => el.remove());
     if (!p) { setMeta("og:image:width", "1200"); setMeta("og:image:height", "630"); }
@@ -1880,7 +1886,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       dispatchEvent(new Event("resize"));
       // The tab title names the open case
       const c = li && p.cases.find(x => !x.soon && caseSlug(x) === li.dataset.slug);
-      document.title = `${c ? `${L(c.title)} · ` : ""}${L(p.title)} — ${S.name}`;
+      document.title = pageTitle(p, c);
       // A case with its own colours (Globo On's cream) takes the page over while it is open
       applyTheme((c && c.theme) || p.theme);
       if (li) { // (after the re-layout settles: rows above can change height on the resize)
