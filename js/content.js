@@ -188,7 +188,6 @@ window.SITE = {
           // The 2016 graphic system (was the "Globo" project until Nov 13 2026; just "Rebranding" inside the brand, Felipe Nov 15 2026)
           slug: "rebranding",
           title: { en: "Rebranding", pt: "Rebranding" },
-          fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
           // Each case keeps its own cover (Felipe, Nov 15 2026): the living gradient that was the Globo page's cover
           image: "images/globo/cover.jpg",
           heroAr: "2500/1562",
@@ -348,7 +347,6 @@ window.SITE = {
           // Globo On, 2015/2016 (own project Nov 11-13 2026); its cream theme takes over while it is open
           slug: "globo-on",
           title: "Globo On",
-          fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
           // Published Nov 13 2026 (Felipe: "pode subir").
           type: "branding",
           client: "Globo",
@@ -411,34 +409,7 @@ window.SITE = {
             { video: "images/globo-on/vinhetas/vinheta-3.mp4", webm: "images/globo-on/vinhetas/vinheta-3.webm", poster: "images/globo-on/vinhetas/vinheta-3-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 4 },
             { video: "images/globo-on/vinhetas/vinheta-6.mp4", webm: "images/globo-on/vinhetas/vinheta-6.webm", poster: "images/globo-on/vinhetas/vinheta-6-poster.jpg", ar: "16/9", offset: 1.5, col: 5, span: 4 },
             { video: "images/globo-on/vinhetas/vinheta-7.mp4", webm: "images/globo-on/vinhetas/vinheta-7.webm", poster: "images/globo-on/vinhetas/vinheta-7-poster.jpg", ar: "16/9", offset: 3, col: 9, span: 4, caption: { en: "É ficando ON que ficamos juntos · Ficar ON aproxima · nos cONecta com os sONhos", pt: "É ficando ON que ficamos juntos · Ficar ON aproxima · nos cONecta com os sONhos" } },
-            { chapter: { en: "07 · 3D signature", pt: "07 · Assinatura 3D" }, kicker: { en: "End of every vignette", pt: "Fim de cada vinheta" },
-              head: { en: "The mark in *three dimensions.*", pt: "A marca em *três dimensões.*" },
-              text: { en: "To close vignettes and promos, the seal gets volume: extruded in cream, over the gradient. FIQUE ON became an object too, in white letters.", pt: "Para fechar vinhetas e chamadas, o selo ganha volume: extrudado em creme, sobre o degradê. O FIQUE ON também virou objeto, em letras brancas." } },
-            { src: "images/globo-on/onair/fique-on-03.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "FIQUE ON, the signature in 3D", pt: "FIQUE ON, a assinatura em 3D" } },
-            { src: "images/globo-on/onair/fique-on-05.jpg", ar: "16/9", col: 1, span: 4 },
-            { src: "images/globo-on/onair/fique-on-04.jpg", ar: "16/9", col: 5, span: 4 },
-            { src: "images/globo-on/onair/fique-on-06.jpg", ar: "16/9", col: 9, span: 4, caption: { en: "One card per color", pt: "Uma cartela por cor" } },
-            { src: "images/globo-on/fique-on-3d-1.jpg", ar: "16/9", col: 1, span: 6 },
-            { src: "images/globo-on/fique-on-3d-2.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "White on white — the object before the color", pt: "Branco sobre branco — o objeto antes da cor" } },
-            { grid: "fluxo", fullWidthIntro: true, chapter: { en: "08 · On air", pt: "08 · No ar" }, kicker: { en: "On air 2016", pt: "On air 2016" },
-              head: { en: "From *You're watching* to *Today.*", pt: "Do *Você está assistindo* ao *Hoje.*" },
-              text: { en: "The system on screen: schedule cards with the photo cut by an arc, Luanda and Maputo times side by side, and a FIQUE ON card closing each vignette.", pt: "O sistema na tela: os cards de programação com a foto recortada por um arco, os horários de Luanda e Maputo lado a lado e uma cartela FIQUE ON fechando cada vinheta." } },
-            { video: "images/globo-on/onair/assistindo-rosa.mp4", webm: "images/globo-on/onair/assistindo-rosa.webm", poster: "images/globo-on/onair/assistindo-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "You're watching", pt: "Você está assistindo" } },
-            { video: "images/globo-on/onair/assistindo-azul-escuro.mp4", webm: "images/globo-on/onair/assistindo-azul-escuro.webm", poster: "images/globo-on/onair/assistindo-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
-            { video: "images/globo-on/onair/assistindo-laranja.mp4", webm: "images/globo-on/onair/assistindo-laranja.webm", poster: "images/globo-on/onair/assistindo-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
-            { video: "images/globo-on/onair/assistindo-azul.mp4", webm: "images/globo-on/onair/assistindo-azul.webm", poster: "images/globo-on/onair/assistindo-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
-            { video: "images/globo-on/onair/assistindo-bege.mp4", webm: "images/globo-on/onair/assistindo-bege.webm", poster: "images/globo-on/onair/assistindo-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "You're watching — the same card in other colors", pt: "Você está assistindo — o mesmo card em outras cores" } },
-            { video: "images/globo-on/onair/dia-azul-escuro.mp4", webm: "images/globo-on/onair/dia-azul-escuro.webm", poster: "images/globo-on/onair/dia-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "Show of the day — the photo inside the circle, Luanda and Maputo times, and the seal closing it", pt: "Programa do dia — a foto dentro do círculo, os horários de Luanda e Maputo e o selo fechando" } },
-            { video: "images/globo-on/onair/dia-rosa.mp4", webm: "images/globo-on/onair/dia-rosa.webm", poster: "images/globo-on/onair/dia-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
-            { video: "images/globo-on/onair/dia-laranja.mp4", webm: "images/globo-on/onair/dia-laranja.webm", poster: "images/globo-on/onair/dia-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
-            { video: "images/globo-on/onair/dia-azul.mp4", webm: "images/globo-on/onair/dia-azul.webm", poster: "images/globo-on/onair/dia-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
-            { video: "images/globo-on/onair/dia-bege.mp4", webm: "images/globo-on/onair/dia-bege.webm", poster: "images/globo-on/onair/dia-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3 },
-            { video: "images/globo-on/onair/hoje-rosa.mp4", webm: "images/globo-on/onair/hoje-rosa.webm", poster: "images/globo-on/onair/hoje-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "Today — the show of the night inside the circle, Luanda and Maputo times below", pt: "Hoje — o programa da noite dentro do círculo, horários de Luanda e Maputo embaixo" } },
-            { video: "images/globo-on/onair/hoje-azul-escuro.mp4", webm: "images/globo-on/onair/hoje-azul-escuro.webm", poster: "images/globo-on/onair/hoje-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
-            { video: "images/globo-on/onair/hoje-laranja.mp4", webm: "images/globo-on/onair/hoje-laranja.webm", poster: "images/globo-on/onair/hoje-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
-            { video: "images/globo-on/onair/hoje-azul.mp4", webm: "images/globo-on/onair/hoje-azul.webm", poster: "images/globo-on/onair/hoje-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
-            { video: "images/globo-on/onair/hoje-bege.mp4", webm: "images/globo-on/onair/hoje-bege.webm", poster: "images/globo-on/onair/hoje-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "Today — the same card in other colors", pt: "Hoje — o mesmo card em outras cores" } },
-            { grid: "fluxo", fullWidthIntro: true, chapter: { en: "09 · Styleframes", pt: "09 · Styleframes" }, kicker: { en: "The originals, 2016", pt: "Os originais, 2016" },
+            { grid: "fluxo", fullWidthIntro: true, chapter: { en: "07 · Styleframes", pt: "07 · Styleframes" }, kicker: { en: "The originals, 2016", pt: "Os originais, 2016" },
               head: { en: "The screen, *frame by frame.*", pt: "A tela, *quadro a quadro.*" },
               text: { en: "The original styleframes, before they moved: the week line-up, Watch now, Today and Tomorrow, each show in its own color, with Luanda and Maputo times side by side.", pt: "Os styleframes originais, antes de ganharem movimento: a grade da semana, o Assista agora, o Hoje e o Amanhã, cada programa na sua cor, com os horários de Luanda e Maputo lado a lado." } },
             { loop: { frames: ["images/globo-on/styleframes/semana-seq-a.jpg", "images/globo-on/styleframes/semana-seq-b.jpg", "images/globo-on/styleframes/semana-seq-c.jpg", "images/globo-on/styleframes/semana-seq-d.jpg", "images/globo-on/styleframes/semana-seq-e.jpg", "images/globo-on/styleframes/semana-seq-f.jpg", "images/globo-on/styleframes/semana-seq-g.jpg", "images/globo-on/styleframes/semana-seq-h.jpg", "images/globo-on/styleframes/semana-seq-i.jpg", "images/globo-on/styleframes/semana-seq-j.jpg"], fps: 3, ar: "16/9" }, caption: { en: "Series of the week — the promo frame by frame, Monday to Friday", pt: "Séries da semana — a chamada quadro a quadro, de segunda a sexta" }, col: 1, span: 12 }, // was a frame mosaic (Nov 16 2026)
@@ -459,6 +430,33 @@ window.SITE = {
                 { src: "images/globo-on/styleframes/amanha.jpg" },
                 { src: "images/globo-on/styleframes/fique-on-areia.jpg" }
               ], col: 1, span: 12, caption: { en: "Original styleframes — Globo On on air, 2016", pt: "Styleframes originais — on air do Globo On, 2016" } },
+            { chapter: { en: "08 · 3D signature", pt: "08 · Assinatura 3D" }, kicker: { en: "End of every vignette", pt: "Fim de cada vinheta" },
+              head: { en: "The mark in *three dimensions.*", pt: "A marca em *três dimensões.*" },
+              text: { en: "To close vignettes and promos, the seal gets volume: extruded in cream, over the gradient. FIQUE ON became an object too, in white letters.", pt: "Para fechar vinhetas e chamadas, o selo ganha volume: extrudado em creme, sobre o degradê. O FIQUE ON também virou objeto, em letras brancas." } },
+            { src: "images/globo-on/onair/fique-on-03.jpg", ar: "16/9", col: 1, span: 12, caption: { en: "FIQUE ON, the signature in 3D", pt: "FIQUE ON, a assinatura em 3D" } },
+            { src: "images/globo-on/onair/fique-on-05.jpg", ar: "16/9", col: 1, span: 4 },
+            { src: "images/globo-on/onair/fique-on-04.jpg", ar: "16/9", col: 5, span: 4 },
+            { src: "images/globo-on/onair/fique-on-06.jpg", ar: "16/9", col: 9, span: 4, caption: { en: "One card per color", pt: "Uma cartela por cor" } },
+            { src: "images/globo-on/fique-on-3d-1.jpg", ar: "16/9", col: 1, span: 6 },
+            { src: "images/globo-on/fique-on-3d-2.jpg", ar: "16/9", col: 7, span: 6, caption: { en: "White on white — the object before the color", pt: "Branco sobre branco — o objeto antes da cor" } },
+            { grid: "fluxo", fullWidthIntro: true, chapter: { en: "09 · On air", pt: "09 · No ar" }, kicker: { en: "On air 2016", pt: "On air 2016" },
+              head: { en: "From *You're watching* to *Today.*", pt: "Do *Você está assistindo* ao *Hoje.*" },
+              text: { en: "The system on screen: schedule cards with the photo cut by an arc, Luanda and Maputo times side by side, and a FIQUE ON card closing each vignette.", pt: "O sistema na tela: os cards de programação com a foto recortada por um arco, os horários de Luanda e Maputo lado a lado e uma cartela FIQUE ON fechando cada vinheta." } },
+            { video: "images/globo-on/onair/assistindo-rosa.mp4", webm: "images/globo-on/onair/assistindo-rosa.webm", poster: "images/globo-on/onair/assistindo-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "You're watching", pt: "Você está assistindo" } },
+            { video: "images/globo-on/onair/assistindo-azul-escuro.mp4", webm: "images/globo-on/onair/assistindo-azul-escuro.webm", poster: "images/globo-on/onair/assistindo-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
+            { video: "images/globo-on/onair/assistindo-laranja.mp4", webm: "images/globo-on/onair/assistindo-laranja.webm", poster: "images/globo-on/onair/assistindo-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
+            { video: "images/globo-on/onair/assistindo-azul.mp4", webm: "images/globo-on/onair/assistindo-azul.webm", poster: "images/globo-on/onair/assistindo-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
+            { video: "images/globo-on/onair/assistindo-bege.mp4", webm: "images/globo-on/onair/assistindo-bege.webm", poster: "images/globo-on/onair/assistindo-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "You're watching — the same card in other colors", pt: "Você está assistindo — o mesmo card em outras cores" } },
+            { video: "images/globo-on/onair/dia-azul-escuro.mp4", webm: "images/globo-on/onair/dia-azul-escuro.webm", poster: "images/globo-on/onair/dia-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "Show of the day — the photo inside the circle, Luanda and Maputo times, and the seal closing it", pt: "Programa do dia — a foto dentro do círculo, os horários de Luanda e Maputo e o selo fechando" } },
+            { video: "images/globo-on/onair/dia-rosa.mp4", webm: "images/globo-on/onair/dia-rosa.webm", poster: "images/globo-on/onair/dia-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
+            { video: "images/globo-on/onair/dia-laranja.mp4", webm: "images/globo-on/onair/dia-laranja.webm", poster: "images/globo-on/onair/dia-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
+            { video: "images/globo-on/onair/dia-azul.mp4", webm: "images/globo-on/onair/dia-azul.webm", poster: "images/globo-on/onair/dia-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
+            { video: "images/globo-on/onair/dia-bege.mp4", webm: "images/globo-on/onair/dia-bege.webm", poster: "images/globo-on/onair/dia-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3 },
+            { video: "images/globo-on/onair/hoje-rosa.mp4", webm: "images/globo-on/onair/hoje-rosa.webm", poster: "images/globo-on/onair/hoje-rosa-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 12, caption: { en: "Today — the show of the night inside the circle, Luanda and Maputo times below", pt: "Hoje — o programa da noite dentro do círculo, horários de Luanda e Maputo embaixo" } },
+            { video: "images/globo-on/onair/hoje-azul-escuro.mp4", webm: "images/globo-on/onair/hoje-azul-escuro.webm", poster: "images/globo-on/onair/hoje-azul-escuro-poster.jpg", ar: "16/9", offset: 0, col: 1, span: 3 },
+            { video: "images/globo-on/onair/hoje-laranja.mp4", webm: "images/globo-on/onair/hoje-laranja.webm", poster: "images/globo-on/onair/hoje-laranja-poster.jpg", ar: "16/9", offset: 1, col: 4, span: 3 },
+            { video: "images/globo-on/onair/hoje-azul.mp4", webm: "images/globo-on/onair/hoje-azul.webm", poster: "images/globo-on/onair/hoje-azul-poster.jpg", ar: "16/9", offset: 2, col: 7, span: 3 },
+            { video: "images/globo-on/onair/hoje-bege.mp4", webm: "images/globo-on/onair/hoje-bege.webm", poster: "images/globo-on/onair/hoje-bege-poster.jpg", ar: "16/9", offset: 3, col: 10, span: 3, caption: { en: "Today — the same card in other colors", pt: "Hoje — o mesmo card em outras cores" } },
           ],
         },
       // Globo cases moved in from the work list (Felipe, Nov 26 2026)
@@ -897,7 +895,6 @@ window.SITE = {
           image: "images/hcp-holidays/cover.jpg",
           heroAr: "2000/634",
           layout: "loose", grid: "fluxo",
-          fold: 4,
           gallery: [
             { chapter: { en: "01 · Brief", pt: "01 · Briefing" }, kicker: { en: "One offer · four moments", pt: "Uma oferta · quatro momentos" },
               head: { en: "One offer, *four holidays.*", pt: "Uma oferta, *quatro datas.*" },
@@ -1483,7 +1480,6 @@ window.SITE = {
         "pt": "Um novo respiro para a comunicação da Carbono em social e promoção. “Reoxigenar” conecta o Carbono Box, as cores terrosas, a fotografia de produto e uma tipografia que se abre, se repete e se desmonta. O sistema se desdobra em feeds, carrosséis e na promoção “Quebra Tudo”."
       },
       "layout": "loose",
-      "fold": 3,
       "grid": "fluxo",
       "gallery": [ // v2 (Nov 16 2026): Carbono on the site's standard case system; all 29 original boards in the flow
         {"chapter":{"en":"01 · Reoxigenar","pt":"01 · Reoxigenar"},"head":{"en":"Rescue. Revitalize. *Give new meaning.*","pt":"Resgatar. Revitalizar. *Ressignificar.*"},"text":{"en":"“Reoxigenar” is the starting point: bring Carbono’s own character back into its communication. The window opens. Typography echoes. There is room for what comes next.","pt":"“Reoxigenar” é o ponto de partida: trazer a cara da Carbono de volta à comunicação. A janela se abre. A tipografia se repete. Tem espaço para o que vem a seguir."}},
@@ -1864,7 +1860,6 @@ window.SITE = {
         {
           slug: "dj-shadow", // was its own project until Dec 22 2026 (Felipe: back from hidden, moved inside Gig Posters); /p/dj-shadow/ redirects here
           title: "DJ Shadow",
-          fold: 4, // v2: shorter case, the rest behind "See the full case" (Nov 16 2026)
           // Approved by Felipe on the preview and published (Oct 29 2026). The hands poster was rejected at the time
           // (Felipe): only the silhouette line is shown, the black & white one first.
           track: { id: "1a9maLxqpx3cxjY1lTj62B", name: "Midnight In A Perfect World", by: "DJ Shadow" },
