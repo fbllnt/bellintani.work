@@ -152,7 +152,8 @@ Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (
 Main view = one column per agency, side by side: name, short sheet (role, years · city, pieces), one short paragraph
 (`short` in content.js) and every piece whole in a mosaic. Click = the column zooms to the whole screen, then the agency
 page. "List" shows the rows. No header/footer bits inside the columns. Each column is closed by a rule
-above and below on one line: the mosaics share one box (`COL_H` / `colPack` in main.js), pieces whole (Felipe, Dec 24 2026).
+above and below on one line (Felipe, Dec 24 2026). A column shows only `columnPicks` (content.js): first piece across,
+the rest in one row on the bottom of a shared box (`COL_H` in main.js); the agency page shows every piece ("quando entrar aí pode ter de monte").
 
 # Bellintani portfolio — working rules
 

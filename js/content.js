@@ -2297,6 +2297,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
+      columnPicks: [1, 0, 8, 9], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-home.jpg", ar: "1250/700", title: { en: "Nokia Trends, site", pt: "Nokia Trends, site" } },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-lineup.jpg", ar: "1117/624", title: { en: "Nokia Trends, line-up", pt: "Nokia Trends, line-up" } },
@@ -2325,6 +2326,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
+      columnPicks: [6, 0, 8, 9, 2], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Philips", year: "2010", src: "images/agencias/agenciaclick-senseo-taste-drive-home.jpg", ar: "1003/900", title: { en: "Senseo Taste-Drive promo site", pt: "Site promocional Senseo Taste-Drive" }, bg: "#2a1a10", ink: "#fff" },
         { brand: "Philips", year: "2010", src: "images/agencias/agenciaclick-senseo-taste-drive-mapa.jpg", ar: "1003/900", title: { en: "Senseo Taste-Drive, the map of who tasted it", pt: "Senseo Taste-Drive, o mapa de quem provou" }, bg: "#2a1a10", ink: "#fff" },
@@ -2353,6 +2355,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
+      columnPicks: [3, 9, 18, 17], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-telas.jpg", ar: "2000/1246", title: { en: "Vanish site for Reckitt Benckiser: How Vanish Works and the Stain Library", pt: "Site da Vanish para a Reckitt Benckiser: How Vanish Works e a Stain Library" } },
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-home.jpg", ar: "1680/2033", title: { en: "Vanish site for Reckitt Benckiser, home", pt: "Site da Vanish para a Reckitt Benckiser, home" } },
@@ -2390,6 +2393,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
+      columnPicks: [0, 9, 18, 5, 13], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Gatorade", year: "2012", src: "images/agencias/lewlara-gatorade-fueled-by-fans-board.jpg", ar: "2000/1333", title: { en: "Gatorade Fueled by Fans, with Corinthians", pt: "Gatorade Fueled by Fans, com o Corinthians" }, bg: "#1a1a1a", ink: "#fff" },
         { brand: "Gatorade", year: "2012", src: "images/agencias/lewlara-gatorade-fueled-by-fans-kv.jpg", ar: "2000/1333", title: { en: "Fueled by Fans, key visual", pt: "Fueled by Fans, key visual" }, bg: "#111", ink: "#fff" },
@@ -2433,6 +2437,7 @@ window.SITE = {
       layout: "concepts",
       // Dec 24 2026 (Felipe: "busque ... projetos da Unilever, especialmente os que envolvem a Anitta"): pieces from his Drive
       // (Rexona by Anitta launch, carnival 2020; Rexona Movimenta). Piece year 2020 from the files; agency years/role still from him.
+      columnPicks: [9, 2, 0, 7], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-banner-site.jpg", ar: "1209/723", title: { en: "Rexona by Anitta launch, site banner", pt: "Lançamento de Rexona by Anitta, banner do site" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-stories.jpg", ar: "1080/1920", title: { en: "Rexona by Anitta, Instagram stories: Porque Rexona não te abandona", pt: "Rexona by Anitta, stories no Instagram: Porque Rexona não te abandona" } },

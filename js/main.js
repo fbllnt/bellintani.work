@@ -431,52 +431,15 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     if (!AGENCIES.length) $("agencies").hidden = true;
     const known = v => v && v !== "?" ? esc(v) : "", art = p => (p.pieces || []).filter(pc => pc.src);
     const count = p => art(p).length ? `${pad(art(p).length)} ${esc(L({ en: "pieces", pt: "peças" }))}` : esc(L({ en: "Coming soon", pt: "Em breve" }));
-    // Columns end on one line (Felipe, Dec 24 2026: "linhas horizontais ... limitando a altura"): every mosaic is the same
-    // box, COL_H tall per 1000 wide. Pieces stay whole, in order, in justified rows; a search over row breaks picks the split
-    // that fills the box with the most even rows, and the last few units are shared between the row gaps.
-    const COL_H = 1800, G = 24;
-    const colPack = ratios => {
-      const n = ratios.length, seen = Array.from({ length: n + 1 }, () => new Map()), ideal = Math.sqrt(1000 * COL_H / n) * .75;
-      seen[0].set(0, { cost: 0, h: 0 });
-      for (let i = 0; i < n; i++) for (const [key, st] of seen[i]) {
-        for (let j = i + 1, sum = 0, thin = Infinity; j <= n; j++) {
-          sum += ratios[j - 1]; thin = Math.min(thin, ratios[j - 1]);
-          const rh = (1000 - G * (j - i - 1)) / sum;
-          if (rh < 130 || rh * thin < 100) break; // no thumbnail too small to read
-          const h = st.h + rh + (i ? G : 0);
-          if (h > COL_H) continue;
-          const k = Math.round(h / 6), cost = st.cost + rh * Math.log(rh / ideal) ** 2, old = seen[j].get(k);
-          if (!old || cost < old.cost) seen[j].set(k, { cost, h, from: i, prev: st });
-        }
-      }
-      const ends = [...seen[n].values()];
-      if (!ends.length) return { ...bentoPack(1000, ratios, G, 0, G, 1000), full: false }; // too many for the box: let this column run longer
-      const full = ends.filter(e => e.h >= COL_H * .97);
-      let end = full.length ? full.reduce((a, b) => b.cost < a.cost ? b : a) : ends.reduce((a, b) => b.h > a.h ? b : a);
-      const rows = []; for (let e = end, to = n; e.prev; to = e.from, e = e.prev) rows.unshift([e.from, to]);
-      const extra = end.h >= COL_H * .93 && rows.length > 1 ? (COL_H - end.h) / (rows.length - 1) : 0, rects = [];
-      let y = 0;
-      rows.forEach(([a, b]) => {
-        const sum = ratios.slice(a, b).reduce((t, r) => t + r, 0), h = (1000 - G * (b - a - 1)) / sum;
-        for (let k = a, x = 0; k < b; k++) { rects[k] = { x, y, w: h * ratios[k], h }; x += h * ratios[k] + G; }
-        y += h + G + extra;
-      });
-      return { rects, height: Math.max(COL_H, y - G - extra), full: !!full.length };
-    };
-    // Pieces run in the project's order; if that order can't close on the line, start the run at another piece
-    const colFit = ratios => {
-      const first = colPack(ratios);
-      for (let s = 1; !first.full && s < ratios.length; s++) {
-        const r = colPack([...ratios.slice(s), ...ratios.slice(0, s)]);
-        if (!r.full) continue;
-        const rects = [];
-        r.rects.forEach((rect, k) => rects[(k + s) % ratios.length] = rect);
-        return { ...r, rects };
-      }
-      return first;
-    };
-    const mosaic = p => { const list = art(p); if (!list.length) return `<span class="ag-soon mono">${esc(L({ en: "Coming soon", pt: "Em breve" }))}</span>`;
-      const { rects, height } = colFit(list.map(ratioOf));
+    // A column shows only a few picks (Felipe, Dec 24 2026: "não tantas quanto antes"): the first one across the column, the
+    // others in one row that sits on the box's bottom, so every column starts and ends on the same lines. Pieces stay whole.
+    const COL_H = 870, G = 24;
+    const mosaic = p => { const all = art(p), list = (p.columnPicks || [0, 1, 2, 3]).map(i => all[i]).filter(Boolean);
+      if (!list.length) return `<span class="ag-soon mono">${esc(L({ en: "Coming soon", pt: "Em breve" }))}</span>`;
+      const [first, ...rest] = list.map(ratioOf), sum = rest.reduce((t, r) => t + r, 0);
+      const rowH = rest.length ? (1000 - G * (rest.length - 1)) / sum : 0, height = Math.max(COL_H, 1000 / first + G + rowH);
+      const rects = [{ x: 0, y: 0, w: 1000, h: 1000 / first }];
+      rest.reduce((x, r) => (rects.push({ x, y: height - rowH, w: rowH * r, h: rowH }), x + rowH * r + G), 0);
       return `<span class="ag-mosaic" style="aspect-ratio:1000/${height.toFixed(1)}">${list.map((pc, k) => { const r = rects[k];
         return `<img src="${esc(SMALL(pc.src))}" alt="${esc([pc.brand, L(pc.title)].filter(Boolean).join(" · "))}" loading="lazy" decoding="async" style="left:${(r.x / 10).toFixed(3)}%;top:${(r.y / height * 100).toFixed(3)}%;width:${(r.w / 10).toFixed(3)}%;height:${(r.h / height * 100).toFixed(3)}%">`; }).join("")}</span>`; };
     // Column head: name, a short technical sheet (role, years · city, pieces) and one short paragraph (Felipe, Dec 24 2026)
