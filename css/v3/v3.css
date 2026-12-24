@@ -142,6 +142,38 @@ html.list-lock /* Home intro is all caps: Housecall Pro follows it there (Felipe
   .ag-strip{grid-column:1 / 3;grid-row:5;height:72px}
 }
 
+/* Agency years, main view = columns (Felipe, Dec 24 2026): one card per agency, all side by side, growing with the screen;
+   year, name, role and text line up across the cards (subgrid), then the mosaic of whole pieces runs as tall as it needs */
+.ag-cols[hidden],.ag-list[hidden]{display:none}
+.ag-view-by{margin:0 0 16px;font-size:12px;text-transform:uppercase}
+.ag-cols{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  grid-template-rows:repeat(4,auto) 1fr;column-gap:var(--gap);row-gap:0;align-items:start}
+.ag-cols li{display:grid;grid-template-columns:minmax(0,1fr);grid-row:1 / -1;grid-template-rows:subgrid;min-width:0}
+.ag-card{display:grid;grid-template-columns:minmax(0,1fr);grid-row:1 / -1;grid-template-rows:subgrid;align-self:start;align-content:start;padding:clamp(10px,1vw,18px);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color var(--t-hover,.15s)}
+.ag-card > *{grid-area:auto}
+.ag-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.ag-n{color:var(--blue);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.ag-n svg{width:10px;height:10px}
+.ag-card .ag-name{font-size:clamp(26px,2.5vw,56px);line-height:1.02;margin-top:clamp(18px,1.8vw,32px);overflow-wrap:break-word}
+.ag-card .ag-role{font-size:clamp(12px,.9vw,15px);line-height:1.45;margin-top:12px}
+.ag-text{text-transform:none;font-size:clamp(13px,.95vw,17px);line-height:1.55;margin-top:12px}
+.ag-mosaic{position:relative;display:block;width:100%;margin-top:clamp(18px,1.8vw,32px)}
+.ag-mosaic img{position:absolute;object-fit:contain}
+.ag-soon{display:grid;place-items:center;aspect-ratio:1;margin-top:clamp(18px,1.8vw,32px);border:1px dashed var(--mute);color:var(--mute);font-size:12px;text-transform:uppercase}
+.ag-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ag-card:hover,.ag-card:focus-visible{border-color:var(--blue)}
+.ag-card:hover .ag-name,.ag-card:focus-visible .ag-name{text-decoration-color:var(--blue)}
+/* Tablets: still all of them, without the paragraph; phones: one card at a time in a swipeable row, the next one peeking */
+@media (max-width:1000px){ .ag-text{display:none} .ag-card .ag-name{font-size:clamp(20px,2.7vw,26px)} }
+@media (max-width:700px){
+  .ag-cols{grid-auto-columns:78vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--side) * -1);padding-inline:var(--side);scroll-padding-inline:var(--side)}
+  .ag-cols::-webkit-scrollbar{display:none}
+  .ag-cols li{scroll-snap-align:start}
+  .ag-card{padding:14px}
+  .ag-text{display:block;font-size:14px}
+  .ag-card .ag-name{font-size:32px}
+}
+
 /* Agency pages: vertical bento, every piece whole (Felipe, Dec 23 2026: "sem cropar"). bentoLay() in main.js gives each tile
    its place, width and picture height from the piece's own ratio; title and brand · year sit in a 40px line under it. */
 .logos.bento{grid-column:1/-1;position:relative;display:block;gap:var(--gap);border:0}

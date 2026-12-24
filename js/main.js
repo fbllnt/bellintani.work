@@ -395,19 +395,68 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     return `<video class="card-film" muted loop playsinline preload="none" aria-hidden="true">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.mp4)}" type="video/mp4"></video>`; };
   grid.innerHTML = WORK.map((p, i) => `<a class="card" href="${href(p)}" data-i="${i}"><div class="ph">${cardStill(p)}${cardFilm(p)}</div>
     <div class="row"><b>${esc(L(p.title))}</b>${p.year ? `<span class="mono muted">${esc(p.year)}</span>` : ""}</div></a>`).join("");
-  // Agency years (Felipe, Dec 23 2026): one row per agency, oldest first: name, role, years, clients, number of pieces,
-  // and a strip of its first pieces; the row opens the agency's wall (/p/<slug>/, layout "concepts").
-  const agBox = $("agencies-list");
+  // Agency bento, no crop (Felipe, Dec 23 2026: "sem cropar images, tente encaixar mexendo apenas nas proporções, bento
+  // VERTICAL"): every tile keeps its piece's own ratio; only sizes change. Per group of three, one big piece beside the
+  // other two stacked, sides alternating, sized so both columns end level; when that leaves a column too thin or too
+  // wide, the group becomes one justified row. A last pair is a justified row, a last single piece sits alone. No row
+  // grows past maxH (it narrows and centres). `single`: one piece per row (phones).
+  // T = width, g / g2 = gap across / down, cap = caption height under each piece.
+  const ratioOf = pc => { const [a, b] = String(pc.ar || "1").split("/").map(Number); return a / (b || a); };
+  function bentoPack(T, ratios, g, cap, g2, maxH, single) {
+    const rects = []; let y = 0;
+    const put = (k, x, top, w) => { const h = w / ratios[k]; rects[k] = { x, y: top, w, h }; return h + cap; };
+    const row = ks => { // justified row, capped in height
+      const sum = ks.reduce((t, k) => t + ratios[k], 0); let h = (T - g * (ks.length - 1)) / sum;
+      if (h > maxH) h = maxH; let x = (T - (h * sum + g * (ks.length - 1))) / 2;
+      ks.forEach(k => { const w = h * ratios[k]; put(k, x, y, w); x += w + g; }); y += h + cap + g2;
+    };
+    if (single) ratios.forEach((r, k) => row([k]));
+    else for (let i = 0, grp = 0; i < ratios.length; i += 3, grp++) {
+      const set = ratios.map((r, k) => k).slice(i, i + 3);
+      if (set.length < 3) { row(set); continue; }
+      const [B, s1, s2] = set, rB = ratios[B], r1 = ratios[s1], r2 = ratios[s2];
+      const w = ((T - g) / rB - cap - g2) / (1 / rB + 1 / r1 + 1 / r2), WB = T - g - w, hB = WB / rB;
+      if (w < T * .26 || w > T * .5 || hB > maxH * 1.15) { row(set); continue; }
+      const right = grp % 2, xB = right ? w + g : 0, xS = right ? 0 : WB + g;
+      put(B, xB, y, WB); const h1 = put(s1, xS, y, w); put(s2, xS, y + h1 + g2, w);
+      y += hB + cap + g2;
+    }
+    return { rects, height: Math.max(0, y - g2) };
+  }
+  // Agency years. Main view = columns (Felipe, Dec 24 2026: "um overview legal sem ter que ficar clicando em tudo"): one
+  // tall card per agency, every one of its pieces whole in a small mosaic, all agencies side by side; the whole card opens the
+  // agency's page (never a single piece). "List" brings back the rows of Dec 23 2026: years, name, role, clients, a strip.
+  const agBox = $("agencies-list"), agCols = $("agencies-cols");
   if (agBox) {
     if (!AGENCIES.length) $("agencies").hidden = true;
-    agBox.innerHTML = AGENCIES.map(p => `<li><a class="ag-row" href="${href(p)}">
-      <span class="ag-years mono">${esc(p.year || "")}</span>
-      <span class="ag-name">${esc(L(p.title))}</span>
-      <span class="ag-role mono">${esc(L(p.role) || "")}</span>
-      <span class="ag-clients mono">${esc(L(p.client) || "")}</span>
-      <span class="ag-strip" aria-hidden="true">${(p.pieces || []).filter(pc => pc.src).slice(0, 3).map(pc => `<img src="${esc(SMALL(pc.src))}" alt="" loading="lazy" decoding="async">`).join("")}</span>
-      <span class="ag-count mono">${pad((p.pieces || []).length)} ${esc(L({ en: "pieces", pt: "peças" }))} ${diagonalArrow}</span>
+    const known = v => v && v !== "?" ? esc(v) : "", art = p => (p.pieces || []).filter(pc => pc.src);
+    const count = p => art(p).length ? `${pad(art(p).length)} ${esc(L({ en: "pieces", pt: "peças" }))}` : esc(L({ en: "Coming soon", pt: "Em breve" }));
+    // The agency page's bento on a 1000-wide sheet, written in % so it scales with the card
+    const mosaic = p => { const list = art(p); if (!list.length) return `<span class="ag-soon mono">${esc(L({ en: "Coming soon", pt: "Em breve" }))}</span>`;
+      const { rects, height } = bentoPack(1000, list.map(ratioOf), 24, 0, 24, 1000);
+      return `<span class="ag-mosaic" style="aspect-ratio:1000/${height.toFixed(1)}">${list.map((pc, k) => { const r = rects[k];
+        return `<img src="${esc(SMALL(pc.src))}" alt="${esc([pc.brand, L(pc.title)].filter(Boolean).join(" · "))}" loading="lazy" decoding="async" style="left:${(r.x / 10).toFixed(3)}%;top:${(r.y / height * 100).toFixed(3)}%;width:${(r.w / 10).toFixed(3)}%;height:${(r.h / height * 100).toFixed(3)}%">`; }).join("")}</span>`; };
+    agCols.innerHTML = AGENCIES.map(p => `<li><a class="ag-card" href="${href(p)}">
+      <span class="ag-top mono"><span>${known(p.year)}</span><span class="ag-n">${art(p).length ? `${count(p)} ${diagonalArrow}` : ""}</span></span>
+      <span class="ag-name">${esc(L(p.title)).replace("\\", "\\<wbr>").replace(/(\w)-(\w)/g, "$1\u2011$2")}</span>
+      <span class="ag-role mono">${known(L(p.role))}</span>
+      <span class="ag-text mono">${art(p).length ? esc(L(p.summary)) : ""}</span>
+      ${mosaic(p)}
     </a></li>`).join("");
+    agBox.innerHTML = AGENCIES.map(p => `<li><a class="ag-row" href="${href(p)}">
+      <span class="ag-years mono">${known(p.year)}</span>
+      <span class="ag-name">${esc(L(p.title))}</span>
+      <span class="ag-role mono">${known(L(p.role))}</span>
+      <span class="ag-clients mono">${known(L(p.client))}</span>
+      <span class="ag-strip" aria-hidden="true">${art(p).slice(0, 3).map(pc => `<img src="${esc(SMALL(pc.src))}" alt="" loading="lazy" decoding="async">`).join("")}</span>
+      <span class="ag-count mono">${count(p)} ${diagonalArrow}</span>
+    </a></li>`).join("");
+    // Columns / List: every visit opens on the columns, the choice is not remembered (same rule as the work list)
+    const agBtns = [...document.querySelectorAll("#agencies .ag-view-by button")];
+    agBtns.forEach(b => b.addEventListener("click", () => {
+      agBtns.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      agCols.hidden = b.dataset.view !== "cols"; agBox.hidden = !agCols.hidden;
+    }));
   }
   // Selected work (the three picks above the list) share the Grid cards' still + hover loop (Felipe, Dec 21 2026)
   const picks = $("picks");
@@ -1237,35 +1286,14 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       const list = shown(); show(list[(list.indexOf(cur) + d + list.length) % list.length]);
       if (!reduced) dlg.querySelector(".lv-mark > *").animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.11,.82,.39,.92)" });
     };
-    // Agency bento, no crop (Felipe, Dec 23 2026: "sem cropar images, tente encaixar mexendo apenas nas proporções, bento
-    // VERTICAL"): every tile keeps its piece's own ratio; only sizes change. Per group of three, one big piece beside the
-    // other two stacked, sides alternating, sized so both columns end level; when that leaves a column too thin or too
-    // wide, the group becomes one justified row. A last pair is a justified row, a last single piece sits alone. No row
-    // grows past 85% of the screen height (it narrows and centres). Phones: one piece per row. Re-laid on resize and filter.
+    // Agency bento: laid out by bentoPack(), re-laid on resize and filter
     if (wall.classList.contains("bento")) {
-      const CAP = 40, ratio = li => { const [a, b] = String(all[+li.querySelector(TILE).dataset.k].ar || "1").split("/").map(Number); return a / (b || a); };
       const bentoLay = () => {
         const T = wall.clientWidth; if (!T) return;
-        const g = parseFloat(getComputedStyle(wall).columnGap) || 12, g2 = g * 2, maxH = innerHeight * .85, on = items.filter(li => !li.hidden);
-        let y = 0;
-        const put = (li, x, top, w) => { const h = w / ratio(li); Object.assign(li.style, { left: `${x}px`, top: `${top}px`, width: `${w}px` }); li.querySelector(".pc-box").style.height = `${h}px`; return h + CAP; };
-        const row = list => { // justified row, capped in height
-          const sum = list.reduce((t, li) => t + ratio(li), 0); let h = (T - g * (list.length - 1)) / sum;
-          if (h > maxH) h = maxH; let x = (T - (h * sum + g * (list.length - 1))) / 2;
-          list.forEach(li => { const w = h * ratio(li); put(li, x, y, w); x += w + g; }); y += h + CAP + g2;
-        };
-        if (T < 560) { on.forEach(li => row([li])); }
-        else for (let i = 0, grp = 0; i < on.length; i += 3, grp++) {
-          const set = on.slice(i, i + 3);
-          if (set.length < 3) { row(set); continue; }
-          const [B, s1, s2] = set, rB = ratio(B), r1 = ratio(s1), r2 = ratio(s2);
-          const w = ((T - g) / rB - CAP - g2) / (1 / rB + 1 / r1 + 1 / r2), WB = T - g - w, hB = WB / rB;
-          if (w < T * .26 || w > T * .5 || hB > maxH * 1.15) { row(set); continue; }
-          const right = grp % 2, xB = right ? w + g : 0, xS = right ? 0 : WB + g;
-          put(B, xB, y, WB); const h1 = put(s1, xS, y, w); put(s2, xS, y + h1 + g2, w);
-          y += hB + CAP + g2;
-        }
-        wall.style.height = `${Math.max(0, y - g2)}px`;
+        const g = parseFloat(getComputedStyle(wall).columnGap) || 12, on = items.filter(li => !li.hidden);
+        const { rects, height } = bentoPack(T, on.map(li => ratioOf(all[+li.querySelector(TILE).dataset.k])), g, 40, g * 2, innerHeight * .85, T < 560);
+        on.forEach((li, k) => { const r = rects[k]; Object.assign(li.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` }); li.querySelector(".pc-box").style.height = `${r.h}px`; });
+        wall.style.height = `${height}px`;
       };
       bentoLay(); new ResizeObserver(perFrame(bentoLay)).observe(wall);
       caseEl.querySelectorAll(".logo-filter button").forEach(b => b.addEventListener("click", () => requestAnimationFrame(bentoLay)));
@@ -2525,8 +2553,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // Grid view: land on the card of the project just left
     const card = (!target || target === "work") && i0 >= 0 ? grid.querySelector(`.card[data-i="${i0}"]`) : null;
     if (card && card.offsetParent) { card.scrollIntoView({ behavior: "instant", block: "center" }); lenisSync(); card.focus({ preventScroll: true }); return; }
-    // An agency page: land on its row in the agency section
-    const agRow = (!target || target === "work") && i0 >= 0 && S.projects[i0].agency ? document.querySelector(`#agencies a[href="${href(S.projects[i0])}"]`) : null;
+    // An agency page: land on its column (or row) in the agency section
+    const agRow = (!target || target === "work") && i0 >= 0 && S.projects[i0].agency ? [...document.querySelectorAll(`#agencies a[href="${href(S.projects[i0])}"]`)].find(a => a.offsetParent) : null;
     if (agRow) { agRow.scrollIntoView({ behavior: "instant", block: "center" }); lenisSync(); agRow.focus({ preventScroll: true }); return; }
     ($(target) || $("work")).scrollIntoView({ behavior: "instant" }); lenisSync();
   });
