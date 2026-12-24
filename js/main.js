@@ -439,7 +439,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // Column head: name, a short technical sheet (role, years · city, pieces) and one short paragraph (Felipe, Dec 24 2026)
     agCols.innerHTML = AGENCIES.map(p => `<li><a class="ag-card" href="${href(p)}">
       <span class="ag-name">${esc(L(p.title)).replace("\\", "\\<wbr>").replace(/(\w)-(\w)/g, "$1\u2011$2")}</span>
-      <span class="ag-ficha mono">${art(p).length ? `<span>${known(L(p.role))}</span><span>${known(p.year)} · São Paulo</span><span class="ag-n">${count(p)} ${diagonalArrow}</span>` : ""}</span>
+      <span class="ag-ficha mono">${art(p).length ? `${known(p.year) ? `<span>${known(L(p.role))}</span><span>${known(p.year)} · São Paulo</span>` : ""}<span class="ag-n">${count(p)} ${diagonalArrow}</span>` : ""}</span>
       <span class="ag-text mono">${p.short ? esc(L(p.short)) : ""}</span>
       ${mosaic(p)}
     </a></li>`).join("");

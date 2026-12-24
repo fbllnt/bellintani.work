@@ -14,6 +14,8 @@ The previous live site (v1) is kept on branch `rascunho/v1-backup` (preview v1-b
 
 ## Agency years + cover pattern (Felipe, Dec 23 2026: "aprovado", LIVE)
 
+- Dec 24 2026 (Felipe: "coloca tudo no ar ... qualquer coisa a gente esconde"): Agency years LIVE again with 5 agencies; the 5th is Unilever (U-Studio), slug unilever-u-studio, 10 Rexona pieces from his Drive (Rexona by Anitta, carnival 2020; #MovimentaEmCasa), originals in advertising/pecas/ustudio/. Its years and role are still "?" (hidden by showMissing) until Felipe gives them. Never mention OLIVER. To hide again: `hidden: true, draft: true` on each agency.
+
 - Home section "Agency years / Anos de agência" (#agencies, below Selected work): one row per agency (Wunderman, AgênciaClick Isobar, Euro RSCG 4D, Lew'Lara\TBWA), each a page `agency: true` with a VERTICAL bento that never crops (bentoLay() sizes tiles by the piece ratio) and a full-screen viewer that opens at max size (left third = previous, rest = next, Esc/✕). Euro RSCG 4D is the "laboratório" for layout tests. age.isobar work counts as AgênciaClick Isobar. Originals in project files advertising/pecas/<agency>/.
 - Cover pattern (home + every project): title block bottom left 96px from the bottom; small down arrow bottom centre 10px (`.v3-cue`, click scrolls past the cover); key guide (Esc, ← →) bottom right 30px (white, black on light covers); logo and menu on one line 16px from the top.
 - Home first screen: showreel on every screen, white text (Felipe, Dec 24 2026: "trazer o reel de volta para o mobile", text sizes unchanged; replaces the white page on portrait phones). Upright screens play `showreel-N-p.*`, framed shot by shot by `tools/reel-portrait.py`: rebuild it with every reel. BELLINTANI® = 40% of the width on landscape, full width on portrait; name→title gap = title→text gap.
@@ -145,11 +147,11 @@ Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (
 - Agency name is "Wunderman Thompson" everywhere (site, CVs, LinkedIn), never "Wunderman (now VML)".
 - Every general tools list carries Figma and Claude Code beside Adobe CC and FLORA. Project fact sheets keep only the tools really used there.
 
-## Agency years as columns (Felipe, Dec 24 2026; DRAFT on rascunho/agency-years, section still hidden on the live site)
+## Agency years as columns (Felipe, Dec 24 2026: "coloca tudo no ar"; LIVE, section visible)
 
 Main view = one column per agency, side by side: name, short sheet (role, years · city, pieces), one short paragraph
 (`short` in content.js) and every piece whole in a mosaic. Click = the column zooms to the whole screen, then the agency
-page. "List" shows the rows. No header/footer bits inside the columns. Don't publish until Felipe says so.
+page. "List" shows the rows. No header/footer bits inside the columns.
 
 # Bellintani portfolio — working rules
 
