@@ -78,7 +78,7 @@ window.SITE = {
       ] },
       // Tools (from the CV, Nov 22 2026)
       { head: { en: "Tools", pt: "Ferramentas" }, flow: true, rows: [
-        "Adobe CC", "Figma", "Flora.ai", "Higgsfield", "Claude (Code)", "ChatGPT (Codex)", "ExtendScript", "ElevenLabs", "Midjourney", "Gemini", "GitHub", "Cloudflare",
+        "Adobe CC", "Figma", "Flora.ai", "Claude Code", "Higgsfield", "ChatGPT (Codex)", "ExtendScript", "ElevenLabs", "Midjourney", "Gemini", "GitHub", "Cloudflare",
       ] },
       { head: { en: "Education", pt: "Formação" }, rows: [
         { role: { en: "MBA, Data-Driven Marketing and AI", pt: "MBA, Marketing Orientado a Dados e IA" }, name: "USP / Esalq", years: "2026 — 2027" },
