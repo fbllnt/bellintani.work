@@ -118,7 +118,7 @@ window.SITE = {
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       agenciesTitle: "Agency years", agenciesLead: "2007 — 2014 · the advertising years, agency by agency", selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
       cvDownload: "Download résumé · PDF", cvShort: "Résumé", keyEsc: "Back, from anywhere", keyArrows: "Previous / next project", workPdfShort: "Selected work · PDF",
-      description: "Felipe Bellintani, Senior Art Director & Brand Designer in São Paulo. 20+ years in branding, campaigns and motion for Globo, Housecall Pro, XP Inc. and more.",
+      description: "20+ years of experience in branding, design and campaigns for screens, print and motion. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro.",
     },
     pt: {
       homeNav: "Início", work: "Trabalhos", backHome: "← Início", services: "Serviços", letsTalk: "Vamos conversar",
@@ -134,7 +134,7 @@ window.SITE = {
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       agenciesTitle: "Anos de agência", agenciesLead: "2007 — 2014 · a fase da publicidade, agência por agência", selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
       cvDownload: "Baixar currículo · PDF", cvShort: "Currículo", keyEsc: "Volta, de qualquer lugar", keyArrows: "Projeto anterior / próximo", workPdfShort: "Trabalhos selecionados · PDF",
-      description: "Felipe Bellintani, Diretor de Arte Sênior e Designer de Marca em São Paulo. Mais de 20 anos em branding, campanhas e motion para Globo, Housecall Pro e XP Inc.",
+      description: "Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion. Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro.",
     },
   },
 
