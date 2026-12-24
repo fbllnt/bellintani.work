@@ -46,6 +46,13 @@ without Felipe asking. Approved ("aprovado") and live Dec 5 2026. The brand page
 
 ## Password (Felipe, Dec 2 2026: "add password to my website and make all content private")
 
+OPEN SINCE Dec 24 2026 (Felipe: "pode retirar a senha", "pode aparecer no google tb", "pode aparecer em qualquer lugar ... aliás, DEVE"):
+`const LOCKED = false` in worker/index.js serves the whole site publicly: no password screen, no noindex header, the static
+robots.txt (Allow all + sitemap), real link previews. The secret SITE_PASSWORD stays set so /__visitas and /__lembrar keep
+their check; /2027_ and /2027_?ref= links still redirect into the site and log the code. *.workers.dev previews get noindex.
+Hidden/draft projects stay out (main.js, build-pages, sitemap). To lock again: `LOCKED = true` + push, or the Worker variable
+`SITE_LOCKED=1` in the Cloudflare dashboard (no push). The text below describes the locked mode.
+
 The whole site sits behind a password checked in the Worker (worker/index.js + worker/gate.js, `run_worker_first: true`):
 pages, images, films, /p/ links, sitemap all answer with the password screen until the visitor enters it once (cookie
 `bw_pass`, 30 days). Only favicon.svg, apple-touch-icon.png and robots.txt (Disallow all) stay open. The password is the

@@ -8,6 +8,13 @@
 import { gatePage } from "./gate.js";
 import { track, report } from "./visits.js";
 
+// OPEN SITE (Felipe, Dec 24 2026: "pode retirar a senha", "pode aparecer em qualquer lugar ... aliás, DEVE"):
+// false = everyone sees the site without a password, search engines may index it and link previews show the real
+// card. The SITE_PASSWORD secret stays set, so the private pages (/__visitas, /__lembrar) keep their check and
+// the /2027_?ref= links keep working. To lock the whole site again: set LOCKED = true and push to main (or add the
+// Worker variable SITE_LOCKED = 1 in the Cloudflare dashboard, no push needed).
+const LOCKED = false;
+
 const COOKIE = "bw_pass";
 const LOGIN = "/__entrar";
 // Felipe's own browser (Dec 5 2026: "only for me, in this Chrome, it doesn't ask"): opening /__lembrar once, signed in,
@@ -81,12 +88,52 @@ async function serve(request, env) {
   return out;
 }
 
+// Open site (LOCKED = false): everything is public and indexable; only Felipe's own pages still ask who he is.
+async function open(request, env, url, expected) {
+  const signed = same(cookie(request, COOKIE), expected);
+  if (url.pathname === LOGIN && request.method === "POST") {
+    const form = await request.formData().catch(() => null);
+    const next = safeNext(form && form.get("next"));
+    if (!same(await token(String((form && form.get("password")) || "")), expected)) {
+      await new Promise(r => setTimeout(r, 800));
+      return gate(next, true);
+    }
+    return new Response(null, { status: 303, headers: { Location: next,
+      "Set-Cookie": `${COOKIE}=${expected}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`, ...PRIVATE } });
+  }
+  // Links already sent in applications (/2027_?ref=company-job) keep landing on the site; visits.js logs the code
+  if (url.pathname === DOOR || url.pathname.startsWith(DOOR + "/")) {
+    const rest = safeNext(url.pathname.slice(DOOR.length) || "/");
+    return new Response(null, { status: 303, headers: { Location: rest + url.search, "Cache-Control": "no-store" } });
+  }
+  if (url.pathname === "/__visitas" || url.pathname === REMEMBER) {
+    if (!signed) return gate(url.pathname, false);
+    if (url.pathname === REMEMBER) {
+      const out = new Response(null, { status: 303, headers: { Location: "/", ...PRIVATE } });
+      keepCookies(expected).forEach(c => out.headers.append("Set-Cookie", c));
+      return out;
+    }
+    if (cookie(request, KEEP) === "1" && env.VISITS) return report(env, url);
+    return serve(request, env); // not Felipe's remembered browser: no such page
+
+  }
+  const res = await serve(request, env);
+  const out = new Response(res.body, res);
+  // Draft previews (*.workers.dev) never go into search results
+  if (/\.workers\.dev$/.test(url.hostname)) out.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (signed && cookie(request, KEEP) === "1" && (out.headers.get("content-type") || "").includes("text/html")) {
+    keepCookies(expected).forEach(c => out.headers.append("Set-Cookie", c));
+  }
+  return out;
+}
+
 // The site itself (password gate + files); the default export below wraps it with the visit log.
 async function handle(request, env) {
   {
     const password = env.SITE_PASSWORD;
     if (!password) return serve(request, env); // no secret set: the site is open, as before
     const url = new URL(request.url);
+    if (!LOCKED && env.SITE_LOCKED !== "1") return open(request, env, url, await token(password));
 
     if (url.pathname === "/robots.txt") {
       return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain", ...PRIVATE } });

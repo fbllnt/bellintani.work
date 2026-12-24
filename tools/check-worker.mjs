@@ -13,7 +13,26 @@ const ASSETS = {
 };
 const base = "https://bellintani.work";
 const request = (path, options) => new Request(new URL(path, base), options);
-const locked = { ASSETS, SITE_PASSWORD: "local-test" };
+const locked = { ASSETS, SITE_PASSWORD: "local-test", SITE_LOCKED: "1" };
+// Open site (LOCKED = false, Dec 24 2026): pages public and indexable, private pages still checked
+const openEnv = { ASSETS, SITE_PASSWORD: "local-test" };
+const pub = await worker.fetch(request("/p/globo/"), openEnv);
+assert.equal(pub.status, 200);
+assert.equal(pub.headers.get("x-robots-tag"), null);
+assert.match(pub.headers.get("cache-control"), /public/);
+assert.equal((await worker.fetch(request("/"), openEnv)).status, 200);
+const robots = await worker.fetch(request("/robots.txt"), openEnv);
+assert.equal(await robots.text(), "/robots.txt"); // the static file (Allow: /), not the Disallow answer
+const openDoor = await worker.fetch(request("/2027_/p/globo/?ref=acme-designer"), openEnv);
+assert.equal(openDoor.status, 303);
+assert.equal(openDoor.headers.get("location"), "/p/globo/?ref=acme-designer");
+assert.match(openDoor.headers.get("set-cookie") || "", /bw_ref=acme-designer/);
+assert.equal((await worker.fetch(request("/2027_//evil.example"), openEnv)).headers.get("location"), "/");
+assert.equal((await worker.fetch(request("/__visitas"), openEnv)).status, 401);
+assert.equal((await worker.fetch(request("/__visitas", { headers: { cookie: "bw_keep=1" } }), openEnv)).status, 401);
+assert.equal((await worker.fetch(request("/__lembrar"), openEnv)).status, 401);
+const prev = await worker.fetch(request("https://draft-bellintani-work.example.workers.dev/p/globo/"), openEnv);
+assert.match(prev.headers.get("x-robots-tag"), /noindex/);
 const page = "/p/globo/";
 assert.equal((await worker.fetch(request(page), { ASSETS })).status, 200);
 assert.equal((await worker.fetch(request("/p/missing/"), { ASSETS })).status, 404);
@@ -44,4 +63,4 @@ const doorEvil = await worker.fetch(request("/2027_//evil.example"), locked);
 assert.equal(doorEvil.headers.get("location"), "/");
 assert.equal((await worker.fetch(request("/2027"), locked)).status, 401);
 assert.equal((await worker.fetch(request("/"), locked)).status, 401);
-console.log("PASS: public, missing, draft and gated routes, login, redirect, private cache and the /2027_ door.");
+console.log("PASS: open site (public pages, door + ref, private pages), public, missing, draft and gated routes, login, redirect, private cache and the /2027_ door.");
