@@ -17,12 +17,12 @@ window.SITE = {
   ],
   workPdf: { file: "cv/Felipe_Bellintani_Selected_Work.pdf", label: { en: "Selected work", pt: "Trabalhos selecionados" } },
   tagline: {
-    en: "Senior Brand & Visual Designer", // name removed (Felipe, Dec 20 2026)
-    pt: "Designer de marca e visual sênior",
+    en: "Senior Art Director & Multidisciplinary Designer", // Felipe, Dec 24 2026 (was "Senior Brand & Visual Designer")
+    pt: "Diretor de Arte Sênior e Designer Multidisciplinar",
   },
   subline: {
-    en: ["I design brand identities and campaigns for screens, print and motion.", "20+ years in design and art direction. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
-    pt: ["Crio identidades visuais e campanhas para telas, impressos e motion.", "Mais de 20 anos em design e direção de arte. Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],
+    en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
+    pt: ["Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion.", "Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],
   },
   selected: [
     { slug: "globo", en: "Brand leadership & broadcast design", pt: "Liderança de marca e design para TV" },
