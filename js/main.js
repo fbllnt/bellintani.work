@@ -168,7 +168,8 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     email: S.email,
   };
   document.querySelectorAll("[data-bind]").forEach(el => { el.textContent = binds[el.dataset.bind] ?? ""; });
-  $("subline").innerHTML = L(S.subline).map(esc).join("<br>");
+  // One sentence per line on desktop, never splitting "Housecall Pro", all caps here too (Felipe, Dec 24 2026: "sem quebrar a linha", "HOUSECALL PRO em CAPS tb").
+  $("subline").innerHTML = L(S.subline).map(t => `<span class="sl-line">${esc(t)}</span>`).join("");
   // Résumé downloads (Felipe, Dec 21 2026): on the home under the intro, in the footer and in the About contact block.
   // `download` saves the PDF under its own name; the files are copies of the CVs in the project's carreira/ folder.
   const dlIcon = `<svg class="dl-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>`;
