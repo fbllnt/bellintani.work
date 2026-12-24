@@ -729,7 +729,14 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
   const caseBand = $("case-band");
   const measureHead = () => { const tr = document.querySelector(".corners .c-tr");
     if (tr) document.documentElement.style.setProperty("--cnr-h", `${Math.ceil(tr.offsetTop + tr.offsetHeight + 8)}px`); };
-  const bandCheck = () => { if (!caseBand) return; caseBand.classList.toggle("show", scrollY > 0);
+  // White menu over the reel / a cover only while nothing sits behind it: once the page has scrolled, the header comes
+  // back on the white band, so it goes black like everywhere else (Felipe, Dec 24 2026).
+  const coverHit = { reel: false, hero: false };
+  const coverInk = () => { const band = scrollY > 0;
+    document.body.classList.toggle("v3-on-reel", coverHit.reel && !band);
+    document.body.classList.toggle("v3-on-hero", coverHit.hero && !band); };
+  window.__coverHit = (k, v) => { coverHit[k] = v; coverInk(); };
+  const bandCheck = () => { coverInk(); if (!caseBand) return; caseBand.classList.toggle("show", scrollY > 0);
     // a stuck bar right under the band already draws the rule, so the band leaves out its own
     const bar = document.querySelector(".rv-jump, .sub.open .sl-bar"), r = bar?.getBoundingClientRect();
     caseBand.classList.toggle("on-bar", !!r && r.height > 0 && r.top < caseBand.offsetHeight + 4); };
@@ -1972,9 +1979,9 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       ${projectFooter()}`;
     syncPageMeta(p);
     observe();
-    document.body.classList.remove("v3-on-hero");
+    window.__coverHit("hero", false);
     caseEl.querySelectorAll(".v3-hero").forEach(h => ownObserver(new IntersectionObserver(([e]) =>
-      document.body.classList.toggle("v3-on-hero", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" })).observe(h));
+      window.__coverHit("hero", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" })).observe(h));
     // The cover's small arrow scrolls to what follows the cover
     caseEl.querySelectorAll(".v3-cue").forEach(a => a.addEventListener("click", e => { e.preventDefault();
       const h = a.closest(".v3-hero"); scrollTo({ top: scrollY + h.getBoundingClientRect().bottom, behavior: reduced ? "auto" : "smooth" }); }));
@@ -3007,7 +3014,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       upright.addEventListener("change", () => { frame(); if (reel.preload !== "none") reel.load(); run(); });
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .05 }).observe(reel); } } }
   // V3: the top menu stays solid white while the showreel is under it (Felipe, Dec 22 2026: no inverting with every shot)
-  { const st = $("top"); if (V3 && st) new IntersectionObserver(([e]) => document.body.classList.toggle("v3-on-reel", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(st); }
+  { const st = $("top"); if (V3 && st) new IntersectionObserver(([e]) => window.__coverHit("reel", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(st); }
   if (resumeY !== null) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     // back at once (no top-then-jump after a language switch), and again once images have loaded, in case the page grew
