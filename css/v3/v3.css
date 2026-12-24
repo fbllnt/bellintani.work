@@ -96,7 +96,7 @@
 .v3 .v3-list-x{position:fixed;top:18px;right:clamp(16px,2.2vw,32px);z-index:91;background:none;border:0;font-size:20px;line-height:1;padding:8px;color:var(--fg);opacity:0;pointer-events:none;transition:opacity .2s}
 .v3 .works.list-panel .v3-list-x{opacity:1;pointer-events:auto}
 html.list-lock{overflow:hidden}
-html.list-lock /* Home intro is all caps: Housecall Pro follows it there (Felipe, Dec 22 2026: "aqui pode usar ALL CAPS") */
+/* Home intro is all caps: Housecall Pro follows it there (Felipe, Dec 22 2026: "aqui pode usar ALL CAPS") */
 .v3 .tag .keep-case{text-transform:inherit}
 .v3 .grid .card .row b .keep-case{text-transform:inherit} /* home cards: HOUSECALL PRO in caps like the other titles (Felipe, Dec 22 2026); the case pages keep "Housecall Pro" */
 /* Home: solid white menu over the showreel, no difference blend (Felipe, Dec 22 2026: "branco sólido, sem negativar a cada mudança de imagem") */
