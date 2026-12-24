@@ -1212,8 +1212,8 @@ window.SITE = {
       hero: "bleed",
       heroAr: "16/9",
       summary: {
-        en: "CoreHuman Intelligence: human creativity at the core of artificial intelligence. The O of Core became the icon, a ring around an open center where people sit. Shortened, the name says hello: Core.Hi.",
-        pt: "CoreHuman Intelligence: a criatividade humana no centro da inteligência artificial. O O de Core virou o ícone, um anel em volta de um centro aberto, que é onde ficam as pessoas. Abreviado, o nome dá oi: Core.Hi.",
+        en: "CoreHuman Intelligence: human creativity at the core of artificial intelligence. The O of Core became the icon: a red blood cell, the cell that carries oxygen and keeps us alive, with people at its center. Shortened, the name says hello: Core.Hi.",
+        pt: "CoreHuman Intelligence: a criatividade humana no centro da inteligência artificial. O O de Core virou o ícone: uma hemácia, a célula que leva o oxigênio e mantém a gente vivo, com as pessoas no centro. Abreviado, o nome dá oi: Core.Hi.",
       },
       stats: [
         ["3", { en: "Lockups", pt: "Assinaturas" }],
@@ -1226,7 +1226,7 @@ window.SITE = {
         { fullWidthIntro: true, chapter: { en: "01 · The idea", pt: "01 · A ideia" },
           kicker: { en: "Human creativity × artificial intelligence", pt: "Criatividade humana × inteligência artificial" },
           head: { en: "The human at the *core.*", pt: "O humano no *centro.*" },
-          text: { en: "What if an AI company put people, not technology, at the center of its identity? I led the research, strategy and design to turn that proposition into a brand. The O became a bold ring around an open, human center.", pt: "E se uma empresa de IA colocasse as pessoas, e não a tecnologia, no centro da sua identidade? Liderei a pesquisa, a estratégia e o design pra transformar essa proposta em marca. O O virou um anel forte em volta de um centro aberto e humano." } },
+          text: { en: "What if an AI company put people, not technology, at the center of its identity? I led the research, strategy and design to turn that proposition into a brand. The O became a red blood cell: a disc thinner in the middle than at the edge, which is why it is not a perfect circle. With no nucleus, it gives all its room to hemoglobin, which carries oxygen to every part of the body. The core of the human is in these cells, so the symbol stands for life itself, with people at the center. And the Hi keeps it light: it says hello.", pt: "E se uma empresa de IA colocasse as pessoas, e não a tecnologia, no centro da sua identidade? Liderei a pesquisa, a estratégia e o design pra transformar essa proposta em marca. O O virou uma hemácia, a célula vermelha do sangue: um disco mais fino no meio do que na borda, por isso não é um círculo perfeito. Sem núcleo, ela dá todo o seu espaço à hemoglobina, que leva oxigênio pro corpo inteiro. O centro do ser humano está nessas células, então o símbolo representa a própria vida, com as pessoas no centro. E o Hi deixa tudo leve: ele dá oi." } },
         { src: "images/corehi/icon-light.jpg", corehiInteractive: true, ar: "16/9", col: 1, span: 12,
           caption: { en: "A simple shape. A human idea.", pt: "Uma forma simples. Uma ideia humana." } },
 
