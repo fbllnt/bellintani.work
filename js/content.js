@@ -2286,7 +2286,6 @@ window.SITE = {
       title: "Wunderman Thompson",
       slug: "wunderman",
       agency: true,
-      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2007 — 2009",
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
       client: "Nokia, Natura, Diageo, Land Rover, TAM, Colgate, Telefônica, Getty Images",
@@ -2310,7 +2309,6 @@ window.SITE = {
       title: "AgênciaClick",
       slug: "agenciaclick",
       agency: true,
-      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2009 — 2010",
       role: { en: "Interactive Art Director", pt: "Diretor de Arte Interativo" },
       client: "Philips, Walita, Adidas, Bradesco, TIM, FIAT",
@@ -2332,7 +2330,6 @@ window.SITE = {
       title: "Euro RSCG 4D",
       slug: "euro-rscg-4d",
       agency: true,
-      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2011 — 2012",
       role: { en: "Head of Art", pt: "Head de Arte" },
       client: "Reckitt Benckiser, Hershey's, Telecine, Nova Schin, Pizza Hut, Chivas, Kraft Foods, Nutella, KLM, MSC Cruzeiros, Sanofi, Valor Econômico, Paris Filmes",
@@ -2369,7 +2366,6 @@ window.SITE = {
       title: "Lew'Lara\\TBWA",
       slug: "lew-lara-tbwa",
       agency: true,
-      hidden: true, draft: true, // Agency years hidden for now (Felipe, Dec 23 2026: "esconder Agency Years por enquanto")
       year: "2012 — 2014",
       role: { en: "Senior Art Director", pt: "Diretor de Arte Sênior" },
       client: "Gatorade, Nissan, Adidas, Lew'Lara\\TBWA",
@@ -2398,14 +2394,31 @@ window.SITE = {
       title: "Unilever (U-Studio)",
       slug: "unilever-u-studio",
       agency: true,
-      hidden: true, draft: true,
       year: "?",
       role: "?",
-      client: "Unilever",
+      client: "Unilever (Rexona)",
       scope: { en: "Advertising", pt: "Publicidade" },
+      // Summary written from the files only (Felipe to review): no years, role or numbers until he gives them.
+      summary: {
+        en: "Work for Rexona at U-Studio, Unilever's in-house content studio: the launch of Rexona by Anitta for carnival 2020, three cans named after her songs (Vai Malandra, Bang, Show das Poderosas), with the site, social posts, stories and the #BailaComigo challenge; and the #MovimentaEmCasa live classes.",
+        pt: "Trabalhos para Rexona no U-Studio, o estúdio de conteúdo interno da Unilever: o lançamento de Rexona by Anitta no carnaval de 2020, três latas com nomes das músicas dela (Vai Malandra, Bang, Show das Poderosas), com site, posts, stories e o desafio #BailaComigo; e as aulas ao vivo #MovimentaEmCasa.",
+      },
       hue: [230, 90, 55],
       layout: "concepts",
-      pieces: [],
+      // Dec 24 2026 (Felipe: "busque ... projetos da Unilever, especialmente os que envolvem a Anitta"): pieces from his Drive
+      // (Rexona by Anitta launch, carnival 2020; Rexona Movimenta). Piece year 2020 from the files; agency years/role still from him.
+      pieces: [
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-banner-site.jpg", ar: "1209/723", title: { en: "Rexona by Anitta launch, site banner", pt: "Lançamento de Rexona by Anitta, banner do site" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-stories.jpg", ar: "1080/1920", title: { en: "Rexona by Anitta, Instagram stories: Porque Rexona não te abandona", pt: "Rexona by Anitta, stories no Instagram: Porque Rexona não te abandona" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-feed.jpg", ar: "1200/1200", title: { en: "Rexona by Anitta, Instagram feed: Pode bailar à vontade", pt: "Rexona by Anitta, feed no Instagram: Pode bailar à vontade" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-reacoes.jpg", ar: "2000/1178", title: { en: "Anitta reacts to the #BailaComigo challenge, stories", pt: "Anitta reage ao #BailaComigo challenge, stories" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-carnaval.jpg", ar: "1920/1080", title: { en: "Rexona by Anitta, carnival dance card", pt: "Rexona by Anitta, card da coreografia de carnaval" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-malandra.jpg", ar: "1080/1920", title: { en: "Vai Malandra can, stories card", pt: "Lata Vai Malandra, cartela de stories" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-capa-twitter.jpg", ar: "1500/500", title: { en: "Rexona by Anitta, coming soon: Twitter cover", pt: "Rexona by Anitta, em breve: capa do Twitter" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-boletim.jpg", ar: "1080/1080", title: { en: "Rexona by Anitta carnival bulletin: Salvador rehearsal", pt: "Boletim de carnaval Rexona by Anitta: ensaio em Salvador" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-carnaval-tipo.jpg", ar: "1080/1080", title: { en: "Rexona, carnival type post", pt: "Rexona, post tipográfico de carnaval" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-movimenta.jpg", ar: "1920/1080", title: { en: "Rexona #MovimentaEmCasa, live class cover", pt: "Rexona #MovimentaEmCasa, capa de aula ao vivo" } },
+      ],
     },
   ],
 };
