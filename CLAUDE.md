@@ -155,8 +155,10 @@ clean pictures with little text; U-Studio = Head of Art, 2019 — 2020 (São Pau
 Main view = one column per agency, side by side: name, short sheet (role, years · city, pieces), one short paragraph
 (`short` in content.js) and every piece whole in a mosaic. Click = the column zooms to the whole screen, then the agency
 page. "List" shows the rows. No header/footer bits inside the columns. Each column is closed by a rule
-above and below on one line (Felipe, Dec 24 2026). A column shows only `columnPicks` (content.js): first piece across,
-the rest in one row on the bottom of a shared box (`COL_H` in main.js); the agency page shows every piece ("quando entrar aí pode ter de monte").
+above and below on one line (Felipe, Dec 24 2026). Dec 25 2026 (Felipe: "1 destaque e mais duas linhas ... que se adapte à
+tela", "APROVADÍSSIMO"): a column = the first `columnPicks` piece across + two justified lines of 2-4 pieces chosen by
+`layColumns` in main.js (picks first, then the others), sized from the column width and screen height; all columns end on one
+line; nothing cropped. The agency page shows every piece ("quando entrar aí pode ter de monte").
 
 # Bellintani portfolio — working rules
 
