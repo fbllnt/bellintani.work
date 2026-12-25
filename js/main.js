@@ -431,17 +431,61 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     if (!AGENCIES.length) $("agencies").hidden = true;
     const known = v => v && v !== "?" ? esc(v) : "", art = p => (p.pieces || []).filter(pc => pc.src);
     const count = p => art(p).length ? `${pad(art(p).length)} ${esc(L({ en: "pieces", pt: "peças" }))}` : esc(L({ en: "Coming soon", pt: "Em breve" }));
-    // A column shows only a few picks (Felipe, Dec 24 2026: "não tantas quanto antes"): the first one across the column, the
-    // others in one row that sits on the box's bottom, so every column starts and ends on the same lines. Pieces stay whole.
-    const COL_H = 870, G = 24;
-    const mosaic = p => { const all = art(p), list = (p.columnPicks || [0, 1, 2, 3]).map(i => all[i]).filter(Boolean);
-      if (!list.length) return `<span class="ag-soon mono">${esc(L({ en: "Coming soon", pt: "Em breve" }))}</span>`;
-      const [first, ...rest] = list.map(ratioOf), sum = rest.reduce((t, r) => t + r, 0);
-      const rowH = rest.length ? (1000 - G * (rest.length - 1)) / sum : 0, height = Math.max(COL_H, 1000 / first + G + rowH);
-      const rects = [{ x: 0, y: 0, w: 1000, h: 1000 / first }];
-      rest.reduce((x, r) => (rects.push({ x, y: height - rowH, w: rowH * r, h: rowH }), x + rowH * r + G), 0);
-      return `<span class="ag-mosaic" style="aspect-ratio:1000/${height.toFixed(1)}">${list.map((pc, k) => { const r = rects[k];
-        return `<img src="${esc(SMALL(pc.src))}" alt="${esc([pc.brand, L(pc.title)].filter(Boolean).join(" · "))}" loading="lazy" decoding="async" style="left:${(r.x / 10).toFixed(3)}%;top:${(r.y / height * 100).toFixed(3)}%;width:${(r.w / 10).toFixed(3)}%;height:${(r.h / height * 100).toFixed(3)}%">`; }).join("")}</span>`; };
+    // A column = one highlight + two justified rows (Felipe, Dec 25 2026: "1 destaque e mais duas linhas ... que se adapte à
+    // tela do usuário"). The target height follows the screen (the column fits under its head), the pieces in each row are
+    // picked to fill it (columnPicks first, then the others in order) and every column ends on the same line. Pieces stay whole.
+    const mosaic = p => art(p).length ? `<span class="ag-mosaic" data-ag="${esc(p.slug)}"></span>`
+      : `<span class="ag-soon mono">${esc(L({ en: "Coming soon", pt: "Em breve" }))}</span>`;
+    const pool = p => { const all = art(p), picks = (p.columnPicks || [0]).map(i => all[i]).filter(Boolean);
+      const first = picks[0] || all[0];
+      const rest = [...new Set([...picks.slice(1), ...all])].filter(pc => pc !== first && ratioOf(pc) > .55 && ratioOf(pc) < 2.6);
+      // the first eight, plus upright pieces from further down: they give a line its height
+      return { first, rest: [...rest.slice(0, 8), ...rest.slice(8).filter(pc => ratioOf(pc) < 1.3).slice(0, 4)] }; };
+    // every way to fill one row with 2 to 4 pieces of the pool, justified to the width W
+    const rowsFor = (rest, W, g) => { const out = [], min = Math.max(52, W * .2);
+      const walk = (from, mask, sum, idx, n) => {
+        if (n >= 2) { const h = (W - g * (n - 1)) / sum;
+          if (rest.every((pc, k) => !(mask >> k & 1) || ratioOf(pc) * h >= min)) out.push({ mask, h, n, idx }); }
+        if (n < 4) for (let k = from; k < rest.length; k++) walk(k + 1, mask | 1 << k, sum + ratioOf(rest[k]), idx + k, n + 1);
+      };
+      walk(0, 0, 0, 0, 0); return out; };
+    const pickRows = (rows, room, g, want) => { let best = null, score = Infinity;
+      for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+        const a = rows[i], b = rows[j]; if (a.mask & b.mask) continue;
+        const left = room - a.h - b.h;
+        const sc = 2 * Math.abs(left) + 30 * (Math.abs(a.n - want) + Math.abs(b.n - want)) + 1.5 * (a.idx + b.idx);
+        if (sc < score) score = sc, best = [a, b];
+      }
+      return best && best.sort((a, b) => b.h - a.h); };
+    let laid = "";
+    const layColumns = () => {
+      const boxes = [...agCols.querySelectorAll(".ag-mosaic")], W = boxes[0]?.clientWidth;
+      if (!W) return;
+      const key = `${Math.round(W)}x${Math.round(innerHeight / 60)}`;
+      if (key === laid) return; laid = key;
+      const g = W < 300 ? 6 : 10;
+      // the wider the column, the more pieces per line: 3 on a laptop, 4 on a large screen
+      const want = W < 420 ? 3 : 4, row = (W - g * (want - 1)) / (want * 1.55);
+      // taller screens give the two lines more height, so a column always fits under its head
+      const head = boxes[0].getBoundingClientRect().top - agCols.getBoundingClientRect().top;
+      const extra = Math.max(0, Math.min(row, (innerHeight - head - W * .65 - 2 * row - 60) / 2));
+      const cols = boxes.map(box => { const { first, rest } = pool(AGENCIES.find(p => p.slug === box.dataset.ag));
+        const h0 = W / ratioOf(first), rows = rowsFor(rest, W, g);
+        return { box, first, rest, h0, rows, best: pickRows(rows, 2 * (row + extra), g, want) }; });
+      const total = c => c.h0 + (c.best || []).reduce((t, r) => t + g + r.h, 0);
+      const end = Math.max(...cols.map(total)); // the tallest column sets the common bottom line
+      cols.forEach(c => {
+        if (total(c) < end - 2) c.best = pickRows(c.rows, end - c.h0 - 2 * g, g, want) || c.best;
+        const list = c.best || [], spare = list.length ? Math.max(0, end - total(c)) / list.length : 0;
+        const rects = [{ pc: c.first, x: 0, y: 0, w: W, h: c.h0 }]; let y = c.h0;
+        list.forEach(r => { y += g + spare; let x = 0;
+          c.rest.forEach((pc, k) => { if (!(r.mask >> k & 1)) return; const w = ratioOf(pc) * r.h; rects.push({ pc, x, y, w, h: r.h }); x += w + g; });
+          y += r.h; });
+        const height = Math.max(end, y);
+        c.box.style.aspectRatio = `${W} / ${height.toFixed(1)}`;
+        c.box.innerHTML = rects.map(r => `<img src="${esc(SMALL(r.pc.src))}" alt="${esc([r.pc.brand, L(r.pc.title)].filter(Boolean).join(" · "))}" loading="lazy" decoding="async" style="left:${(r.x / W * 100).toFixed(3)}%;top:${(r.y / height * 100).toFixed(3)}%;width:${(r.w / W * 100).toFixed(3)}%;height:${(r.h / height * 100).toFixed(3)}%">`).join("");
+      });
+    };
     // Column head: name, a short technical sheet (role, years · city, pieces) and one short paragraph (Felipe, Dec 24 2026)
     agCols.innerHTML = AGENCIES.map(p => `<li><a class="ag-card" href="${href(p)}">
       <span class="ag-name">${esc(L(p.title)).replace("\\", "\\<wbr>").replace(/(\w)-(\w)/g, "$1\u2011$2")}</span>
@@ -449,6 +493,9 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       <span class="ag-text mono">${p.short ? esc(L(p.short)) : ""}</span>
       ${mosaic(p)}
     </a></li>`).join("");
+    new ResizeObserver(() => requestAnimationFrame(layColumns)).observe(agCols);
+    addEventListener("resize", () => requestAnimationFrame(layColumns));
+    document.fonts?.ready.then(() => { laid = ""; layColumns(); });
     agBox.innerHTML = AGENCIES.map(p => `<li><a class="ag-row" href="${href(p)}">
       <span class="ag-years mono">${known(p.year)}</span>
       <span class="ag-name">${esc(L(p.title))}</span>
