@@ -148,7 +148,7 @@ Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (
 - Every general tools list carries Figma and Claude Code beside Adobe CC and FLORA. Project fact sheets keep only the tools really used there.
 
 Dec 24 2026 night (Felipe): phones (≤760px) open Agency years on the List, columns are the other option; column picks favour
-clean pictures with little text; U-Studio = Head of Art, 2019 — 2020 (city not given: none shown).
+clean pictures with little text; U-Studio = Head of Art, 2019 — 2020 (São Paulo; stays off the CV).
 
 ## Agency years as columns (Felipe, Dec 24 2026: "coloca tudo no ar"; LIVE, section visible)
 

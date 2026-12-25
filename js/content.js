@@ -2424,12 +2424,11 @@ window.SITE = {
       slug: "unilever-u-studio",
       agency: true,
       year: "2019 — 2020",
-      city: "", // not given yet (Felipe)
       role: { en: "Head of Art", pt: "Head de Arte" },
       client: "Unilever (Rexona)",
       scope: { en: "Advertising", pt: "Publicidade" },
       short: { en: "Rexona at Unilever's in-house studio: the Rexona by Anitta launch for carnival 2020 and the #MovimentaEmCasa live classes.", pt: "Rexona no estúdio interno da Unilever: o lançamento de Rexona by Anitta no carnaval de 2020 e as aulas ao vivo #MovimentaEmCasa." },
-      // Summary written from the files only (Felipe to review): role and years are his (Dec 24 2026); no city or numbers until he gives them.
+      // Summary written from the files only (Felipe to review): role and years are his (Dec 24 2026); no numbers until he gives them.
       summary: {
         en: "Work for Rexona at U-Studio, Unilever's in-house content studio: the launch of Rexona by Anitta for carnival 2020, three cans named after her songs (Vai Malandra, Bang, Show das Poderosas), with the site, social posts, stories and the #BailaComigo challenge; and the #MovimentaEmCasa live classes.",
         pt: "Trabalhos para Rexona no U-Studio, o estúdio de conteúdo interno da Unilever: o lançamento de Rexona by Anitta no carnaval de 2020, três latas com nomes das músicas dela (Vai Malandra, Bang, Show das Poderosas), com site, posts, stories e o desafio #BailaComigo; e as aulas ao vivo #MovimentaEmCasa.",
