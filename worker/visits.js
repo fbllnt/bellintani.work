@@ -64,15 +64,21 @@ function referrerHost(request, url) {
 
 // Robots that browse with an ordinary browser name (Felipe, Dec 25 2026: the site opened to everyone and data centres,
 // scanners and proxy farms showed up as visitors). Recognised by the network they come from: cloud and hosting
-// companies, where no visitor's home, office or phone is. Claude's own checks come from Anthropic. Akamai and
-// Cloudflare stay in (iPhone Private Relay goes out through them). Rows are still logged; the report sets them apart.
-const HOSTING = ["Anthropic", "Google LLC", "Microsoft", "Amazon", "DigitalOcean", "Oracle", "Tencent", "Aliyun", "Alibaba",
+// companies, where no visitor's home, office or phone is. Akamai and Cloudflare stay out of the
+// list (iPhone Private Relay goes out through them). Rows are still logged; the report counts robots apart from people
+// (Felipe, Dec 25 2026: robots may be counted, "mas quer detalhamento e tem que ficar claro o número de pessoas
+// separado do de robôs"). Claude's own checks (Anthropic) are neither.
+const HOSTING = ["Google LLC", "Microsoft", "Amazon", "DigitalOcean", "Oracle", "Tencent", "Aliyun", "Alibaba",
   "Vultr", "Contabo", "OVH", "Hetzner", "netcup", "Linode", "TECHOFF", "TechTies", "TC DATACENTER", "Datacamp",
   "HostRoyale", "COLLYER QUAY", "ACEVILLE", "DedicatedNodes", "Cherry Servers", "ServicesRDP", "Solid Core Hosting",
   "Virtual Systems", "truview", "OCULUS NETWORKS", "B2 Net Solutions", "Interworks", "Wookra", "All Tech Cloud"];
-export const hosted = org => HOSTING.some(h => String(org || "").toLowerCase().includes(h.toLowerCase()));
-// The same list as a SQL condition: true for a robot's row. Also robot: a visitor probing for pages the site never had.
-const ROBOT = `(${HOSTING.map(h => `IFNULL(org,'') LIKE '%${h}%'`).join(" OR ")} OR visitor IN (SELECT visitor FROM visits WHERE kind='not-found' AND (path LIKE '%wp-%' OR path LIKE '%.env%' OR path LIKE '%.git%' OR path LIKE '%.php%')))`;
+export const hosted = org => ["Anthropic", ...HOSTING].some(h => String(org || "").toLowerCase().includes(h.toLowerCase()));
+// The same as SQL conditions. A robot: a hosting network, a visitor probing for pages the site never had, or one that
+// only ever hit the password screen or missing files.
+const ROBOT = `(${HOSTING.map(h => `IFNULL(org,'') LIKE '%${h}%'`).join(" OR ")} OR visitor IN (SELECT visitor FROM visits WHERE kind='not-found' AND (path LIKE '%wp-%' OR path LIKE '%.env%' OR path LIKE '%.git%' OR path LIKE '%.php%')) OR visitor NOT IN (SELECT visitor FROM visits WHERE kind IN ('page','nav','door','login')))`;
+const NOT_CLAUDE = `IFNULL(org,'') NOT LIKE '%Anthropic%' AND IFNULL(ref,'') NOT LIKE 'teste-%'`;
+const PEOPLE = `${NOT_CLAUDE} AND NOT ${ROBOT}`;
+const ROBOTS = `${NOT_CLAUDE} AND ${ROBOT}`;
 
 // Whether this request should be counted at all
 export function counts(request, url) {
@@ -154,30 +160,52 @@ export async function report(env, url) {
   const days = Math.min(365, Math.max(1, parseInt(url.searchParams.get("d") || "30", 10) || 30));
   const since = [new Date(Date.now() - days * 864e5).toISOString().slice(0, 19) + "Z", COUNT_FROM].sort().pop();
   const q = (sql, ...a) => env.VISITS.prepare(sql).bind(since, ...a).all().then(r => r.results || []);
-  const group = col => q(`SELECT COALESCE(${col},'—') AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND NOT ${ROBOT} AND kind IN ('page','nav','password-screen','door') GROUP BY 1 ORDER BY people DESC, views DESC LIMIT 25`);
-  const [bots, tot, refs, orgs, sources, countries, devices, pages, recent] = await Promise.all([
-    q(`SELECT COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND ${ROBOT}`),
-    q(`SELECT COUNT(DISTINCT visitor) AS people, SUM(kind IN ('page','nav')) AS views, SUM(kind='password-screen') AS screens, SUM(kind='login') AS logins, SUM(kind='door') AS doors FROM visits WHERE ts >= ? AND NOT ${ROBOT}`),
-    q(`SELECT ref AS k, COUNT(DISTINCT visitor) AS people, COUNT(*) AS views, MIN(ts) AS first, MAX(ts) AS last, GROUP_CONCAT(DISTINCT COALESCE(org,'')) AS orgs, GROUP_CONCAT(DISTINCT COALESCE(city,'')) AS cities FROM visits WHERE ts >= ? AND ref IS NOT NULL AND ref NOT LIKE 'teste-%' GROUP BY ref ORDER BY last DESC`),
-    group("org"), group("referrer"), group("country"), group("device"),
-    q(`SELECT path AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND NOT ${ROBOT} AND kind IN ('page','nav') GROUP BY 1 ORDER BY views DESC LIMIT 30`),
-    q(`SELECT ts, kind, path, ref, referrer, country, city, org, device, browser, visitor FROM visits WHERE ts >= ? AND NOT ${ROBOT} ORDER BY ts DESC LIMIT 200`)
+  const group = col => q(`SELECT COALESCE(${col},'—') AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND ${PEOPLE} AND kind IN ('page','nav','password-screen','door') GROUP BY 1 ORDER BY people DESC, views DESC LIMIT 25`);
+  const who = `SELECT visitor, MIN(ts) AS first, MAX(ts) AS last, COALESCE(MAX('código ' || ref), MAX(referrer), CASE WHEN SUM(kind='door') > 0 THEN 'link /2027_' END, 'direto (sem origem)') AS src, MAX(country) AS country, MAX(region) AS region, MAX(city) AS city, MAX(org) AS org, MAX(device) AS device, MAX(browser) AS browser, MAX(os) AS os, SUM(kind IN ('page','nav')) AS views, GROUP_CONCAT(DISTINCT CASE WHEN kind IN ('page','nav') THEN path END) AS pages FROM visits WHERE ts >= ? AND ${PEOPLE} GROUP BY visitor`;
+  const [bots, botNets, botPaths, botGeo, daily, tot, refs, orgs, sources, geo, people, devices, pages, recent] = await Promise.all([
+    q(`SELECT COUNT(DISTINCT visitor) AS people, COUNT(*) AS hits FROM visits WHERE ts >= ? AND ${ROBOTS}`),
+    q(`SELECT COALESCE(org,'—') AS k, COUNT(DISTINCT visitor) AS people, COUNT(*) AS hits, GROUP_CONCAT(DISTINCT COALESCE(country,'')) AS countries FROM visits WHERE ts >= ? AND ${ROBOTS} GROUP BY 1 ORDER BY people DESC, hits DESC LIMIT 25`),
+    q(`SELECT path AS k, COUNT(*) AS hits, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND ${ROBOTS} GROUP BY 1 ORDER BY hits DESC LIMIT 25`),
+    q(`SELECT country, COUNT(DISTINCT visitor) AS people, COUNT(*) AS hits, GROUP_CONCAT(DISTINCT city) AS cities FROM visits WHERE ts >= ? AND ${ROBOTS} GROUP BY 1 ORDER BY people DESC, hits DESC LIMIT 30`),
+    q(`SELECT substr(datetime(ts,'-3 hours'),1,10) AS d, COUNT(DISTINCT CASE WHEN NOT ${ROBOT} THEN visitor END) AS people, SUM(CASE WHEN NOT ${ROBOT} THEN 1 ELSE 0 END) AS views, COUNT(DISTINCT CASE WHEN ${ROBOT} THEN visitor END) AS robots, SUM(CASE WHEN ${ROBOT} THEN 1 ELSE 0 END) AS hits FROM visits WHERE ts >= ? AND ${NOT_CLAUDE} GROUP BY 1 ORDER BY 1 DESC`),
+    q(`SELECT COUNT(DISTINCT visitor) AS people, SUM(kind IN ('page','nav')) AS views, SUM(kind='password-screen') AS screens, SUM(kind='login') AS logins, SUM(kind='door') AS doors FROM visits WHERE ts >= ? AND ${PEOPLE}`),
+    q(`SELECT ref AS k, COUNT(DISTINCT visitor) AS people, COUNT(*) AS views, MIN(ts) AS first, MAX(ts) AS last, GROUP_CONCAT(DISTINCT COALESCE(org,'')) AS orgs, GROUP_CONCAT(DISTINCT COALESCE(city,'')) AS cities FROM visits WHERE ts >= ? AND ref IS NOT NULL AND ${NOT_CLAUDE} GROUP BY ref ORDER BY last DESC`),
+    group("org"),
+    q(`SELECT src AS k, COUNT(*) AS people, SUM(views) AS views FROM (${who}) GROUP BY 1 ORDER BY people DESC, views DESC LIMIT 40`),
+    q(`SELECT country, region, city, COUNT(*) AS people, SUM(views) AS views FROM (${who}) GROUP BY 1, 2, 3 ORDER BY people DESC, views DESC LIMIT 60`),
+    q(`SELECT * FROM (${who}) ORDER BY last DESC LIMIT 100`),
+    group("device"),
+    q(`SELECT path AS k, COUNT(*) AS views, COUNT(DISTINCT visitor) AS people FROM visits WHERE ts >= ? AND ${PEOPLE} AND kind IN ('page','nav') GROUP BY 1 ORDER BY views DESC LIMIT 30`),
+    q(`SELECT ts, kind, path, ref, referrer, country, region, city, org, device, browser, visitor FROM visits WHERE ts >= ? AND ${PEOPLE} ORDER BY ts DESC LIMIT 200`)
   ]);
   const t = tot[0] || {};
   const table = (title, rows, cols) => `<h2>${title}</h2>${rows.length ? `<table><tr>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(c[2] ? c[2](r[c[0]]) : r[c[0]])}</td>`).join("")}</tr>`).join("")}</table>` : `<p class="m">Nothing yet.</p>`}`;
   const sp = v => (v || "").split(",").filter(Boolean).join(", ");
   const time = v => new Date(v).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const names = new Intl.DisplayNames(["pt-BR"], { type: "region" });
+  const land = v => { try { return v && /^[A-Z]{2}$/.test(v) ? names.of(v) : v || "—"; } catch { return v; } };
+  const or = v => v || "—";
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Visitas · Bellintani</title>
 <style>body{margin:0;padding:24px clamp(16px,2.2vw,32px);font:400 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#0a0a0a}h1{font:900 40px/1 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:0 0 8px}h2{font:300 11px/1 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;margin:36px 0 8px;padding-top:12px;border-top:1px solid #0a0a0a}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid #e2e2e2;vertical-align:top}th{font-weight:300;color:#6e6e6e;text-transform:uppercase;font-size:10px}.m{color:#6e6e6e}.n{display:flex;gap:32px;flex-wrap:wrap;margin:20px 0}.n b{display:block;font:900 36px/1 Figtree,system-ui,sans-serif}a{color:#1a2bff}</style></head><body>
 <h1>Visitas</h1><p class="m">Últimos ${days} dias (contagem desde 21/12/2026) · <a href="?d=7">7</a> · <a href="?d=30">30</a> · <a href="?d=90">90</a> · <a href="?d=365">365</a> · horário de São Paulo · seu navegador não entra na conta</p>
-<div class="n"><div><b>${t.people || 0}</b>pessoas (por dia)</div><div><b>${t.views || 0}</b>páginas vistas</div><div><b>${t.screens || 0}</b>telas de senha</div><div><b>${t.doors || 0}</b>entradas por /2027_</div><div><b>${t.logins || 0}</b>entradas com senha</div><div class="m"><b>${(bots[0] || {}).people || 0}</b>robôs (fora da conta)</div></div>
+<h2>Pessoas</h2>
+<div class="n"><div><b>${t.people || 0}</b>pessoas (por dia)</div><div><b>${t.views || 0}</b>páginas vistas</div><div><b>${t.doors || 0}</b>entradas por /2027_</div><div><b>${t.logins || 0}</b>entradas com senha</div></div>
+<h2>Robôs (contados à parte)</h2>
+<div class="n m"><div><b>${(bots[0] || {}).people || 0}</b>robôs (por dia)</div><div><b>${(bots[0] || {}).hits || 0}</b>acessos de robôs</div></div>
+<p class="m">Robô: vem de um data center, procura páginas que o site não tem ou só bateu na antiga tela de senha.</p>
+${table("De onde vieram (origem do link)", sources, [["k", "origem"], ["people", "pessoas"], ["views", "páginas"]])}
+${table("Onde estão", geo, [["country", "país", land], ["region", "estado / região", or], ["city", "cidade", or], ["people", "pessoas"], ["views", "páginas"]])}
+${table("Quem entrou", people, [["last", "quando", time], ["src", "origem"], ["country", "país", land], ["region", "estado", or], ["city", "cidade", or], ["org", "rede"], ["device", "disp."], ["os", "sistema"], ["browser", "navegador"], ["views", "páginas"], ["pages", "o que viu", sp]])}
+${table("Dia a dia", daily, [["d", "dia", v => v.slice(8) + "/" + v.slice(5, 7)], ["people", "pessoas"], ["views", "acessos de pessoas"], ["robots", "robôs"], ["hits", "acessos de robôs"]])}
 ${table("Links de candidatura (?ref=)", refs, [["k", "código"], ["people", "pessoas"], ["views", "views"], ["first", "primeira", time], ["last", "última", time], ["orgs", "rede", sp], ["cities", "cidade", sp]])}
 ${table("Rede / empresa", orgs, [["k", "organização da rede"], ["people", "pessoas"], ["views", "views"]])}
-${table("Origem", sources, [["k", "site de origem (— = link direto)"], ["people", "pessoas"], ["views", "views"]])}
-${table("Países", countries, [["k", "país"], ["people", "pessoas"], ["views", "views"]])}
 ${table("Dispositivos", devices, [["k", "tipo"], ["people", "pessoas"], ["views", "views"]])}
 ${table("Páginas", pages, [["k", "página"], ["views", "views"], ["people", "pessoas"]])}
-${table("Últimas 200", recent, [["ts", "quando", time], ["kind", "tipo"], ["path", "página"], ["ref", "código"], ["referrer", "origem"], ["country", "país"], ["city", "cidade"], ["org", "rede"], ["device", "disp."], ["browser", "navegador"], ["visitor", "visitante"]])}
+<h2>Detalhe dos robôs</h2>
+${table("Robôs: de onde", botGeo, [["country", "país", land], ["cities", "cidades", sp], ["people", "robôs"], ["hits", "acessos"]])}
+${table("Robôs: de que rede", botNets, [["k", "rede"], ["people", "robôs"], ["hits", "acessos"], ["countries", "países", sp]])}
+${table("Robôs: o que pediram", botPaths, [["k", "endereço"], ["hits", "acessos"], ["people", "robôs"]])}
+${table("Últimas 200 de pessoas", recent, [["ts", "quando", time], ["kind", "tipo"], ["path", "página"], ["ref", "código"], ["referrer", "origem"], ["country", "país", land], ["region", "estado", or], ["city", "cidade", or], ["org", "rede"], ["device", "disp."], ["browser", "navegador"], ["visitor", "visitante"]])}
 </body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }
