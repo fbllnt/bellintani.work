@@ -116,7 +116,7 @@ window.SITE = {
       placeholderText: "Placeholder text. Replace with the project story: the brief, the idea, and what was made.",
       music: "Soundtrack", musicLabel: "Soundtrack: suggested music", nowSuggested: "Suggested soundtrack", musicSwap: "Play this project's song",
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewColumns: "Columns", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
-      agenciesTitle: "Agency years", agenciesLead: "2007 — 2014 · the advertising years, agency by agency", selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
+      agenciesTitle: "Agency years", agenciesLead: "2007 — 2020 · the advertising years, agency by agency", selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
       cvDownload: "Download résumé · PDF", cvShort: "Résumé", keyEsc: "Back, from anywhere", keyArrows: "Previous / next project", workPdfShort: "Selected work · PDF",
       description: "20+ years of experience in branding, design and campaigns for screens, print and motion. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro.",
     },
@@ -132,7 +132,7 @@ window.SITE = {
       placeholderText: "Texto provisório. Aqui entra a história do projeto: o briefing, a ideia e o que saiu dele.",
       music: "Trilha", musicLabel: "Trilha: música sugerida", nowSuggested: "Trilha sugerida", musicSwap: "Tocar a música deste projeto",
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewColumns: "Colunas", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
-      agenciesTitle: "Anos de agência", agenciesLead: "2007 — 2014 · a fase da publicidade, agência por agência", selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
+      agenciesTitle: "Anos de agência", agenciesLead: "2007 — 2020 · a fase da publicidade, agência por agência", selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
       cvDownload: "Baixar currículo · PDF", cvShort: "Currículo", keyEsc: "Volta, de qualquer lugar", keyArrows: "Projeto anterior / próximo", workPdfShort: "Trabalhos selecionados · PDF",
       description: "Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion. Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro.",
     },
@@ -2297,7 +2297,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [1, 0, 8, 9], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [0,4,7,8], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-home.jpg", ar: "1250/700", title: { en: "Nokia Trends, site", pt: "Nokia Trends, site" } },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-lineup.jpg", ar: "1117/624", title: { en: "Nokia Trends, line-up", pt: "Nokia Trends, line-up" } },
@@ -2326,7 +2326,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [6, 0, 8, 9, 2], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [6,9,3,8], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Philips", year: "2010", src: "images/agencias/agenciaclick-senseo-taste-drive-home.jpg", ar: "1003/900", title: { en: "Senseo Taste-Drive promo site", pt: "Site promocional Senseo Taste-Drive" }, bg: "#2a1a10", ink: "#fff" },
         { brand: "Philips", year: "2010", src: "images/agencias/agenciaclick-senseo-taste-drive-mapa.jpg", ar: "1003/900", title: { en: "Senseo Taste-Drive, the map of who tasted it", pt: "Senseo Taste-Drive, o mapa de quem provou" }, bg: "#2a1a10", ink: "#fff" },
@@ -2355,7 +2355,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [3, 9, 18, 17], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [9,14,10,18], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-telas.jpg", ar: "2000/1246", title: { en: "Vanish site for Reckitt Benckiser: How Vanish Works and the Stain Library", pt: "Site da Vanish para a Reckitt Benckiser: How Vanish Works e a Stain Library" } },
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-home.jpg", ar: "1680/2033", title: { en: "Vanish site for Reckitt Benckiser, home", pt: "Site da Vanish para a Reckitt Benckiser, home" } },
@@ -2393,7 +2393,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [0, 9, 18, 5, 13], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [5,9,10,1], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Gatorade", year: "2012", src: "images/agencias/lewlara-gatorade-fueled-by-fans-board.jpg", ar: "2000/1333", title: { en: "Gatorade Fueled by Fans, with Corinthians", pt: "Gatorade Fueled by Fans, com o Corinthians" }, bg: "#1a1a1a", ink: "#fff" },
         { brand: "Gatorade", year: "2012", src: "images/agencias/lewlara-gatorade-fueled-by-fans-kv.jpg", ar: "2000/1333", title: { en: "Fueled by Fans, key visual", pt: "Fueled by Fans, key visual" }, bg: "#111", ink: "#fff" },
@@ -2423,12 +2423,13 @@ window.SITE = {
       title: "Unilever (U-Studio)",
       slug: "unilever-u-studio",
       agency: true,
-      year: "?",
-      role: "?",
+      year: "2019 — 2020",
+      city: "", // not given yet (Felipe)
+      role: { en: "Head of Art", pt: "Head de Arte" },
       client: "Unilever (Rexona)",
       scope: { en: "Advertising", pt: "Publicidade" },
       short: { en: "Rexona at Unilever's in-house studio: the Rexona by Anitta launch for carnival 2020 and the #MovimentaEmCasa live classes.", pt: "Rexona no estúdio interno da Unilever: o lançamento de Rexona by Anitta no carnaval de 2020 e as aulas ao vivo #MovimentaEmCasa." },
-      // Summary written from the files only (Felipe to review): no years, role or numbers until he gives them.
+      // Summary written from the files only (Felipe to review): role and years are his (Dec 24 2026); no city or numbers until he gives them.
       summary: {
         en: "Work for Rexona at U-Studio, Unilever's in-house content studio: the launch of Rexona by Anitta for carnival 2020, three cans named after her songs (Vai Malandra, Bang, Show das Poderosas), with the site, social posts, stories and the #BailaComigo challenge; and the #MovimentaEmCasa live classes.",
         pt: "Trabalhos para Rexona no U-Studio, o estúdio de conteúdo interno da Unilever: o lançamento de Rexona by Anitta no carnaval de 2020, três latas com nomes das músicas dela (Vai Malandra, Bang, Show das Poderosas), com site, posts, stories e o desafio #BailaComigo; e as aulas ao vivo #MovimentaEmCasa.",
@@ -2437,7 +2438,7 @@ window.SITE = {
       layout: "concepts",
       // Dec 24 2026 (Felipe: "busque ... projetos da Unilever, especialmente os que envolvem a Anitta"): pieces from his Drive
       // (Rexona by Anitta launch, carnival 2020; Rexona Movimenta). Piece year 2020 from the files; agency years/role still from him.
-      columnPicks: [9, 2, 0, 7], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [0,5,2,1], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-banner-site.jpg", ar: "1209/723", title: { en: "Rexona by Anitta launch, site banner", pt: "Lançamento de Rexona by Anitta, banner do site" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-stories.jpg", ar: "1080/1920", title: { en: "Rexona by Anitta, Instagram stories: Porque Rexona não te abandona", pt: "Rexona by Anitta, stories no Instagram: Porque Rexona não te abandona" } },

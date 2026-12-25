@@ -147,6 +147,9 @@ Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (
 - Agency name is "Wunderman Thompson" everywhere (site, CVs, LinkedIn), never "Wunderman (now VML)".
 - Every general tools list carries Figma and Claude Code beside Adobe CC and FLORA. Project fact sheets keep only the tools really used there.
 
+Dec 24 2026 night (Felipe): phones (≤760px) open Agency years on the List, columns are the other option; column picks favour
+clean pictures with little text; U-Studio = Head of Art, 2019 — 2020 (city not given: none shown).
+
 ## Agency years as columns (Felipe, Dec 24 2026: "coloca tudo no ar"; LIVE, section visible)
 
 Main view = one column per agency, side by side: name, short sheet (role, years · city, pieces), one short paragraph

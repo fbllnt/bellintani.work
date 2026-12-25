@@ -445,7 +445,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // Column head: name, a short technical sheet (role, years · city, pieces) and one short paragraph (Felipe, Dec 24 2026)
     agCols.innerHTML = AGENCIES.map(p => `<li><a class="ag-card" href="${href(p)}">
       <span class="ag-name">${esc(L(p.title)).replace("\\", "\\<wbr>").replace(/(\w)-(\w)/g, "$1\u2011$2")}</span>
-      <span class="ag-ficha mono">${art(p).length ? `${known(p.year) ? `<span>${known(L(p.role))}</span><span>${known(p.year)} · São Paulo</span>` : ""}<span class="ag-n">${count(p)} ${diagonalArrow}</span>` : ""}</span>
+      <span class="ag-ficha mono">${art(p).length ? `${known(p.year) ? `<span>${known(L(p.role))}</span><span>${known(p.year)}${p.city === "" ? "" : " · São Paulo"}</span>` : ""}<span class="ag-n">${count(p)} ${diagonalArrow}</span>` : ""}</span>
       <span class="ag-text mono">${p.short ? esc(L(p.short)) : ""}</span>
       ${mosaic(p)}
     </a></li>`).join("");
@@ -454,15 +454,16 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       <span class="ag-name">${esc(L(p.title))}</span>
       <span class="ag-role mono">${known(L(p.role))}</span>
       <span class="ag-clients mono">${known(L(p.client))}</span>
-      <span class="ag-strip" aria-hidden="true">${art(p).slice(0, 3).map(pc => `<img src="${esc(SMALL(pc.src))}" alt="" loading="lazy" decoding="async">`).join("")}</span>
+      <span class="ag-strip" aria-hidden="true">${(p.columnPicks ? p.columnPicks.map(i => art(p)[i]).filter(Boolean) : art(p)).slice(0, 3).map(pc => `<img src="${esc(SMALL(pc.src))}" alt="" loading="lazy" decoding="async">`).join("")}</span>
       <span class="ag-count mono">${count(p)} ${diagonalArrow}</span>
     </a></li>`).join("");
-    // Columns / List: every visit opens on the columns, the choice is not remembered (same rule as the work list)
+    // Columns / List: phones open on the list (Felipe, Dec 24 2026), wider screens on the columns; the choice is not remembered
     const agBtns = [...document.querySelectorAll("#agencies .ag-view-by button")];
     agBtns.forEach(b => b.addEventListener("click", () => {
       agBtns.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
       agCols.hidden = b.dataset.view !== "cols"; agBox.hidden = !agCols.hidden;
     }));
+    if (matchMedia("(max-width:760px)").matches) agBtns.find(b => b.dataset.view === "list")?.click();
   }
   // Selected work (the three picks above the list) share the Grid cards' still + hover loop (Felipe, Dec 21 2026)
   const picks = $("picks");
