@@ -73,9 +73,9 @@ const HOSTING = ["Google LLC", "Microsoft", "Amazon", "DigitalOcean", "Oracle", 
   "HostRoyale", "COLLYER QUAY", "ACEVILLE", "DedicatedNodes", "Cherry Servers", "ServicesRDP", "Solid Core Hosting",
   "Virtual Systems", "truview", "OCULUS NETWORKS", "B2 Net Solutions", "Interworks", "Wookra", "All Tech Cloud"];
 export const hosted = org => ["Anthropic", ...HOSTING].some(h => String(org || "").toLowerCase().includes(h.toLowerCase()));
-// The same as SQL conditions. A robot: a hosting network, a visitor probing for pages the site never had, or one that
+// The same as SQL conditions. A robot: a hosting network, no browser language or an unknown browser and system, a visitor probing for pages the site never had, or one that
 // only ever hit the password screen or missing files.
-const ROBOT = `(${HOSTING.map(h => `IFNULL(org,'') LIKE '%${h}%'`).join(" OR ")} OR visitor IN (SELECT visitor FROM visits WHERE kind='not-found' AND (path LIKE '%wp-%' OR path LIKE '%.env%' OR path LIKE '%.git%' OR path LIKE '%.php%')) OR visitor NOT IN (SELECT visitor FROM visits WHERE kind IN ('page','nav','door','login')))`;
+const ROBOT = `(${HOSTING.map(h => `IFNULL(org,'') LIKE '%${h}%'`).join(" OR ")} OR visitor IN (SELECT visitor FROM visits WHERE kind='not-found' AND (path LIKE '%wp-%' OR path LIKE '%.env%' OR path LIKE '%.git%' OR path LIKE '%.php%')) OR visitor NOT IN (SELECT visitor FROM visits WHERE kind IN ('page','nav','door','login')) OR IFNULL(lang,'')='' OR (IFNULL(browser,'')='other' AND IFNULL(os,'')='other'))`;
 const NOT_CLAUDE = `IFNULL(org,'') NOT LIKE '%Anthropic%' AND IFNULL(ref,'') NOT LIKE 'teste-%'`;
 const PEOPLE = `${NOT_CLAUDE} AND NOT ${ROBOT}`;
 const ROBOTS = `${NOT_CLAUDE} AND ${ROBOT}`;
@@ -192,7 +192,7 @@ export async function report(env, url) {
 <div class="n"><div><b>${t.people || 0}</b>pessoas (por dia)</div><div><b>${t.views || 0}</b>páginas vistas</div><div><b>${t.doors || 0}</b>entradas por /2027_</div><div><b>${t.logins || 0}</b>entradas com senha</div></div>
 <h2>Robôs (contados à parte)</h2>
 <div class="n m"><div><b>${(bots[0] || {}).people || 0}</b>robôs (por dia)</div><div><b>${(bots[0] || {}).hits || 0}</b>acessos de robôs</div></div>
-<p class="m">Robô: vem de um data center, procura páginas que o site não tem ou só bateu na antiga tela de senha.</p>
+<p class="m">Robô: vem de um data center, não se apresenta como um navegador de verdade, procura páginas que o site não tem ou só bateu na antiga tela de senha.</p>
 ${table("De onde vieram (origem do link)", sources, [["k", "origem"], ["people", "pessoas"], ["views", "páginas"]])}
 ${table("Onde estão", geo, [["country", "país", land], ["region", "estado / região", or], ["city", "cidade", or], ["people", "pessoas"], ["views", "páginas"]])}
 ${table("Quem entrou", people, [["last", "quando", time], ["src", "origem"], ["country", "país", land], ["region", "estado", or], ["city", "cidade", or], ["org", "rede"], ["device", "disp."], ["os", "sistema"], ["browser", "navegador"], ["views", "páginas"], ["pages", "o que viu", sp]])}
