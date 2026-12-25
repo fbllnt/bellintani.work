@@ -2297,8 +2297,15 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [0,4,7,8], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [0,5,11,14], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-defender-home.jpg", ar: "2000/1139", title: { en: "Defender 2008, hotsite", pt: "Defender 2008, hotsite" }, bg: "#e4ebf0", ink: "#111" },
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-defender-front.jpg", ar: "2000/1139", title: { en: "Defender 2008, front view", pt: "Defender 2008, vista frontal" }, bg: "#e4ebf0", ink: "#111" },
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-defender-parts.jpg", ar: "2000/1133", title: { en: "Defender 2008, the car in parts", pt: "Defender 2008, o carro em peças" }, bg: "#e4ebf0", ink: "#111" },
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-defender-intro.jpg", ar: "1376/824", title: { en: "Defender 2008, opening", pt: "Defender 2008, abertura" }, bg: "#e4ebf0", ink: "#111" },
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-rangerover-intro.jpg", ar: "1250/850", title: { en: "Range Rover Sport, Turn the lights on", pt: "Range Rover Sport, Turn the lights on" }, bg: "#000", ink: "#fff" },
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-rangerover-city.jpg", ar: "2000/1139", title: { en: "Range Rover Sport, the car", pt: "Range Rover Sport, o carro" }, bg: "#000", ink: "#fff" },
+        { brand: "Land Rover", year: "2008", src: "images/agencias/wunderman-landrover-rangerover-engine.jpg", ar: "2000/1139", title: { en: "Range Rover Sport, performance", pt: "Range Rover Sport, performance" }, bg: "#000", ink: "#fff" },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-home.jpg", ar: "1250/700", title: { en: "Nokia Trends, site", pt: "Nokia Trends, site" } },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-lineup.jpg", ar: "1117/624", title: { en: "Nokia Trends, line-up", pt: "Nokia Trends, line-up" } },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-evento.jpg", ar: "1117/624", title: { en: "Nokia Trends, the event", pt: "Nokia Trends, o evento" } },
@@ -2307,7 +2314,11 @@ window.SITE = {
         { brand: "Nokia", src: "images/agencias/wunderman-nokia-xpressbands.jpg", ar: "715/1450", title: { en: "Nokia XpressBands", pt: "Nokia XpressBands" } },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-produtos.jpg", ar: "1250/700", title: { en: "Nokia Trends 2008, the phones", pt: "Nokia Trends 2008, os aparelhos" }, bg: "#2a2627", ink: "#fff" },
         { brand: "Nokia", year: "2008", src: "images/agencias/wunderman-nokia-trends-ztrip.jpg", ar: "1250/700", title: { en: "Nokia Trends 2008, artist page", pt: "Nokia Trends 2008, página de artista" }, bg: "#2a2627", ink: "#fff" },
+        { brand: "Nokia", src: "images/agencias/wunderman-nokia-xpressmusic-myspace.jpg", ar: "1133/1924", title: { en: "Nokia XpressMusic, MySpace page", pt: "Nokia XpressMusic, página no MySpace" } },
+        { brand: "Nokia", src: "images/agencias/wunderman-nokia-n95.jpg", ar: "2000/648", title: { en: "Nokia N95 8GB, banner", pt: "Nokia N95 8GB, banner" } },
+        { brand: "Nokia", src: "images/agencias/wunderman-nokia-n81-banner.jpg", ar: "920/770", title: { en: "Nokia N81, animated banner frames", pt: "Nokia N81, quadros do banner animado" }, bg: "#000", ink: "#fff" },
         { brand: "Getty Images", year: "2007", src: "images/agencias/wunderman-getty-site.jpg", ar: "800/1000", title: { en: "Getty Images, Latin American home page", pt: "Getty Images, home para a América Latina" } },
+        { brand: "Johnnie Walker", year: "2008", src: "images/agencias/wunderman-johnniewalker-vip.jpg", ar: "1924/1147", title: { en: "Johnnie Walker VIP experience, Spanish GP site", pt: "Experiência VIP Johnnie Walker, site do GP da Espanha" }, bg: "#000", ink: "#fff" },
         { brand: "Baileys", src: "images/agencias/wunderman-baileys-banners.jpg", ar: "1/1", title: { en: "Baileys, a million moments of pleasure, banners", pt: "Baileys, um milhão de momentos de prazer, banners" } },
       ],
     },
