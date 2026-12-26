@@ -53,8 +53,8 @@ window.SITE = {
   // value; `flow: true` runs single values as one line of text. `placeholder: true` marks unfinished blocks.
   about: {
     intro: {
-      en: "I’m a senior art director, brand designer and Adobe Insider. I’ve helped rebrand Globo, Brazil’s largest broadcaster, led the rebranding of nine JBS companies and directed AI-assisted production for a US software company. For 20+ years I’ve built brand identities and campaigns across Latin America, Europe and North America.\n\nI’m also a dad, a music obsessive and an amateur photographer, with a hyperfocused ADHD brain.",
-      pt: "Sou diretor de arte sênior, designer de marca e Adobe Insider. Participei do rebranding da Globo, liderei o de nove empresas da JBS e dirigi produção com apoio de IA para uma empresa de software dos EUA. Há mais de 20 anos crio identidades de marca e campanhas na América Latina, na Europa e na América do Norte.\n\nTambém sou pai, viciado em música e fotógrafo amador, com um cérebro hiperfocado (valeu, TDAH).",
+      en: "I’m a senior art director, brand designer and Adobe Insider. I’ve helped rebrand Globo, Brazil’s largest broadcaster, led the rebranding of nine JBS companies and directed AI-assisted production for a US software company. For 20+ years I’ve built brand identities and campaigns across Latin America, Europe and North America.\n\nI direct AI the way I direct any production: I set the idea and the look, choose what is good enough and finish by hand. I also build my own engines and Photoshop and Illustrator scripts that speed up production and cut design time across multiple assets.\n\nI’m also a dad, a music obsessive and an amateur photographer, with a hyperfocused ADHD brain.",
+      pt: "Sou diretor de arte sênior, designer de marca e Adobe Insider. Participei do rebranding da Globo, liderei o de nove empresas da JBS e dirigi produção com apoio de IA para uma empresa de software dos EUA. Há mais de 20 anos crio identidades de marca e campanhas na América Latina, na Europa e na América do Norte.\n\nDirijo a IA como dirijo qualquer produção: defino a ideia e o visual, escolho o que está bom e finalizo à mão. Também crio meus próprios motores e scripts para Photoshop e Illustrator, que aceleram a produção e reduzem o tempo de design quando há muitas peças.\n\nTambém sou pai, viciado em música e fotógrafo amador, com um cérebro hiperfocado (valeu, TDAH).",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -78,7 +78,7 @@ window.SITE = {
       ] },
       // Tools (from the CV, Nov 22 2026)
       { head: { en: "Tools", pt: "Ferramentas" }, flow: true, rows: [
-        "Adobe CC", "Figma", "Flora.ai", "Claude Code", "Higgsfield", "ChatGPT (Codex)", "ExtendScript", "ElevenLabs", "Midjourney", "Gemini", "GitHub", "Cloudflare",
+        "Adobe CC", "Figma", "FLORA", "Claude Code", "Higgsfield", "ChatGPT (Codex)", "ExtendScript", "ElevenLabs", "Midjourney", "Gemini", "GitHub", "Cloudflare",
       ] },
       { head: { en: "Education", pt: "Formação" }, rows: [
         { role: { en: "MBA, Data-Driven Marketing and AI", pt: "MBA, Marketing Orientado a Dados e IA" }, name: "USP / Esalq", years: "2026 — 2027" },
