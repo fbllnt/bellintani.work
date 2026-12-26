@@ -73,7 +73,7 @@ window.SITE = {
         "Land Rover", "Nokia", "Natura", "TAM", "Colgate", "Telefônica", "Getty Images", "Philips", "Bradesco", "FIAT", "TIM",
         "Reckitt Benckiser", "Hershey's", "Telecine", "Kraft Foods", "Nutella", "KLM", "Nova Schin", "Pizza Hut", "Chivas",
         "MSC Cruzeiros", "Sanofi", "Valor Econômico", "Paris Filmes",
-        "Banco do Brasil", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
+        "Banco do Brasil", "Nubank", "XP Inc.", "Velo / Vuse", "Qiddiya", "JBS", "Seara", "Friboi",
         "Housecall Pro", "The Home Depot", "ANTI Creative Finance", "SCRV.ag",
       ] },
       // Tools (from the CV, Nov 22 2026)
