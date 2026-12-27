@@ -20,6 +20,10 @@ window.SITE = {
     en: "Senior Art Director & Brand Designer", // Felipe, Dec 24 2026: one title everywhere
     pt: "Diretor de Arte Sênior e Designer de Marca",
   },
+  // The home title rolls into these and back (js/v2/role-swap.js; Felipe, Dec 27 2026). Add, remove or edit freely.
+  roleSwap: [
+    { en: "Head of Art & Creative Director", pt: "Head de Arte e Diretor de Criação" },
+  ],
   subline: {
     en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
     pt: ["Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion.", "Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],

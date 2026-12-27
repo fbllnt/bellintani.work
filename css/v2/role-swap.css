@@ -1,0 +1,6 @@
+/* Home title swap (js/v2/role-swap.js) */
+.tag b.rs{display:grid;position:relative}
+.rs-text{grid-area:1/1;text-wrap:balance}
+.rs-text.rs-off,.rs-text.rs-moving{visibility:hidden}
+.rs-fx{position:absolute;inset:0;pointer-events:none}
+.rs-fx > span{position:absolute;white-space:pre}
