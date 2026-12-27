@@ -25,8 +25,8 @@ window.SITE = {
     "Head of Art & Creative Director", // in English on the PT page too (Felipe, Dec 27 2026)
   ],
   subline: {
-    en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
-    pt: ["Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion.", "Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],
+    en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Senior Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
+    pt: ["Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion.", "Fui Senior Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],
   },
   selected: [
     { slug: "globo", en: "Brand leadership & broadcast design", pt: "Liderança de marca e design para TV" },
@@ -66,7 +66,7 @@ window.SITE = {
         { role: "Branding, Art Direction & Graphic Design", name: "Haute Rift", years: "2018 — 2025" },
         { role: "Senior Brand Designer", name: "JBS", years: "2021 — 2023" },
         { role: { en: "Senior Art Director · Freelance", pt: "Senior Art Director · Freelance" }, name: "VML", years: "2020 — 2022" },
-        { role: "Lead Designer", name: "Globo", years: "2014 — 2018" },
+        { role: "Senior Lead Designer", name: "Globo", years: "2014 — 2018" },
         { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
         { role: "Head of Art", name: { en: "Euro RSCG 4D (now BETC Havas)", pt: "Euro RSCG 4D (hoje BETC Havas)" }, years: "2011 — 2012" },
         { role: "Interactive Art Director", name: "AgênciaClick Isobar", years: "2009 — 2010" },
@@ -122,7 +122,7 @@ window.SITE = {
       fullCase: "See the full case", viewLabel: "View", viewList: "List", viewColumns: "Columns", viewGrid: "Grid", moreChapters: "{n} more chapters", turning: "Turning B®", langLabel: "Language", viewProject: "View", resultLabel: "Result", aiLabel: "AI", skipToContent: "Skip to content", projectNav: "Project navigation", filterArea: "Filter projects by discipline", filterGroup: "Project categories", soundtrack: "Portfolio soundtrack",
       agenciesTitle: "Agency years", agenciesLead: "2007 — 2020 · the advertising years, agency by agency", selectedTitle: "Selected work", explore: "Explore selected work", allProjects: "All projects",
       cvDownload: "Download résumé · PDF", cvShort: "Résumé", keyEsc: "Back, from anywhere", keyArrows: "Previous / next project", workPdfShort: "Selected work · PDF",
-      description: "20+ years of experience in branding, design and campaigns for screens, print and motion. Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro.",
+      description: "20+ years of experience in branding, design and campaigns for screens, print and motion. Previously Senior Lead Designer at Globo and Senior Visual Designer at Housecall Pro.",
     },
     pt: {
       homeNav: "Início", work: "Trabalhos", backHome: "← Início", services: "Serviços", letsTalk: "Vamos conversar",
@@ -138,7 +138,7 @@ window.SITE = {
       fullCase: "Ver o case completo", viewLabel: "Visualização", viewList: "Lista", viewColumns: "Colunas", viewGrid: "Grade", moreChapters: "mais {n} capítulos", turning: "Girando o B®", langLabel: "Idioma", viewProject: "Ver", resultLabel: "Resultado", aiLabel: "IA", skipToContent: "Pular para o conteúdo", projectNav: "Navegação entre projetos", filterArea: "Filtrar projetos por disciplina", filterGroup: "Categorias de projeto", soundtrack: "Trilha do portfólio",
       agenciesTitle: "Anos de agência", agenciesLead: "2007 — 2020 · a fase da publicidade, agência por agência", selectedTitle: "Destaques", explore: "Ver projetos selecionados", allProjects: "Todos os projetos",
       cvDownload: "Baixar currículo · PDF", cvShort: "Currículo", keyEsc: "Volta, de qualquer lugar", keyArrows: "Projeto anterior / próximo", workPdfShort: "Trabalhos selecionados · PDF",
-      description: "Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion. Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro.",
+      description: "Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion. Fui Senior Lead Designer na Globo e Senior Visual Designer na Housecall Pro.",
     },
   },
 
@@ -800,7 +800,9 @@ window.SITE = {
       tags: { en: ["Rebranding", "Positioning", "BrandContent"], pt: ["Rebranding", "Posicionamento", "ConteúdoDeMarca"] },
       // SCRV's own code: Deep Black page, Hey Grey type, Red Fuse accent
       theme: { bg: "#000000", fg: "#c2cec9", mute: "#7f8a86", line: "#2a2e2c", panel: "#111111", accent: "#f61009" },
-      tools: ["Adobe CC"],
+      tools: ["Adobe CC", "*Flora.AI", "*Claude Code"],
+      // Felipe, Dec 27 2026: AI for production and scale only
+      aiNote: { en: "AI for production and scale only: 3D agents, replication and the like.", pt: "IA só na produção e na escala: agentes de 3D, replicação e afins." },
       image: "images/scriva/cover.jpg",
       summary: {
         en: "Rebranding for SCRV.ag, an agency that only posts when it makes sense. Think (+), create (×), position (✱): three verbs, three marks that together make the asterisk. Red Fuse, Deep Black and Hey Grey, in Mango Grotesque and Space Mono.",
