@@ -95,6 +95,8 @@ for (const p of projects) {
     { "@type": "ListItem", position: 2, name: en(p.title), item: url }] };
 
   let html = index;
+  // The home's ProfilePage is about "/" only: project pages keep Person + WebSite and describe themselves below
+  html = swap(html, /,\n \{"@type":"ProfilePage"[^\n]*/, "");
   // The root base URL would send a bare #case back to the homepage.
   html = swap(html, /id="skip-link" href="#work"/, `id="skip-link" href="/p/${slug}/#case"`);
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
