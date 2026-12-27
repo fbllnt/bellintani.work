@@ -801,7 +801,9 @@ window.SITE = {
       tags: { en: ["Rebranding", "Positioning", "BrandContent"], pt: ["Rebranding", "Posicionamento", "ConteúdoDeMarca"] },
       // SCRV's own code: Deep Black page, Hey Grey type, Red Fuse accent
       theme: { bg: "#000000", fg: "#c2cec9", mute: "#7f8a86", line: "#2a2e2c", panel: "#111111", accent: "#f61009" },
-      tools: ["Adobe CC"],
+      tools: ["Adobe CC", "*Flora.AI", "*Claude Code"],
+      // Felipe, Dec 27 2026: AI for production and scale only
+      aiNote: { en: "AI for production and scale only: 3D agents, replication and the like.", pt: "IA só na produção e na escala: agentes de 3D, replicação e afins." },
       image: "images/scriva/cover.jpg",
       summary: {
         en: "Rebranding for SCRV.ag, an agency that only posts when it makes sense. Think (+), create (×), position (✱): three verbs, three marks that together make the asterisk. Red Fuse, Deep Black and Hey Grey, in Mango Grotesque and Space Mono.",
