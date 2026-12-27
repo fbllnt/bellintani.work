@@ -2898,9 +2898,16 @@ window.SITE.ramon = {
     "symbol": "images/ramon/symbol.png",
     "wordmark": "images/ramon/wordmark.png",
     "signature": "images/ramon/signature.png",
+    // Felipe, Dec 27 2026 (ramon_final.pdf): the idea as an equation, the lockup system and the stationery flat lay,
+    // whose stock placeholder text and screen were replaced with the real name, site and photographs
+    "equation": [
+      { "src": "images/ramon/eq-accent.png", "h": 364, "cap": { "en": "The accent in the name", "pt": "O acento do nome" } },
+      { "src": "images/ramon/eq-camera.png", "h": 516, "cap": { "en": "The camera", "pt": "A câmera" } },
+      { "src": "images/ramon/eq-mark.png", "h": 411, "cap": { "en": "One sign", "pt": "Um só sinal" } }
+    ],
+    "overPhoto": "images/ramon/signature-photo.jpg",
     "mockups": [
-      "images/ramon/mockup-1.jpg",
-      "images/ramon/mockup-2.jpg"
+      "images/ramon/flatlay.jpg"
     ],
     // Felipe, Dec 22 2026: more elaborate scenes made in FLORA (Nano Banana 3) from the real marks and Ramón's own photos
     "scenes": [
@@ -2946,22 +2953,13 @@ window.SITE.ramon = {
       "en": "The name becomes a *camera*.",
       "pt": "O nome vira *câmera*."
     },
-    "ideaText": {
-      "en": "Ramón’s accent becomes the element over the camera. Below it, the O becomes the lens. Name, shutter and photograph meet in one sign.",
-      "pt": "O acento de Ramón vira o elemento sobre a câmera. Abaixo dele, o O se transforma em lente. Nome, clique e fotografia se encontram num só sinal."
-    },
-    "accent": {
-      "en": "Accent",
-      "pt": "Acento"
-    },
+    "ideaText": {"en": "It starts with the accent in Ramón. It lies flat, turns into a bar and becomes the shutter button. The O becomes the lens. One letter holds the name, the click and the camera, and it can stand on its own.", "pt": "Tudo começa no acento de Ramón. Ele deita, vira uma barra e passa a ser o disparador. O O vira a lente. Uma letra só junta o nome, o clique e a câmera, e consegue viver sozinha."},
+    "accent": {"en": "Bar · the shutter button", "pt": "Barra · o disparador"},
     "click": {
       "en": "Click",
       "pt": "Clica"
     },
-    "lens": {
-      "en": "Lens",
-      "pt": "Lente"
-    },
+    "lens": {"en": "Circle · the lens", "pt": "Círculo · a lente"},
     "invert": {
       "en": "Switch black / white",
       "pt": "Alternar preto / branco"
@@ -2970,10 +2968,12 @@ window.SITE.ramon = {
       "en": "Black. White. *Ramón*.",
       "pt": "Preto. Branco. *Ramón*."
     },
-    "systemText": {
-      "en": "The circle and the accent work alone or with the name. Black and white give the identity a consistent presence, without competing with the photographs.",
-      "pt": "O círculo e o acento funcionam sozinhos ou com o nome. O preto e o branco mantêm a identidade presente, sem disputar espaço com as fotografias."
-    },
+    "systemText": {"en": "One sign, several compositions: the name alone, the symbol alone, the name in a line with Vasconcelos Photography, the symbol beside it, the symbol over the name and inside a black block. All in black and white, so the photographs keep the color.", "pt": "Um sinal, várias composições: o nome sozinho, o símbolo sozinho, o nome em linha com Vasconcelos Photography, o símbolo ao lado, o símbolo sobre o nome e dentro de um bloco preto. Tudo em preto e branco, para a cor ficar com as fotografias."},
+    "line": { "en": "Name in a line", "pt": "Nome em linha" },
+    "markName": { "en": "Symbol and name", "pt": "Símbolo e assinatura" },
+    "vertical": { "en": "Vertical", "pt": "Vertical" },
+    "plate": { "en": "Black block", "pt": "Bloco preto" },
+    "overPhoto": { "en": "Signature over a photograph", "pt": "Assinatura sobre a fotografia" },
     "wordmark": {
       "en": "Wordmark",
       "pt": "Logotipo"
@@ -3026,18 +3026,9 @@ window.SITE.ramon = {
       "en": "The identity on *paper*.",
       "pt": "A identidade no *papel*."
     },
-    "appText": {
-      "en": "The identity moves onto paper: business cards, envelopes, letterhead and a print folio, in white ink on grey stock and textured paper. Then it leaves the desk for the set, the studio wall, the back of each print and the screens.",
-      "pt": "A identidade vai para o papel: cartões, envelopes, papel timbrado e pasta para fotografias, em tinta branca sobre papel cinza e texturas. Depois sai da mesa para o set, a parede do estúdio, o verso de cada foto e as telas."
-    },
-    "mockupNote": {
-      "en": "New application studies · made with FLORA",
-      "pt": "Novos estudos de aplicação · feitos com FLORA"
-    },
-    "paper": {
-      "en": "Stationery set",
-      "pt": "Conjunto de papelaria"
-    },
+    "appText": {"en": "The identity moves onto the stationery: poster tube, letterhead, folder, business cards, envelope, disc, buttons and the portfolio on the phone. The symbol signs almost everything on its own. Then it leaves the desk for the set, the studio wall, the back of each print and the screens.", "pt": "A identidade vai para a papelaria: tubo para pôsteres, papel timbrado, pasta, cartões, envelope, disco, botons e o portfólio no celular. O símbolo assina quase tudo sozinho. Depois sai da mesa para o set, a parede do estúdio, o verso de cada foto e as telas."},
+    "mockupNote": {"en": "Studio scenes made with FLORA", "pt": "Cenas de estúdio feitas com FLORA"},
+    "paper": {"en": "Stationery set", "pt": "Conjunto de papelaria"},
     "cards": {
       "en": "Cards & envelope",
       "pt": "Cartões & envelope"
