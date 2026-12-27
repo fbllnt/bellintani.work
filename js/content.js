@@ -22,7 +22,7 @@ window.SITE = {
   },
   // The home title rolls into these and back (js/v2/role-swap.js; Felipe, Dec 27 2026). Add, remove or edit freely.
   roleSwap: [
-    { en: "Head of Art & Creative Director", pt: "Head de Arte e Diretor de Criação" },
+    "Head of Art & Creative Director", // in English on the PT page too (Felipe, Dec 27 2026)
   ],
   subline: {
     en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],

@@ -3,9 +3,12 @@
 // blocks below, so a new motion reference only changes them. Nothing runs with reduced motion.
 (() => {
   const HOLD = 4000;                // ms standing still between two changes
-  const STEP = 24, LAG = 200;       // ms between letters; ms the new title waits for the old one to start leaving
-  // Movement after Felipe's reference (pinterest.com/pin/1135470124814956427, MoMA "Fall Reveal" type): letter by letter,
-  // left to right, everything falls. The old letter slants and flattens onto a line under the text; the new one drops
+  // Every letter moves on its own, in a new random order each time, never as a left-to-right wave (Felipe, Dec 27 2026).
+  const SPREAD = 1300;              // ms over which the old letters leave
+  const GAP = 260, JITTER = 420;    // a new letter waits for the old ones in its spot (+GAP), then up to JITTER more
+  const UNEVEN = .35;               // each letter's own speed varies by up to this share
+  // Movement after Felipe's reference (pinterest.com/pin/1135470124814956427, MoMA "Fall Reveal" type): everything falls,
+  // letter by letter. The old letter slants and flattens onto a line under the text; the new one drops
   // from above, slanted the other way, and stands up.
   const OUT = { origin: "50% 82%", time: 460, easing: "cubic-bezier(.6,0,.85,.45)",
     frames: [{ transform: "translateY(0) skewX(0deg) scaleY(1)" }, { transform: "translateY(.32em) skewX(36deg) scaleY(0)" }] };
@@ -37,7 +40,7 @@
         const s = document.createElement("span");
         s.textContent = ch;
         s.style.cssText = `left:${r.left - box.left}px;top:${r.top - box.top}px;line-height:${r.height}px`;
-        list.push(s);
+        list.push({ s, left: r.left, right: r.right, top: r.top });
       }
       return at + ch.length;
     }, 0);
@@ -51,11 +54,20 @@
   };
   const swap = () => {
     const next = (now + 1) % layers.length, from = letters(layers[now]), to = letters(layers[next]);
-    fx.append(...from, ...to);
+    fx.append(...[...from, ...to].map(l => l.s));
     layers[now].classList.add("rs-moving"); // the real text steps aside while its letter copies move
-    const move = (list, m, delay) => list.map((s, i) => { s.style.transformOrigin = m.origin;
-      return s.animate(m.frames, { duration: m.time, delay: delay + i * STEP, easing: m.easing, fill: "both" }); });
-    running = [...move(from, OUT, 0), ...move(to, IN, LAG)];
+    // Old letters: evenly spread times, handed out in shuffled order.
+    const slots = from.map((_, i) => i / from.length * SPREAD);
+    for (let i = slots.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [slots[i], slots[j]] = [slots[j], slots[i]]; }
+    from.forEach((l, i) => { l.delay = slots[i]; });
+    // New letters: only once whatever stood in the same spot has started to leave, so the two titles never pile up.
+    to.forEach(l => {
+      const under = from.filter(o => Math.abs(o.top - l.top) < 4 && o.left < l.right && o.right > l.left);
+      l.delay = (under.length ? Math.max(...under.map(o => o.delay)) : Math.random() * SPREAD) + GAP + Math.random() * JITTER;
+    });
+    const move = (list, m) => list.map(l => { l.s.style.transformOrigin = m.origin;
+      return l.s.animate(m.frames, { duration: m.time * (1 + (Math.random() * 2 - 1) * UNEVEN), delay: l.delay, easing: m.easing, fill: "both" }); });
+    running = [...move(from, OUT), ...move(to, IN)];
     Promise.all(running.map(a => a.finished)).then(() => { now = next; settle(); plan(); }).catch(() => {});
   };
   const plan = () => { clearTimeout(timer); timer = 0; if (seen && !document.hidden) timer = setTimeout(swap, HOLD); };
