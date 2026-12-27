@@ -378,8 +378,8 @@ css/v2/ and stays still with reduced motion.
 - Rising motion (`motion()` in main.js): every gallery piece rises tilted back and flattens as it enters, tied to the scroll.
   Ramón and DISORD/AIR pieces do the same since Dec 5 2026 (`MOTION_CUSTOM`); DISORD/AIR's hand and 3D logo and Ramón's boards don't.
 - No fold (Felipe, Dec 24 2026: "pode deixar o projeto inteiro aberto ... importante que o cara veja volume e quantidade e
-  qualidade"): every case shows all its chapters; the "See the full case" button is gone. The `fold` code in main.js stays
-  unused; don't set `fold` again unless he asks. Globo On: Styleframes moved up before the 3D signature (Dec 24 2026).
+  qualidade"): every case shows all its chapters; the "See the full case" button is gone. The `fold` code was removed in the
+Dec 27 2026 cleanup; don't bring it back unless he asks. Globo On: Styleframes moved up before the 3D signature (Dec 24 2026).
 - `preview: { video, webm, poster }` (optional) on a project: the loop shown beside the pointer on the work list;
   without it the list uses `coverVideo`, then the first gallery film, then the cover and first two stills.
 - Home: smooth wheel scroll on desktop (vendored Lenis 1.1.20). A turning 3D B® on the first screen and a word-by-word

@@ -1,12 +1,4 @@
 /* v2 home and case pieces wired by main.js (Nov 16 2026).
-   .case-fold the chapters after `fold` wait behind one control ("See the full case"), in place. */
-.case-fold-btn{display:flex;align-items:baseline;gap:16px;width:100%;margin:clamp(40px,6vw,82px) 0 0;padding:18px 0;background:none;border:0;border-top:var(--rule-w) solid var(--fg);border-bottom:var(--rule-w) solid var(--fg);color:var(--fg);font:400 13px/1.2 var(--mono);text-transform:uppercase;text-align:left;cursor:pointer}
-.case-fold-btn > span:last-child{margin-left:auto;transition:translate .4s var(--ease)}
-.case-fold-btn:hover > span:first-child,.case-fold-btn:focus-visible > span:first-child{color:var(--ai-t,var(--ai,var(--blue)))}
-.case-fold-btn:hover > span:last-child{translate:0 4px}
-.case-fold[hidden]{display:none}
-/* Opened fold: its chapters join the gallery's own column again (flex items of .loose), so spacing and rules match */
-.case-fold:not([hidden]){display:contents}
 /* Cover films get the same tag as every other film: Pause / Play (they also stop when off screen) */
 .cover-ctl{all:unset;position:absolute;left:var(--tag-x);top:0;z-index:1;cursor:pointer;padding:6px 9px;background:var(--fg);color:var(--bg);font:400 11px/1 var(--mono);text-transform:uppercase}
 .cover-ctl:focus-visible{outline:2px solid var(--ai,var(--blue));outline-offset:2px}

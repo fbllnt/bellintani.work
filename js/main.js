@@ -970,14 +970,11 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     };
     const closePend = () => { if (pend) { out(pend.cz ? `<div class="pair cz solo"><div class="pair-text">${pend.html}</div></div>` : pend.solo); pend = null; } };
     const closeSide = () => { if (side !== null) { html += `<div class="trilho"><div class="tr-side">${side}</div><div class="tr-main">${main}</div></div>`; side = null; main = ""; } };
-    let chapN = 0, folded = false;
     p.gallery.forEach(it => {
       if (isMedia(it)) { run.push(it); return; }
       flushRun();
       if (it.chapter) {
         closePend(); closeSide();
-        // v2 (Nov 16 2026): shorter cases. Chapters after `fold` wait behind one control, in place, nothing removed
-        if (+p.fold && ++chapN === +p.fold + 1) { html += `<div class="case-fold" hidden>`; folded = true; }
         grid = pick(it.grid) || grid; mod = { cols: it.cols, cell: it.cell, bare: it.bare };
         const ch = block(it, p);
         if (grid === "trilho") { side = ch.replace('class="chap"', 'class="chap tr"'); return; }
@@ -997,8 +994,6 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       out(block(it, p));
     });
     flushRun(); closePend(); closeSide();
-    if (folded) { const rest = p.gallery.filter(it => it.chapter).length - +p.fold;
-      html += `</div><button type="button" class="case-fold-btn mono" aria-expanded="false"><span>${esc(T("fullCase"))}</span><span class="muted">${esc(T("moreChapters").replace("{n}", rest))}</span><span aria-hidden="true">↓</span></button>`; }
     return `<div class="loose g-${pick(p.grid) || "fluxo"}">${html}</div>`;
   }
 
@@ -2105,12 +2100,6 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       }
     }));
     caseEl.querySelectorAll(".word-def").forEach(d => { wordCol(d); wordRO.observe(d); });
-    caseEl.querySelectorAll(".case-fold-btn").forEach(b => caseListen(b, "click", () => {
-      const rest = b.previousElementSibling; if (!rest || !rest.classList.contains("case-fold")) return;
-      rest.hidden = false; b.setAttribute("aria-expanded", "true"); b.remove();
-      rest.querySelector("h2, .chap-h")?.setAttribute("tabindex", "-1"); rest.querySelector("h2, .chap-h")?.focus({ preventScroll: true });
-      window.dispatchEvent(new Event("resize"));
-    }));
     setupControlColors();
     caseEl.querySelectorAll("canvas[data-frames]").forEach(setupSpin);
     caseEl.querySelectorAll("canvas[data-tunnel]").forEach(setupTunnel);
@@ -2493,7 +2482,6 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
 
   // Films play muted while on screen and pause when they leave. Every film has Play/Pause and Sound;
   // sound is one film at a time. Pausing by hand keeps it paused until the visitor plays it again.
-  // Live embeds: scale the desktop-size frame to the width of its box
   function setupVideos() {
     // Posters can download even with preload=none. Keep closed chapters idle.
     const revealPoster = v => { v.poster = v.dataset.poster; delete v.dataset.poster; };
