@@ -770,6 +770,11 @@ window.SITE = {
         "en": "A visual identity for Toronto-based photographer Ramón Vasconcelos. I used the accent in his name as the element above the camera, joining the shutter click to the lens. A black-and-white signature leaves the color to his photographs.",
         "pt": "Uma identidade visual para Ramón Vasconcelos, fotógrafo que vive em Toronto. Transformei o acento do nome no elemento sobre a câmera, unindo o clique à lente. Uma assinatura em preto e branco deixa a cor por conta das fotografias."
       },
+      // A quiet footnote under the summary (Felipe, Dec 27 2026): the logo predates Oura's rebrand
+      "note": {
+        "en": "This logo was created and approved in October 2018, two years before Oura's rebrand was launched. Just for the record.",
+        "pt": "Este logo foi criado e aprovado em outubro de 2018, dois anos antes do lançamento do rebrand da Oura. Just for the record."
+      },
       "link": {
         "label": "ramonvasconcelos.com",
         "url": "https://ramonvasconcelos.com/"

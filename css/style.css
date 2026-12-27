@@ -1769,3 +1769,6 @@ html{scroll-padding-block:calc(var(--cnr-h,72px) + 8px) 60px}
   .rv-lockup.rv-lockup-half{grid-column:1/13}
 }
 .rv-equation{flex-direction:column;gap:6px}.rv-equation li+li:before{content:none}
+
+/* A project's footnote under its summary: small and quiet (Ramón, Felipe Dec 27 2026) */
+.case-summary .case-note{display:block;text-transform:none;letter-spacing:0;margin-top:24px;max-width:56ch;font-size:11px;line-height:1.6;color:var(--mute)}

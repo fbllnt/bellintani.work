@@ -1855,7 +1855,7 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
         p.link ? `<div class="live"><dt>${esc(T("live"))}</dt><dd><a class="swap" href="${esc(p.link.url)}" target="_blank" rel="noopener"><span>${esc(p.link.label)} ${diagonalArrow}</span><span aria-hidden="true">${esc(p.link.label)} ${diagonalArrow}</span></a></dd></div>` : ""}</dl>
         ${meta.length + (p.credits || []).length + (p.link ? 1 : 0) > 4 ? `<button class="meta-more mono" type="button" aria-expanded="false"><span>${esc(T("fullSheet"))}</span><span>${esc(T("lessSheet"))}</span></button>` : ""}
         <div class="case-sheet-main">
-          <p class="body case-summary">${p.summary === "?" ? `<span class="todo-chip mono">${esc(T("missing"))}</span>` : esc(L(p.summary) || (p.cases ? "" : T("placeholderText")))}${tagFor(p)}</p>
+          <p class="body case-summary">${p.summary === "?" ? `<span class="todo-chip mono">${esc(T("missing"))}</span>` : esc(L(p.summary) || (p.cases ? "" : T("placeholderText")))}${tagFor(p)}${p.note ? `<span class="case-note mono">${esc(L(p.note))}</span>` : ""}</p>
           ${p.stats ? `<ul class="case-stats">${p.stats.map(([n, label]) => `<li><b>${esc(L(n))}</b><span class="mono">${esc(L(label))}</span></li>`).join("")}</ul>` : ""}
         </div>
       </section>
