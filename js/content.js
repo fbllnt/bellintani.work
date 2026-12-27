@@ -170,7 +170,7 @@ window.SITE = {
       type: "branding",
       client: "Globo",
       year: "2014 — 2018",
-      role: { en: "Lead Designer / Head of Art", pt: "Lead Designer / Head of Art" },
+      role: { en: "Senior Lead Designer", pt: "Senior Lead Designer" }, // Felipe, Dec 27 2026
       scope: { en: "Branding // On air // Streaming", pt: "Branding // On air // Streaming" },
       sector: { en: "TV broadcaster", pt: "Emissora de TV" },
       tags: { en: ["Branding", "OnAir", "Motion", "Streaming"], pt: ["Branding", "OnAir", "Motion", "Streaming"] },
@@ -213,7 +213,7 @@ window.SITE = {
             { role: { en: "Signage", pt: "Sinalização" }, name: "Estúdio Sílvia Girão" },
           ],
           year: "2014 — 2018",
-          role: { en: "Lead Designer / Head of Art", pt: "Lead Designer / Head of Art" },
+          role: { en: "Senior Lead Designer / Head of Art", pt: "Senior Lead Designer / Head of Art" }, // Head of Art on the rebrand (Felipe, Dec 27 2026)
           scope: { en: "Branding // Rebrand // Motion", pt: "Branding // Rebranding // Motion" },
           sector: { en: "TV broadcaster", pt: "Emissora de TV" },
           deliverables: { en: "Design system, colors and gradients, type family, show identities, openings and vignettes", pt: "Sistema de design, cores e degradês, família tipográfica, identidades de programas, aberturas e vinhetas" },
