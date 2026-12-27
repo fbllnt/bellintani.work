@@ -2009,7 +2009,7 @@ window.SITE = {
       hero: "bleed",
       layout: "loose", grid: "fluxo",
       gallery: [
-        // The story Felipe told (Oct 27 2026): a print idea from about 2009 at AGE (Adidas account), carried to Lew'Lara\\TBWA in 2012, picked up again in 2026
+        // The story Felipe told (Oct 27 2026): a print idea from about 2009 at AgênciaClick Isobar (Adidas account), carried to Lew'Lara\\TBWA in 2012, picked up again in 2026
         { chapter: { en: "01 · Idea", pt: "01 · Ideia" }, kicker: { en: "2009 · 2012 · print ads", pt: "2009 · 2012 · anúncios impressos" },
           head: { en: "From Beckenbauer to Messi. *The official World Cup ball for 40 years.*", pt: "De Beckenbauer a Messi. *A bola oficial da Copa há 40 anos.*" },
           text: { en: "Around 2009, at AgênciaClick Isobar, the first agency that let me think about this game, we had the Adidas account and I found out the World Cup ball had been Adidas for 40 years. The joke became print-ad headlines, and came with me to Lew'Lara\\TBWA in 2012, also an Adidas agency.", pt: "Lá por 2009, na AgênciaClick Isobar, a primeira agência que me deixou pensar nesse jogo, a gente atendia a Adidas e eu descobri que a bola da Copa era Adidas fazia 40 anos. A piada virou título de anúncio impresso e veio comigo pra Lew'Lara\\TBWA em 2012, outra agência da Adidas." } },
