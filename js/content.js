@@ -2370,7 +2370,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [9,14,10,18], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [3,9,14,10,18], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-telas.jpg", ar: "2000/1246", title: { en: "Vanish site for Reckitt Benckiser: How Vanish Works and the Stain Library", pt: "Site da Vanish para a Reckitt Benckiser: How Vanish Works e a Stain Library" } },
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-home.jpg", ar: "1680/2033", title: { en: "Vanish site for Reckitt Benckiser, home", pt: "Site da Vanish para a Reckitt Benckiser, home" } },
