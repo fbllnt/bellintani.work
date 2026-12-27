@@ -1311,7 +1311,7 @@ window.SITE = {
       type: "motion",
       client: { en: "Personal project", pt: "Projeto pessoal" },
       year: "2026",
-      role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideation / Concepting / Vibe Coding / Art Direction / Design" },
+      role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Creative Director / Design", pt: "Ideation / Concepting / Vibe Coding / Art Direction / Creative Director / Design" },
       scope: { en: "Experiment · Music films // Generative drawing // Code", pt: "Experimento · Filmes musicais // Desenho generativo // Código" },
       sector: { en: "Music · Experimental animation", pt: "Música · Animação experimental" },
       deliverables: { en: "Animation engine, vectorizer, drawings, films in 16:9 and 9:16", pt: "Motor de animação, vetorizador, desenhos, filmes em 16:9 e 9:16" },
@@ -1371,7 +1371,7 @@ window.SITE = {
           type: "motion",
           year: "2026",
           scope: { en: "Music film // 16:9 // Black and white", pt: "Filme musical // 16:9 // Preto e branco" },
-          role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideation / Concepting / Vibe Coding / Art Direction / Design" },
+          role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Creative Director / Design", pt: "Ideation / Concepting / Vibe Coding / Art Direction / Creative Director / Design" },
           deliverables: { en: "Two films (5:55), 51 drawings, a 9:16 cut", pt: "Dois filmes (5:55), 51 desenhos, um corte 9:16" },
           tools: ["*Claude Code", "*Flora.AI", "*Seedream 5.5", "Python", "JavaScript", "ffmpeg", "Adobe CC"],
           summary: {
