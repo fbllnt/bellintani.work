@@ -2043,11 +2043,12 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
     // V3: the cover fills the first screen (cropped to fill, Felipe's OK Dec 22 2026: only this motion cover is cropped;
     // every piece stays whole in the gallery), title and tags over it, and the page slides up over the still cover
     const v3C = V3 && !p.coverVideo && V3COVER[L(p.title)], v3Film = v3C ? { mp4: v3C[0] } : null;
-    const v3Hero = V3 && !["logos", "concepts"].includes(p.layout) && (p.image || p.coverVideo);
+    // An agency page with its own photo (`image`) opens on a cover too (Felipe, Dec 27 2026)
+    const v3Hero = V3 && (p.agency || !["logos", "concepts"].includes(p.layout)) && (p.image || p.coverVideo);
     caseEl.classList.toggle("v3-case", !!v3Hero);
     // Cover right under the title, sheet below it (Felipe, Dec 21 2026, Revisão 2: the first screen shows the work)
     caseEl.innerHTML = `
-      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: (v3C && v3C[1]) || V3IMG[L(p.title)] || p.image, coverPlay: null, ...(v3Film ? { coverVideo: v3Film } : V3HD[L(p.title)] ? { coverVideo: { mp4: V3HD[L(p.title)] } } : {}) })}</div></figure>
+      ${v3Hero ? `<header class="v3-hero${V3DARK.includes(L(p.title)) ? " ink-dark" : ""}"${p.heroPos ? ` style="--hero-pos:${esc(p.heroPos)}"` : ""}><figure class="fig full cover-fig v3-cover"><div class="ph">${cover(i, { ...p, image: (v3C && v3C[1]) || V3IMG[L(p.title)] || p.image, coverPlay: null, ...(v3Film ? { coverVideo: v3Film } : V3HD[L(p.title)] ? { coverVideo: { mp4: V3HD[L(p.title)] } } : {}) })}</div></figure>
         <div class="v3-hero-txt">${titleHTML}</div><a class="cue v3-cue" href="#" aria-label="${esc(L({ en: "Scroll down", pt: "Rolar para baixo" }))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></header>` : titleHTML}
       ${v3Hero || ["logos", "concepts", "disorder"].includes(p.layout) ? "" : `<figure class="fig full cover-fig${p.hero === "bleed" ? " bleed" : ""}"${p.heroAr ? ` style="--ar:${esc(p.heroAr)}"` : ""}><div class="ph">${cover(i, p)}${p.coverFlow && !reduced ? coverFlow(p.coverFlow) : ""}</div></figure>`}
       ${sheetHTML(p)}

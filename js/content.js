@@ -2452,9 +2452,20 @@ window.SITE = {
       layout: "concepts",
       // Dec 24 2026 (Felipe: "busque ... projetos da Unilever, especialmente os que envolvem a Anitta"): pieces from his Drive
       // (Rexona by Anitta launch, carnival 2020; Rexona Movimenta). Piece year 2020 from the files; agency years/role still from him.
-      columnPicks: [0,5,2,1], // column: the first one big, the rest in one row; the page keeps every piece
+      // Felipe, Dec 27 2026: this photo leads the column, is the page's cover and the first piece.
+      image: "images/agencias/ustudio-rexona-anitta-bastidor.jpg",
+      heroPos: "64% 25%", // the cover fills the screen: keep her face in upright crops
+      columnPicks: [0,1,2], // then two of the set photos (Felipe, Dec 27 2026); the old site banner is off // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
-        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-banner-site.jpg", ar: "1209/723", title: { en: "Rexona by Anitta launch, site banner", pt: "Lançamento de Rexona by Anitta, banner do site" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-bastidor.jpg", ar: "2500/1667", title: { en: "Rexona by Anitta, on set", pt: "Rexona by Anitta, no set" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-cena.jpg", ar: "2000/1333", title: { en: "Rexona by Anitta, the set", pt: "Rexona by Anitta, o set" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-anitta-danca.jpg", ar: "1600/2400", title: { en: "Rexona by Anitta, the performance", pt: "Rexona by Anitta, a performance" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-escada.jpg", ar: "1600/2400", title: { en: "Rexona by Anitta, the stairs", pt: "Rexona by Anitta, a escada" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-lata.jpg", ar: "1600/2400", title: { en: "Rexona by Anitta, with the can on set", pt: "Rexona by Anitta, com a lata no set" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-ensaio.jpg", ar: "2000/1333", title: { en: "Behind the scenes, directing on the stairs", pt: "Bastidores, direção na escada" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-pb.jpg", ar: "2000/1333", title: { en: "Behind the scenes, the cast", pt: "Bastidores, o elenco" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-silhuetas.jpg", ar: "2000/1333", title: { en: "Behind the scenes, choreography rehearsal", pt: "Bastidores, ensaio da coreografia" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-set-unhas.jpg", ar: "2000/1333", title: { en: "Behind the scenes, nails", pt: "Bastidores, as unhas" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-stories.jpg", ar: "1080/1920", title: { en: "Rexona by Anitta, Instagram stories: Porque Rexona não te abandona", pt: "Rexona by Anitta, stories no Instagram: Porque Rexona não te abandona" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-feed.jpg", ar: "1200/1200", title: { en: "Rexona by Anitta, Instagram feed: Pode bailar à vontade", pt: "Rexona by Anitta, feed no Instagram: Pode bailar à vontade" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-reacoes.jpg", ar: "2000/1178", title: { en: "Anitta reacts to the #BailaComigo challenge, stories", pt: "Anitta reage ao #BailaComigo challenge, stories" } },
@@ -2464,6 +2475,14 @@ window.SITE = {
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-boletim.jpg", ar: "1080/1080", title: { en: "Rexona by Anitta carnival bulletin: Salvador rehearsal", pt: "Boletim de carnaval Rexona by Anitta: ensaio em Salvador" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-carnaval-tipo.jpg", ar: "1080/1080", title: { en: "Rexona, carnival type post", pt: "Rexona, post tipográfico de carnaval" } },
         { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-movimenta.jpg", ar: "1920/1080", title: { en: "Rexona #MovimentaEmCasa, live class cover", pt: "Rexona #MovimentaEmCasa, capa de aula ao vivo" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-post-nao-abandona.jpg", ar: "1200/1200", title: { en: "Rexona by Anitta, post: Porque Rexona não te abandona", pt: "Rexona by Anitta, post: Porque Rexona não te abandona" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-post-dancar.jpg", ar: "1200/1200", title: { en: "Rexona by Anitta, post: Pode dançar sem parar", pt: "Rexona by Anitta, post: Pode dançar sem parar" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-stories-em-breve.jpg", ar: "1080/1920", title: { en: "Rexona by Anitta, coming soon: stories", pt: "Rexona by Anitta, em breve: stories" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-coreografia.jpg", ar: "1920/1080", title: { en: "#BailaComigo, choreography card", pt: "#BailaComigo, card da coreografia" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-fanclub.jpg", ar: "1200/628", title: { en: "#DesafioBailaComigo, social card", pt: "#DesafioBailaComigo, card social" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-desafio.jpg", ar: "1080/1920", title: { en: "#DesafioBailaComigo, stories", pt: "#DesafioBailaComigo, stories" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-boletim-desafio.jpg", ar: "1080/1080", title: { en: "Carnival bulletin: #DesafioBailaComigo", pt: "Boletim de carnaval: #DesafioBailaComigo" } },
+        { brand: "Rexona", year: "2020", src: "images/agencias/ustudio-rexona-anitta-boletim-memes.jpg", ar: "1080/1080", title: { en: "Carnival bulletin: the memes", pt: "Boletim de carnaval: os memes" } },
       ],
     },
   ],

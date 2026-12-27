@@ -497,3 +497,9 @@ The title under BELLINTANI® holds 4s and changes to the next one (`tagline`, th
 moves on its own, in a new random order each time, never as a left-to-right wave; old letters slant, flatten and fall,
 new ones drop in (reference pinterest.com/pin/1135470124814956427). js/v2/role-swap.js + css/v2/role-swap.css.
 Still with reduced motion. The fixed title elsewhere (page title, previews, CVs, LinkedIn) does not change.
+
+## Unilever photos (Felipe, Dec 27 2026)
+
+An agency page with `image` opens on a full-screen cover (`heroPos` keeps the face in upright crops). U-Studio: cover, column
+highlight and first piece = the on-set photo (`…-bastidor.jpg`), column picks two set photos, the old site banner is off the
+page and the column (file kept). The same on-set photo is a shot of the home showreel (showreel-24).
