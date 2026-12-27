@@ -5,10 +5,9 @@ The only build step is `tools/build-pages.mjs`, which writes one page per projec
 
 - `index.html` — page structure
 - `css/style.css` — all styles
-- `js/content.js` — **all copy and projects, in EN, PT and ES** (edit this to update the site)
+- `js/content.js` — **all copy and projects, in EN-US and PT-BR** (edit this to update the site)
 - `js/main.js` — intro, navigation, project pages, video and 360° viewer
 - `images/` — project images, films (MP4 + WebM) and the 360° frames
-- `embeds/` — self-contained pages shown inside a project (e.g. the ANTI landing page)
 
 Working rules for the site (layout, images, publishing) are in `CLAUDE.md`.
 
