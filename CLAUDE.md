@@ -509,4 +509,5 @@ Euro RSCG 4D column (Felipe, Dec 27 2026): highlight = the sunny Belvita page, t
 
 Showreel rhythm (Felipe, Dec 27 2026): every shot 1.5 s (alternating 38/37 frames at 25 fps), still images get the same
 very subtle push-in (1 → 1.02 over the shot, anchored on the portrait centre), video shots cut from the site's own source
-films. Current: showreel-25, 26 shots, 39 s.
+films. Stills and videos alternate (never two stills in a row, loop included) and the stills alternate zoom in / zoom out,
+half each. Current: showreel-26, 26 shots, 39 s. Felipe OKd publishing this change without a preview (Dec 27 2026).
