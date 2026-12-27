@@ -502,7 +502,11 @@ Still with reduced motion. The fixed title elsewhere (page title, previews, CVs,
 
 An agency page with `image` opens on a full-screen cover (`heroPos` keeps the face in upright crops). U-Studio: cover, column
 highlight and first piece = the on-set photo (`…-bastidor.jpg`), column picks two set photos, the old site banner is off the
-page and the column (file kept). The same on-set photo is a shot of the home showreel (showreel-24).
+page and the column (file kept). The same on-set photo is a shot of the home showreel.
 
 Euro RSCG 4D column (Felipe, Dec 27 2026): highlight = the sunny Belvita page, the Tropa de Elite 2 key visual second
 (`keepSecond: true` makes the second pick open the first line).
+
+Showreel rhythm (Felipe, Dec 27 2026): every shot 1.5 s (alternating 38/37 frames at 25 fps), still images get the same
+very subtle push-in (1 → 1.02 over the shot, anchored on the portrait centre), video shots cut from the site's own source
+films. Current: showreel-25, 26 shots, 39 s.
