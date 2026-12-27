@@ -18,7 +18,7 @@ window.SITE = {
   workPdf: { file: "cv/Felipe_Bellintani_Selected_Work.pdf", label: { en: "Selected work", pt: "Trabalhos selecionados" } },
   tagline: {
     en: "Senior Art Director & Brand Designer", // Felipe, Dec 24 2026: one title everywhere
-    pt: "Diretor de Arte Sênior e Designer de Marca",
+    pt: "Senior Art Director & Brand Designer",
   },
   // The home title rolls into these and back (js/v2/role-swap.js; Felipe, Dec 27 2026). Add, remove or edit freely.
   roleSwap: [
@@ -58,7 +58,7 @@ window.SITE = {
   about: {
     intro: {
       en: "I’m a senior art director, brand designer and Adobe Insider. I’ve helped rebrand Globo, Brazil’s largest broadcaster, led the rebranding of nine JBS companies and directed AI-assisted production for a US software company. For 20+ years I’ve built brand identities and campaigns across Latin America, Europe and North America.\n\nI direct AI the way I direct any production: I set the idea and the look, choose what is good enough and finish by hand. I also build my own engines and Photoshop and Illustrator scripts that speed up production and cut design time across multiple assets.\n\nI’m also a dad, a music obsessive and an amateur photographer, with a hyperfocused ADHD brain.",
-      pt: "Sou diretor de arte sênior, designer de marca e Adobe Insider. Participei do rebranding da Globo, liderei o de nove empresas da JBS e dirigi produção com apoio de IA para uma empresa de software dos EUA. Há mais de 20 anos crio identidades de marca e campanhas na América Latina, na Europa e na América do Norte.\n\nDirijo a IA como dirijo qualquer produção: defino a ideia e o visual, escolho o que está bom e finalizo à mão. Também crio meus próprios motores e scripts para Photoshop e Illustrator, que aceleram a produção e reduzem o tempo de design quando há muitas peças.\n\nTambém sou pai, viciado em música e fotógrafo amador, com um cérebro hiperfocado (valeu, TDAH).",
+      pt: "Sou Senior Art Director, Brand Designer e Adobe Insider. Participei do rebranding da Globo, liderei o de nove empresas da JBS e dirigi produção com apoio de IA para uma empresa de software dos EUA. Há mais de 20 anos crio identidades de marca e campanhas na América Latina, na Europa e na América do Norte.\n\nDirijo a IA como dirijo qualquer produção: defino a ideia e o visual, escolho o que está bom e finalizo à mão. Também crio meus próprios motores e scripts para Photoshop e Illustrator, que aceleram a produção e reduzem o tempo de design quando há muitas peças.\n\nTambém sou pai, viciado em música e fotógrafo amador, com um cérebro hiperfocado (valeu, TDAH).",
     },
     credits: [
       { head: { en: "Experience", pt: "Experiência" }, rows: [
@@ -69,7 +69,7 @@ window.SITE = {
         { role: "Senior Lead Designer", name: "Globo", years: "2014 — 2018" },
         { role: "Senior Art Director", name: "Lew'Lara\\TBWA", years: "2012 — 2014" },
         { role: "Head of Art", name: { en: "Euro RSCG 4D (now BETC Havas)", pt: "Euro RSCG 4D (hoje BETC Havas)" }, years: "2011 — 2012" },
-        { role: "Interactive Art Director", name: "AgênciaClick Isobar", years: "2009 — 2010" },
+        { role: "Interactive Art Director", name: "AgênciaClick", years: "2009 — 2010" },
         { role: "Interactive Art Director", name: "Wunderman Thompson", years: "2007 — 2009" },
       ] },
       { head: { en: "Clients", pt: "Clientes" }, flow: true, rows: [
@@ -82,7 +82,7 @@ window.SITE = {
       ] },
       // Tools (from the CV, Nov 22 2026)
       { head: { en: "Tools", pt: "Ferramentas" }, flow: true, rows: [
-        "Adobe CC", "Figma", "FLORA", "Claude Code", "Higgsfield", "ChatGPT (Codex)", "ExtendScript", "ElevenLabs", "Midjourney", "Gemini", "GitHub", "Cloudflare",
+        "Adobe CC", "Figma", "Flora.AI", "Claude Code", "Higgsfield", "ChatGPT (Codex)", "ExtendScript", "ElevenLabs", "Midjourney", "Gemini", "GitHub", "Cloudflare",
       ] },
       { head: { en: "Education", pt: "Formação" }, rows: [
         { role: { en: "MBA, Data-Driven Marketing and AI", pt: "MBA, Marketing Orientado a Dados e IA" }, name: "USP / Esalq", years: "2026 — 2027" },
@@ -355,7 +355,7 @@ window.SITE = {
           type: "branding",
           client: "Globo",
           year: "2016",
-          role: { en: "Head of Art / Illustrator / 3D / Motion Director / Style Frame Designer", pt: "Head of Art / Ilustrador / 3D / Diretor de motion / Style frame designer" }, // Felipe, Dec 5 2026
+          role: { en: "Head of Art / Illustrator / 3D / Motion Director / Style Frame Designer", pt: "Head of Art / Illustrator / 3D / Motion Director / Style Frame Designer" }, // Felipe, Dec 5 2026
           track: { id: "0BTub3Vk43uINbTv3tXNt7", name: "Mona Ki Ngi Xica", by: "Bonga" }, // Felipe, Dec 5 2026
           scope: { en: "Refresh // Branding // Visual and verbal identity // Full graphic package, on and offline", pt: "Refresh // Branding // Identidade visual e verbal // Pacote gráfico completo, on e offline" },
           sector: { en: "International TV channel · Angola and Mozambique", pt: "Canal de TV internacional · Angola e Moçambique" },
@@ -471,7 +471,7 @@ window.SITE = {
       type: "motion",
       client: "TV Globo",
       year: "2016",
-      role: { en: "Senior Lead Designer / Illustrator", pt: "Senior Lead Designer / Ilustrador" },
+      role: { en: "Senior Lead Designer / Illustrator", pt: "Senior Lead Designer / Illustrator" },
       scope: { en: "TV opening // Style frames // Motion", pt: "Abertura de TV // Style frames // Motion" },
       sector: { en: "TV · Entertainment", pt: "TV · Entretenimento" },
       deliverables: { en: "Opening (black & white base and color version), style frames, logo and logo animation", pt: "Abertura (base P&B e versão colorida), style frames, logo e animação do logo" },
@@ -518,7 +518,7 @@ window.SITE = {
       type: "motion",
       client: "TV Globo",
       year: "2017",
-      role: { en: "Art Direction · Opening Design", pt: "Direção de Arte · Abertura" },
+      role: { en: "Art Direction · Opening Design", pt: "Art Direction · Opening Design" },
       scope: { en: "TV opening // Visual identity // Entertainment", pt: "Abertura de TV // Identidade visual // Entretenimento" },
       sector: { en: "Television · Music · Entertainment", pt: "Televisão · Música · Entretenimento" },
       deliverables: { en: "Opening title sequence, logo development and visual studies", pt: "Abertura, desenvolvimento de marca e estudos visuais" },
@@ -569,7 +569,7 @@ window.SITE = {
             { role: { en: "Globo team", pt: "Time Globo" }, name: "Mariana Sá, Sérgio Valente, Cristiano Calvé" },
           ],
           year: "2015",
-          role: { en: "Senior Lead Designer / Illustrator", pt: "Senior Lead Designer / Ilustrador" },
+          role: { en: "Senior Lead Designer / Illustrator", pt: "Senior Lead Designer / Illustrator" },
           scope: { en: "Visual identity // Vignette // Motion", pt: "Identidade visual // Vinheta // Motion" },
           sector: { en: "Streaming · TV", pt: "Streaming · TV" },
           deliverables: { en: "Logo and symbol, vignette, sign-off of the launch film", pt: "Logo e símbolo, vinheta, assinatura do filme de lançamento" },
@@ -606,7 +606,7 @@ window.SITE = {
       type: "motion",
       client: "TV Globo",
       year: "2016",
-      role: { en: "Senior Lead Designer / Concept / Illustrator", pt: "Senior Lead Designer / Conceito / Ilustrador" },
+      role: { en: "Senior Lead Designer / Concept / Illustrator", pt: "Senior Lead Designer / Concept / Illustrator" },
       scope: { en: "TV opening // Logo // 3D // Motion", pt: "Abertura de TV // Logo // 3D // Motion" },
       sector: { en: "TV · Entertainment", pt: "TV · Entretenimento" },
       deliverables: { en: "Opening, redesigned 3D logo, one opening per film, animatic and studies", pt: "Abertura, logo redesenhado em 3D, uma abertura para cada filme, animático e estudos" },
@@ -658,8 +658,8 @@ window.SITE = {
       title: "Seja ANTI",
       aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-      aiNote: { en: "Concept explored in Midjourney; the main material and every hero made in FLORA with Claude Code, and the whole rollout built in Claude Code", pt: "Conceito explorado no Midjourney; o material principal e todos os heroes feitos no FLORA com Claude Code, e todo o desdobramento em Claude Code" },
-      result: { en: "Lead Designer & Art Director · activation, films, posters, social and landing page · 23 posters, 117 social statics, 4 films", pt: "Lead Designer e Diretor de Arte · ativação, filmes, pôsteres, social e landing page · 23 pôsteres, 117 posts estáticos, 4 filmes" },
+      aiNote: { en: "Concept explored in Midjourney; the main material and every hero made in Flora.AI with Claude Code, and the whole rollout built in Claude Code", pt: "Conceito explorado no Midjourney; o material principal e todos os heroes feitos no Flora.AI com Claude Code, e todo o desdobramento em Claude Code" },
+      result: { en: "Lead Designer & Art Director · activation, films, posters, social and landing page · 23 posters, 117 social statics, 4 films", pt: "Lead Designer & Art Director · ativação, filmes, pôsteres, social e landing page · 23 pôsteres, 117 posts estáticos, 4 filmes" },
       track: { id: "59WN2psjkt1tyaxjspN8fp", name: "Killing In The Name", by: "Rage Against The Machine" },
       type: "campaign",
       client: "ANTI Creative Finance",
@@ -671,7 +671,7 @@ window.SITE = {
         { role: { en: "Production", pt: "Produção" }, name: "CASAAS", url: "https://casaas.com.br/" },
       ],
       year: "2026",
-      role: { en: "Lead Designer / Art Director / AI Creator / UX/UI", pt: "Lead Designer / Diretor de Arte / AI Creator / UX/UI" },
+      role: { en: "Lead Designer / Art Director / AI Creator / UX/UI", pt: "Lead Designer / Art Director / AI Creator / UX/UI" },
       scope: { en: "Campaign // Activation // Digital", pt: "Campanha // Ativação // Digital" },
       sector: { en: "Finance for creatives", pt: "Finanças para criativos" },
       deliverables: { en: "Activation, films, posters, social content and landing page", pt: "Ativação, filmes, pôsteres, conteúdo de redes sociais e landing page" },
@@ -737,11 +737,12 @@ window.SITE = {
     {
       "title": "Ramón",
       "slug": "ramon-vasconcelos",
+      "aiTag": true,
       "type": "branding",
       "client": "Ramón Vasconcelos",
       "year": "2018",
       "track": { "id": "1IqF5PUDUnaykHLs0RWbDO", "name": "Time Moves Slow", "by": "BADBADNOTGOOD" }, // Felipe, Dec 5 2026
-      "role": { "en": "Brand Designer / Graphic Designer / Art Director", "pt": "Brand designer / Designer gráfico / Diretor de arte" },
+      "role": { "en": "Brand Designer / Graphic Designer / Art Director", "pt": "Brand Designer / Graphic Designer / Art Director" },
       "scope": {
         "en": "Visual identity",
         "pt": "Identidade visual"
@@ -793,7 +794,7 @@ window.SITE = {
       type: "branding",
       client: "SCRV.ag",
       year: "2025",
-      role: { en: "Brand Strategist / Brand Consultant / Lead Designer / Art Director / Motion Designer", pt: "Brand Strategist / Consultor de marca / Lead Designer / Diretor de Arte / Motion Designer" },
+      role: { en: "Brand Strategist / Brand Consultant / Lead Designer / Art Director / Motion Designer", pt: "Brand Strategist / Brand Consultant / Lead Designer / Art Director / Motion Designer" },
       scope: { en: "Rebranding // Positioning // Brand content", pt: "Rebranding // Posicionamento // Conteúdo de marca" },
       sector: { en: "Branding and brand content agency", pt: "Agência de branding e conteúdo de marca" },
       deliverables: { en: "Symbol, logo, color, type, kinetic type, posters, social and deck", pt: "Símbolo, logotipo, cores, tipografia, tipografia cinética, lambe-lambes, redes e deck" },
@@ -875,15 +876,15 @@ window.SITE = {
           // Everything here comes from the approved set (shared Final folder, approved Nov 13 2026) and the project's own rounds.
           slug: "holidays",
           // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-          result: { en: "Layout system and production · 65 approved files across four moments", pt: "Sistema de layout e produção · 65 arquivos aprovados em quatro momentos" },
-          aiNote: { en: "Rollout and variations of the pieces made with FLORA and Claude Code", pt: "Desdobramento e variações das peças feitos com FLORA e Claude Code" },
+          result: { en: "Layout system and production · 65 approved files across four moments", pt: "Layout system and production · 65 arquivos aprovados em quatro momentos" },
+          aiNote: { en: "Rollout and variations of the pieces made with Flora.AI and Claude Code", pt: "Desdobramento e variações das peças feitos com Flora.AI e Claude Code" },
           title: "Black Friday & More",
           type: "campaign",
           year: "2026",
           // The set's own look: Carbon page, Satin Finish type, Golden Hour accent
           theme: { bg: "#13181A", fg: "#F0F4F7", mute: "#9AA4AA", line: "#2B3336", panel: "#1B2124", accent: "#FF9B24" },
           scope: { en: "Paid social // Email // Organic // Lifecycle", pt: "Mídia paga // E-mail // Orgânico // CRM" },
-          role: { en: "Designer: layout system and production of the holiday set", pt: "Designer: sistema de layout e produção do pacote de fim de ano" },
+          role: { en: "Designer: layout system and production of the holiday set", pt: "Designer: layout system and production of the holiday set" },
           deliverables: { en: "65 approved files: paid Meta in 9:16, 4:5 and 1.91:1, email heroes, organic posts and lifecycle banners", pt: "65 arquivos aprovados: Meta pago em 9:16, 4:5 e 1.91:1, heroes de e-mail, posts orgânicos e banners de CRM" },
           tools: ["Adobe CC", "*Flora.AI", "*Claude Code"],
           summary: {
@@ -972,13 +973,13 @@ window.SITE = {
           // It wears the material's own look: the panels' warm grey page, near-black ink and Home Depot orange.
           slug: "the-home-depot-pilot",
           // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-          result: { en: "Lead designer on the paid creative · 30 ad units in 10 formats, 17 days from first concept to sign-off", pt: "Designer líder da mídia paga · 30 peças em 10 formatos, 17 dias do primeiro conceito à aprovação" },
+          result: { en: "Lead designer on the paid creative · 30 ad units in 10 formats, 17 days from first concept to sign-off", pt: "Lead Designer · 30 peças em 10 formatos, 17 dias do primeiro conceito à aprovação" },
           title: "The Home Depot (Pilot)",
           type: "campaign",
           year: "2026",
           theme: { bg: "#edebe7", fg: "#1c1d1f", mute: "#5f5f5f", line: "#c9c5be", panel: "#e2dfd9", accent: "#f96302" },
           scope: { en: "Paid launch creative // Meta // Yahoo", pt: "Criação da campanha de lançamento // Meta // Yahoo" },
-          role: { en: "Lead designer on the paid creative: concept, imagery, layout system, production", pt: "Designer líder da mídia paga: conceito, imagem, sistema de layout, produção" },
+          role: { en: "Lead designer on the paid creative: concept, imagery, layout system, production", pt: "Lead designer on the paid creative: concept, imagery, layout system, production" },
           deliverables: { en: "30 ad units in 10 formats and 3 concepts: Meta feed and stories, Yahoo billboard, display and mobile", pt: "30 peças em 10 formatos e 3 conceitos: feed e stories na Meta, billboard no Yahoo, display e mobile" },
           summary: {
             en: "Housecall Pro and The Home Depot launched Pro Business Hub, a free co-branded business app for Pro Xtra members. I designed the paid ad inventory that introduced it: four creative rounds in seventeen days, from first concept to a 30-unit set across Meta and Yahoo. Live on September 1.",
@@ -1054,17 +1055,17 @@ window.SITE = {
           slug: "top-50",
           // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
           result: { en: "Campaign logo, AI van and films, social and kit · 1,340 names submitted, 460+ in the first 6 hours", pt: "Logo da campanha, van e filmes com IA, social e kit · 1.340 nomes inscritos, mais de 460 nas primeiras 6 horas" },
-          aiNote: { en: "Logo, vans and films made with AI in FLORA", pt: "Logo, vans e filmes feitos com IA no FLORA" },
+          aiNote: { en: "Logo, vans and films made with AI in Flora.AI", pt: "Logo, vans e filmes feitos com IA no Flora.AI" },
           title: "Top 50 Brands",
           type: "campaign",
           year: "2026",
           scope: { en: "Brand identity // Social // AI production", pt: "Identidade de marca // Social // Produção com IA" },
-          role: { en: "Campaign logo, key visual, AI van and films, social system, winners carousels and kit", pt: "Logo da campanha, key visual, van e filmes com IA, sistema de social, carrosséis dos vencedores e kit" },
+          role: { en: "Campaign logo, key visual, AI van and films, social system, winners carousels and kit", pt: "Campaign logo, key visual, AI van and films, social system, winners carousels and kit" },
           deliverables: { en: "Campaign logo, type system, van renders, films, social, email and finalist kit", pt: "Logo da campanha, sistema tipográfico, vans, filmes, social, e-mail e kit dos finalistas" },
           tools: ["Adobe CC", "*Flora.AI", "*Claude Code"],
           summary: {
-            en: "Housecall Pro let the public vote for America's 50 most unforgettable home-service business names. The campaign needed a trade-shop badge, loud on a van and clean on a phone. Almost all of it was made with AI in Flora: logo, vans and films.",
-            pt: "A Housecall Pro abriu uma votação pública pra eleger os 50 nomes de empresas de serviços residenciais mais inesquecíveis dos EUA. A campanha pedia um selo com cara de oficina, que gritasse numa van e ficasse limpo no celular. Quase tudo saiu de IA, no Flora: logo, vans e filmes.",
+            en: "Housecall Pro let the public vote for America's 50 most unforgettable home-service business names. The campaign needed a trade-shop badge, loud on a van and clean on a phone. Almost all of it was made with AI in Flora.AI: logo, vans and films.",
+            pt: "A Housecall Pro abriu uma votação pública pra eleger os 50 nomes de empresas de serviços residenciais mais inesquecíveis dos EUA. A campanha pedia um selo com cara de oficina, que gritasse numa van e ficasse limpo no celular. Quase tudo saiu de IA, no Flora.AI: logo, vans e filmes.",
           },
           stats: [
             [{ en: "1,340", pt: "1.340" }, { en: "Names submitted", pt: "Nomes inscritos" }],
@@ -1080,12 +1081,12 @@ window.SITE = {
             { chapter: { en: "01 · Idea", pt: "01 · Ideia" }, kicker: { en: "Crowdsourced naming · public vote", pt: "Nomes enviados pelo público · voto popular" },
               head: { en: "Your company name belongs on *this list.*", pt: "O nome da sua empresa tem que estar *nessa lista.*" },
               text: { en: "Pros submitted their business names on a landing page and the public voted for the 50 most unforgettable. 1,340 names came in, more than 460 in the first six hours.", pt: "Os profissionais inscreveram o nome das suas empresas numa landing page, e o público votou nos 50 mais inesquecíveis. Chegaram 1.340 nomes, mais de 460 nas primeiras seis horas." } },
-            { chapter: { en: "02 · Key visual", pt: "02 · Key visual" }, kicker: { en: "The logo, born in Flora", pt: "Um logo que nasceu no Flora" },
+            { chapter: { en: "02 · Key visual", pt: "02 · Key visual" }, kicker: { en: "The logo, born in Flora.AI", pt: "Um logo que nasceu no Flora.AI" },
               head: { en: "A trade-shop badge, *re-lettered by AI.*", pt: "Um selo de oficina, *com lettering refeito por IA.*" },
-              text: { en: "Twenty-odd directions on one Flora canvas. The winner started as a vintage badge, re-lettered with AI, then redrawn by hand as vector with a crossed hammer and wrench.", pt: "Umas vinte direções num canvas só do Flora. A vencedora começou como um selo vintage, ganhou lettering novo com IA e depois foi redesenhada à mão em vetor, com martelo e chave cruzados." },
+              text: { en: "Twenty-odd directions on one Flora.AI canvas. The winner started as a vintage badge, re-lettered with AI, then redrawn by hand as vector with a crossed hammer and wrench.", pt: "Umas vinte direções num canvas só do Flora.AI. A vencedora começou como um selo vintage, ganhou lettering novo com IA e depois foi redesenhada à mão em vetor, com martelo e chave cruzados." },
               pills: ["*Flora.AI", "Adobe CC"] },
             { src: "images/top50/explorations.jpg", ar: "1/1", col: 1, span: 6, caption: { en: "Twenty-odd directions, side by side", pt: "Umas vinte direções, lado a lado" } },
-            { src: "images/top50/flora.jpg", ar: "1600/1477", col: 7, span: 6, caption: { en: "The Flora canvas", pt: "O canvas no Flora" } },
+            { src: "images/top50/flora.jpg", ar: "1600/1477", col: 7, span: 6, caption: { en: "The Flora.AI canvas", pt: "O canvas no Flora.AI" } },
             { src: "images/top50/lockups.png", ar: "2000/831", col: 1, span: 12, caption: { en: "Main and stacked lockups", pt: "Assinaturas principal e empilhada" } },
             // Process steps as one narrower strip, with breathing room on both sides
             { strip: [1, 2, 3, 4, 5].map(k => ({ src: `images/top50/logo-step-${k}.jpg`, ar: "960/735" })), narrow: true, col: 1, span: 12 },
@@ -1093,7 +1094,7 @@ window.SITE = {
             { src: "images/top50/type-citrus.png", ar: "16/9", col: 7, span: 6, caption: { en: "Citrus Gothic, the everyday voice", pt: "Citrus Gothic, a voz do dia a dia" } },
             { chapter: { en: "03 · The van", pt: "03 · A van" }, kicker: { en: "Photo → Flora.AI → film", pt: "Foto → Flora.AI → filme" },
               head: { en: "No van was wrapped in the *making of this campaign.*", pt: "Nenhuma van foi envelopada durante *a produção desta campanha.*" },
-              text: { en: "A real white van became the plate: repainted in Housecall navy, wrapped with the crest and tagline, then put in motion, all in Flora.", pt: "Uma van branca de verdade virou a base: ganhou o azul Housecall, foi envelopada com o brasão e a assinatura e depois entrou em movimento, tudo no Flora." } },
+              text: { en: "A real white van became the plate: repainted in Housecall navy, wrapped with the crest and tagline, then put in motion, all in Flora.AI.", pt: "Uma van branca de verdade virou a base: ganhou o azul Housecall, foi envelopada com o brasão e a assinatura e depois entrou em movimento, tudo no Flora.AI." } },
             // Process steps as one narrower strip, with breathing room on both sides
             { strip: [1, 2, 3, 4, 5, 6].map(k => ({ src: `images/top50/van-step-${k}.jpg`, ar: "960/735" })), narrow: true, col: 1, span: 12 },
             { flip: [
@@ -1132,13 +1133,13 @@ window.SITE = {
           slug: "social-media",
           hidden: true, // Felipe, Dec 22 2026: "O social media pode retirar" (kept in the data, off the site)
           // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-          result: { en: "Owner of organic social design · 61 deliverables in July, up from 9 in April", pt: "Responsável pelo design de social orgânico · 61 entregas em julho, contra 9 em abril" },
+          result: { en: "Owner of organic social design · 61 deliverables in July, up from 9 in April", pt: "Owner of organic social design · 61 entregas em julho, contra 9 em abril" },
           aiNote: { en: "A Claude skill and a Photoshop script turn one calendar row into a five-slide carousel; a designer reviews every one", pt: "Uma skill do Claude e um script de Photoshop transformam uma linha do calendário num carrossel de cinco slides; um designer revisa cada um" },
           title: "Social Media",
           type: "campaign",
           year: "2026",
           scope: { en: "Organic social // Template system // Automation", pt: "Social orgânico // Sistema de templates // Automação" },
-          role: { en: "Owner of organic social design: carousels, statics, events, seasonal and customer stories", pt: "Responsável pelo design do social orgânico: carrosséis, posts estáticos, eventos, datas sazonais e histórias de clientes" },
+          role: { en: "Owner of organic social design: carousels, statics, events, seasonal and customer stories", pt: "Owner of organic social design: carousels, statics, events, seasonal and customer stories" },
           deliverables: { en: "Feed design for Facebook, Instagram and LinkedIn, the master template and the production tooling", pt: "Design do feed no Facebook, Instagram e LinkedIn, o template mestre e as ferramentas de produção" },
           tools: ["Adobe CC", "ExtendScript", "*Claude Code", "Google Sheets", "Monday.com"],
           summary: {
@@ -1199,12 +1200,12 @@ window.SITE = {
       title: "CoreHi",
       aiTag: true, // blue AI pill on the work list (Felipe, Dec 22 2026)
       // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-      result: { en: "Research, strategy and design · 3 lockups, 2 typefaces, 8 colors", pt: "Pesquisa, estratégia e design · 3 assinaturas, 2 tipografias, 8 cores" },
+      result: { en: "Research, strategy and design · 3 lockups, 2 typefaces, 8 colors", pt: "Research, strategy and design · 3 assinaturas, 2 tipografias, 8 cores" },
       track: { id: "5BXBi5pLeJhblMVH2ltjpl", name: "Computer Love", by: "Kraftwerk" },
       type: "branding",
       client: "CoreHuman Intelligence",
       year: "2025",
-      role: { en: "Brand Strategist / Brand Consultant / Researcher / Head of Design", pt: "Brand Strategist / Consultor de marca / Pesquisador / Head de Design" },
+      role: { en: "Brand Strategist / Brand Consultant / Researcher / Head of Design", pt: "Brand Strategist / Brand Consultant / Researcher / Head of Design" },
       scope: { en: "Brand identity // Logo // Brandbook", pt: "Identidade de marca // Logo // Brandbook" },
       sector: { en: "Artificial intelligence", pt: "Inteligência artificial" },
       deliverables: { en: "Name lockups, icon, palette, typography and brandbook", pt: "Assinaturas, ícone, paleta, tipografia e brandbook" },
@@ -1308,7 +1309,7 @@ window.SITE = {
       type: "motion",
       client: { en: "Personal project", pt: "Projeto pessoal" },
       year: "2026",
-      role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideação / Conceito / Vibe Coding / Direção de arte / Design" },
+      role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideation / Concepting / Vibe Coding / Art Direction / Design" },
       scope: { en: "Experiment · Music films // Generative drawing // Code", pt: "Experimento · Filmes musicais // Desenho generativo // Código" },
       sector: { en: "Music · Experimental animation", pt: "Música · Animação experimental" },
       deliverables: { en: "Animation engine, vectorizer, drawings, films in 16:9 and 9:16", pt: "Motor de animação, vetorizador, desenhos, filmes em 16:9 e 9:16" },
@@ -1348,12 +1349,12 @@ window.SITE = {
         { src: "images/fio/reveal-sheet.jpg", ar: "1280/1080", col: 6, span: 7, caption: { en: "Caught mid-reveal: the pen uncovers the drawing as it passes", pt: "No meio da revelação: a caneta descobre o desenho por onde passa" } },
         { chapter: { en: "02 · Song to film", pt: "02 · Da música ao filme" }, kicker: { en: "Listen · Cut · Draw · Trace · Perform · Render", pt: "Ouvir · Decupar · Desenhar · Traçar · Tocar · Renderizar" },
           head: { en: "A new song is a new script, *not a new production.*", pt: "Uma música nova é um roteiro novo, *não uma produção nova.*" },
-          text: { en: "librosa reads tempo, beats and energy. ffmpeg scene detection rebuilds the shot list. FLORA draws each shot. A Python vectorizer turns every drawing into a pen path, with pen lifts, stroke weight and a depth map. The engine performs it in headless Chromium, four pages at a time, and ffmpeg writes a 1080p master that is finished in Adobe CC.", pt: "O librosa lê andamento, batidas e energia. A detecção de cenas do ffmpeg remonta a decupagem. O FLORA desenha cada plano. Um vetorizador em Python transforma cada desenho num caminho de caneta, com levantadas, peso de traço e mapa de profundidade. O motor toca tudo num Chromium headless, quatro páginas por vez, e o ffmpeg grava um master em 1080p finalizado no Adobe CC." },
+          text: { en: "librosa reads tempo, beats and energy. ffmpeg scene detection rebuilds the shot list. Flora.AI draws each shot. A Python vectorizer turns every drawing into a pen path, with pen lifts, stroke weight and a depth map. The engine performs it in headless Chromium, four pages at a time, and ffmpeg writes a 1080p master that is finished in Adobe CC.", pt: "O librosa lê andamento, batidas e energia. A detecção de cenas do ffmpeg remonta a decupagem. O Flora.AI desenha cada plano. Um vetorizador em Python transforma cada desenho num caminho de caneta, com levantadas, peso de traço e mapa de profundidade. O motor toca tudo num Chromium headless, quatro páginas por vez, e o ffmpeg grava um master em 1080p finalizado no Adobe CC." },
           pills: ["Python", "librosa", "scikit-image", "ffmpeg", "*Flora.AI", "Adobe CC"] },
         { src: "images/fio/drawings-51.jpg", ar: "1800/1586", col: 6, span: 7, caption: { en: "51 drawings, one per shot, in film order", pt: "51 desenhos, um por plano, na ordem do filme" } },
         { chapter: { en: "03 · Choosing the hand", pt: "03 · Escolhendo a mão" }, kicker: { en: "Same prompt, four models", pt: "Mesmo prompt, quatro modelos" },
           head: { en: "Every model draws *with its own hand.*", pt: "Cada modelo desenha *com a sua mão.*" },
-          text: { en: "The same two storyboard prompts went to each model in FLORA. Seedream 5.5 won: fine hatching, a full 16:9 frame and the line that survives tracing best, at $0.024 an image. FLUX 3 ($0.053) came close and is a pick for the next films; GPT Image 2.6 ($0.078) was rich but pricier; Nano Banana Pro ($0.18) looked like a comic. Nano Banana drew the first line tests.", pt: "Os mesmos dois prompts do storyboard foram pra cada modelo no FLORA. O Seedream 5.5 ganhou: hachura fina, quadro 16:9 cheio e a linha que melhor sobrevive ao traçado, a US$ 0,024 por imagem. O FLUX 3 (US$ 0,053) chegou perto e é aposta pros próximos filmes; o GPT Image 2.6 (US$ 0,078) veio rico, mas mais caro; o Nano Banana Pro (US$ 0,18) ficou com cara de quadrinho. O Nano Banana desenhou os primeiros testes de linha." },
+          text: { en: "The same two storyboard prompts went to each model in Flora.AI. Seedream 5.5 won: fine hatching, a full 16:9 frame and the line that survives tracing best, at $0.024 an image. FLUX 3 ($0.053) came close and is a pick for the next films; GPT Image 2.6 ($0.078) was rich but pricier; Nano Banana Pro ($0.18) looked like a comic. Nano Banana drew the first line tests.", pt: "Os mesmos dois prompts do storyboard foram pra cada modelo no Flora.AI. O Seedream 5.5 ganhou: hachura fina, quadro 16:9 cheio e a linha que melhor sobrevive ao traçado, a US$ 0,024 por imagem. O FLUX 3 (US$ 0,053) chegou perto e é aposta pros próximos filmes; o GPT Image 2.6 (US$ 0,078) veio rico, mas mais caro; o Nano Banana Pro (US$ 0,18) ficou com cara de quadrinho. O Nano Banana desenhou os primeiros testes de linha." },
           pills: ["*Seedream 5.5", "*FLUX 3", "*GPT Image 2.6", "*Nano Banana"] },
         { src: "images/fio/model-test.jpg", ar: "1800/536", col: 1, span: 12, caption: { en: "Seedream 5.5 · GPT Image 2.6 · FLUX 3 · Nano Banana Pro", pt: "Seedream 5.5 · GPT Image 2.6 · FLUX 3 · Nano Banana Pro" } },
       ],
@@ -1361,14 +1362,14 @@ window.SITE = {
         {
           slug: "wait",
           // Felipe, Dec 21 2026 ("aprovado"): one closing line for the result and, where marked, what the AI did
-          result: { en: "Ideation, vibe coding and art direction · 51 drawings, a 5:55 film, under $4 in drawings", pt: "Ideação, vibe coding e direção de arte · 51 desenhos, um filme de 5:55, menos de US$ 4 em desenhos" },
-          aiNote: { en: "Every drawing made in FLORA with Seedream 5.5; the engine that draws the film written with Claude Code", pt: "Todos os desenhos feitos no FLORA com Seedream 5.5; o motor que desenha o filme foi escrito com Claude Code" },
+          result: { en: "Ideation, vibe coding and art direction · 51 drawings, a 5:55 film, under $4 in drawings", pt: "Ideation, vibe coding, art direction · 51 desenhos, um filme de 5:55, menos de US$ 4 em desenhos" },
+          aiNote: { en: "Every drawing made in Flora.AI with Seedream 5.5; the engine that draws the film written with Claude Code", pt: "Todos os desenhos feitos no Flora.AI com Seedream 5.5; o motor que desenha o filme foi escrito com Claude Code" },
           title: { en: "Wait — M83", pt: "Wait — M83" },
           track: { id: "01Q3OyB05mLgH01fpdAMPP", name: "Wait", by: "M83" },
           type: "motion",
           year: "2026",
           scope: { en: "Music film // 16:9 // Black and white", pt: "Filme musical // 16:9 // Preto e branco" },
-          role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideação / Conceito / Vibe Coding / Direção de arte / Design" },
+          role: { en: "Ideation / Concepting / Vibe Coding / Art Direction / Design", pt: "Ideation / Concepting / Vibe Coding / Art Direction / Design" },
           deliverables: { en: "Two films (5:55), 51 drawings, a 9:16 cut", pt: "Dois filmes (5:55), 51 desenhos, um corte 9:16" },
           tools: ["*Claude Code", "*Flora.AI", "*Seedream 5.5", "Python", "JavaScript", "ffmpeg", "Adobe CC"],
           summary: {
@@ -1435,7 +1436,7 @@ window.SITE = {
       "year": "2025",
       "track": { "id": "2ctvdKmETyOzPb2GiJJT53", "name": "Breathe (In the Air)", "by": "Pink Floyd" }, // Felipe, Dec 5 2026
       "tools": ["Adobe CC"], // Felipe, Dec 5 2026: no AI
-      "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Conceito criativo / Designer visual / Brand strategist / Criador de conteúdo social" },
+      "role": { "en": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator", "pt": "Creative Concept / Visual Designer / Brand Strategist / Social Content Creator" },
       "scope": {
         "en": "Rebrand // Social // Promotion",
         "pt": "Rebrand // Social // Promoção"
@@ -1529,7 +1530,7 @@ window.SITE = {
       type: "branding",
       client: "THURA Negócios Imobiliários",
       year: "2025",
-      role: { en: "Brand Strategist / Identity Designer / Brand Consultant", pt: "Brand Strategist / Designer de identidade / Consultor de marca" },
+      role: { en: "Brand Strategist / Identity Designer / Brand Consultant", pt: "Brand Strategist / Identity Designer / Brand Consultant" },
       scope: { en: "Naming // Rebrand // Brand strategy", pt: "Naming // Rebranding // Estratégia de marca" },
       before: "DIGIMOB Invest",
       sector: { en: "Real estate", pt: "Mercado imobiliário" },
@@ -1597,7 +1598,7 @@ window.SITE = {
       type: "campaign",
       client: "XP Inc.",
       year: "2021",
-      role: { en: "Art Director", pt: "Diretor de Arte" },
+      role: { en: "Art Director", pt: "Art Director" },
       scope: { en: "Sponsorship identity // Campaign", pt: "Identidade de patrocínio // Campanha" },
       sector: { en: "Investments · Sport", pt: "Investimentos · Esporte" },
       deliverables: { en: "Sponsorship sign-off, key visuals and athlete stories", pt: "Assinatura de patrocínio, key visuals e histórias de atletas" },
@@ -1647,7 +1648,7 @@ window.SITE = {
       type: "poster",
       client: "Cine Joia · Sesc Belenzinho · Queremos!",
       year: "2012 / 2017",
-      role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" },
+      role: { en: "Graphic Designer / Illustrator", pt: "Graphic Designer / Illustrator" },
       scope: { en: "Gig posters // Lettering // Illustration", pt: "Pôsteres de show // Lettering // Ilustração" },
       sector: { en: "Concerts, São Paulo and Rio de Janeiro", pt: "Shows, São Paulo e Rio de Janeiro" },
       tags: { en: ["GigPoster", "Lettering", "Music"], pt: ["PôsterDeShow", "Lettering", "Música"] },
@@ -1677,7 +1678,7 @@ window.SITE = {
           type: "poster",
           client: "Cine Joia",
           year: "2012",
-          role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" },
+          role: { en: "Graphic Designer / Illustrator", pt: "Graphic Designer / Illustrator" },
           scope: { en: "Gig poster // Lettering", pt: "Pôster de show // Lettering" },
           sector: { en: "Concert venue, São Paulo", pt: "Casa de shows, São Paulo" },
           deliverables: { en: "Poster, lettering, versions and social posts", pt: "Pôster, lettering, versões e posts pras redes" },
@@ -1734,7 +1735,7 @@ window.SITE = {
           type: "poster",
           client: "Queremos!",
           year: "2017",
-          role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" }, // Felipe confirmed Dec 22 2026
+          role: { en: "Graphic Designer / Illustrator", pt: "Graphic Designer / Illustrator" }, // Felipe confirmed Dec 22 2026
           scope: { en: "Gig poster // Lettering // Illustration", pt: "Pôster de show // Lettering // Ilustração" },
           sector: { en: "Concerts, Rio de Janeiro", pt: "Shows, Rio de Janeiro" },
           deliverables: { en: "Poster and lettering", pt: "Pôster e lettering" },
@@ -1785,7 +1786,7 @@ window.SITE = {
           type: "poster",
           client: "Sesc Belenzinho",
           year: "2013",
-          role: { en: "Graphic Designer / Illustrator", pt: "Designer gráfico / Ilustrador" },
+          role: { en: "Graphic Designer / Illustrator", pt: "Graphic Designer / Illustrator" },
           scope: { en: "Gig poster // Illustration // Screen print", pt: "Pôster de show // Ilustração // Serigrafia" },
           sector: { en: "Cultural center, São Paulo", pt: "Centro cultural, São Paulo" },
           deliverables: { en: "Poster, skyline illustration, signed limited screen print", pt: "Pôster, ilustração da cidade, serigrafia limitada e assinada" },
@@ -1870,7 +1871,7 @@ window.SITE = {
           type: "poster",
           client: "Cine Joia",
           year: "2012",
-          role: { en: "Graphic Designer", pt: "Designer gráfico" },
+          role: { en: "Graphic Designer", pt: "Graphic Designer" },
           scope: { en: "Gig poster // Black & white", pt: "Pôster de show // Preto e branco" },
           sector: { en: "Concert venue, São Paulo", pt: "Casa de shows, São Paulo" },
           deliverables: { en: "Poster and digital pieces", pt: "Pôster e peças digitais" },
@@ -1993,7 +1994,7 @@ window.SITE = {
       type: "motion",
       client: "Adidas",
       year: "2009 / 2026",
-      role: { en: "Creative Director / Art Director / Motion Designer / AI Creator", pt: "Diretor de Criação / Diretor de Arte / Motion Designer / AI Creator" },
+      role: { en: "Creative Director / Art Director / Motion Designer / AI Creator", pt: "Creative Director / Art Director / Motion Designer / AI Creator" },
       scope: { en: "Work in progress · Key Visual // Film", pt: "Em desenvolvimento · Key Visual // Filme" },
       sector: { en: "Sportswear · Football", pt: "Esporte · Futebol" },
       deliverables: { en: "Studies, storyboards, tests and key visuals, towards a film", pt: "Estudos, storyboards, testes e key visuals, rumo a um filme" },
@@ -2009,10 +2010,10 @@ window.SITE = {
       hero: "bleed",
       layout: "loose", grid: "fluxo",
       gallery: [
-        // The story Felipe told (Oct 27 2026): a print idea from about 2009 at AgênciaClick Isobar (Adidas account), carried to Lew'Lara\\TBWA in 2012, picked up again in 2026
+        // The story Felipe told (Oct 27 2026): a print idea from about 2009 at AgênciaClick (Adidas account), carried to Lew'Lara\\TBWA in 2012, picked up again in 2026
         { chapter: { en: "01 · Idea", pt: "01 · Ideia" }, kicker: { en: "2009 · 2012 · print ads", pt: "2009 · 2012 · anúncios impressos" },
           head: { en: "From Beckenbauer to Messi. *The official World Cup ball for 40 years.*", pt: "De Beckenbauer a Messi. *A bola oficial da Copa há 40 anos.*" },
-          text: { en: "Around 2009, at AgênciaClick Isobar, the first agency that let me think about this game, we had the Adidas account and I found out the World Cup ball had been Adidas for 40 years. The joke became print-ad headlines, and came with me to Lew'Lara\\TBWA in 2012, also an Adidas agency.", pt: "Lá por 2009, na AgênciaClick Isobar, a primeira agência que me deixou pensar nesse jogo, a gente atendia a Adidas e eu descobri que a bola da Copa era Adidas fazia 40 anos. A piada virou título de anúncio impresso e veio comigo pra Lew'Lara\\TBWA em 2012, outra agência da Adidas." } },
+          text: { en: "Around 2009, at AgênciaClick, the first agency that let me think about this game, we had the Adidas account and I found out the World Cup ball had been Adidas for 40 years. The joke became print-ad headlines, and came with me to Lew'Lara\\TBWA in 2012, also an Adidas agency.", pt: "Lá por 2009, na AgênciaClick, a primeira agência que me deixou pensar nesse jogo, a gente atendia a Adidas e eu descobri que a bola da Copa era Adidas fazia 40 anos. A piada virou título de anúncio impresso e veio comigo pra Lew'Lara\\TBWA em 2012, outra agência da Adidas." } },
         { chapter: { en: "02 · Film", pt: "02 · Filme" }, kicker: { en: "Work in progress · 56 → 60 years", pt: "Work in progress · 56 → 60 anos" },
           head: { en: "Today, 56 years. At the next Cup, *60.*", pt: "Hoje são 56 anos. Na próxima Copa, *60.*" },
           text: { en: "In 2026 I picked the idea up again as a film: legends from different eras on the same pitch. Studies, storyboards and tests, all made with AI, on the way to a finished film.", pt: "Em 2026 retomei a ideia como filme: lendas de épocas diferentes no mesmo gramado. Estudos, storyboards e testes, tudo feito com IA, a caminho de um filme pronto." } },
@@ -2041,7 +2042,7 @@ window.SITE = {
   "type": "branding",
   "year": "2024",
   "client": {"en":"Personal project about music","pt":"Projeto pessoal sobre música"}, // Felipe, Dec 5 2026
-  "role": {"en":"Research / Writer / Art Director / Brand Designer","pt":"Pesquisa / Redação / Direção de arte / Branding"}, // Felipe, Dec 5 2026
+  "role": {"en":"Research / Writer / Art Director / Brand Designer","pt":"Research / Writer / Art Director / Brand Designer"}, // Felipe, Dec 5 2026
   "tools": ["Adobe CC"], // Felipe, Dec 5 2026
   "scope": {
     "en": "Personal project · Music, culture & editorial identity",
@@ -2095,7 +2096,7 @@ window.SITE = {
       type: "branding",
       client: "JBS",
       year: "2022",
-      role: { en: "Brand Consultant / Brand Designer", pt: "Consultor de marca / Designer de marca" },
+      role: { en: "Brand Consultant / Brand Designer", pt: "Brand Consultant / Brand Designer" },
       scope: { en: "Brand identity // Brandbook // Launch", pt: "Identidade de marca // Brandbook // Lançamento" },
       sector: { en: "Corporate education", pt: "Educação corporativa" },
       deliverables: { en: "Monogram, logo system, palette, typography, pattern, brandbook, launch campaign, stationery and merchandise", pt: "Monograma, sistema de logos, paleta, tipografia, padrão, brandbook, campanha de lançamento, papelaria e brindes" },
@@ -2336,8 +2337,8 @@ window.SITE = {
       scope: { en: "Digital advertising", pt: "Publicidade digital" },
       short: { en: "Philips, TIM and FIAT. For Philips TVs, the Ambilight Channel, where the film's colours spill past the screen.", pt: "Philips, TIM e FIAT. Para as TVs Philips, o Ambilight Channel, em que as cores do filme transbordam da tela." },
       summary: {
-        en: "Interactive Art Director at AgênciaClick (Isobar), São Paulo, on Philips, TIM and FIAT. For Philips TVs, the Ambilight Channel: a player where you pick the TV model and the film's colours spill past the screen, as Ambilight does.",
-        pt: "Interactive Art Director na AgênciaClick (Isobar), em São Paulo, para Philips, TIM e FIAT. Para as TVs Philips, o Ambilight Channel: um player em que você escolhe o modelo da TV e as cores do filme transbordam da tela, como faz o Ambilight.",
+        en: "Interactive Art Director at AgênciaClick, São Paulo, on Philips, TIM and FIAT. For Philips TVs, the Ambilight Channel: a player where you pick the TV model and the film's colours spill past the screen, as Ambilight does.",
+        pt: "Interactive Art Director na AgênciaClick, em São Paulo, para Philips, TIM e FIAT. Para as TVs Philips, o Ambilight Channel: um player em que você escolhe o modelo da TV e as cores do filme transbordam da tela, como faz o Ambilight.",
       },
       hue: [230, 90, 55],
       layout: "concepts",
@@ -3027,7 +3028,7 @@ window.SITE.ramon = {
       "pt": "A identidade no *papel*."
     },
     "appText": {"en": "The identity moves onto the stationery: poster tube, letterhead, folder, business cards, envelope, disc, buttons and the portfolio on the phone. The symbol signs almost everything on its own. Then it leaves the desk for the set, the studio wall, the back of each print and the screens.", "pt": "A identidade vai para a papelaria: tubo para pôsteres, papel timbrado, pasta, cartões, envelope, disco, botons e o portfólio no celular. O símbolo assina quase tudo sozinho. Depois sai da mesa para o set, a parede do estúdio, o verso de cada foto e as telas."},
-    "mockupNote": {"en": "Studio scenes made with FLORA", "pt": "Cenas de estúdio feitas com FLORA"},
+    "mockupNote": {"en": "Studio scenes made with Flora.AI", "pt": "Cenas de estúdio feitas com Flora.AI"},
     "paper": {"en": "Stationery set", "pt": "Conjunto de papelaria"},
     "cards": {
       "en": "Cards & envelope",
@@ -3042,8 +3043,8 @@ window.SITE.ramon = {
       "pt": "*Pranchas* originais da identidade"
     },
     "originalNote": {
-      "en": "2018 source artwork · 2× upscaled in FLORA",
-      "pt": "Artes originais de 2018 · ampliadas 2× no FLORA"
+      "en": "2018 source artwork · 2× upscaled in Flora.AI",
+      "pt": "Artes originais de 2018 · ampliadas 2× no Flora.AI"
     },
     "close": {
       "en": "Close",

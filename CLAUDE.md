@@ -144,6 +144,12 @@ The About (black) has a rule above every block and above the end line, all in a 
 One title everywhere: site (home, About, page title, previews), CVs, Selected Work, LinkedIn. PT = "Diretor de Arte Sênior e
 Designer de Marca". Replaces "Senior Brand & Visual Designer". Past job titles (e.g. Senior Visual Designer at Housecall Pro) stay as they were.
 
+**Job titles are ALWAYS in English** (Felipe, Dec 27 2026: "REGRA: Cargos sempre em inglês"): site (EN and PT pages), CVs in both
+languages, LinkedIn. This replaces the PT title above: the PT page also says "Senior Art Director & Brand Designer".
+In content.js a job `role` has the same text in `en` and `pt`. Degrees and language levels are not job titles.
+Same day (Felipe): the tool is written "Flora.AI" everywhere visible; the agency is "AgênciaClick" (no "Isobar");
+Ramón carries the "AI" pill (`aiTag`).
+
 ## About text, agency names and tools (Felipe, Dec 24 2026, "aprovado")
 
 - The About opens with the work and closes with the personal side (dad, music, photography, ADHD); same story as LinkedIn and the CVs.
