@@ -449,14 +449,15 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
         if (n < 4) for (let k = from; k < rest.length; k++) walk(k + 1, mask | 1 << k, sum + ratioOf(rest[k]), idx + k, n + 1);
       };
       walk(0, 0, 0, 0, 0); return out; };
-    const pickRows = (rows, room, g, want) => { let best = null, score = Infinity;
+    // lead: the second pick must open the first line, right under the highlight (Felipe, Dec 27 2026, Euro column)
+    const pickRows = (rows, room, g, want, lead) => { let best = null, score = Infinity;
       for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
-        const a = rows[i], b = rows[j]; if (a.mask & b.mask) continue;
+        const a = rows[i], b = rows[j]; if (a.mask & b.mask || lead && !((a.mask | b.mask) & 1)) continue;
         const left = room - a.h - b.h;
         const sc = 2 * Math.abs(left) + 30 * (Math.abs(a.n - want) + Math.abs(b.n - want)) + 1.5 * (a.idx + b.idx);
         if (sc < score) score = sc, best = [a, b];
       }
-      return best && best.sort((a, b) => b.h - a.h); };
+      return best && best.sort((a, b) => lead ? (b.mask & 1) - (a.mask & 1) : b.h - a.h); };
     let laid = "";
     const layColumns = () => {
       const boxes = [...agCols.querySelectorAll(".ag-mosaic")], W = boxes[0]?.clientWidth;
@@ -469,13 +470,13 @@ const V3HD = { "Globo": "images/v3/hd/globo.mp4" };
       // taller screens give the two lines more height, so a column always fits under its head
       const head = boxes[0].getBoundingClientRect().top - agCols.getBoundingClientRect().top;
       const extra = Math.max(0, Math.min(row, (innerHeight - head - W * .65 - 2 * row - 60) / 2));
-      const cols = boxes.map(box => { const { first, rest } = pool(AGENCIES.find(p => p.slug === box.dataset.ag));
+      const cols = boxes.map(box => { const agency = AGENCIES.find(p => p.slug === box.dataset.ag), { first, rest } = pool(agency), lead = agency.keepSecond;
         const h0 = W / ratioOf(first), rows = rowsFor(rest, W, g);
-        return { box, first, rest, h0, rows, best: pickRows(rows, 2 * (row + extra), g, want) }; });
+        return { box, first, rest, h0, rows, lead, best: pickRows(rows, 2 * (row + extra), g, want, lead) }; });
       const total = c => c.h0 + (c.best || []).reduce((t, r) => t + g + r.h, 0);
       const end = Math.max(...cols.map(total)); // the tallest column sets the common bottom line
       cols.forEach(c => {
-        if (total(c) < end - 2) c.best = pickRows(c.rows, end - c.h0 - 2 * g, g, want) || c.best;
+        if (total(c) < end - 2) c.best = pickRows(c.rows, end - c.h0 - 2 * g, g, want, c.lead) || c.best;
         const list = c.best || [], spare = list.length ? Math.max(0, end - total(c)) / list.length : 0;
         const rects = [{ pc: c.first, x: 0, y: 0, w: W, h: c.h0 }]; let y = c.h0;
         list.forEach(r => { y += g + spare; let x = 0;

@@ -503,3 +503,6 @@ Still with reduced motion. The fixed title elsewhere (page title, previews, CVs,
 An agency page with `image` opens on a full-screen cover (`heroPos` keeps the face in upright crops). U-Studio: cover, column
 highlight and first piece = the on-set photo (`…-bastidor.jpg`), column picks two set photos, the old site banner is off the
 page and the column (file kept). The same on-set photo is a shot of the home showreel (showreel-24).
+
+Euro RSCG 4D column (Felipe, Dec 27 2026): highlight = the sunny Belvita page, the Tropa de Elite 2 key visual second
+(`keepSecond: true` makes the second pick open the first line).
