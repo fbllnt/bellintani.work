@@ -20,6 +20,10 @@ window.SITE = {
     en: "Senior Art Director & Brand Designer", // Felipe, Dec 24 2026: one title everywhere
     pt: "Diretor de Arte Sênior e Designer de Marca",
   },
+  // The home title rolls into these and back (js/v2/role-swap.js; Felipe, Dec 27 2026). Add, remove or edit freely.
+  roleSwap: [
+    "Head of Art & Creative Director", // in English on the PT page too (Felipe, Dec 27 2026)
+  ],
   subline: {
     en: ["20+ years of experience in branding, design and campaigns for screens, print and motion.", "Previously Lead Designer at Globo and Senior Visual Designer at Housecall Pro."],
     pt: ["Mais de 20 anos de experiência em branding, design e campanhas para telas, impressos e motion.", "Fui Lead Designer na Globo e Senior Visual Designer na Housecall Pro."],
@@ -2366,7 +2370,7 @@ window.SITE = {
       },
       hue: [230, 90, 55],
       layout: "concepts",
-      columnPicks: [9,14,10,18], // column: the first one big, the rest in one row; the page keeps every piece
+      columnPicks: [3,9,14,10,18], // column: the first one big, the rest in one row; the page keeps every piece
       pieces: [
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-telas.jpg", ar: "2000/1246", title: { en: "Vanish site for Reckitt Benckiser: How Vanish Works and the Stain Library", pt: "Site da Vanish para a Reckitt Benckiser: How Vanish Works e a Stain Library" } },
         { brand: "Vanish", year: "2011", src: "images/agencias/euro-vanish-site-home.jpg", ar: "1680/2033", title: { en: "Vanish site for Reckitt Benckiser, home", pt: "Site da Vanish para a Reckitt Benckiser, home" } },

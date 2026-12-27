@@ -489,3 +489,11 @@ outside source (fonts, YouTube films, links) is in the project files `arquivo-ex
 Registrar: Namecheap. Hosting: Cloudflare Worker `bellintani-work` (custom domains bellintani.work and www.bellintani.work).
 Old Netlify DNS was A `@` → 75.2.60.5, CNAME `www` → fbllnt.netlify.app.
 Keep the iCloud mail records (MX, TXT, `sig1._domainkey`) exactly as they are wherever DNS lives.
+
+## Home title swap (Felipe, Dec 27 2026: "aprovado", LIVE)
+
+The title under BELLINTANI® holds 4s and changes to the next one (`tagline`, then `roleSwap` in content.js) and back.
+"Head of Art & Creative Director" stays in English on the PT page (Felipe: "head de arte" is not said). Every letter
+moves on its own, in a new random order each time, never as a left-to-right wave; old letters slant, flatten and fall,
+new ones drop in (reference pinterest.com/pin/1135470124814956427). js/v2/role-swap.js + css/v2/role-swap.css.
+Still with reduced motion. The fixed title elsewhere (page title, previews, CVs, LinkedIn) does not change.
