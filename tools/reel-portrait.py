@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Upright copy of the home showreel (Felipe, Dec 24 2026: the reel is back on phones).
 Each shot is framed on its own subject; the wide phone copy only had 540 lines, soft on an upright screen.
-Usage: python3 tools/reel-portrait.py images/v3/showreel-26.mp4   -> showreel-26-p.mp4 / .webm / .jpg
+Usage: python3 tools/reel-portrait.py images/v3/showreel-27.mp4   -> showreel-27-p.mp4 / .webm / .jpg
 Redo SHOTS (start in seconds, horizontal centre 0-1) with every new reel."""
 import subprocess, sys
-SHOTS = [(0,0.74), (1.52,0.38), (3.0,0.5), (4.52,0.5), (6.0,0.5), (7.52,0.44), (9.0,0.38), (10.52,0.5), (12.0,0.5), (13.52,0.62), (15.0,0.47), (16.52,0.58), (18.0,0.5), (19.52,0.38), (21.0,0.55), (22.52,0.47), (24.0,0.5), (25.52,0.7), (27.0,0.42), (28.52,0.52), (30.0,0.53), (31.52,0.74), (33.0,0.22), (34.52,0.6), (36.0,0.66), (37.52,0.75)]
+SHOTS = [(0,0.74), (1.52,0.38), (3.0,0.5), (4.52,0.5), (6.0,0.57), (7.48,0.5), (9.0,0.44), (10.48,0.38), (12.0,0.5), (13.48,0.5), (15.0,0.62), (16.48,0.47), (18.0,0.58), (19.48,0.5), (21.0,0.38), (22.48,0.55), (24.0,0.47), (25.48,0.5), (27.0,0.7), (28.48,0.42), (30.0,0.52), (31.48,0.53), (33.0,0.74), (34.48,0.22), (36.0,0.6), (37.48,0.66), (39.0,0.75)]
 W, H, SW = 640, 1080, 1920
 src = sys.argv[1]; out = src.rsplit(".", 1)[0] + "-p"
 x = lambda c: round(max(0, min(SW - W, c * SW - W / 2)) / 2) * 2
